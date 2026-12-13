@@ -1,0 +1,7 @@
+- Step-duration detection in Cooking Mode with one-tap timer start
+- Pantry-aware grocery export with selectable ingredient checklist dialog
+- "Surprise Me" random recipe picker & active sort indicator
+- Searchable meal-planner recipe picker, Copy Day & single-day sharing
+- Direct recipe launch from today's meals home screen widget
+- One-tap copy scaled ingredients & shareable single-recipe ZIP bundles
+- Optional local video backup in portable ZIP exports
