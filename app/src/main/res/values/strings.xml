@@ -299,6 +299,10 @@
     <string name="label_flexible_rest">Flexible / Rest</string>
     <string name="share_meal_plan_footer">Planned with Annapurna</string>
     <string name="share_meal_plan_chooser">Share Weekly Meal Plan via</string>
+    <string name="dialog_share_meal_plan_title">Share Meal Plan</string>
+    <string name="option_share_selected_day">Share %1$s\'s Plan</string>
+    <string name="option_share_full_week">Share Full Week</string>
+    <string name="share_day_meal_plan_chooser">Share %1$s\'s Meal Plan via</string>
     <string name="action_clear_week">Clear Entire Week</string>
     <string name="dialog_clear_week_title">Clear Weekly Meal Plan</string>
     <string name="dialog_clear_week_message">Are you sure you want to remove all planned meals for the entire week?</string>
