@@ -10,7 +10,7 @@
 
 **Annapurna** is a 100% offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. Built with Java 11, Room Persistence Library (Schema v6), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
 
-![Annapurna Showcase Banner](docs/social-preview.png)
+![Annapurna Showcase Banner](docs/social-preview-m3.png)
 
 ---
 
@@ -48,7 +48,7 @@
 
 Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala`, and `Haldi`) supporting System Default, Light, and Dark appearance modes across activities and the home screen widget.
 
-![Annapurna Spice Themes Palette](docs/spice-themes-palette.png)
+![Annapurna Spice Themes Palette](docs/spice-themes-palette-m3.png)
 
 ---
 
