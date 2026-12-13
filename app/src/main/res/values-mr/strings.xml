@@ -299,6 +299,10 @@
     <string name="label_flexible_rest">लवचिक / विश्रांती</string>
     <string name="share_meal_plan_footer">अन्नपूर्णा ॲपद्वारे नियोजित</string>
     <string name="share_meal_plan_chooser">साप्ताहिक भोजन वेळापत्रक शेअर करा</string>
+    <string name="dialog_share_meal_plan_title">भोजन वेळापत्रक शेअर करा</string>
+    <string name="option_share_selected_day">%1$s चे वेळापत्रक शेअर करा</string>
+    <string name="option_share_full_week">संपूर्ण आठवड्याचे वेळापत्रक शेअर करा</string>
+    <string name="share_day_meal_plan_chooser">%1$s चे भोजन वेळापत्रक शेअर करा</string>
     <string name="action_clear_week">संपूर्ण आठवडा साफ करा</string>
     <string name="dialog_clear_week_title">साप्ताहिक भोजन नियोजन साफ करा</string>
     <string name="dialog_clear_week_message">तुम्हाला खात्री आहे की तुम्ही संपूर्ण आठवड्यातील सर्व नियोजित जेवण काढू इच्छिता?</string>
