@@ -299,6 +299,10 @@
     <string name="label_flexible_rest">लचीला / विश्राम</string>
     <string name="share_meal_plan_footer">अन्नपूर्णा ऐप के साथ नियोजित</string>
     <string name="share_meal_plan_chooser">साप्ताहिक भोजन योजना साझा करें</string>
+    <string name="dialog_share_meal_plan_title">भोजन योजना साझा करें</string>
+    <string name="option_share_selected_day">%1$s की योजना साझा करें</string>
+    <string name="option_share_full_week">पूरे सप्ताह की योजना साझा करें</string>
+    <string name="share_day_meal_plan_chooser">%1$s की भोजन योजना साझा करें</string>
     <string name="action_clear_week">पूरा सप्ताह साफ करें</string>
     <string name="dialog_clear_week_title">साप्ताहिक योजना साफ करें</string>
     <string name="dialog_clear_week_message">क्या आप वाकई पूरे सप्ताह की सभी भोजन योजनाएं हटाना चाहते हैं?</string>

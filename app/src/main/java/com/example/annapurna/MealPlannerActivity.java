@@ -55,7 +55,7 @@ public class MealPlannerActivity extends BaseActivity {
         setupSlotListeners();
 
         binding.btnGenerateGroceryList.setOnClickListener(v -> generateGroceryListFromWeekPlan());
-        binding.btnShareMealPlan.setOnClickListener(v -> shareWeeklyMealPlan());
+        binding.btnShareMealPlan.setOnClickListener(v -> showShareMealPlanDialog());
         binding.btnClearWeek.setOnClickListener(v -> confirmClearWeek());
     }
 
@@ -383,6 +383,72 @@ public class MealPlannerActivity extends BaseActivity {
         });
     }
 
+    private void showShareMealPlanDialog() {
+        String localizedDay = localizeDay(currentDay);
+        CharSequence[] options = new CharSequence[]{
+                getString(R.string.option_share_selected_day, localizedDay),
+                getString(R.string.option_share_full_week)
+        };
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_share_meal_plan_title)
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        shareSelectedDayMealPlan();
+                    } else {
+                        shareWeeklyMealPlan();
+                    }
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void shareSelectedDayMealPlan() {
+        final String dayToShare = currentDay;
+        diskExecutor.execute(() -> {
+            List<MealPlanEntity> dayPlans = db.mealPlanDao().getMealPlansForDay(dayToShare);
+            if (dayPlans.isEmpty()) {
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.toast_no_meals_to_share, Toast.LENGTH_SHORT).show();
+                    }
+                });
+                return;
+            }
+
+            Map<String, String> mealsByType = new HashMap<>();
+            for (MealPlanEntity p : dayPlans) {
+                if (p.getMealType() != null && p.getRecipeName() != null) {
+                    mealsByType.put(p.getMealType().toLowerCase(Locale.ROOT), p.getRecipeName());
+                }
+            }
+
+            String localizedDay = localizeDay(dayToShare);
+            StringBuilder sb = new StringBuilder();
+            sb.append("*").append(getString(R.string.day_meal_schedule, localizedDay)).append("*\n\n");
+
+            String[] mealTypes = new String[]{"Breakfast", "Lunch", "Snacks", "Dinner"};
+            for (String mealType : mealTypes) {
+                String plannedName = mealsByType.get(mealType.toLowerCase(Locale.ROOT));
+                sb.append(" • ").append(localizeMealType(mealType)).append(": ")
+                        .append(plannedName != null && !plannedName.isEmpty()
+                                ? plannedName
+                                : getString(R.string.label_flexible_rest))
+                        .append("\n");
+            }
+
+            sb.append("\n").append(getString(R.string.share_meal_plan_footer));
+
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_TEXT, sb.toString());
+                startActivity(Intent.createChooser(shareIntent,
+                        getString(R.string.share_day_meal_plan_chooser, localizedDay)));
+            });
+        });
+    }
     private void shareWeeklyMealPlan() {
         diskExecutor.execute(() -> {
             List<MealPlanEntity> plans = db.mealPlanDao().getAllMealPlansList();
