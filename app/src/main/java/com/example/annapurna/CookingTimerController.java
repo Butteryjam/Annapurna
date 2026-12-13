@@ -117,6 +117,146 @@ public class CookingTimerController {
         }
     }
 
+    /**
+     * Scans a recipe instruction line in linear time for the first cooking duration
+     * (e.g. "5 minutes", "10m", "10-15 mins", "1 hour 30 min") and returns rounded minutes
+     * clamped to [1, 600], or 0 if no timer duration is present.
+     */
+    public static int extractStepDurationMinutes(String stepText) {
+        if (stepText == null || stepText.trim().isEmpty()) {
+            return 0;
+        }
+        String lower = stepText.toLowerCase(Locale.US);
+        int len = lower.length();
+        int i = 0;
+
+        while (i < len) {
+            char ch = lower.charAt(i);
+            if (!Character.isDigit(ch)) {
+                i++;
+                continue;
+            }
+            if (i > 0 && Character.isLetter(lower.charAt(i - 1))) {
+                while (i < len && Character.isLetterOrDigit(lower.charAt(i))) i++;
+                continue;
+            }
+
+            int numStart = i;
+            boolean seenDot = false;
+            while (i < len) {
+                char c = lower.charAt(i);
+                if (Character.isDigit(c)) {
+                    i++;
+                } else if (c == '.' && !seenDot && i + 1 < len && Character.isDigit(lower.charAt(i + 1))) {
+                    seenDot = true;
+                    i++;
+                } else {
+                    break;
+                }
+            }
+
+            double numberValue;
+            try {
+                numberValue = Double.parseDouble(lower.substring(numStart, i));
+            } catch (NumberFormatException e) {
+                continue;
+            }
+
+            if (i < len && (lower.charAt(i) == '-' || lower.charAt(i) == '–' || lower.charAt(i) == '/')) {
+                // In ranges like "10-15 minutes", continue to inspect the upper number right before the unit.
+                i++;
+                continue;
+            }
+
+            boolean attachedToNumber = (i < len && Character.isLetter(lower.charAt(i)));
+            int wsStart = i;
+            while (wsStart < len && Character.isWhitespace(lower.charAt(wsStart))) {
+                wsStart++;
+            }
+            int unitStart = attachedToNumber ? i : wsStart;
+            int unitEnd = unitStart;
+            while (unitEnd < len && Character.isLetter(lower.charAt(unitEnd))) {
+                unitEnd++;
+            }
+            if (unitEnd == unitStart) {
+                continue;
+            }
+            String unit = lower.substring(unitStart, unitEnd);
+
+            if (isHourUnit(unit, attachedToNumber)) {
+                int totalMins = (int) Math.round(numberValue * 60.0);
+                int extraMins = parseTrailingMinuteComponent(lower, unitEnd);
+                totalMins += extraMins;
+                if (totalMins > 0) {
+                    return Math.min(600, totalMins);
+                }
+            } else if (isMinuteUnit(unit, attachedToNumber)) {
+                int totalMins = (int) Math.round(numberValue);
+                if (totalMins > 0) {
+                    return Math.min(600, totalMins);
+                }
+            } else if (isSecondUnit(unit) && numberValue >= 30.0) {
+                return 1;
+            }
+            i = unitEnd;
+        }
+        return 0;
+    }
+
+    private static int parseTrailingMinuteComponent(String lower, int startIdx) {
+        int len = lower.length();
+        int idx = startIdx;
+        while (idx < len && (Character.isWhitespace(lower.charAt(idx)) || lower.charAt(idx) == ',' || lower.charAt(idx) == '&')) {
+            idx++;
+        }
+        if (lower.startsWith("and", idx) && (idx + 3 == len || !Character.isLetterOrDigit(lower.charAt(idx + 3)))) {
+            idx += 3;
+            while (idx < len && Character.isWhitespace(lower.charAt(idx))) {
+                idx++;
+            }
+        }
+        if (idx >= len || !Character.isDigit(lower.charAt(idx))) {
+            return 0;
+        }
+        int numStart = idx;
+        while (idx < len && (Character.isDigit(lower.charAt(idx)) || lower.charAt(idx) == '.')) {
+            idx++;
+        }
+        double val;
+        try {
+            val = Double.parseDouble(lower.substring(numStart, idx));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+        boolean attached = (idx < len && Character.isLetter(lower.charAt(idx)));
+        while (idx < len && Character.isWhitespace(lower.charAt(idx))) {
+            idx++;
+        }
+        int uEnd = idx;
+        while (uEnd < len && Character.isLetter(lower.charAt(uEnd))) {
+            uEnd++;
+        }
+        String unit = lower.substring(idx, uEnd);
+        if (isMinuteUnit(unit, attached)) {
+            return Math.max(0, (int) Math.round(val));
+        }
+        return 0;
+    }
+
+    private static boolean isHourUnit(String unit, boolean attached) {
+        return "hr".equals(unit) || "hrs".equals(unit) || "hour".equals(unit) || "hours".equals(unit)
+                || (attached && "h".equals(unit));
+    }
+
+    private static boolean isMinuteUnit(String unit, boolean attached) {
+        return "min".equals(unit) || "mins".equals(unit) || "minute".equals(unit) || "minutes".equals(unit)
+                || (attached && "m".equals(unit));
+    }
+
+    private static boolean isSecondUnit(String unit) {
+        return "sec".equals(unit) || "secs".equals(unit) || "second".equals(unit) || "seconds".equals(unit);
+    }
+
     private final Context appContext;
     private final TextView txtMainTimer;
     private final MaterialButton btnMainStart;

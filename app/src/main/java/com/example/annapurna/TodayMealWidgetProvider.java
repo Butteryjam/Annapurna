@@ -11,6 +11,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
 
+import androidx.core.app.TaskStackBuilder;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -47,17 +49,28 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
 
                 String noneLabel = appContext.getString(R.string.widget_none);
                 String breakfast = noneLabel, lunch = noneLabel, snacks = noneLabel, dinner = noneLabel;
+                int breakfastId = -1, lunchId = -1, snacksId = -1, dinnerId = -1;
 
                 for (MealPlanEntity p : plans) {
-                    if ("Breakfast".equalsIgnoreCase(p.getMealType())) breakfast = p.getRecipeName();
-                    else if ("Lunch".equalsIgnoreCase(p.getMealType())) lunch = p.getRecipeName();
-                    else if ("Snacks".equalsIgnoreCase(p.getMealType())) snacks = p.getRecipeName();
-                    else if ("Dinner".equalsIgnoreCase(p.getMealType())) dinner = p.getRecipeName();
+                    if ("Breakfast".equalsIgnoreCase(p.getMealType())) {
+                        breakfast = p.getRecipeName();
+                        breakfastId = p.getRecipeId();
+                    } else if ("Lunch".equalsIgnoreCase(p.getMealType())) {
+                        lunch = p.getRecipeName();
+                        lunchId = p.getRecipeId();
+                    } else if ("Snacks".equalsIgnoreCase(p.getMealType())) {
+                        snacks = p.getRecipeName();
+                        snacksId = p.getRecipeId();
+                    } else if ("Dinner".equalsIgnoreCase(p.getMealType())) {
+                        dinner = p.getRecipeName();
+                        dinnerId = p.getRecipeId();
+                    }
                 }
 
-                Intent intent = new Intent(appContext, MealPlannerActivity.class);
-                PendingIntent pendingIntent = PendingIntent.getActivity(
-                        appContext, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Intent plannerIntent = new Intent(appContext, MealPlannerActivity.class);
+                PendingIntent plannerPendingIntent = TaskStackBuilder.create(appContext)
+                        .addNextIntentWithParentStack(plannerIntent)
+                        .getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                 String selectedTheme = ThemeHelper.getSavedKitchenTheme(appContext);
                 int widgetBgRes = R.drawable.bg_widget_kesar;
@@ -70,11 +83,22 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
                     RemoteViews views = new RemoteViews(appContext.getPackageName(), R.layout.widget_today_meals);
                     views.setInt(R.id.widgetContainer, "setBackgroundResource", widgetBgRes);
                     views.setTextViewText(R.id.tvWidgetTitle, appContext.getString(R.string.widget_title_format, displayDay));
-                    views.setOnClickPendingIntent(R.id.widgetContainer, pendingIntent);
+                    views.setOnClickPendingIntent(R.id.widgetContainer, plannerPendingIntent);
+
                     views.setTextViewText(R.id.tvWidgetBreakfast, appContext.getString(R.string.widget_breakfast_format, breakfast));
                     views.setTextViewText(R.id.tvWidgetLunch, appContext.getString(R.string.widget_lunch_format, lunch));
                     views.setTextViewText(R.id.tvWidgetSnacks, appContext.getString(R.string.widget_snacks_format, snacks));
                     views.setTextViewText(R.id.tvWidgetDinner, appContext.getString(R.string.widget_dinner_format, dinner));
+
+                    views.setOnClickPendingIntent(R.id.tvWidgetBreakfast,
+                            createSlotPendingIntent(appContext, appWidgetId, 1, breakfastId, plannerPendingIntent));
+                    views.setOnClickPendingIntent(R.id.tvWidgetLunch,
+                            createSlotPendingIntent(appContext, appWidgetId, 2, lunchId, plannerPendingIntent));
+                    views.setOnClickPendingIntent(R.id.tvWidgetSnacks,
+                            createSlotPendingIntent(appContext, appWidgetId, 3, snacksId, plannerPendingIntent));
+                    views.setOnClickPendingIntent(R.id.tvWidgetDinner,
+                            createSlotPendingIntent(appContext, appWidgetId, 4, dinnerId, plannerPendingIntent));
+
                     appWidgetManager.updateAppWidget(appWidgetId, views);
                 }
             } finally {
@@ -87,5 +111,24 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
         } else {
             new Thread(work).start();
         }
+    }
+
+    private PendingIntent createSlotPendingIntent(
+            Context context,
+            int appWidgetId,
+            int slotIndex,
+            int recipeId,
+            PendingIntent fallbackPlannerIntent
+    ) {
+        if (recipeId <= 0) {
+            return fallbackPlannerIntent;
+        }
+        Intent detailIntent = new Intent(context, RecipeDetailActivity.class);
+        detailIntent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipeId);
+        int requestCode = (appWidgetId * 10) + slotIndex;
+        PendingIntent detailPendingIntent = TaskStackBuilder.create(context)
+                .addNextIntentWithParentStack(detailIntent)
+                .getPendingIntent(requestCode, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        return detailPendingIntent != null ? detailPendingIntent : fallbackPlannerIntent;
     }
 }

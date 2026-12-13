@@ -47,6 +47,8 @@
     <string name="action_clear_filters">Clear Filters</string>
     <string name="label_by_chef">by %1$s</string>
     <string name="desc_sort_recipes">Sort recipes</string>
+    <string name="desc_surprise_me">Surprise me with a random recipe</string>
+    <string name="toast_surprise_recipe">Picked for you: %1$s</string>
     <string name="sort_newest">Newest First</string>
     <string name="sort_az">Name (A–Z)</string>
     <string name="sort_quickest">Quickest First</string>
@@ -414,4 +416,19 @@
     <string name="notification_channel_timer_desc">Alerts when a recipe countdown timer finishes</string>
     <string name="timer_notification_title">Timer Done!</string>
     <string name="timer_notification_body">%1$s cooking timer finished.</string>
+    <string name="action_start_step_timer">Start %1$dm Timer</string>
+    <string name="dialog_select_grocery_ingredients_title">Select Ingredients to Add</string>
+    <string name="action_add_selected">Add Selected</string>
+    <string name="label_ingredient_in_pantry_format">%1$s (in pantry)</string>
+    <string name="label_ingredient_on_grocery_format">%1$s (on list)</string>
+    <string name="toast_no_ingredients_selected">No ingredients selected.</string>
+    <string name="action_copy_day">Copy Day</string>
+    <string name="dialog_copy_day_title">Copy %1$s\'s Plan to…</string>
+    <string name="toast_no_meals_to_copy">Plan at least one meal before copying this day.</string>
+    <string name="toast_day_plan_copied">Copied %1$s\'s plan to %2$s</string>
+    <string name="hint_filter_recipes">Filter recipes by name or category…</string>
+    <string name="empty_picker_matches">No matching recipes found.</string>
+    <string name="option_export_zip_with_videos">Complete ZIP with Photos &amp; Videos (.zip)</string>
+    <string name="option_share_zip_bundle">Share Recipe Bundle (.zip)</string>
+    <string name="toast_share_bundle_failed">Could not create recipe bundle.</string>
 </resources>

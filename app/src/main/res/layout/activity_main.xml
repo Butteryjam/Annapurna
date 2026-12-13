@@ -141,6 +141,15 @@
                 android:textSize="15sp" />
 
             <ImageButton
+                android:id="@+id/btnSurpriseMe"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_surprise_me"
+                android:src="@drawable/ic_shuffle"
+                app:tint="?attr/kitchenAccent" />
+
+            <ImageButton
                 android:id="@+id/btnSortRecipes"
                 android:layout_width="48dp"
                 android:layout_height="48dp"

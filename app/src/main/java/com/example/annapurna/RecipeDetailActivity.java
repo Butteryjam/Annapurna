@@ -28,6 +28,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -35,6 +36,7 @@ import com.example.annapurna.databinding.ActivityRecipeDetailBinding;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.io.File;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -71,6 +73,7 @@ public class RecipeDetailActivity extends BaseActivity {
     private int lastBaseServings = -1;
     private boolean useMetricUnits = false;
     private boolean askedNotificationPermissionThisSession = false;
+    private int detectedStepTimerMinutes = 0;
 
     private CookingTimerController timerController;
     private RecipeMediaController mediaController;
@@ -356,6 +359,11 @@ public class RecipeDetailActivity extends BaseActivity {
         // Step-by-Step Cooking Mode Overlay
         binding.btnCookingMode.setOnClickListener(v -> openCookingMode());
         binding.cookingMode.btnCookingIngredients.setOnClickListener(v -> showCookingIngredientsSheet());
+        binding.cookingMode.btnCookingStepTimer.setOnClickListener(v -> {
+            if (detectedStepTimerMinutes > 0 && timerController != null) {
+                timerController.startCountdownMinutes(detectedStepTimerMinutes);
+            }
+        });
         binding.cookingMode.btnExitCookingMode.setOnClickListener(v -> closeCookingMode());
         binding.cookingMode.switchCookingKeepScreenOn.setOnCheckedChangeListener((btn, isChecked) -> {
             if (binding.cookingMode.layoutCookingOverlay.getVisibility() == View.VISIBLE) {
@@ -515,15 +523,27 @@ public class RecipeDetailActivity extends BaseActivity {
             binding.cookingMode.btnCookingPrev.setEnabled(false);
             binding.cookingMode.btnCookingNext.setEnabled(false);
             binding.cookingMode.btnCookingSpeak.setEnabled(false);
+            detectedStepTimerMinutes = 0;
+            binding.cookingMode.btnCookingStepTimer.setVisibility(View.GONE);
             return;
         }
         currentStepIndex = Math.max(0, Math.min(currentStepIndex, instructionSteps.size() - 1));
+        String activeStep = instructionSteps.get(currentStepIndex);
         binding.cookingMode.txtCookingStepBadge.setText(getString(
                 R.string.tts_step_indicator, currentStepIndex + 1, instructionSteps.size()));
-        binding.cookingMode.txtCookingStepBody.setText(instructionSteps.get(currentStepIndex));
+        binding.cookingMode.txtCookingStepBody.setText(activeStep);
         binding.cookingMode.btnCookingPrev.setEnabled(currentStepIndex > 0);
         binding.cookingMode.btnCookingNext.setEnabled(currentStepIndex + 1 < instructionSteps.size());
         binding.cookingMode.btnCookingSpeak.setEnabled(true);
+
+        detectedStepTimerMinutes = CookingTimerController.extractStepDurationMinutes(activeStep);
+        if (detectedStepTimerMinutes > 0) {
+            binding.cookingMode.btnCookingStepTimer.setText(
+                    getString(R.string.action_start_step_timer, detectedStepTimerMinutes));
+            binding.cookingMode.btnCookingStepTimer.setVisibility(View.VISIBLE);
+        } else {
+            binding.cookingMode.btnCookingStepTimer.setVisibility(View.GONE);
+        }
     }
 
     private void initTextToSpeech() {
@@ -669,10 +689,68 @@ public class RecipeDetailActivity extends BaseActivity {
                     existingKeys.add(g.getName().trim().toLowerCase(Locale.ROOT));
                 }
             }
+            List<PantryItemEntity> pantryItems = database.pantryDao().getAllPantryItemsList();
+
+            CharSequence[] labels = new CharSequence[candidateNames.size()];
+            boolean[] checked = new boolean[candidateNames.size()];
+            for (int i = 0; i < candidateNames.size(); i++) {
+                String candidate = candidateNames.get(i);
+                boolean onList = existingKeys.contains(candidate.trim().toLowerCase(Locale.ROOT));
+                boolean inPantry = false;
+                for (PantryItemEntity pantryItem : pantryItems) {
+                    if (RecipeScalerUtil.matchesPantryItem(candidate, pantryItem.getName())) {
+                        inPantry = true;
+                        break;
+                    }
+                }
+                if (onList) {
+                    labels[i] = getString(R.string.label_ingredient_on_grocery_format, candidate);
+                } else if (inPantry) {
+                    labels[i] = getString(R.string.label_ingredient_in_pantry_format, candidate);
+                } else {
+                    labels[i] = candidate;
+                }
+                checked[i] = !onList && !inPantry;
+            }
+
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.dialog_select_grocery_ingredients_title)
+                        .setMultiChoiceItems(labels, checked, (dialog, which, isChecked) ->
+                                checked[which] = isChecked)
+                        .setPositiveButton(R.string.action_add_selected, (dialog, which) -> {
+                            List<String> selectedNames = new ArrayList<>();
+                            for (int i = 0; i < checked.length; i++) {
+                                if (checked[i]) {
+                                    selectedNames.add(candidateNames.get(i));
+                                }
+                            }
+                            if (selectedNames.isEmpty()) {
+                                Toast.makeText(this, R.string.toast_no_ingredients_selected, Toast.LENGTH_SHORT).show();
+                                return;
+                            }
+                            insertSelectedIngredientsToGrocery(selectedNames, recipeName);
+                        })
+                        .setNegativeButton(R.string.action_cancel, null)
+                        .show();
+            });
+        });
+    }
+
+    private void insertSelectedIngredientsToGrocery(List<String> selectedNames, String recipeName) {
+        ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
+            AppDatabase database = AppDatabase.getInstance(getApplicationContext());
+            Set<String> existingKeys = new HashSet<>();
+            for (GroceryItemEntity g : database.groceryDao().getAllGroceryItemsList()) {
+                if (!g.isPurchased() && g.getName() != null) {
+                    existingKeys.add(g.getName().trim().toLowerCase(Locale.ROOT));
+                }
+            }
 
             List<GroceryItemEntity> itemsToAdd = new ArrayList<>();
             int skipped = 0;
-            for (String candidate : candidateNames) {
+            for (String candidate : selectedNames) {
                 if (existingKeys.add(candidate.trim().toLowerCase(Locale.ROOT))) {
                     itemsToAdd.add(new GroceryItemEntity(candidate, recipeName));
                 } else {
@@ -941,6 +1019,7 @@ public class RecipeDetailActivity extends BaseActivity {
         String[] options = new String[]{
                 getString(R.string.option_share_plain_text),
                 getString(R.string.option_share_markdown),
+                getString(R.string.option_share_zip_bundle),
                 getString(R.string.option_export_markdown),
                 getString(R.string.option_export_html)
         };
@@ -957,15 +1036,41 @@ public class RecipeDetailActivity extends BaseActivity {
                         shareIntent.putExtra(Intent.EXTRA_TEXT, md);
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.share_recipe_chooser)));
                     } else if (which == 2) {
+                        shareRecipeZipBundle(recipe);
+                    } else if (which == 3) {
                         createMarkdownLauncher.launch(
                                 RecipeScalerUtil.suggestSafeExportFilename(recipe.getName(), "md"));
-                    } else if (which == 3) {
+                    } else if (which == 4) {
                         createHtmlLauncher.launch(
                                 RecipeScalerUtil.suggestSafeExportFilename(recipe.getName(), "html"));
                     }
                 })
                 .setNegativeButton(R.string.action_cancel, null)
                 .show();
+    }
+
+    private void shareRecipeZipBundle(RecipeEntity recipe) {
+        ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
+            File bundleFile = BackupHelper.exportSingleRecipeBundleToCache(getApplicationContext(), recipe, true);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (bundleFile == null || !bundleFile.exists()) {
+                    Toast.makeText(this, R.string.toast_share_bundle_failed, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Uri contentUri = FileProvider.getUriForFile(
+                        this,
+                        getPackageName() + ".fileprovider",
+                        bundleFile
+                );
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("application/zip");
+                shareIntent.putExtra(Intent.EXTRA_SUBJECT, recipe.getName());
+                shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+                shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(Intent.createChooser(shareIntent, getString(R.string.share_recipe_chooser)));
+            });
+        });
     }
 
     private void sharePlainTextRecipe(RecipeEntity recipe) {

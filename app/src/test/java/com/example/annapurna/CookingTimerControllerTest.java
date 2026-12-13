@@ -65,4 +65,25 @@ public class CookingTimerControllerTest {
         assertEquals("10:00", CookingTimerController.TimerState.formatMinutesSeconds(600));
         assertEquals("00:00", CookingTimerController.TimerState.formatMinutesSeconds(-5));
     }
+
+    @Test
+    public void extractStepDurationMinutes_detectsMinutesHoursAndRanges() {
+        assertEquals(5, CookingTimerController.extractStepDurationMinutes(
+                "Toss gently and set aside for 5 minutes."));
+        assertEquals(15, CookingTimerController.extractStepDurationMinutes(
+                "Simmer covered on low heat for 10-15 mins until tender."));
+        assertEquals(10, CookingTimerController.extractStepDurationMinutes(
+                "Steep masala for 10m before straining."));
+        assertEquals(90, CookingTimerController.extractStepDurationMinutes(
+                "Soak overnight or rest for 1 hour 30 minutes."));
+        assertEquals(90, CookingTimerController.extractStepDurationMinutes(
+                "Marinate for 1.5 hrs."));
+        assertEquals(1, CookingTimerController.extractStepDurationMinutes(
+                "Whisk briskly for 45 seconds."));
+        assertEquals(0, CookingTimerController.extractStepDurationMinutes(
+                "Rinse quickly for 15 seconds."));
+        assertEquals(0, CookingTimerController.extractStepDurationMinutes(
+                "Add 250 ml milk and 2 cups flour."));
+        assertEquals(0, CookingTimerController.extractStepDurationMinutes(""));
+    }
 }

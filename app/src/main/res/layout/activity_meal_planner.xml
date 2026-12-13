@@ -135,16 +135,36 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <TextView
-        android:id="@+id/tvSelectedDayHeader"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-bold"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingHorizontal="16dp"
-        android:paddingBottom="10dp"
-        android:textColor="?attr/kitchenTextMain"
-        android:textSize="16sp"
-        tools:text="Monday's Meal Schedule" />
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:id="@+id/tvSelectedDayHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-bold"
+            android:textColor="?attr/kitchenTextMain"
+            android:textSize="16sp"
+            tools:text="Monday's Meal Schedule" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCopyDay"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:minHeight="36dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/action_copy_day"
+            android:textColor="?attr/kitchenAccent"
+            android:textSize="12sp" />
+    </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"

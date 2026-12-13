@@ -94,7 +94,7 @@ graph TD
 ### 1. Recipe Vault, Search, Sorting & Safe Undo
 * **Structured Family Vault:** Store ingredients, step-by-step instructions, prep/cook times, base servings, difficulty, chef credits, special occasions, secret family tips, and nutritional macros.
 * **Smart Search & Filters:** Filter by category (`All`, `Favorites`, `Quick (<30m)`, `Breakfast`, `Main Course`, `Sweets`, `Snacks`, `Beverages`, `Side Dish`, `General`) and search across recipe names, chefs, ingredients, and occasions.
-* **Persistent Sorting & One-Tap Duplicate:** Sort recipes by Newest First, Name (A-Z), Quickest First, or Favorites First, or duplicate any recipe into an editable copy right from the detail screen.
+* **Persistent Sorting, Surprise Me & One-Tap Duplicate:** Sort recipes by Newest First, Name (A-Z), Quickest First, or Favorites First, roll a random pick with **Surprise Me**, or duplicate any recipe into an editable copy right from the detail screen.
 * **Undo Protection & Media Cleanup:** Deleting a recipe offers an Undo Snackbar that restores both the recipe and its scheduled meal plan slots, while permanently removing orphaned local photos/videos once deletion is finalized.
 * **Unsaved Changes Guard:** Prevents accidental data loss when backing out of recipe edits.
 
@@ -104,25 +104,25 @@ graph TD
 * **Interactive Video Player & Vault Video Storage:** Uploaded gallery videos are copied safely into app storage so permissions never expire, display a cover thumbnail and tap-to-play overlay in Recipe Detail, and offer inline Media3 ExoPlayer (`Play Here`) with timestamp resume alongside `Open Player` and recipe card play indicators. YouTube and Instagram Reels feature inline `WebView` playback plus one-tap external app launch.
 
 ### 3. Hands-Free Cooking Assistant
-* **Full-Screen Step-by-Step Cooking Mode:** Distraction-free step reader with Previous/Next step navigation, TextToSpeech (`Read Step`), wake-lock toggle, synced timer bar, and an **Ingredients** quick-view bottom sheet showing scaled & converted checklists without leaving the step view.
-* **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending converted quantities straight to your grocery list.
-* **Markdown & Printable HTML Export:** Share any scaled recipe as clean Markdown or export standalone `.md` and styled printable `.html` files via Android Storage Access Framework.
+* **Full-Screen Step-by-Step Cooking Mode:** Distraction-free step reader with Previous/Next step navigation, TextToSpeech (`Read Step`), wake-lock toggle, synced timer bar with automatic step-duration quick-start detection, and an **Ingredients** quick-view bottom sheet showing scaled & converted checklists without leaving the step view.
+* **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending only missing ingredients to your grocery list.
+* **Markdown, Printable HTML & Recipe Bundle Export:** Share any scaled recipe as plain text, Markdown, or a standalone `.zip` recipe bundle (with local media), or export styled `.md` / `.html` files via Android Storage Access Framework.
 * **Background-Safe Countdown & Stopwatch Timers:** Built-in timer supporting `elapsedRealtime` accuracy, quick countdown presets (`5m`, `10m`, `15m`, or custom duration), foreground alarm chime, and `TimerAlertReceiver` completion notifications when backgrounded.
 * **Step-by-Step Voice Assistant:** Android TextToSpeech reads instructions line by line with Previous/Next step controls and an inline active-step preview.
 
 ### 4. Weekly Meal Planner & Home Screen Widget
 * **7-Day Schedule:** Plan Breakfast, Lunch, Snacks, and Dinner for every day of the week with live daily calorie, protein, carb, and fat totals.
-* **Quick Controls:** Open planned recipes directly from slot cards, swipe/clear planned slots with Undo Snackbar recovery, clear the entire week with confirmation, or share the weekly plan as clean text.
-* **Spice-Themed Launcher Widget:** AppWidget (`TodayMealWidgetProvider`) showing today's planned meals on the Android home screen, automatically styled to match your active Spice Theme.
+* **Searchable Planner & Quick Controls:** Search recipes directly inside slot pickers, duplicate a full day's meals with **Copy Day**, swipe/clear planned slots with Undo Snackbar recovery, clear the entire week with confirmation, or share either a single day or the weekly plan.
+* **Spice-Themed Actionable Widget:** AppWidget (`TodayMealWidgetProvider`) showing today's planned meals on the Android home screen, automatically styled to match your active Spice Theme and opening planned recipes directly on tap.
 
 ### 5. Smart Grocery List & Pantry Matching
-* **One-Tap Ingredient Import & Swipe-to-Remove:** Generate grocery items from any single recipe or the entire weekly meal plan without duplicating unpurchased entries, and swipe items left or right to remove with instant Undo Snackbar recovery.
+* **Pantry-Aware Ingredient Import & Swipe-to-Remove:** Pick and send only missing recipe ingredients (pantry staples are pre-deselected automatically) or import the entire weekly meal plan without duplicating unpurchased entries, and swipe items left or right to remove with instant Undo Snackbar recovery.
 * **Word-Boundary Pantry Matching:** Maintain your kitchen pantry staples and check off matching grocery items automatically using whole-word regex boundaries.
 * **Progress Tracking & Sharing:** Live shopping progress bar, strikethrough completion state, clear-purchased/clear-all actions, and one-tap sharing of unpurchased items.
 
 ### 6. Themes, Portable ZIP Backup, Starter Vault & Localization
 * **5 Spice Themes + Appearance Modes:** Choose between Kesar (Saffron Orange), Tulsi (Botanical Green), Mitti (Terracotta Brown), Masala (Spiced Crimson), and Haldi (Turmeric Yellow), paired with Light, Dark, or System Default modes in Settings.
-* **Portable ZIP & JSON Backup:** Export and import full backups as portable `.zip` archives (bundling `backup.json` + local `recipe_photos/` with Zip-Slip path validation) or lightweight `.json` files covering recipes, meal plans, grocery items, and pantry staples with recipe ID remapping.
+* **Portable ZIP & JSON Backup:** Export and import full backups as portable `.zip` archives (bundling `backup.json` + local `recipe_photos/` and optional `recipe_videos/` with Zip-Slip path validation) or lightweight `.json` files covering recipes, meal plans, grocery items, and pantry staples with recipe ID remapping.
 * **Sample Starter Recipes & Localization:** Load 4 curated family starter recipes with duplicate protection directly from Settings, with full English, Hindi (`values-hi`), and Marathi (`values-mr`) translations, Android 12+ SplashScreen API, Edge-to-Edge insets, dynamic launcher shortcuts, monochrome themed app icon, and 24dp Material vector icons throughout.
 
 ---
@@ -151,14 +151,17 @@ Annapurna/
 │   └── src/
 │       ├── main/
 │       │   ├── java/com/example/annapurna/
+│       │   │   ├── AddRecipeImportHelper.java      # Web URL fetch & metadata merge helper
 │       │   │   ├── AnnapurnaApp.java               # App init, shortcuts & shared executor
 │       │   │   ├── AppDatabase.java                # Room database v6 & migrations
-│       │   │   ├── BackupHelper.java               # v3 portable ZIP + photos & JSON backup/restore
+│       │   │   ├── BackupHelper.java               # v3 portable ZIP (+photos/videos) & JSON backup
 │       │   │   ├── BaseActivity.java               # Dynamic Spice & appearance theming
-│       │   │   ├── CookingTimerController.java     # Stopwatch & countdown state machine
+│       │   │   ├── CookingTimerController.java     # Stopwatch, countdown & step-duration detector
 │       │   │   ├── GroceryListActivity.java        # Shopping list, swipe undo, pantry & sharing
-│       │   │   ├── MainActivity.java               # Recipe vault, filters, search & sort
-│       │   │   ├── MealPlannerActivity.java        # 7-day planner, macros & quick clear
+│       │   │   ├── LocalMediaStorageHelper.java    # Safe size-bounded private photo/video copier
+│       │   │   ├── MainActivity.java               # Recipe vault, filters, search, sort & surprise
+│       │   │   ├── MealPlanFormatterUtil.java      # Pure-Java day/weekly meal plan formatters
+│       │   │   ├── MealPlannerActivity.java        # 7-day planner, searchable picker, Copy Day & macros
 │       │   │   ├── MediaStorageCleanupUtil.java    # Orphaned local photo/video cleanup
 │       │   │   ├── RecipeAdapter.java              # DiffUtil RecyclerView adapter
 │       │   │   ├── RecipeDetailActivity.java       # Scaling, cooking mode, duplicate, TTS & exports
@@ -182,7 +185,7 @@ Annapurna/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/                             # Bug report & feature request forms
 │   ├── PULL_REQUEST_TEMPLATE.md                    # PR verification checklist
-│   └── workflows/                                  # Android CI & CodeQL workflows
+│   └── workflows/                                  # Android CI, release APK & CodeQL workflows
 ├── CONTRIBUTING.md                                 # Contributor setup & style guide
 └── README.md
 ```

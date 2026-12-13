@@ -47,6 +47,8 @@
     <string name="action_clear_filters">फ़िल्टर साफ़ करें</string>
     <string name="label_by_chef">द्वारा: %1$s</string>
     <string name="desc_sort_recipes">व्यंजन क्रमबद्ध करें</string>
+    <string name="desc_surprise_me">रैंडम व्यंजन चुनें</string>
+    <string name="toast_surprise_recipe">आपके लिए चुना गया: %1$s</string>
     <string name="sort_newest">नवीनतम पहले</string>
     <string name="sort_az">नाम (A–Z)</string>
     <string name="sort_quickest">सबसे तेज़ पहले</string>
@@ -414,4 +416,19 @@
     <string name="notification_channel_timer_desc">जब किसी व्यंजन का काउंटडाउन टाइमर पूरा हो तब सूचना देता है</string>
     <string name="timer_notification_title">टाइमर पूरा हुआ!</string>
     <string name="timer_notification_body">%1$s कुकिंग टाइमर पूरा हो गया है।</string>
+    <string name="action_start_step_timer">%1$d मिनट टाइमर शुरू करें</string>
+    <string name="dialog_select_grocery_ingredients_title">जोड़ने के लिए सामग्री चुनें</string>
+    <string name="action_add_selected">चयनित जोड़ें</string>
+    <string name="label_ingredient_in_pantry_format">%1$s (पैंट्री में उपलब्ध)</string>
+    <string name="label_ingredient_on_grocery_format">%1$s (सूची में पहले से)</string>
+    <string name="toast_no_ingredients_selected">कोई सामग्री नहीं चुनी गई।</string>
+    <string name="action_copy_day">दिन कॉपी करें</string>
+    <string name="dialog_copy_day_title">%1$s की योजना यहाँ कॉपी करें…</string>
+    <string name="toast_no_meals_to_copy">कॉपी करने से पहले कम से कम एक भोजन जोड़ें।</string>
+    <string name="toast_day_plan_copied">%1$s की योजना %2$s में कॉपी की गई</string>
+    <string name="hint_filter_recipes">नाम या श्रेणी से व्यंजन खोजें…</string>
+    <string name="empty_picker_matches">कोई मिलता व्यंजन नहीं मिला।</string>
+    <string name="option_export_zip_with_videos">फ़ोटो और वीडियो सहित पूर्ण ZIP (.zip)</string>
+    <string name="option_share_zip_bundle">व्यंजन बंडल साझा करें (.zip)</string>
+    <string name="toast_share_bundle_failed">व्यंजन बंडल बनाया नहीं जा सका।</string>
 </resources>

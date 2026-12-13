@@ -5,15 +5,24 @@ package com.example.annapurna;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.example.annapurna.databinding.ActivityMealPlannerBinding;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -56,6 +65,7 @@ public class MealPlannerActivity extends BaseActivity {
 
         binding.btnGenerateGroceryList.setOnClickListener(v -> generateGroceryListFromWeekPlan());
         binding.btnShareMealPlan.setOnClickListener(v -> showShareMealPlanDialog());
+        binding.btnCopyDay.setOnClickListener(v -> openCopyDayDialog());
         binding.btnClearWeek.setOnClickListener(v -> confirmClearWeek());
     }
 
@@ -258,26 +268,136 @@ public class MealPlannerActivity extends BaseActivity {
                     return;
                 }
 
-                List<String> recipeOptions = new ArrayList<>();
-                recipeOptions.add(getString(R.string.action_clear_meal_plan));
-                for (RecipeEntity r : recipes) {
-                    recipeOptions.add(r.getName() + " (" + RecipeAdapter.localizeCategory(this, r.getCategory()) + ")");
+                float density = getResources().getDisplayMetrics().density;
+                int pad = (int) (16 * density);
+
+                LinearLayout container = new LinearLayout(this);
+                container.setOrientation(LinearLayout.VERTICAL);
+                container.setPadding(pad, pad / 2, pad, 0);
+
+                TextInputLayout searchLayout = new TextInputLayout(
+                        this, null, com.google.android.material.R.attr.textInputOutlinedStyle);
+                searchLayout.setHint(getString(R.string.hint_filter_recipes));
+                searchLayout.setBoxCornerRadii(12 * density, 12 * density, 12 * density, 12 * density);
+                TextInputEditText searchInput = new TextInputEditText(searchLayout.getContext());
+                searchInput.setSingleLine(true);
+                searchLayout.addView(searchInput);
+                container.addView(searchLayout);
+
+                TextView emptyMatches = new TextView(this);
+                emptyMatches.setText(R.string.empty_picker_matches);
+                emptyMatches.setTextColor(ThemeHelper.resolveColorAttr(this, R.attr.kitchenTextSecondary));
+                emptyMatches.setPadding(4, (int) (16 * density), 4, (int) (12 * density));
+                emptyMatches.setVisibility(View.GONE);
+                container.addView(emptyMatches);
+
+                List<RecipeEntity> visibleRecipes = new ArrayList<>(recipes);
+                List<String> visibleLabels = new ArrayList<>();
+                for (RecipeEntity r : visibleRecipes) {
+                    visibleLabels.add(r.getName() + " (" + RecipeAdapter.localizeCategory(this, r.getCategory()) + ")");
                 }
 
-                CharSequence[] items = recipeOptions.toArray(new CharSequence[0]);
+                ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                        this, android.R.layout.simple_list_item_1, visibleLabels);
+                ListView listView = new ListView(this);
+                listView.setAdapter(adapter);
+                LinearLayout.LayoutParams listParams = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, (int) (300 * density));
+                listParams.topMargin = (int) (8 * density);
+                container.addView(listView, listParams);
 
-                new MaterialAlertDialogBuilder(this)
+                AlertDialog pickerDialog = new MaterialAlertDialogBuilder(this)
                         .setTitle(getString(R.string.dialog_select_recipe_slot, localizeDay(currentDay), localizeMealType(mealType)))
-                        .setItems(items, (dialog, which) -> {
-                            if (which == 0) {
-                                clearMealSlot(currentDay, mealType);
-                            } else {
-                                RecipeEntity selectedRecipe = recipes.get(which - 1);
-                                assignRecipeToSlot(currentDay, mealType, selectedRecipe);
-                            }
-                        })
+                        .setView(container)
+                        .setNeutralButton(R.string.action_clear_meal_plan, (d, w) -> clearMealSlot(currentDay, mealType))
                         .setNegativeButton(R.string.action_cancel, null)
-                        .show();
+                        .create();
+
+                listView.setOnItemClickListener((parent, view, position, id) -> {
+                    if (position >= 0 && position < visibleRecipes.size()) {
+                        assignRecipeToSlot(currentDay, mealType, visibleRecipes.get(position));
+                        pickerDialog.dismiss();
+                    }
+                });
+
+                searchInput.addTextChangedListener(new TextWatcher() {
+                    @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                    @Override public void afterTextChanged(Editable s) {}
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                        String q = s != null ? s.toString().trim().toLowerCase(Locale.getDefault()) : "";
+                        visibleRecipes.clear();
+                        visibleLabels.clear();
+                        for (RecipeEntity r : recipes) {
+                            String localizedCat = RecipeAdapter.localizeCategory(MealPlannerActivity.this, r.getCategory());
+                            String nameLower = r.getName() != null ? r.getName().toLowerCase(Locale.getDefault()) : "";
+                            String catLower = localizedCat.toLowerCase(Locale.getDefault());
+                            if (q.isEmpty() || nameLower.contains(q) || catLower.contains(q)) {
+                                visibleRecipes.add(r);
+                                visibleLabels.add(r.getName() + " (" + localizedCat + ")");
+                            }
+                        }
+                        adapter.notifyDataSetChanged();
+                        boolean hasMatches = !visibleRecipes.isEmpty();
+                        listView.setVisibility(hasMatches ? View.VISIBLE : View.GONE);
+                        emptyMatches.setVisibility(hasMatches ? View.GONE : View.VISIBLE);
+                    }
+                });
+
+                pickerDialog.show();
+            });
+        });
+    }
+
+    private void openCopyDayDialog() {
+        if (currentDayPlans.isEmpty()) {
+            Toast.makeText(this, R.string.toast_no_meals_to_copy, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final String sourceDay = currentDay;
+        final List<String> targetDays = new ArrayList<>();
+        final List<String> targetLabels = new ArrayList<>();
+        for (String day : CANONICAL_DAYS) {
+            if (!day.equalsIgnoreCase(sourceDay)) {
+                targetDays.add(day);
+                targetLabels.add(localizeDay(day));
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.dialog_copy_day_title, localizeDay(sourceDay)))
+                .setItems(targetLabels.toArray(new CharSequence[0]), (dialog, which) ->
+                        copyDayMealsToTarget(sourceDay, targetDays.get(which)))
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void copyDayMealsToTarget(String sourceDay, String targetDay) {
+        diskExecutor.execute(() -> {
+            List<MealPlanEntity> sourcePlans = db.mealPlanDao().getMealPlansForDay(sourceDay);
+            String[] canonicalMeals = new String[]{"Breakfast", "Lunch", "Snacks", "Dinner"};
+            Map<String, MealPlanEntity> byMeal = new HashMap<>();
+            for (MealPlanEntity plan : sourcePlans) {
+                if (plan.getMealType() != null) {
+                    byMeal.put(plan.getMealType().toLowerCase(Locale.ROOT), plan);
+                }
+            }
+            for (String mealType : canonicalMeals) {
+                MealPlanEntity sourcePlan = byMeal.get(mealType.toLowerCase(Locale.ROOT));
+                if (sourcePlan != null) {
+                    db.mealPlanDao().insertOrUpdateMealPlan(new MealPlanEntity(
+                            targetDay, mealType, sourcePlan.getRecipeId(), sourcePlan.getRecipeName()));
+                } else {
+                    db.mealPlanDao().deleteMealPlan(targetDay, mealType);
+                }
+            }
+            TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    Toast.makeText(this,
+                            getString(R.string.toast_day_plan_copied, localizeDay(sourceDay), localizeDay(targetDay)),
+                            Toast.LENGTH_SHORT).show();
+                }
             });
         });
     }
@@ -403,11 +523,32 @@ public class MealPlannerActivity extends BaseActivity {
                 .show();
     }
 
+    private final MealPlanFormatterUtil.LocalizationProvider shareLocalizer =
+            new MealPlanFormatterUtil.LocalizationProvider() {
+                @Override
+                public String localizeDay(String canonicalDay) {
+                    return MealPlannerActivity.this.localizeDay(canonicalDay);
+                }
+
+                @Override
+                public String localizeMealType(String canonicalMealType) {
+                    return MealPlannerActivity.this.localizeMealType(canonicalMealType);
+                }
+            };
+
     private void shareSelectedDayMealPlan() {
         final String dayToShare = currentDay;
         diskExecutor.execute(() -> {
             List<MealPlanEntity> dayPlans = db.mealPlanDao().getMealPlansForDay(dayToShare);
-            if (dayPlans.isEmpty()) {
+            String localizedDay = localizeDay(dayToShare);
+            String formatted = MealPlanFormatterUtil.formatSingleDayPlan(
+                    getString(R.string.day_meal_schedule, localizedDay),
+                    dayPlans,
+                    getString(R.string.label_flexible_rest),
+                    getString(R.string.share_meal_plan_footer),
+                    shareLocalizer
+            );
+            if (formatted.isEmpty()) {
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.toast_no_meals_to_share, Toast.LENGTH_SHORT).show();
@@ -416,43 +557,29 @@ public class MealPlannerActivity extends BaseActivity {
                 return;
             }
 
-            Map<String, String> mealsByType = new HashMap<>();
-            for (MealPlanEntity p : dayPlans) {
-                if (p.getMealType() != null && p.getRecipeName() != null) {
-                    mealsByType.put(p.getMealType().toLowerCase(Locale.ROOT), p.getRecipeName());
-                }
-            }
-
-            String localizedDay = localizeDay(dayToShare);
-            StringBuilder sb = new StringBuilder();
-            sb.append("*").append(getString(R.string.day_meal_schedule, localizedDay)).append("*\n\n");
-
-            String[] mealTypes = new String[]{"Breakfast", "Lunch", "Snacks", "Dinner"};
-            for (String mealType : mealTypes) {
-                String plannedName = mealsByType.get(mealType.toLowerCase(Locale.ROOT));
-                sb.append(" • ").append(localizeMealType(mealType)).append(": ")
-                        .append(plannedName != null && !plannedName.isEmpty()
-                                ? plannedName
-                                : getString(R.string.label_flexible_rest))
-                        .append("\n");
-            }
-
-            sb.append("\n").append(getString(R.string.share_meal_plan_footer));
-
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
                 shareIntent.setType("text/plain");
-                shareIntent.putExtra(Intent.EXTRA_TEXT, sb.toString());
+                shareIntent.putExtra(Intent.EXTRA_TEXT, formatted);
                 startActivity(Intent.createChooser(shareIntent,
                         getString(R.string.share_day_meal_plan_chooser, localizedDay)));
             });
         });
     }
+
     private void shareWeeklyMealPlan() {
         diskExecutor.execute(() -> {
             List<MealPlanEntity> plans = db.mealPlanDao().getAllMealPlansList();
-            if (plans.isEmpty()) {
+            String formatted = MealPlanFormatterUtil.formatWeeklyPlan(
+                    getString(R.string.title_meal_planner),
+                    CANONICAL_DAYS,
+                    plans,
+                    getString(R.string.label_flexible_rest),
+                    getString(R.string.share_meal_plan_footer),
+                    shareLocalizer
+            );
+            if (formatted.isEmpty()) {
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.toast_no_meals_to_share, Toast.LENGTH_SHORT).show();
@@ -461,32 +588,11 @@ public class MealPlannerActivity extends BaseActivity {
                 return;
             }
 
-            StringBuilder sb = new StringBuilder();
-            sb.append("*").append(getString(R.string.title_meal_planner)).append("*\n\n");
-
-            for (String d : CANONICAL_DAYS) {
-                sb.append("*").append(localizeDay(d)).append("*\n");
-                boolean hasAny = false;
-                for (MealPlanEntity p : plans) {
-                    if (d.equalsIgnoreCase(p.getDayOfWeek())) {
-                        sb.append(" • ").append(localizeMealType(p.getMealType())).append(": ")
-                                .append(p.getRecipeName()).append("\n");
-                        hasAny = true;
-                    }
-                }
-                if (!hasAny) {
-                    sb.append(" • ").append(getString(R.string.label_flexible_rest)).append("\n");
-                }
-                sb.append("\n");
-            }
-
-            sb.append(getString(R.string.share_meal_plan_footer));
-
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
                 shareIntent.setType("text/plain");
-                shareIntent.putExtra(Intent.EXTRA_TEXT, sb.toString());
+                shareIntent.putExtra(Intent.EXTRA_TEXT, formatted);
                 startActivity(Intent.createChooser(shareIntent, getString(R.string.share_meal_plan_chooser)));
             });
         });

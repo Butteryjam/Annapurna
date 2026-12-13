@@ -29,15 +29,16 @@ public class SettingsActivity extends BaseActivity {
     private RadioGroup rgAppearance;
     private RadioGroup rgThemes;
     private ExecutorService diskExecutor;
+    private boolean pendingZipIncludeVideos = false;
 
     private final ActivityResultLauncher<String> createJsonLauncher =
             registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), uri -> {
-                if (uri != null) exportBackup(uri, false);
+                if (uri != null) exportBackup(uri, false, false);
             });
 
     private final ActivityResultLauncher<String> createZipLauncher =
             registerForActivityResult(new ActivityResultContracts.CreateDocument("application/zip"), uri -> {
-                if (uri != null) exportBackup(uri, true);
+                if (uri != null) exportBackup(uri, true, pendingZipIncludeVideos);
             });
 
     private final ActivityResultLauncher<String[]> openBackupLauncher =
@@ -241,13 +242,18 @@ public class SettingsActivity extends BaseActivity {
     private void showExportFormatDialog() {
         String[] options = new String[]{
                 getString(R.string.option_export_zip),
+                getString(R.string.option_export_zip_with_videos),
                 getString(R.string.option_export_json)
         };
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_export_format_title)
                 .setItems(options, (dialog, which) -> {
                     if (which == 0) {
+                        pendingZipIncludeVideos = false;
                         createZipLauncher.launch("Annapurna_Backup.zip");
+                    } else if (which == 1) {
+                        pendingZipIncludeVideos = true;
+                        createZipLauncher.launch("Annapurna_Backup_With_Videos.zip");
                     } else {
                         createJsonLauncher.launch("Annapurna_Backup.json");
                     }
@@ -256,7 +262,7 @@ public class SettingsActivity extends BaseActivity {
                 .show();
     }
 
-    private void exportBackup(Uri uri, boolean asZip) {
+    private void exportBackup(Uri uri, boolean asZip, boolean includeVideos) {
         diskExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(getApplicationContext());
             BackupHelper.BackupBundle bundle = new BackupHelper.BackupBundle();
@@ -266,7 +272,7 @@ public class SettingsActivity extends BaseActivity {
             bundle.pantryItems.addAll(db.pantryDao().getAllPantryItemsList());
 
             boolean success = asZip
-                    ? BackupHelper.exportFullBackupToZip(getApplicationContext(), uri, bundle)
+                    ? BackupHelper.exportFullBackupToZip(getApplicationContext(), uri, bundle, includeVideos)
                     : BackupHelper.exportFullBackupToJson(getApplicationContext(), uri, bundle);
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {

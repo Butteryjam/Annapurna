@@ -4,16 +4,13 @@
 package com.example.annapurna;
 
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.OpenableColumns;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.webkit.MimeTypeMap;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -29,14 +26,7 @@ import com.example.annapurna.databinding.ActivityAddRecipeBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -70,8 +60,6 @@ public class AddRecipeActivity extends BaseActivity {
     private volatile boolean isCopyingLocalPhoto = false;
     private int localVideoCopyGeneration = 0;
     private int localPhotoCopyGeneration = 0;
-    private static final long MAX_LOCAL_VIDEO_COPY_BYTES = 250L * 1024L * 1024L;
-    private static final long MAX_LOCAL_PHOTO_COPY_BYTES = 25L * 1024L * 1024L;
 
     private final ActivityResultLauncher<Intent> photoPickerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -255,28 +243,14 @@ public class AddRecipeActivity extends BaseActivity {
         final int copyGen = ++localPhotoCopyGeneration;
         isCopyingLocalPhoto = true;
         ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
-            String resolvedPath = null;
-            try {
-                long declaredSize = queryOpenableSize(sourceUri);
-                if (declaredSize <= MAX_LOCAL_PHOTO_COPY_BYTES) {
-                    String mimeType = getContentResolver().getType(sourceUri);
-                    String ext = mimeType != null
-                            ? MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
-                            : null;
-                    String safeExt = (ext != null && !ext.isEmpty()) ? "." + ext : ".jpg";
-
-                    File dir = new File(getFilesDir(), "recipe_photos");
-                    if (dir.exists() || dir.mkdirs()) {
-                        File destFile = new File(dir, "photo_" + System.currentTimeMillis() + safeExt);
-                        if (copyUriToFile(sourceUri, destFile, MAX_LOCAL_PHOTO_COPY_BYTES)) {
-                            resolvedPath = Uri.fromFile(destFile).toString();
-                        }
-                    }
-                }
-            } catch (Exception ignored) {
-            }
-
-            final String finalCopiedUri = resolvedPath;
+            final String finalCopiedUri = LocalMediaStorageHelper.copyUriToPrivateMediaFile(
+                    getApplicationContext(),
+                    sourceUri,
+                    MediaStorageCleanupUtil.DIR_RECIPE_PHOTOS,
+                    "photo_",
+                    ".jpg",
+                    LocalMediaStorageHelper.MAX_LOCAL_PHOTO_COPY_BYTES
+            );
             runOnUiThread(() -> {
                 if (copyGen != localPhotoCopyGeneration) return;
                 isCopyingLocalPhoto = false;
@@ -305,28 +279,14 @@ public class AddRecipeActivity extends BaseActivity {
         final int copyGen = ++localVideoCopyGeneration;
         isCopyingLocalVideo = true;
         ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
-            String resolvedPath = null;
-            try {
-                long declaredSize = queryOpenableSize(sourceUri);
-                if (declaredSize <= MAX_LOCAL_VIDEO_COPY_BYTES) {
-                    String mimeType = getContentResolver().getType(sourceUri);
-                    String ext = mimeType != null
-                            ? MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
-                            : null;
-                    String safeExt = (ext != null && !ext.isEmpty()) ? "." + ext : ".mp4";
-
-                    File dir = new File(getFilesDir(), "recipe_videos");
-                    if (dir.exists() || dir.mkdirs()) {
-                        File destFile = new File(dir, "vid_" + System.currentTimeMillis() + safeExt);
-                        if (copyUriToFile(sourceUri, destFile, MAX_LOCAL_VIDEO_COPY_BYTES)) {
-                            resolvedPath = Uri.fromFile(destFile).toString();
-                        }
-                    }
-                }
-            } catch (Exception ignored) {
-            }
-
-            final String finalCopiedUri = resolvedPath;
+            final String finalCopiedUri = LocalMediaStorageHelper.copyUriToPrivateMediaFile(
+                    getApplicationContext(),
+                    sourceUri,
+                    MediaStorageCleanupUtil.DIR_RECIPE_VIDEOS,
+                    "vid_",
+                    ".mp4",
+                    LocalMediaStorageHelper.MAX_LOCAL_VIDEO_COPY_BYTES
+            );
             runOnUiThread(() -> {
                 if (copyGen != localVideoCopyGeneration) return;
                 isCopyingLocalVideo = false;
@@ -344,51 +304,6 @@ public class AddRecipeActivity extends BaseActivity {
                 }
             });
         });
-    }
-
-    private long queryOpenableSize(Uri sourceUri) {
-        try (Cursor cursor = getContentResolver().query(
-                sourceUri,
-                new String[]{OpenableColumns.SIZE},
-                null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                int sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE);
-                if (sizeIdx >= 0 && !cursor.isNull(sizeIdx)) {
-                    return cursor.getLong(sizeIdx);
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        return -1L;
-    }
-
-    private boolean copyUriToFile(Uri sourceUri, File destFile, long maxBytes) throws Exception {
-        long copied = 0L;
-        boolean exceededCap = false;
-        try (InputStream in = getContentResolver().openInputStream(sourceUri);
-             FileOutputStream out = new FileOutputStream(destFile)) {
-            if (in != null) {
-                byte[] buf = new byte[16 * 1024];
-                int read;
-                while ((read = in.read(buf)) != -1) {
-                    copied += read;
-                    if (copied > maxBytes) {
-                        exceededCap = true;
-                        break;
-                    }
-                    out.write(buf, 0, read);
-                }
-                out.flush();
-            }
-        }
-        if (exceededCap || copied == 0L) {
-            if (destFile.exists()) {
-                //noinspection ResultOfMethodCallIgnored
-                destFile.delete();
-            }
-            return false;
-        }
-        return true;
     }
 
     private void clearAttachedMedia() {
@@ -806,57 +721,6 @@ public class AddRecipeActivity extends BaseActivity {
         binding.btnImportWebUrl.setText(importing ? R.string.action_importing_recipe : R.string.action_import_web_recipe);
     }
 
-    private String fetchUrlBody(String targetUrl, int maxChars, String customUserAgent) throws Exception {
-        HttpURLConnection conn = null;
-        try {
-            URL url = new URL(targetUrl);
-            conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(7000);
-            conn.setReadTimeout(7000);
-            conn.setInstanceFollowRedirects(true);
-            String ua = (customUserAgent != null && !customUserAgent.isEmpty())
-                    ? customUserAgent
-                    : "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36";
-            conn.setRequestProperty("User-Agent", ua);
-            conn.setRequestProperty("Accept-Language", "en-US,en;q=0.9");
-
-            int status = conn.getResponseCode();
-            if (status >= 400) {
-                return "";
-            }
-            StringBuilder body = new StringBuilder();
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = reader.readLine()) != null && body.length() < maxChars) {
-                    body.append(line).append("\n");
-                }
-            }
-            return body.toString();
-        } finally {
-            if (conn != null) conn.disconnect();
-        }
-    }
-
-    private void mergeParsedRecipe(WebRecipeParserUtil.ParsedWebRecipe target, WebRecipeParserUtil.ParsedWebRecipe source) {
-        if (target == null || source == null) return;
-        if (target.name.isEmpty()) target.name = source.name;
-        if (target.chef.isEmpty()) target.chef = source.chef;
-        if (target.thumbnailUrl.isEmpty()) target.thumbnailUrl = source.thumbnailUrl;
-        if (target.ingredients.isEmpty()) target.ingredients = source.ingredients;
-        if (target.instructions.isEmpty()) target.instructions = source.instructions;
-        if (target.notes.isEmpty()) target.notes = source.notes;
-        if (target.servings == 0) target.servings = source.servings;
-        if (target.prepTimeMinutes == 0) target.prepTimeMinutes = source.prepTimeMinutes;
-        if (target.cookTimeMinutes == 0) target.cookTimeMinutes = source.cookTimeMinutes;
-        if (target.category.isEmpty()) target.category = source.category;
-        target.hasRichDetails = !target.ingredients.isEmpty()
-                || !target.instructions.isEmpty()
-                || target.prepTimeMinutes > 0
-                || target.cookTimeMinutes > 0
-                || !target.notes.isEmpty();
-    }
-
     private void importRecipeFromWebUrl(String urlString, boolean isAutoTrigger) {
         String cleanUrl = LinkParserUtil.normalizeWebUrl(urlString);
         if (cleanUrl.isEmpty() || (!cleanUrl.startsWith("https://") && !cleanUrl.startsWith("http://"))) {
@@ -872,53 +736,8 @@ public class AddRecipeActivity extends BaseActivity {
 
         ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
             try {
-                WebRecipeParserUtil.ParsedWebRecipe parsed = new WebRecipeParserUtil.ParsedWebRecipe();
-
-                if (LinkParserUtil.SOURCE_YOUTUBE.equals(source)) {
-                    String ytId = LinkParserUtil.extractYouTubeId(cleanUrl);
-                    String oEmbedUrl = LinkParserUtil.getYouTubeOEmbedUrl(cleanUrl);
-                    if (oEmbedUrl != null) {
-                        try {
-                            String oEmbedJson = fetchUrlBody(oEmbedUrl, 50_000, null);
-                            parsed = WebRecipeParserUtil.parseYouTubeOEmbedJson(oEmbedJson, ytId);
-                        } catch (Exception ignored) {
-                        }
-                    }
-                    String watchUrl = ytId != null ? LinkParserUtil.getCanonicalYouTubeUrl(ytId) + "&hl=en" : cleanUrl;
-                    try {
-                        String ytHtml = fetchUrlBody(watchUrl, 1_200_000, null);
-                        WebRecipeParserUtil.ParsedWebRecipe htmlParsed = WebRecipeParserUtil.parseYouTubeHtml(ytHtml, ytId);
-                        mergeParsedRecipe(parsed, htmlParsed);
-                    } catch (Exception ignored) {
-                    }
-                } else if (LinkParserUtil.SOURCE_INSTAGRAM.equals(source)) {
-                    String igUrl = LinkParserUtil.buildCleanInstagramPostUrl(cleanUrl);
-                    try {
-                        String igHtml = fetchUrlBody(
-                                igUrl,
-                                500_000,
-                                "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
-                        );
-                        parsed = WebRecipeParserUtil.parseInstagramHtml(igHtml);
-                    } catch (Exception ignored) {
-                    }
-                    if (parsed.chef.isEmpty() || parsed.name.isEmpty() || (!parsed.hasRichDetails && parsed.notes.isEmpty())) {
-                        String embedUrl = LinkParserUtil.getInstagramEmbedCaptionedUrl(cleanUrl);
-                        if (!embedUrl.isEmpty()) {
-                            try {
-                                String embedHtml = fetchUrlBody(embedUrl, 500_000, null);
-                                WebRecipeParserUtil.ParsedWebRecipe embedParsed = WebRecipeParserUtil.parseInstagramHtml(embedHtml);
-                                mergeParsedRecipe(parsed, embedParsed);
-                            } catch (Exception ignored) {
-                            }
-                        }
-                    }
-                } else {
-                    String html = fetchUrlBody(cleanUrl, 450_000, null);
-                    parsed = WebRecipeParserUtil.parseHtml(html);
-                }
-
-                final WebRecipeParserUtil.ParsedWebRecipe finalParsed = parsed;
+                final WebRecipeParserUtil.ParsedWebRecipe finalParsed =
+                        AddRecipeImportHelper.fetchAndParseRecipe(cleanUrl, source);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     setImportingUi(false);

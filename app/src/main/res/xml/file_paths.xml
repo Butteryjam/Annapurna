@@ -3,4 +3,7 @@
     <files-path
         name="recipe_videos"
         path="recipe_videos/" />
+    <cache-path
+        name="shared_bundles"
+        path="shared_bundles/" />
 </paths>

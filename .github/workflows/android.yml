@@ -31,5 +31,5 @@ jobs:
       - name: Run Android Lint
         run: ./gradlew lintDebug
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
+      - name: Build Debug & Release APKs
+        run: ./gradlew assembleDebug assembleRelease

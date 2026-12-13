@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
+import java.util.Random;
 
 public class MainActivity extends BaseActivity {
 
@@ -45,6 +46,8 @@ public class MainActivity extends BaseActivity {
     private RecipeViewModel recipeViewModel;
     private RecipeAdapter recipeAdapter;
     private List<RecipeEntity> fullRecipeList = new ArrayList<>();
+    private final List<RecipeEntity> filteredRecipeList = new ArrayList<>();
+    private final Random randomPicker = new Random();
     private String selectedCategory = "ALL";
     private int currentSortMode = SORT_NEWEST;
 
@@ -113,6 +116,7 @@ public class MainActivity extends BaseActivity {
             filterRecipes("");
         });
 
+        binding.btnSurpriseMe.setOnClickListener(v -> openRandomRecipe());
         binding.btnSortRecipes.setOnClickListener(this::showSortMenu);
 
         binding.fabAddRecipe.setOnClickListener(v -> {
@@ -315,8 +319,23 @@ public class MainActivity extends BaseActivity {
         }
 
         sortRecipes(filtered);
+        filteredRecipeList.clear();
+        filteredRecipeList.addAll(filtered);
         recipeAdapter.submitList(filtered);
         updateRecipeListVisibility(filtered);
+    }
+
+    private void openRandomRecipe() {
+        List<RecipeEntity> pool = !filteredRecipeList.isEmpty() ? filteredRecipeList : fullRecipeList;
+        if (pool.isEmpty()) {
+            Toast.makeText(this, R.string.toast_no_recipes_add_first, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        RecipeEntity picked = pool.get(randomPicker.nextInt(pool.size()));
+        Toast.makeText(this, getString(R.string.toast_surprise_recipe, picked.getName()), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(MainActivity.this, RecipeDetailActivity.class);
+        intent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, picked.getId());
+        recipeDetailLauncher.launch(intent);
     }
 
     private void sortRecipes(List<RecipeEntity> list) {

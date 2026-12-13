@@ -47,6 +47,8 @@
     <string name="action_clear_filters">फिल्टर साफ करा</string>
     <string name="label_by_chef">%1$s कडून</string>
     <string name="desc_sort_recipes">पाककृती क्रमवारी लावा</string>
+    <string name="desc_surprise_me">यादृच्छिक पाककृती निवडा</string>
+    <string name="toast_surprise_recipe">तुमच्यासाठी निवडली: %1$s</string>
     <string name="sort_newest">नवीनतम प्रथम</string>
     <string name="sort_az">नाव (A–Z)</string>
     <string name="sort_quickest">सर्वात वेगवान प्रथम</string>
@@ -414,4 +416,19 @@
     <string name="notification_channel_timer_desc">पाककृतीचा काउंटडाउन टाइमर पूर्ण झाल्यावर सूचना देते</string>
     <string name="timer_notification_title">टाइमर पूर्ण झाला!</string>
     <string name="timer_notification_body">%1$s स्वयंपाक टाइमर पूर्ण झाला.</string>
+    <string name="action_start_step_timer">%1$d मिनिटांचा टाइमर सुरू करा</string>
+    <string name="dialog_select_grocery_ingredients_title">जोडण्यासाठी साहित्य निवडा</string>
+    <string name="action_add_selected">निवडलेले जोडा</string>
+    <string name="label_ingredient_in_pantry_format">%1$s (पँट्रीमध्ये उपलब्ध)</string>
+    <string name="label_ingredient_on_grocery_format">%1$s (यादीत आधीच आहे)</string>
+    <string name="toast_no_ingredients_selected">कोणतेही साहित्य निवडले नाही.</string>
+    <string name="action_copy_day">दिवस कॉपी करा</string>
+    <string name="dialog_copy_day_title">%1$s चे वेळापत्रक येथे कॉपी करा…</string>
+    <string name="toast_no_meals_to_copy">कॉपी करण्यापूर्वी किमान एक जेवण नियोजित करा.</string>
+    <string name="toast_day_plan_copied">%1$s चे वेळापत्रक %2$s साठी कॉपी केले</string>
+    <string name="hint_filter_recipes">नाव किंवा श्रेणीनुसार पाककृती शोधा…</string>
+    <string name="empty_picker_matches">जुळणारी पाककृती सापडली नाही.</string>
+    <string name="option_export_zip_with_videos">फोटो आणि व्हिडिओसह संपूर्ण ZIP (.zip)</string>
+    <string name="option_share_zip_bundle">पाककृती बंडल शेअर करा (.zip)</string>
+    <string name="toast_share_bundle_failed">पाककृती बंडल तयार करता आले नाही.</string>
 </resources>
