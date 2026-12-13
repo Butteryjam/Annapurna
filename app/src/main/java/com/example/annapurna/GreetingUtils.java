@@ -18,7 +18,13 @@ public class GreetingUtils {
 
     public static String getTimeBasedGreeting() {
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        return getTimeBasedGreeting(hour);
+    }
 
+    /**
+     * Evaluates the time-based greeting for the given hour of day (0-23).
+     */
+    public static String getTimeBasedGreeting(int hour) {
         if (hour >= 5 && hour < 12) {
             return "Good Morning!";
         } else if (hour >= 12 && hour < 17) {
