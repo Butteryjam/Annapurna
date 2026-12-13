@@ -7,15 +7,15 @@
     <string name="version_label">Version %1$s</string>
 
     <!-- Splash & About Screen -->
-    <string name="creator_credit">Crafted with love &amp; extra masala by Shashank Singh - GitHub</string>
+    <string name="creator_credit">Made by Shashank Singh · View on GitHub</string>
     <string name="title_about">About Annapurna</string>
-    <string name="about_capabilities_title">Key Capabilities</string>
-    <string name="about_capabilities_body">• Offline Generational Room Database\n• Smart Video Integration &amp; Timestamp Resume\n• Schema.org Web Recipe Importer\n• Active Kitchen Assistance (Keep Screen On)\n• Dynamic Spice Themes (Kesar, Tulsi, Mitti, Masala, Haldi)\n• Smart Grocery List &amp; Pantry Matching\n• Countdown &amp; Stopwatch Cooking Timers\n• Step-by-Step Voice Cooking Assistant\n• System Share Sheet Target for YouTube &amp; Instagram</string>
-    <string name="about_developer_title">Developer &amp; Creator</string>
-    <string name="about_developer_name">Shashank Singh — Chief Tadka &amp; Bug-Squashing Officer</string>
-    <string name="about_developer_bio">Built this app because &quot;just eyeball the salt, beta&quot; is not an actual unit of measurement.\n\nFueled by chai, late-night coding, and Mom\'s secret recipes—so you never have to text your family in panic asking whether the dal needs one whistle or three.\n\nNo bugs were harmed in the making of this kitchen; only a few burnt rotis.</string>
-    <string name="about_mothers_tribute_title">A Tribute to Mothers</string>
-    <string name="about_mothers_tribute_body">No matter what storms are passing through their own lives—quiet exhaustion, unspoken worries, or endless responsibilities—mothers still step into the kitchen and cook something special for us every single time.\n\nA mother\'s cooking is never just food on a plate; it is silent strength, patience, and unconditional love turned into warmth and comfort.\n\nAnnapurna is deeply inspired by my own mother—her resilience, her everyday care, and the unforgettable meals she creates with heart, no matter what life brings.</string>
+    <string name="about_capabilities_title">What Annapurna can do</string>
+    <string name="about_capabilities_body">• Save all your family recipes offline on your phone\n• Import recipes from YouTube, Instagram, and cooking blogs\n• Adjust serving sizes and switch to metric units anytime\n• Follow steps with cooking timers, voice readout, and a screen that stays awake\n• Plan meals for the week and match groceries with your pantry\n• Back up recipes and photos together in a single ZIP file\n• Choose from 5 Spice Themes in light or dark mode</string>
+    <string name="about_developer_title">Behind the app</string>
+    <string name="about_developer_name">Shashank Singh</string>
+    <string name="about_developer_bio">I built Annapurna because family recipes deserve better than getting lost in old chat threads. I wanted one place for the dishes I grew up eating, weekly meal plans, and Mom\'s small cooking tips.\n\nMost of the app came together over chai and late nights, along with a few phone calls home to check whether the dal needs one whistle or three.</string>
+    <string name="about_mothers_tribute_title">For the mothers who taught us to cook</string>
+    <string name="about_mothers_tribute_body">No matter how tired or busy she is, Mom still walks into the kitchen and makes sure everyone eats well.\n\nMost of us never learned to cook from measuring spoons. We learned by standing beside our mothers, tasting as we went, and hearing &quot;just add a little more salt.&quot;\n\nI made Annapurna with my own mother in mind, so her recipes, little habits, and care stay close even when we are away from home.</string>
 
     <!-- Greetings -->
     <string name="good_morning">Good Morning</string>
@@ -371,7 +371,7 @@
     <string name="desc_recipe_hero">Recipe photo</string>
 
     <string name="about_annapurna_title">Mata Annapurna</string>
-    <string name="about_annapurna_desc">Named after Goddess Annapurna—the Hindu deity of food, nourishment, and abundance. In Sanskrit, \'Anna\' means food and \'Purna\' means complete. She represents the divine blessing that no home or kitchen should ever go hungry.</string>
+    <string name="about_annapurna_desc">Named after Goddess Annapurna, the Hindu goddess of food and nourishment. In Sanskrit, \'Anna\' means food and \'Purna\' means complete. The name carries a simple wish that no home or kitchen ever goes hungry.</string>
 
     <!-- Launcher App Shortcuts -->
     <string name="shortcut_add_recipe_short">Add Recipe</string>
