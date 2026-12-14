@@ -42,6 +42,7 @@
     <string name="cat_beverages">Beverages</string>
     <string name="cat_side_dish">Side Dish</string>
     <string name="cat_general">General</string>
+    <string name="cat_with_count">%1$s (%2$d)</string>
     <string name="diff_easy">Easy</string>
     <string name="diff_medium">Medium</string>
     <string name="diff_hard">Hard</string>

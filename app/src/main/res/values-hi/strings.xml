@@ -42,6 +42,7 @@
     <string name="cat_beverages">पेय</string>
     <string name="cat_side_dish">साइड डिश</string>
     <string name="cat_general">सामान्य</string>
+    <string name="cat_with_count">%1$s (%2$d)</string>
     <string name="diff_easy">आसान</string>
     <string name="diff_medium">मध्यम</string>
     <string name="diff_hard">कठिन</string>
