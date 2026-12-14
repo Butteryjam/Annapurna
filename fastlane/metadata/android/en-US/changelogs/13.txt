@@ -1,0 +1,3 @@
+- Migrated applicationId from placeholder com.example.annapurna to io.github.shashanks1011.annapurna for F-Droid & IzzyOnDroid compatibility
+- Includes all v2.7.1 Open Source & MIT License updates and v2.7.0 features
+- Note: Users upgrading from com.example.annapurna should export a .zip backup in Settings before installing this new package ID

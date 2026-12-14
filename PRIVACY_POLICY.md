@@ -2,7 +2,7 @@
 
 **Effective Date:** December 14, 2026  
 **Developer:** Shashank Singh  
-**Package ID:** `com.example.annapurna`  
+**Package ID:** `io.github.shashanks1011.annapurna`  
 **License:** MIT  
 
 Annapurna is an offline-first, open-source family cookbook, meal planner, and kitchen assistant. Your privacy is respected by design: **Annapurna does not collect, track, sell, or share any personal data.**
