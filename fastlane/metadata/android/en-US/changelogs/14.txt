@@ -1,0 +1,3 @@
+- Show live recipe counts on every category filter chip in the Recipe Vault (#66, PR #91 by @Butteryjam)
+- Exclude Google DependencyInfo metadata from release APKs/bundles for cleaner FOSS & F-Droid reproducible builds
+- Includes unique package ID io.github.shashanks1011.annapurna and all v2.7.x features
