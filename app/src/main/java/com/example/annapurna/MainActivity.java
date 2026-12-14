@@ -17,6 +17,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
@@ -28,6 +29,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.annapurna.databinding.ActivityMainBinding;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.chip.Chip;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -51,8 +53,8 @@ public class MainActivity extends BaseActivity {
     private String selectedCategory = "ALL";
     private int currentSortMode = SORT_NEWEST;
 
-    private final ActivityResultLauncher<Intent> recipeDetailLauncher =
-            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+    private final ActivityResultLauncher<Intent> recipeDetailLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == RecipeDetailActivity.RESULT_RECIPE_DELETED && result.getData() != null) {
                     int deletedId = result.getData().getIntExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, -1);
                     handleRecipeDeletedWithUndo(deletedId);
@@ -106,6 +108,7 @@ public class MainActivity extends BaseActivity {
         recipeViewModel = new ViewModelProvider(this).get(RecipeViewModel.class);
         recipeViewModel.getAllRecipes().observe(this, recipes -> {
             fullRecipeList = recipes != null ? recipes : new ArrayList<>();
+            updateCategoryChipCounts();
             filterRecipes(binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
         });
 
@@ -127,14 +130,14 @@ public class MainActivity extends BaseActivity {
             ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
             startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
         });
-        binding.btnSettings.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        binding.btnSettings
+                .setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
         binding.btnGrocery.setOnClickListener(v -> {
             ShortcutManagerCompat.reportShortcutUsed(this, "grocery_list");
             startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
         });
-        binding.btnMealPlanner.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
+        binding.btnMealPlanner
+                .setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
 
         binding.btnThemeToggle.setOnClickListener(v -> {
             int currentMode = ThemeHelper.getSavedAppearance(this);
@@ -151,7 +154,8 @@ public class MainActivity extends BaseActivity {
                 modeLabelRes = R.string.theme_mode_light;
             }
             ThemeHelper.saveAppearance(this, nextMode);
-            Toast.makeText(this, getString(R.string.toast_switched_theme, getString(modeLabelRes)), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_switched_theme, getString(modeLabelRes)), Toast.LENGTH_SHORT)
+                    .show();
             recreate();
         });
 
@@ -180,11 +184,18 @@ public class MainActivity extends BaseActivity {
         });
 
         binding.etSearch.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
                 filterRecipes(s.toString());
             }
-            @Override public void afterTextChanged(Editable s) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
         });
     }
 
@@ -195,24 +206,21 @@ public class MainActivity extends BaseActivity {
             return;
         }
         final int rvInitialBottom = binding.rvRecipes.getPaddingBottom();
-        final ViewGroup.MarginLayoutParams fabLp =
-                (ViewGroup.MarginLayoutParams) binding.fabAddRecipe.getLayoutParams();
+        final ViewGroup.MarginLayoutParams fabLp = (ViewGroup.MarginLayoutParams) binding.fabAddRecipe
+                .getLayoutParams();
         final int fabInitialBottomMargin = fabLp.bottomMargin;
         final int fabInitialEndMargin = fabLp.getMarginEnd();
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, windowInsets) -> {
             Insets bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
-            );
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             v.setPadding(bars.left, bars.top, bars.right, 0);
             binding.rvRecipes.setPadding(
                     binding.rvRecipes.getPaddingLeft(),
                     binding.rvRecipes.getPaddingTop(),
                     binding.rvRecipes.getPaddingRight(),
-                    rvInitialBottom + bars.bottom
-            );
-            ViewGroup.MarginLayoutParams params =
-                    (ViewGroup.MarginLayoutParams) binding.fabAddRecipe.getLayoutParams();
+                    rvInitialBottom + bars.bottom);
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) binding.fabAddRecipe.getLayoutParams();
             params.bottomMargin = fabInitialBottomMargin + bars.bottom;
             params.setMarginEnd(fabInitialEndMargin);
             binding.fabAddRecipe.setLayoutParams(params);
@@ -221,7 +229,8 @@ public class MainActivity extends BaseActivity {
     }
 
     private void handleRecipeDeletedWithUndo(int deletedId) {
-        if (deletedId <= 0 || recipeViewModel == null) return;
+        if (deletedId <= 0 || recipeViewModel == null)
+            return;
         for (RecipeEntity recipe : fullRecipeList) {
             if (recipe.getId() == deletedId) {
                 recipeViewModel.deleteRecipeWithMealPlanSnapshot(recipe, affectedMealPlans -> {
@@ -232,11 +241,10 @@ public class MainActivity extends BaseActivity {
                     Snackbar.make(
                             binding.getRoot(),
                             getString(R.string.toast_recipe_deleted_undo, recipe.getName()),
-                            Snackbar.LENGTH_LONG
-                    )
+                            Snackbar.LENGTH_LONG)
                             .setAnchorView(binding.fabAddRecipe)
-                            .setAction(R.string.action_undo, v ->
-                                    recipeViewModel.restoreRecipeWithMealPlans(recipe, affectedMealPlans))
+                            .setAction(R.string.action_undo,
+                                    v -> recipeViewModel.restoreRecipeWithMealPlans(recipe, affectedMealPlans))
                             .addCallback(new Snackbar.Callback() {
                                 @Override
                                 public void onDismissed(Snackbar transientBottomBar, int event) {
@@ -364,17 +372,58 @@ public class MainActivity extends BaseActivity {
     }
 
     private boolean matchesSelectedCategory(RecipeEntity r) {
-        if ("ALL".equals(selectedCategory)) return true;
-        if ("FAVORITES".equals(selectedCategory)) return r.isFavorite();
-        if ("QUICK".equals(selectedCategory)) {
+        return matchesCategory(r, selectedCategory);
+    }
+
+    static boolean matchesCategory(RecipeEntity r, String category) {
+        if (r == null || category == null)
+            return false;
+        if ("ALL".equals(category))
+            return true;
+        if ("FAVORITES".equals(category))
+            return r.isFavorite();
+        if ("QUICK".equals(category)) {
             int totalTime = r.getPrepTimeMinutes() + r.getCookTimeMinutes();
             return totalTime > 0 && totalTime <= 30;
         }
         String cat = r.getCategory();
-        if (cat == null) return false;
-        if ("Sweets".equals(selectedCategory) && "Dessert".equalsIgnoreCase(cat)) return true;
-        if ("Beverages".equals(selectedCategory) && "Beverage".equalsIgnoreCase(cat)) return true;
-        return cat.equalsIgnoreCase(selectedCategory);
+        if (cat == null)
+            return false;
+        if ("Sweets".equals(category) && "Dessert".equalsIgnoreCase(cat))
+            return true;
+        if ("Beverages".equals(category) && "Beverage".equalsIgnoreCase(cat))
+            return true;
+        return cat.equalsIgnoreCase(category);
+
+    }
+
+    static int countRecipesForCategory(List<RecipeEntity> recipes, String category) {
+        if (recipes == null || category == null)
+            return 0;
+        int count = 0;
+        for (RecipeEntity r : recipes) {
+            if (matchesCategory(r, category)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void updateCategoryChipCounts() {
+        updateCategoryChipLabel(binding.chipAll, "ALL", R.string.cat_all);
+        updateCategoryChipLabel(binding.chipFavorites, "FAVORITES", R.string.cat_favorites);
+        updateCategoryChipLabel(binding.chipQuick, "QUICK", R.string.cat_quick);
+        updateCategoryChipLabel(binding.chipBreakfast, "Breakfast", R.string.cat_breakfast);
+        updateCategoryChipLabel(binding.chipMainCourse, "Main Course", R.string.cat_main_course);
+        updateCategoryChipLabel(binding.chipSweets, "Sweets", R.string.cat_sweets);
+        updateCategoryChipLabel(binding.chipSnacks, "Snacks", R.string.cat_snacks);
+        updateCategoryChipLabel(binding.chipBeverages, "Beverages", R.string.cat_beverages);
+        updateCategoryChipLabel(binding.chipSideDish, "Side Dish", R.string.cat_side_dish);
+    }
+
+    private void updateCategoryChipLabel(Chip chip, String categoryKey, @StringRes int labelRes) {
+        int count = countRecipesForCategory(fullRecipeList, categoryKey);
+        chip.setText(getString(R.string.cat_with_count, getString(labelRes), count));
     }
 
     private boolean containsIgnoreCase(String value, String lowerQuery) {
@@ -389,7 +438,8 @@ public class MainActivity extends BaseActivity {
     }
 
     private void handleShortcutIntent(Intent intent) {
-        if (intent == null) return;
+        if (intent == null)
+            return;
         String action = intent.getAction();
         if (AnnapurnaApp.ACTION_SHORTCUT_ADD_RECIPE.equals(action)) {
             intent.setAction(null);
@@ -408,7 +458,8 @@ public class MainActivity extends BaseActivity {
             binding.layoutEmptyState.setVisibility(View.VISIBLE);
             boolean hasAnyRecipes = !fullRecipeList.isEmpty();
             binding.txtEmptyTitle.setText(hasAnyRecipes ? R.string.empty_filtered_title : R.string.empty_recipes_title);
-            binding.txtEmptySubtitle.setText(hasAnyRecipes ? R.string.empty_filtered_subtitle : R.string.empty_recipes_subtitle);
+            binding.txtEmptySubtitle
+                    .setText(hasAnyRecipes ? R.string.empty_filtered_subtitle : R.string.empty_recipes_subtitle);
             binding.btnEmptyAddRecipe.setVisibility(hasAnyRecipes ? View.GONE : View.VISIBLE);
             binding.btnClearFilters.setVisibility(hasAnyRecipes ? View.VISIBLE : View.GONE);
         } else {
