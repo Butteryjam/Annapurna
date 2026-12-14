@@ -16,6 +16,12 @@
     <string name="about_developer_bio">I built Annapurna because family recipes deserve better than getting lost in old chat threads. I wanted one place for the dishes I grew up eating, weekly meal plans, and Mom\'s small cooking tips.\n\nMost of the app came together over chai and late nights, along with a few phone calls home to check whether the dal needs one whistle or three.</string>
     <string name="about_mothers_tribute_title">For the mothers who taught us to cook</string>
     <string name="about_mothers_tribute_body">No matter how tired or busy she is, Mom still walks into the kitchen and makes sure everyone eats well.\n\nMost of us never learned to cook from measuring spoons. We learned by standing beside our mothers, tasting as we went, and hearing &quot;just add a little more salt.&quot;\n\nI made Annapurna with my own mother in mind, so her recipes, little habits, and care stay close even when we are away from home.</string>
+    <string name="about_license_title">Open Source &amp; License</string>
+    <string name="about_license_summary">Annapurna is open-source software released under the MIT License.\nCopyright © 2026 Shashank Singh</string>
+    <string name="about_action_view_license">MIT License</string>
+    <string name="about_action_source_code">Source Code</string>
+    <string name="dialog_mit_license_title">MIT License</string>
+    <string name="dialog_mit_license_body">Copyright © 2026 Shashank Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.</string>
 
     <!-- Greetings -->
     <string name="good_morning">Good Morning</string>
