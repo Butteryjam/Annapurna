@@ -1,0 +1,3 @@
+- Added Open Source & MIT License card in About screen with license viewer dialog and source repository link
+- Added PRIVACY_POLICY.md documenting offline-first zero-tracker design
+- Includes all v2.7.0 cooking mode, meal planner, widget, and ZIP backup updates
