@@ -1226,4 +1226,6 @@
     <string name="kitchen_tools_leftover_banana">পাকা কলা</string>
     <string name="kitchen_tools_leftover_whey">টক দুধ / ছানার জল</string>
     <string name="kitchen_tools_leftover_sabzi">বেঁচে যাওয়া সবজি</string>
+    <string name="action_export_recipes">রেসিপিগুলি Markdown হিসেবে রপ্তানি করুন</string>
+    <string name="toast_recipes_exported">রেসিপিগুলি সংরক্ষিত হয়েছে</string>
 </resources>

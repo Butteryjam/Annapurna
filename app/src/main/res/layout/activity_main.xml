@@ -362,6 +362,17 @@
             android:layout_weight="1" />
 
         <ImageButton
+            android:id="@+id/btnExportRecipes"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_export_recipes"
+            android:enabled="false"
+            android:padding="12dp"
+            android:src="@drawable/ic_share"
+            app:tint="?attr/kitchenTextSecondary" />
+
+        <ImageButton
             android:id="@+id/btnDensityToggle"
             android:layout_width="40dp"
             android:layout_height="40dp"

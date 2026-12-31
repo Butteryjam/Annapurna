@@ -3,8 +3,10 @@
 
 package com.example.annapurna;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.text.Editable;
@@ -22,6 +24,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
@@ -37,6 +40,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.chip.Chip;
 
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -64,6 +70,11 @@ public class MainActivity extends BaseActivity {
     private static final String STATE_SELECTED_CATEGORY = "selected_category";
     private static final String STATE_SEARCH_QUERY = "search_query";
     private static final String STATE_SELECTED_RECIPE_ID = "selected_recipe_id";
+    private static final String STATE_EXPORT_IDS = "export_ids";
+    private ArrayList<Integer> pendingExportIds;
+
+    private final ActivityResultLauncher<String> exportRecipes = registerForActivityResult(
+            new ActivityResultContracts.CreateDocument("text/markdown"), this::saveSelectedRecipes);
 
     private String selectedCategory = RecipeFilterHelper.CATEGORY_ALL;
     private int selectedLabelId = 0;
@@ -116,6 +127,7 @@ public class MainActivity extends BaseActivity {
                 selectedCategory = savedCategory;
             }
             selectedRecipeId = savedInstanceState.getInt(STATE_SELECTED_RECIPE_ID, -1);
+            pendingExportIds = savedInstanceState.getIntegerArrayList(STATE_EXPORT_IDS);
             String savedQuery = savedInstanceState.getString(STATE_SEARCH_QUERY);
             if (savedQuery != null) {
                 binding.etSearch.setText(savedQuery);
@@ -249,6 +261,7 @@ public class MainActivity extends BaseActivity {
         refreshRecentSearchChips();
         binding.btnSurpriseMe.setOnClickListener(v -> openRandomRecipe());
         binding.btnSortRecipes.setOnClickListener(this::showSortMenu);
+        binding.btnExportRecipes.setOnClickListener(v -> showExportPicker());
 
         binding.fabAddRecipe.setOnClickListener(v -> {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_ADD_RECIPE);
@@ -406,6 +419,7 @@ public class MainActivity extends BaseActivity {
         super.onSaveInstanceState(outState);
         outState.putString(STATE_SELECTED_CATEGORY, selectedCategory);
         outState.putInt(STATE_SELECTED_RECIPE_ID, selectedRecipeId);
+        outState.putIntegerArrayList(STATE_EXPORT_IDS, pendingExportIds);
         outState.putString(STATE_SEARCH_QUERY,
                 binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
     }
@@ -570,6 +584,64 @@ public class MainActivity extends BaseActivity {
         binding.btnOpenFullRecipe.setVisibility(View.VISIBLE);
     }
 
+    private void showExportPicker() {
+        // Freeze the displayed order while the dialog is open, even if Room emits a new list.
+        List<RecipeEntity> choices = new ArrayList<>(filteredRecipeList);
+        String[] names = new String[choices.size()];
+        for (int i = 0; i < choices.size(); i++) {
+            names[i] = choices.get(i).getName();
+        }
+        boolean[] selected = new boolean[names.length];
+        AlertDialog picker = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.action_export_recipes)
+                .setMultiChoiceItems(names, selected, (dialog, index, checked) -> {
+                    selected[index] = checked;
+                    AlertDialog alert = (AlertDialog) dialog;
+                    alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                            .setEnabled(alert.getListView().getCheckedItemCount() > 0);
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_save, (dialog, which) -> {
+                    pendingExportIds = new ArrayList<>();
+                    for (int i = 0; i < choices.size(); i++) {
+                        if (selected[i]) pendingExportIds.add(choices.get(i).getId());
+                    }
+                    exportRecipes.launch("Annapurna.md");
+                }).show();
+        picker.getButton(DialogInterface.BUTTON_POSITIVE).setEnabled(false);
+    }
+
+    private void saveSelectedRecipes(Uri uri) {
+        List<Integer> ids = pendingExportIds;
+        pendingExportIds = null;
+        if (uri == null || ids == null || ids.isEmpty()) return;
+
+        AnnapurnaApp app = (AnnapurnaApp) getApplication();
+        app.getDiskIOExecutor().execute(() -> {
+            boolean saved = false;
+            try {
+                RecipeDao dao = AppDatabase.getInstance(app).recipeDao();
+                List<RecipeEntity> recipes = new ArrayList<>();
+                for (int id : ids) {
+                    RecipeEntity recipe = dao.getRecipeByIdDirect(id);
+                    if (recipe == null) throw new IOException("Selected recipe no longer available");
+                    recipes.add(recipe);
+                }
+                String markdown = RecipeDetailHelper.buildBulkMarkdown(recipes,
+                        getString(R.string.diff_field_ingredients), getString(R.string.diff_field_instructions));
+                try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    if (out == null) throw new IOException("Document provider unavailable");
+                    out.write(markdown.getBytes(StandardCharsets.UTF_8));
+                }
+                saved = true;
+            } catch (IOException | SecurityException e) {
+                android.util.Log.w("MainActivity", "Recipe export failed", e);
+            }
+            int result = saved ? R.string.toast_recipes_exported : R.string.toast_export_failed;
+            runOnUiThread(() -> Toast.makeText(app, result, Toast.LENGTH_SHORT).show());
+        });
+    }
+
     private void showSortMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor);
         Menu menu = popup.getMenu();
@@ -703,6 +775,8 @@ public class MainActivity extends BaseActivity {
         }
         filteredRecipeList.clear();
         filteredRecipeList.addAll(filtered);
+        binding.btnExportRecipes.setEnabled(!filtered.isEmpty());
+        binding.btnExportRecipes.setAlpha(filtered.isEmpty() ? 0.4f : 1f);
         recipeAdapter.submitList(filtered);
         updateRecipeListVisibility(filtered);
         if (announceResults) {

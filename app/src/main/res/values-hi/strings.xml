@@ -1226,4 +1226,6 @@
     <string name="kitchen_tools_leftover_banana">पके केले</string>
     <string name="kitchen_tools_leftover_whey">खट्टा दूध / पानी</string>
     <string name="kitchen_tools_leftover_sabzi">बची सब्ज़ी</string>
+    <string name="action_export_recipes">रेसिपी Markdown में निर्यात करें</string>
+    <string name="toast_recipes_exported">रेसिपी सहेजी गईं</string>
 </resources>

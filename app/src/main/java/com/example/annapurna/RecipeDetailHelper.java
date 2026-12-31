@@ -39,6 +39,31 @@ public final class RecipeDetailHelper {
         return value != null && !value.trim().isEmpty();
     }
 
+    /** Keep display order and omit private notes, tips and local media paths. */
+    public static String buildBulkMarkdown(List<RecipeEntity> recipes, String ingredientsTitle,
+                                           String instructionsTitle) {
+        StringBuilder document = new StringBuilder();
+        for (RecipeEntity recipe : recipes) {
+            if (document.length() > 0) {
+                document.append("\n---\n\n");
+            }
+            document.append("# ").append(recipe.getName()).append("\n");
+            List<String> ingredients = RecipeScalerUtil.parseIngredientLines(recipe.getIngredients());
+            if (!ingredients.isEmpty()) {
+                document.append("\n## ").append(ingredientsTitle).append("\n\n");
+                for (String ingredient : ingredients) {
+                    document.append("- ").append(ingredient).append("\n");
+                }
+            }
+            List<String> steps = RecipeScalerUtil.parseInstructionSteps(recipe.getInstructions(), null);
+            if (!steps.isEmpty()) {
+                document.append("\n## ").append(instructionsTitle).append("\n\n");
+                document.append(String.join("\n\n", steps)).append("\n");
+            }
+        }
+        return document.toString();
+    }
+
     /** Returns a shareable external HTTP(S) URL, never a local media URI or path. */
     private static String getShareableSourceUrl(String rawUrl) {
         if (!hasText(rawUrl)) {

@@ -1225,4 +1225,6 @@
     <string name="kitchen_tools_leftover_banana">પાકા કેળા</string>
     <string name="kitchen_tools_leftover_whey">ખાટું દૂધ / પાણી</string>
     <string name="kitchen_tools_leftover_sabzi">બાકી શાક</string>
+    <string name="action_export_recipes">વાનગીઓ Markdown તરીકે નિકાસ કરો</string>
+    <string name="toast_recipes_exported">વાનગીઓ સાચવી</string>
 </resources>
