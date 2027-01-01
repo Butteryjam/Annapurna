@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- App Information -->
     <string name="app_name">अन्नपूर्णा</string>
@@ -177,6 +177,16 @@
     <string name="action_pause">थांबवा</string>
     <string name="action_reset">रीसेट</string>
     <string name="label_serving_size">सर्व्हिंग प्रमाण:</string>
+    <string name="action_scale_by_available">उपलब्ध प्रमाणानुसार स्केल करा</string>
+    <string name="dialog_scale_by_available_title">उपलब्ध घटकानुसार स्केल करा</string>
+    <string name="dialog_scale_by_available_pick">तुमच्याकडे ठराविक प्रमाणात असलेला घटक निवडा.</string>
+    <string name="dialog_scale_by_available_amount">पाककृतीत %1$s आहे. तुमच्याकडे किती आहे ते त्याच एककात लिहा.</string>
+    <string name="hint_available_quantity">तुमच्याकडे असलेले प्रमाण</string>
+    <string name="error_available_quantity_invalid">शून्यापेक्षा जास्त प्रमाण लिहा.</string>
+    <string name="error_no_quantified_ingredients">या पाककृतीत स्केल करण्यासाठी कोणत्याही घटकाचे प्रमाण नाही.</string>
+    <string name="toast_scaled_by_available">%2$s च्या आधारे %1$s साठी स्केल केले.</string>
+    <string name="nav_recipes_selected">पाककृती, निवडलेले</string>
+    <string name="desc_custom_timer">सानुकूल टायमर लावा</string>
     <string name="symbol_minus">-</string>
     <string name="symbol_plus">+</string>
     <plurals name="servings_count_plurals">
@@ -505,6 +515,7 @@
     <string name="option_export_zip_with_videos">फोटो आणि व्हिडिओसह संपूर्ण ZIP (.zip)</string>
     <string name="option_share_zip_bundle">पाककृती बंडल शेअर करा (.zip)</string>
     <string name="toast_share_bundle_failed">पाककृती बंडल तयार करता आले नाही.</string>
+    <string name="toast_shared_content_rejected">शेअर केलेला मजकूर स्वीकारता आला नाही.</string>
     <string name="detail_pane_placeholder">येथे पाहण्यासाठी पाककृती निवडा</string>
     <string name="action_open_full_recipe">संपूर्ण पाककृती उघडा</string>
     <string name="hint_recipe_labels">लेबल (स्वल्पविरामाने वेगळे, उदा. सण, मुलांचे आवडते)</string>
@@ -516,7 +527,7 @@
     <string name="hint_label_name">लेबलचे नाव</string>
     <string name="action_rename">नाव बदला</string>
     <string name="dialog_delete_label_title">लेबल हटवा</string>
-    <string name="dialog_delete_label_message">\"%1$s\" लेबल हटवायचे? या लेबलच्या रेसिपी तशाच राहतील.</string>
+    <string name="dialog_delete_label_message">"%1$s" लेबल हटवायचे? या लेबलच्या रेसिपी तशाच राहतील.</string>
     <string name="toast_label_name_required">लेबलचे नाव टाका.</string>
     <!-- Accessibility: core flows -->
     <string name="desc_sort_recipes_current">पाककृती क्रमवारी लावा. सध्याचे: %1$s</string>
@@ -1241,4 +1252,28 @@
     <string name="action_add_recipes">रेसिपी जोडा</string>
     <string name="empty_label_title">येथे अजून कोणतीही रेसिपी नाही</string>
     <string name="empty_label_subtitle">रेसिपी येथे पाहण्यासाठी त्या या लेबलमध्ये जोडा.</string>
+    <!-- Grocery merge, aisle order, nutrition targets, batch receipt, first launch samples -->
+    <string name="grocery_tools_opt_aisle_order">दुकानातील गल्लींचा क्रम बदला</string>
+    <string name="grocery_aisle_order_title">दुकानातील गल्लींचा क्रम</string>
+    <string name="grocery_aisle_order_message">वर किंवा खाली बटणांनी गल्लींचा क्रम बदला. श्रेणीनुसार क्रम याच क्रमानुसार असेल.</string>
+    <string name="toast_grocery_item_merged">यादीत आधीपासून असलेल्या वस्तूत मिसळले</string>
+    <string name="planner_targets_title">दैनंदिन पोषण लक्ष्ये</string>
+    <string name="planner_targets_message">तुमची दैनंदिन लक्ष्ये स्वतः ठरवा. ही तुमची वैयक्तिक लक्ष्ये आहेत, वैद्यकीय सल्ला नाही.</string>
+    <string name="planner_targets_set_button">दैनंदिन लक्ष्ये ठरवा</string>
+    <string name="planner_targets_use_defaults">डीफॉल्ट वापरा</string>
+    <string name="planner_targets_invalid">योग्य लक्ष्य मूल्ये टाका</string>
+    <string name="planner_targets_saved">दैनंदिन लक्ष्ये जतन झाली</string>
+    <string name="planner_target_calories_hint">कॅलरी लक्ष्य (kcal)</string>
+    <string name="planner_target_protein_hint">प्रथिने लक्ष्य (ग्रॅम)</string>
+    <string name="planner_target_carbs_hint">कार्ब्स लक्ष्य (ग्रॅम)</string>
+    <string name="planner_target_fats_hint">चरबी लक्ष्य (ग्रॅम)</string>
+    <string name="planner_target_fiber_hint">फायबर लक्ष्य (ग्रॅम)</string>
+    <string name="planner_targets_progress_format" tools:ignore="PluralsCandidate">लक्ष्य: %1$d/%2$d kcal (%3$d%%) · प्रथिने %4$d/%5$dg (%6$d%%) · कार्ब्स %7$d/%8$dg (%9$d%%) · चरबी %10$d/%11$dg (%12$d%%) · फायबर %13$d/%14$dg (%15$d%%)</string>
+    <string name="planner_macro_adherence_format" tools:ignore="PluralsCandidate">कॅलरी: %1$d%% | प्रथिने: %2$d%% | कार्ब्स: %3$d%% | चरबी: %4$d%% | फायबर: %5$d%%</string>
+    <string name="planner_macro_weekly_format" tools:ignore="PluralsCandidate">आठवड्याची एकूण: %1$.0f kcal | प्रथिने %2$.0fg | कार्ब्स %3$.0fg | चरबी %4$.0fg | फायबर %5$.0fg\n\nतुमच्या %6$d kcal लक्ष्याच्या तुलनेत दैनंदिन सरासरी:\n%7$s</string>
+    <string name="receipt_batch_pick_btn">अनेक फोटो निवडा</string>
+    <string name="receipt_batch_diag_format" tools:ignore="PluralsCandidate">%2$d फोटोंमधून %1$d वस्तू मिळाल्या</string>
+    <string name="receipt_batch_failed_format" tools:ignore="PluralsCandidate">%1$d फोटो वाचता आले नाहीत</string>
+    <string name="dialog_first_launch_samples_title">स्टार्टर रेसिपींनी सुरुवात करायची?</string>
+    <string name="dialog_first_launch_samples_message">तुमची रेसिपी यादी रिकामी आहे. हवे असल्यास फोटोंसह 58 रोजच्या भारतीय स्टार्टर रेसिपी जोडू शकता. नंतर सेटिंग्जमधूनही जोडता येतील.</string>
 </resources>

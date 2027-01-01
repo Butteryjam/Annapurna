@@ -124,7 +124,7 @@ public class RecipeRepositoryTest {
 
     @Test
     public void insertSelectedIngredientsToGrocery_deletedRecipeAddsNothing() {
-        RecipeDetailHelper.GroceryInsertPlan plan =
+        GroceryRepository.AddResult plan =
                 RecipeRepository.insertSelectedIngredientsToGrocery(
                         db, sourceId + 1000, Collections.singletonList("Rice"), "Dal");
 
@@ -134,17 +134,17 @@ public class RecipeRepositoryTest {
 
     @Test
     public void insertSelectedIngredientsToGrocery_repeatSkipsDuplicates() {
-        RecipeDetailHelper.GroceryInsertPlan first =
+        GroceryRepository.AddResult first =
                 RecipeRepository.insertSelectedIngredientsToGrocery(
                         db, sourceId, Arrays.asList("Rice", "rice"), "Dal");
-        RecipeDetailHelper.GroceryInsertPlan second =
+        GroceryRepository.AddResult second =
                 RecipeRepository.insertSelectedIngredientsToGrocery(
                         db, sourceId, Collections.singletonList("Rice"), "Dal");
 
-        assertEquals(1, first.itemsToAdd.size());
-        assertEquals(1, first.skippedDuplicates);
-        assertEquals(0, second.itemsToAdd.size());
-        assertEquals(1, second.skippedDuplicates);
+        assertEquals(1, first.changedCount());
+        assertEquals(1, first.duplicateCount);
+        assertEquals(0, second.changedCount());
+        assertEquals(1, second.duplicateCount);
         assertEquals(1, db.groceryDao().getAllGroceryItemsList().size());
     }
 

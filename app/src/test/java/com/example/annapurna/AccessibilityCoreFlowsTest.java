@@ -91,14 +91,14 @@ public class AccessibilityCoreFlowsTest {
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             root.layout(0, 0, root.getMeasuredWidth(), root.getMeasuredHeight());
         }
-        // Measured height is in pixels; 34dp converts through the display
+        // Measured height is in pixels; 48dp converts through the display
         // density (Robolectric may not use mdpi), so compare in dp terms.
         float density = view.getResources().getDisplayMetrics().density;
-        assertTrue("touch target below 34dp for "
+        assertTrue("touch target below 48dp for "
                         + view.getResources().getResourceEntryName(id)
                         + " measuredPx=" + view.getMeasuredHeight()
                         + " density=" + density,
-                view.getMeasuredHeight() >= Math.round(34 * density));
+                view.getMeasuredHeight() >= Math.round(48 * density));
     }
 
     private void assertTextWraps(View root, int id) {
@@ -117,9 +117,16 @@ public class AccessibilityCoreFlowsTest {
 
         View main = inflateAndMeasure(context, R.layout.activity_main,
                 View.MeasureSpec.EXACTLY);
-        // Greeting header is single line with ellipsis by design in the
-        // restored v2.8.0 look, so it is exempt from the wrap check.
+        assertTextWraps(main, R.id.txtGreetingHeader);
         assertTouchTarget(main, R.id.btnSortRecipes);
+        assertTouchTarget(main, R.id.btnDensityToggle);
+        assertTouchTarget(main, R.id.navRecipes);
+        assertEquals(context.getString(R.string.nav_recipes_selected),
+                main.findViewById(R.id.navRecipes).getContentDescription());
+        assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS,
+                main.findViewById(R.id.navRecipes).getImportantForAccessibility());
+        assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS,
+                main.findViewById(R.id.btnSettings).getImportantForAccessibility());
         assertTouchTarget(main, R.id.btnMealPlanner);
         assertTouchTarget(main, R.id.btnGrocery);
         assertTouchTarget(main, R.id.btnSettings);
@@ -147,6 +154,10 @@ public class AccessibilityCoreFlowsTest {
         assertTouchTarget(detail, R.id.btnDecreaseServings);
         assertTouchTarget(detail, R.id.btnCopyIngredients);
         assertTouchTarget(detail, R.id.btnCookingMode);
+        assertTouchTarget(detail, R.id.btnTimerCustom);
+        assertTouchTarget(detail, R.id.btnIncreaseServings);
+        assertTouchTarget(detail, R.id.btnScaleByAvailable);
+        assertTouchTarget(detail, R.id.btnSpeakInstructions);
         assertEquals(View.ACCESSIBILITY_LIVE_REGION_POLITE,
                 detail.findViewById(R.id.txtServingCount).getAccessibilityLiveRegion());
         assertEquals(context.getString(R.string.desc_decrease_servings),
@@ -157,6 +168,7 @@ public class AccessibilityCoreFlowsTest {
         assertTextWraps(cooking, R.id.txtCookingModeTitle);
         assertTouchTarget(cooking, R.id.btnCookingIngredients);
         assertTouchTarget(cooking, R.id.btnExitCookingMode);
+        assertTouchTarget(cooking, R.id.btnCookingStepTimer);
         assertTouchTarget(cooking, R.id.btnCookingPrev);
         assertTouchTarget(cooking, R.id.btnCookingNext);
         assertEquals(View.ACCESSIBILITY_LIVE_REGION_POLITE,
@@ -200,6 +212,7 @@ public class AccessibilityCoreFlowsTest {
         View addRecipe = inflateAndMeasure(context, R.layout.activity_add_recipe,
                 View.MeasureSpec.EXACTLY);
         assertTouchTarget(addRecipe, R.id.btnBack);
+        assertTouchTarget(addRecipe, R.id.btnImportWebUrl);
     }
 
     @Test

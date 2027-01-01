@@ -202,6 +202,55 @@ public class RecipeScalerUtil {
         return Character.isWhitespace(c) || c == ',' || c == ';' || c == ')' || c == '-';
     }
 
+    /**
+     * Leading quantity of an ingredient line ("200g Paneer" gives 200,
+     * "1 1/2 cups Rice" gives 1.5), or null when the line has no leading
+     * quantity or starts with a range, which has no single amount to
+     * scale from.
+     */
+    public static Double parseLeadingQuantity(String line) {
+        if (line == null || line.trim().isEmpty()) return null;
+        Matcher matcher = LEADING_QUANTITY_PATTERN.matcher(line.trim());
+        if (!matcher.matches()) return null;
+        String remainder = matcher.group(2) != null ? matcher.group(2) : "";
+        Matcher separator = RANGE_SEPARATOR.matcher(remainder);
+        if (separator.lookingAt()
+                && LEADING_QUANTITY_PATTERN.matcher(remainder.substring(separator.end())).matches()) {
+            return null;
+        }
+        Double parsed = parseQuantity(matcher.group(1));
+        return parsed != null && parsed > 0 && Double.isFinite(parsed) ? parsed : null;
+    }
+
+    /**
+     * Parses a user entered amount on its own ("300", "1.5", "1/2",
+     * "1 1/2", "½"), or null when it is not a positive quantity.
+     */
+    public static Double parseAvailableQuantity(String input) {
+        if (input == null || input.trim().isEmpty()) return null;
+        Double parsed = parseQuantity(input.trim());
+        return parsed != null && parsed > 0 && Double.isFinite(parsed) ? parsed : null;
+    }
+
+    /**
+     * Servings that use up an available amount of one ingredient: the
+     * recipe quantity is for baseServings, so servings scale by
+     * availableQuantity / recipeQuantity. Servings stay whole, matching
+     * the serving stepper, so the result is rounded to the nearest whole
+     * serving and kept within 1 to 50. Returns -1 for invalid input.
+     */
+    public static int servingsForAvailableQuantity(int baseServings, double recipeQuantity,
+                                                   double availableQuantity) {
+        if (baseServings <= 0 || !(recipeQuantity > 0) || !(availableQuantity > 0)
+                || !Double.isFinite(recipeQuantity) || !Double.isFinite(availableQuantity)) {
+            return -1;
+        }
+        double exact = baseServings * (availableQuantity / recipeQuantity);
+        if (!Double.isFinite(exact)) return -1;
+        long rounded = Math.round(exact);
+        return (int) Math.max(1, Math.min(50, rounded));
+    }
+
     public static String scaleAndConvertIngredientLine(String line, int baseServings, int targetServings, boolean convertToMetric) {
         String scaled = scaleIngredientLine(line, baseServings, targetServings);
         return convertToMetric ? convertIngredientLineToMetric(scaled) : scaled;

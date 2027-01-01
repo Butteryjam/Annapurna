@@ -9,6 +9,8 @@ import android.graphics.RectF;
 import android.net.Uri;
 
 import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -41,6 +43,10 @@ public final class ReceiptPhotoOcrHelper {
             this.removeShadows = removeShadows;
             this.cropRect = cropRect;
             this.cancelled = cancelled;
+        }
+
+        public boolean isCancelled() {
+            return cancelled != null && cancelled.get();
         }
     }
 
@@ -98,31 +104,48 @@ public final class ReceiptPhotoOcrHelper {
     private ReceiptPhotoOcrHelper() {
     }
 
-    public static void recognizeTextFromUri(
+    public static Future<?> recognizeTextFromUri(
             Context context, Uri imageUri, Executor executor, Callback callback) {
-        recognizeTextFromUri(context, imageUri, new ScanOptions(), executor, callback);
+        return recognizeTextFromUri(context, imageUri, new ScanOptions(), executor, callback);
     }
 
-    public static void recognizeTextFromUri(
+    /**
+     * Returns a Future for parity with the full build. A scan cancelled
+     * through its token before this call delivers no late error callback.
+     */
+    public static Future<?> recognizeTextFromUri(
             Context context,
             Uri imageUri,
             ScanOptions options,
             Executor executor,
             Callback callback) {
-        if (callback == null) return;
-        callback.onError(new UnsupportedOperationException(
-                "Receipt photo OCR is disabled in the tracker free FOSS build. Use Paste bill text instead."));
+        ScanOptions opts = options != null ? options : new ScanOptions();
+        if (callback != null && !opts.isCancelled()) {
+            callback.onError(new UnsupportedOperationException(
+                    "Receipt photo OCR is disabled in the tracker free FOSS build. Use Paste bill text instead."));
+        }
+        return completedFuture(opts);
     }
 
-    public static void recognizePdfFromUri(
+    public static Future<?> recognizePdfFromUri(
             Context context,
             Uri pdfUri,
             ScanOptions options,
             Executor executor,
             Callback callback) {
-        if (callback == null) return;
-        callback.onError(new UnsupportedOperationException(
-                "PDF invoice OCR is disabled in the tracker free FOSS build. Use Paste bill text instead."));
+        ScanOptions opts = options != null ? options : new ScanOptions();
+        if (callback != null && !opts.isCancelled()) {
+            callback.onError(new UnsupportedOperationException(
+                    "PDF invoice OCR is disabled in the tracker free FOSS build. Use Paste bill text instead."));
+        }
+        return completedFuture(opts);
+    }
+
+    private static Future<?> completedFuture(ScanOptions opts) {
+        FutureTask<Void> task = new FutureTask<Void>(() -> null);
+        task.run();
+        AtomicBoolean token = opts.cancelled != null ? opts.cancelled : new AtomicBoolean(false);
+        return new CancellableFuture<>(task, token);
     }
 
     static int computeInSampleSize(int width, int height, int maxDim) {

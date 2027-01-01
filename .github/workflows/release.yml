@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release:
-    name: Build & Publish Release APKs
+    name: 'Build & Publish Release APKs'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Verify Release Tag and Version Consistency
-        if: startsWith(github.ref, 'refs/tags/')
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME#v}"
@@ -38,11 +38,11 @@ jobs:
           echo "Gradle versionName: $gradle_ver"
           echo "CITATION.cff version: $citation_ver"
           if [ "$tag" != "$gradle_ver" ] || [ "$tag" != "$citation_ver" ]; then
-            echo "::error::Release tag v$tag does not match Gradle versionName $gradle_ver or CITATION.cff version $citation_ver."
-            exit 1
+          echo "::error::Release tag v$tag does not match Gradle versionName $gradle_ver or CITATION.cff version $citation_ver."
+          exit 1
           fi
           echo "Release tag and version metadata are consistent: $tag"
-        - name: Set up JDK 17
+      - name: Set up JDK 17
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
@@ -164,6 +164,7 @@ jobs:
       - name: Add download guidance to release notes
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
         run: |
           gh release view "$TAG" --json body --jq .body > release-notes.md
           cat >> release-notes.md <<'EOF'

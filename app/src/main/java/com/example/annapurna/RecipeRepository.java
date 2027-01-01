@@ -208,7 +208,7 @@ public class RecipeRepository {
      * transaction. Returns null without inserting anything when the recipe
      * no longer exists. Call off the main thread.
      */
-    static RecipeDetailHelper.GroceryInsertPlan insertSelectedIngredientsToGrocery(
+    static GroceryRepository.AddResult insertSelectedIngredientsToGrocery(
             AppDatabase db, int recipeId, List<String> selectedNames, String recipeName) {
         return db.runInTransaction(() -> {
             if (!db.recipeDao().recipeExists(recipeId)) return null;
@@ -219,7 +219,7 @@ public class RecipeRepository {
             if (!plan.itemsToAdd.isEmpty()) {
                 db.groceryDao().insertGroceryItems(plan.itemsToAdd);
             }
-            return plan;
+            return new GroceryRepository.AddResult(plan.itemsToAdd.size(), 0, plan.skippedDuplicates);
         });
     }
 

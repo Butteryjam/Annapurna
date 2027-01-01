@@ -7,8 +7,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
@@ -29,11 +35,9 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ExecutorService;
 
 public class MealPlannerActivity extends BaseActivity {
@@ -56,6 +60,9 @@ public class MealPlannerActivity extends BaseActivity {
     private final Map<String, MealPlanEntity> currentDayPlans = new HashMap<>();
     private final java.util.concurrent.atomic.AtomicInteger dayLoadGeneration =
             new java.util.concurrent.atomic.AtomicInteger();
+    private TextView tvDailyTargetProgress;
+    private MealPlannerNutritionHelper.NutritionTotals lastDailyTotals =
+            new MealPlannerNutritionHelper.NutritionTotals(0, 0, 0, 0, 0);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,6 +95,7 @@ public class MealPlannerActivity extends BaseActivity {
         updateSlotUI("Dinner", binding.cardDinner,
                 binding.tvDinnerRecipeName, binding.btnPlanDinner);
 
+        setupDailyTargetsCard();
         binding.btnGenerateGroceryList.setOnClickListener(v -> generateGroceryListFromWeekPlan());
         binding.btnShareMealPlan.setOnClickListener(v -> showShareMealPlanDialog());
         binding.btnShareMealPlan.setOnLongClickListener(v -> {
@@ -420,7 +428,7 @@ public class MealPlannerActivity extends BaseActivity {
             Map<String, MealPlanEntity> planMap = new HashMap<>();
             Map<String, Integer> mealKcalMap = new HashMap<>();
             Map<String, Integer> mealProtMap = new HashMap<>();
-            int totalCal = 0, totalProt = 0, totalCarb = 0, totalFat = 0;
+            int totalCal = 0, totalProt = 0, totalCarb = 0, totalFat = 0, totalFiber = 0;
 
             for (MealPlanEntity p : plans) {
                 planMap.put(p.getMealType(), p);
@@ -434,6 +442,7 @@ public class MealPlannerActivity extends BaseActivity {
                     totalProt += rProt;
                     totalCarb += safeParseInt(r.getCarbs());
                     totalFat += safeParseInt(r.getFats());
+                    totalFiber += safeParseInt(r.getFiber());
                 }
             }
 
@@ -450,6 +459,9 @@ public class MealPlannerActivity extends BaseActivity {
                             bCalVal, lCalVal, sCalVal, dCalVal,
                             bProtVal, lProtVal, sProtVal, dProtVal);
 
+            final MealPlannerNutritionHelper.NutritionTotals dailyTotals =
+                    new MealPlannerNutritionHelper.NutritionTotals(
+                            totalCal, totalProt, totalCarb, totalFat, totalFiber);
             final String summary = getString(
                     R.string.daily_nutrition_format,
                     String.valueOf(totalCal),
@@ -480,6 +492,8 @@ public class MealPlannerActivity extends BaseActivity {
                         binding.tvDinnerRecipeName, binding.btnPlanDinner, dCalVal);
 
                 binding.tvDailyNutritionSummary.setText(summary);
+                lastDailyTotals = dailyTotals;
+                updateDailyTargetProgress();
                 updateMealSlotPacingUi(pacing);
             });
         });
@@ -990,6 +1004,137 @@ public class MealPlannerActivity extends BaseActivity {
         });
     }
 
+    /**
+     * Adds target progress and a set targets button inside the existing
+     * daily nutrition card, keeping its look. Views are built in code so
+     * the layout file stays untouched.
+     */
+    private void setupDailyTargetsCard() {
+        if (!(binding.cardDailyNutrition.getChildAt(0) instanceof LinearLayout)) return;
+        LinearLayout cardBody = (LinearLayout) binding.cardDailyNutrition.getChildAt(0);
+        float density = getResources().getDisplayMetrics().density;
+
+        tvDailyTargetProgress = new TextView(this);
+        tvDailyTargetProgress.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        tvDailyTargetProgress.setTextColor(
+                ThemeHelper.resolveColorAttr(this, R.attr.kitchenOnPrimaryContainer));
+        LinearLayout.LayoutParams progressParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        progressParams.topMargin = (int) (6 * density);
+        cardBody.addView(tvDailyTargetProgress, progressParams);
+
+        MaterialButton btnSetTargets = new MaterialButton(
+                this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        btnSetTargets.setText(R.string.planner_targets_set_button);
+        btnSetTargets.setMinHeight((int) (48 * density));
+        btnSetTargets.setOnClickListener(v -> showDailyTargetsDialog());
+        LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        buttonParams.topMargin = (int) (8 * density);
+        buttonParams.gravity = Gravity.START;
+        cardBody.addView(btnSetTargets, buttonParams);
+
+        updateDailyTargetProgress();
+    }
+
+    private void updateDailyTargetProgress() {
+        if (tvDailyTargetProgress == null) return;
+        MealPlannerNutritionHelper.DailyTargets targets =
+                MealPlannerNutritionHelper.loadTargets(this);
+        MealPlannerNutritionHelper.NutritionTotals totals = lastDailyTotals;
+        String text = getString(R.string.planner_targets_progress_format,
+                Math.round(totals.calories), targets.calories,
+                MealPlannerNutritionHelper.percentOf(totals.calories, targets.calories),
+                Math.round(totals.protein), targets.protein,
+                MealPlannerNutritionHelper.percentOf(totals.protein, targets.protein),
+                Math.round(totals.carbs), targets.carbs,
+                MealPlannerNutritionHelper.percentOf(totals.carbs, targets.carbs),
+                Math.round(totals.fats), targets.fats,
+                MealPlannerNutritionHelper.percentOf(totals.fats, targets.fats),
+                Math.round(totals.fiber), targets.fiber,
+                MealPlannerNutritionHelper.percentOf(totals.fiber, targets.fiber));
+        tvDailyTargetProgress.setText(text);
+        tvDailyTargetProgress.setContentDescription(text);
+    }
+
+    private void showDailyTargetsDialog() {
+        MealPlannerNutritionHelper.DailyTargets current =
+                MealPlannerNutritionHelper.loadTargets(this);
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (16 * density);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, pad / 2, pad, 0);
+
+        TextView message = new TextView(this);
+        message.setText(R.string.planner_targets_message);
+        message.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        message.setPadding(0, 0, 0, pad / 2);
+        box.addView(message);
+
+        EditText edtCalories = makeTargetInput(R.string.planner_target_calories_hint, current.calories);
+        EditText edtProtein = makeTargetInput(R.string.planner_target_protein_hint, current.protein);
+        EditText edtCarbs = makeTargetInput(R.string.planner_target_carbs_hint, current.carbs);
+        EditText edtFats = makeTargetInput(R.string.planner_target_fats_hint, current.fats);
+        EditText edtFiber = makeTargetInput(R.string.planner_target_fiber_hint, current.fiber);
+        box.addView(edtCalories);
+        box.addView(edtProtein);
+        box.addView(edtCarbs);
+        box.addView(edtFats);
+        box.addView(edtFiber);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.planner_targets_title)
+                .setView(scroll)
+                .setPositiveButton(R.string.action_save, (d, w) -> {
+                    MealPlannerNutritionHelper.DailyTargets entered =
+                            new MealPlannerNutritionHelper.DailyTargets(
+                                    parseTargetInput(edtCalories),
+                                    parseTargetInput(edtProtein),
+                                    parseTargetInput(edtCarbs),
+                                    parseTargetInput(edtFats),
+                                    parseTargetInput(edtFiber));
+                    if (!MealPlannerNutritionHelper.saveTargets(this, entered)) {
+                        Toast.makeText(this, R.string.planner_targets_invalid,
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    updateDailyTargetProgress();
+                    Toast.makeText(this, R.string.planner_targets_saved,
+                            Toast.LENGTH_SHORT).show();
+                })
+                .setNeutralButton(R.string.planner_targets_use_defaults, (d, w) -> {
+                    MealPlannerNutritionHelper.saveTargets(
+                            this, MealPlannerNutritionHelper.defaultTargets());
+                    updateDailyTargetProgress();
+                    Toast.makeText(this, R.string.planner_targets_saved,
+                            Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private EditText makeTargetInput(int hintRes, int value) {
+        EditText edit = new EditText(this);
+        edit.setInputType(InputType.TYPE_CLASS_NUMBER);
+        edit.setHint(hintRes);
+        edit.setText(String.valueOf(value));
+        edit.setSelection(edit.getText().length());
+        edit.setMinHeight((int) (48 * getResources().getDisplayMetrics().density));
+        return edit;
+    }
+
+    private static int parseTargetInput(EditText edit) {
+        String raw = edit.getText() == null ? "" : edit.getText().toString().trim();
+        try {
+            return Integer.parseInt(raw);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     private void generateGroceryListFromWeekPlan() {
         if (!groceryGenerateInFlight.compareAndSet(false, true)) return;
         final String targetWeek = weekStartDate;
@@ -1005,31 +1150,24 @@ public class MealPlannerActivity extends BaseActivity {
                 return;
             }
 
-            Set<String> existingKeys = new HashSet<>();
-            for (String name : db.groceryDao().getUnpurchasedNames()) {
-                existingKeys.add(name.trim().toLowerCase(Locale.ROOT));
-            }
-
             List<GroceryItemEntity> itemsToAdd = new ArrayList<>();
             for (MealPlanEntity plan : allPlans) {
                 RecipeEntity r = db.recipeDao().getRecipeByIdDirect(plan.getRecipeId());
                 if (r != null && r.getIngredients() != null && !r.getIngredients().trim().isEmpty()) {
                     String[] lines = r.getIngredients().split("\n|,");
                     for (String line : lines) {
-                        String clean = line.trim().replaceAll("^[•\\-\\*]\\s*", "");
-                        if (!clean.isEmpty() && existingKeys.add(clean.toLowerCase(Locale.ROOT))) {
+                        String clean = line.trim().replaceAll("^[\u2022\\-\\*]\\s*", "");
+                        if (!clean.isEmpty()) {
                             itemsToAdd.add(new GroceryItemEntity(clean, plan.getRecipeName() + " (" + localizeDay(plan.getDayOfWeek()) + ")"));
                         }
                     }
                 }
             }
 
-            int actuallyAdded = 0;
-            for (GroceryItemEntity item : itemsToAdd) {
-                if (db.groceryDao().insertGroceryItemIfAbsent(item)) actuallyAdded++;
-            }
+            GroceryRepository.AddResult addResult =
+                    new GroceryRepository(db).addOrMerge(itemsToAdd);
 
-            final int addedCount = actuallyAdded;
+            final int addedCount = addResult.changedCount();
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 String message = getResources().getQuantityString(

@@ -29,6 +29,15 @@ public final class GroceryGroupingHelper {
      */
     public static List<GroceryItemEntity> sortGroceryItems(
             List<GroceryItemEntity> items, int sortMode) {
+        return sortGroceryItems(items, sortMode, null);
+    }
+
+    /**
+     * As {@link #sortGroceryItems(List, int)}, with category sorting
+     * following the user's saved aisle order when one is supplied.
+     */
+    public static List<GroceryItemEntity> sortGroceryItems(
+            List<GroceryItemEntity> items, int sortMode, List<String> aisleOrder) {
         List<GroceryItemEntity> sorted = items != null ? new ArrayList<>(items) : new ArrayList<>();
         if (sortMode == SORT_AZ || sortMode == SORT_CATEGORY) {
             sorted.sort((a, b) -> {
@@ -40,8 +49,8 @@ public final class GroceryGroupingHelper {
                     return purchasedCmp;
                 }
                 if (sortMode == SORT_CATEGORY) {
-                    int aisleA = getAisleOrderPriority(classifyAisleCategory(a.getName()));
-                    int aisleB = getAisleOrderPriority(classifyAisleCategory(b.getName()));
+                    int aisleA = aislePriority(classifyAisleCategory(a.getName()), aisleOrder);
+                    int aisleB = aislePriority(classifyAisleCategory(b.getName()), aisleOrder);
                     if (aisleA != aisleB) return Integer.compare(aisleA, aisleB);
                 }
                 String nameA = a.getName() != null ? a.getName().trim() : "";
@@ -81,10 +90,14 @@ public final class GroceryGroupingHelper {
     }
 
     static List<Row> displayRows(List<GroceryItemEntity> items, int mode) {
+        return displayRows(items, mode, null);
+    }
+
+    static List<Row> displayRows(List<GroceryItemEntity> items, int mode, List<String> aisleOrder) {
         List<Row> rows = new ArrayList<>();
         String previous = null;
         boolean purchased = false;
-        for (GroceryItemEntity item : sortGroceryItems(items, mode)) {
+        for (GroceryItemEntity item : sortGroceryItems(items, mode, aisleOrder)) {
             if (item == null) continue;
             String category = mode == SORT_CATEGORY ? classifyAisleCategory(item.getName()) : null;
             boolean first = !Objects.equals(category, previous) || item.isPurchased() != purchased;
@@ -255,6 +268,15 @@ public final class GroceryGroupingHelper {
         return sorted;
     }
 
+    private static int aislePriority(String category, List<String> aisleOrder) {
+        if (aisleOrder != null && !aisleOrder.isEmpty()) {
+            int index = aisleOrder.indexOf(category);
+            if (index >= 0) return index;
+            return aisleOrder.size() + getAisleOrderPriority(category);
+        }
+        return getAisleOrderPriority(category);
+    }
+
     private static int getAisleOrderPriority(String category) {
         switch (category) {
             case "Produce": return 1;
@@ -271,20 +293,10 @@ public final class GroceryGroupingHelper {
     public static List<GroceryItemEntity> sortItemsByCustomAisleOrder(
             List<GroceryItemEntity> items, List<String> customAisleSequence) {
         if (items == null || items.isEmpty()) return new ArrayList<>();
-        if (customAisleSequence == null || customAisleSequence.isEmpty()) return sortItemsByAisleRoute(items);
-
-        List<GroceryItemEntity> sorted = new ArrayList<>(items);
-        sorted.sort((a, b) -> {
-            if (a == null && b == null) return 0;
-            if (a == null) return 1;
-            if (b == null) return -1;
-            String catA = classifyAisleCategory(a.getName());
-            String catB = classifyAisleCategory(b.getName());
-            int idxA = customAisleSequence.contains(catA) ? customAisleSequence.indexOf(catA) : 99;
-            int idxB = customAisleSequence.contains(catB) ? customAisleSequence.indexOf(catB) : 99;
-            return Integer.compare(idxA, idxB);
-        });
-        return sorted;
+        if (customAisleSequence == null || customAisleSequence.isEmpty()) {
+            return sortItemsByAisleRoute(items);
+        }
+        return sortGroceryItems(items, SORT_CATEGORY, customAisleSequence);
     }
 
     /**

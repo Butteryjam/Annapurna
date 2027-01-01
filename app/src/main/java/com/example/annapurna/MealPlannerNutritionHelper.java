@@ -3,6 +3,9 @@
 
 package com.example.annapurna;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -10,8 +13,10 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Computes daily and weekly nutrition totals and filters meal plans by
- * grocery generation scope (Today, Next 3 days, Entire week).
+ * Computes daily and weekly nutrition totals, stores the user's own daily
+ * calorie and macro targets, and filters meal plans by grocery generation
+ * scope (Today, Next 3 days, Entire week). Targets are personal goals the
+ * user sets; nothing here gives medical advice.
  */
 public final class MealPlannerNutritionHelper {
 
@@ -47,6 +52,79 @@ public final class MealPlannerNutritionHelper {
 
     private MealPlannerNutritionHelper() {
     }
+
+    // ------------------------------------------------------------------
+    // Daily targets (item 32)
+    // ------------------------------------------------------------------
+
+    private static final String TARGET_PREFS = "meal_planner_targets";
+    private static final String KEY_CALORIES = "target_calories";
+    private static final String KEY_PROTEIN = "target_protein";
+    private static final String KEY_CARBS = "target_carbs";
+    private static final String KEY_FATS = "target_fats";
+    private static final String KEY_FIBER = "target_fiber";
+
+    /** The user's daily targets. Defaults match the old fixed reference. */
+    public static final class DailyTargets {
+        public final int calories;
+        public final int protein;
+        public final int carbs;
+        public final int fats;
+        public final int fiber;
+
+        public DailyTargets(int calories, int protein, int carbs, int fats, int fiber) {
+            this.calories = calories;
+            this.protein = protein;
+            this.carbs = carbs;
+            this.fats = fats;
+            this.fiber = fiber;
+        }
+
+        public boolean isValid() {
+            return calories >= 500 && calories <= 10000
+                    && protein >= 10 && protein <= 500
+                    && carbs >= 20 && carbs <= 1000
+                    && fats >= 10 && fats <= 500
+                    && fiber >= 5 && fiber <= 200;
+        }
+    }
+
+    public static DailyTargets defaultTargets() {
+        return new DailyTargets(2000, 60, 250, 65, 28);
+    }
+
+    public static DailyTargets loadTargets(Context context) {
+        DailyTargets defaults = defaultTargets();
+        if (context == null) return defaults;
+        SharedPreferences prefs = context.getSharedPreferences(TARGET_PREFS, Context.MODE_PRIVATE);
+        DailyTargets loaded = new DailyTargets(
+                prefs.getInt(KEY_CALORIES, defaults.calories),
+                prefs.getInt(KEY_PROTEIN, defaults.protein),
+                prefs.getInt(KEY_CARBS, defaults.carbs),
+                prefs.getInt(KEY_FATS, defaults.fats),
+                prefs.getInt(KEY_FIBER, defaults.fiber));
+        return loaded.isValid() ? loaded : defaults;
+    }
+
+    /** Saves targets, returning false and saving nothing when out of range. */
+    public static boolean saveTargets(Context context, DailyTargets targets) {
+        if (context == null || targets == null || !targets.isValid()) return false;
+        context.getSharedPreferences(TARGET_PREFS, Context.MODE_PRIVATE).edit()
+                .putInt(KEY_CALORIES, targets.calories)
+                .putInt(KEY_PROTEIN, targets.protein)
+                .putInt(KEY_CARBS, targets.carbs)
+                .putInt(KEY_FATS, targets.fats)
+                .putInt(KEY_FIBER, targets.fiber)
+                .apply();
+        return true;
+    }
+
+    /** Whole percent of a target reached, capped display side by callers. */
+    public static int percentOf(double actual, double target) {
+        if (target <= 0 || actual <= 0) return 0;
+        return (int) Math.round(actual * 100.0 / target);
+    }
+
 
     public static NutritionTotals computeTotals(
             List<MealPlanEntity> plans, Map<Integer, RecipeEntity> recipesById) {

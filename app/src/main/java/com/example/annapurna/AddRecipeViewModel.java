@@ -39,6 +39,8 @@ public class AddRecipeViewModel extends AndroidViewModel {
     private final MutableLiveData<Boolean> importingState = new MutableLiveData<>(false);
     private final MutableLiveData<ImportOutcome> importOutcome = new MutableLiveData<>(null);
     private AtomicBoolean activeCancelFlag = new AtomicBoolean(false);
+    private kotlinx.coroutines.flow.StateFlow<Boolean> importingStateFlow;
+    private kotlinx.coroutines.flow.StateFlow<ImportOutcome> importOutcomeStateFlow;
 
     public AddRecipeViewModel(@NonNull Application application) {
         super(application);
@@ -63,6 +65,23 @@ public class AddRecipeViewModel extends AndroidViewModel {
 
     public LiveData<ImportOutcome> getImportOutcome() {
         return importOutcome;
+    }
+
+    /** Cached StateFlow bridges; same instance on every call. */
+    public synchronized kotlinx.coroutines.flow.StateFlow<Boolean> getImportingStateFlow() {
+        if (importingStateFlow == null) {
+            importingStateFlow = ViewModelCoroutinesExtensionsKt.toStateFlow(
+                    importingState, this, false);
+        }
+        return importingStateFlow;
+    }
+
+    public synchronized kotlinx.coroutines.flow.StateFlow<ImportOutcome> getImportOutcomeStateFlow() {
+        if (importOutcomeStateFlow == null) {
+            importOutcomeStateFlow = ViewModelCoroutinesExtensionsKt.toStateFlow(
+                    importOutcome, this, null);
+        }
+        return importOutcomeStateFlow;
     }
 
     public void clearImportOutcome() {

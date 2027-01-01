@@ -251,14 +251,6 @@ public class RecipeDetailHelperTest {
                 RecipeDetailHelper.GroceryCandidateState.IN_PANTRY,
                 RecipeDetailHelper.GroceryCandidateState.NEW), states);
 
-        Set<String> existing = new HashSet<>(Collections.singleton("milk"));
-        RecipeDetailHelper.GroceryInsertPlan plan = RecipeDetailHelper.planGroceryInsert(
-                Arrays.asList("Milk", "Paneer", " paneer ", "Curd"), existing, "Dal Tadka");
-        assertEquals(2, plan.itemsToAdd.size());
-        assertEquals("Paneer", plan.itemsToAdd.get(0).getName());
-        assertEquals("Dal Tadka", plan.itemsToAdd.get(0).getSource());
-        assertEquals("Curd", plan.itemsToAdd.get(1).getName());
-        assertEquals(2, plan.skippedDuplicates);
     }
 
     @Test

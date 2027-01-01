@@ -48,9 +48,9 @@ public class AnnapurnaAppFunctionService extends Service {
         AnnapurnaApp app = (AnnapurnaApp) getApplication();
         AppFunctionDispatcher dispatcher = new AppFunctionDispatcher(
                 app.getDiskIOExecutor(),
-                item -> AppDatabase.getInstance(getApplicationContext())
-                        .groceryDao()
-                        .insertGroceryItemIfAbsent(new GroceryItemEntity(item, "Voice Assistant")),
+                item -> new GroceryRepository(
+                        AppDatabase.getInstance(getApplicationContext()))
+                        .addOrMerge(item, "Voice Assistant"),
                 query -> {
                     Intent searchIntent = new Intent(this, MainActivity.class);
                     searchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

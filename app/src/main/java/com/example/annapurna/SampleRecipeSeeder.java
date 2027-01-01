@@ -19,6 +19,15 @@ public final class SampleRecipeSeeder {
     private SampleRecipeSeeder() {
     }
 
+    /**
+     * First launch opt in rule: offer starter recipes once, only while the
+     * vault is still empty. A vault with recipes marks the offer seen
+     * silently, so clearing recipes later never brings the prompt back.
+     */
+    public static boolean shouldOfferOnFirstLaunch(boolean promptAlreadySeen, int recipeCount) {
+        return !promptAlreadySeen && recipeCount <= 0;
+    }
+
     public static List<RecipeEntity> createStarterRecipes() {
         return createStarterRecipes(LanguageHelper.LANGUAGE_ENGLISH);
     }

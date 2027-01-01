@@ -76,6 +76,8 @@ public class MainActivity extends BaseActivity {
     private int selectedRecipeId = -1;
     private boolean twoPane;
     private boolean checkedCookingSession;
+    private boolean checkedSampleRecipeOffer;
+    private boolean sampleRecipeOfferAllowed;
     private boolean suppressCategoryAnnouncement;
     private boolean suppressFilterUpdates;
 
@@ -100,6 +102,8 @@ public class MainActivity extends BaseActivity {
         if (getResources().getConfiguration().keyboard == Configuration.KEYBOARD_QWERTY) {
             binding.etSearch.setHint(R.string.search_recipes_shortcut);
         }
+        sampleRecipeOfferAllowed = savedInstanceState == null
+                && (getIntent() == null || getIntent().getStringExtra(EXTRA_SEARCH_QUERY) == null);
         handleShortcutIntent(getIntent());
         registerDynamicTonightDinnerShortcut();
         if (savedInstanceState == null) {
@@ -215,6 +219,7 @@ public class MainActivity extends BaseActivity {
         recipeViewModel.getAllRecipes().observe(this, recipes -> {
             fullRecipeList = recipes != null ? recipes : new ArrayList<>();
             if (recipes != null) offerCookingSession();
+            if (recipes != null) maybeOfferSampleRecipes(recipes.size());
             updateCategoryChipCounts();
             rebuildLabelChips();
             filterRecipes(binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
@@ -459,6 +464,69 @@ public class MainActivity extends BaseActivity {
         } else {
             launchRecipeDetail(recipe.getId());
         }
+    }
+
+    /**
+     * Opt in starter recipes on first launch (item 15). The offer is shown
+     * once, only for an empty vault on a fresh start; choosing Not now
+     * leaves the Settings load path available. Nothing is seeded without
+     * the user tapping Load Recipes.
+     */
+    private void maybeOfferSampleRecipes(int recipeCount) {
+        if (checkedSampleRecipeOffer || !sampleRecipeOfferAllowed
+                || isFinishing() || isDestroyed()) {
+            return;
+        }
+        checkedSampleRecipeOffer = true;
+        android.content.SharedPreferences prefs =
+                getSharedPreferences("annapurna_ui_prefs", MODE_PRIVATE);
+        boolean promptSeen = prefs.getBoolean("sample_recipes_offer_seen", false);
+        if (!SampleRecipeSeeder.shouldOfferOnFirstLaunch(promptSeen, recipeCount)) {
+            if (!promptSeen && recipeCount > 0) {
+                prefs.edit().putBoolean("sample_recipes_offer_seen", true).apply();
+            }
+            return;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_first_launch_samples_title)
+                .setMessage(R.string.dialog_first_launch_samples_message)
+                .setPositiveButton(R.string.action_load_recipes, (dialog, which) -> {
+                    prefs.edit().putBoolean("sample_recipes_offer_seen", true).apply();
+                    loadSampleRecipesFromOffer();
+                })
+                .setNegativeButton(R.string.action_not_now, (dialog, which) ->
+                        prefs.edit().putBoolean("sample_recipes_offer_seen", true).apply())
+                .setOnCancelListener(dialog ->
+                        prefs.edit().putBoolean("sample_recipes_offer_seen", true).apply())
+                .show();
+    }
+
+    private void loadSampleRecipesFromOffer() {
+        ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
+            AppDatabase db = AppDatabase.getInstance(getApplicationContext());
+            List<RecipeDao.RecipeIdentity> existing = db.recipeDao().getRecipeIdentities();
+            List<RecipeEntity> starters = SampleRecipeSeeder.createStarterRecipes(
+                    LanguageHelper.effectiveAppLanguageCode(this));
+            List<RecipeEntity> unique = BackupHelper.deduplicateByIdentity(existing, starters);
+            for (RecipeEntity recipe : unique) {
+                db.recipeDao().insertRecipe(recipe);
+            }
+            if (!unique.isEmpty()) {
+                TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
+            }
+            final int added = unique.size();
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (added == 0) {
+                    Toast.makeText(this, R.string.toast_sample_recipes_already_exist,
+                            Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, getResources().getQuantityString(
+                            R.plurals.toast_sample_recipes_loaded_plurals, added, added),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     private void offerCookingSession() {

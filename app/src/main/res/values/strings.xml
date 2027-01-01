@@ -178,6 +178,16 @@
     <string name="action_pause">Pause</string>
     <string name="action_reset">Reset</string>
     <string name="label_serving_size">Serving Size:</string>
+    <string name="action_scale_by_available">Scale by what I have</string>
+    <string name="dialog_scale_by_available_title">Scale by available ingredient</string>
+    <string name="dialog_scale_by_available_pick">Pick an ingredient you have a set amount of.</string>
+    <string name="dialog_scale_by_available_amount">Recipe uses %1$s. Enter how much you have, in the same unit.</string>
+    <string name="hint_available_quantity">Amount you have</string>
+    <string name="error_available_quantity_invalid">Enter an amount greater than zero.</string>
+    <string name="error_no_quantified_ingredients">No ingredient in this recipe has an amount to scale from.</string>
+    <string name="toast_scaled_by_available">Scaled to %1$s based on %2$s.</string>
+    <string name="nav_recipes_selected">Recipes, selected</string>
+    <string name="desc_custom_timer">Set a custom timer</string>
     <string name="symbol_minus">-</string>
     <string name="symbol_plus">+</string>
     <plurals name="servings_count_plurals">
@@ -515,6 +525,7 @@
     <string name="option_export_zip_with_videos">Complete ZIP with Photos &amp; Videos (.zip)</string>
     <string name="option_share_zip_bundle">Share Recipe Bundle (.zip)</string>
     <string name="toast_share_bundle_failed">Could not create recipe bundle.</string>
+    <string name="toast_shared_content_rejected">That shared content could not be accepted.</string>
     <string name="detail_pane_placeholder">Select a recipe to see it here</string>
     <string name="action_open_full_recipe">Open Full Recipe</string>
     <string name="hint_recipe_labels">Labels (comma-separated, e.g. Festival, Kids favorites)</string>
@@ -526,7 +537,7 @@
     <string name="hint_label_name">Label name</string>
     <string name="action_rename">Rename</string>
     <string name="dialog_delete_label_title">Delete Label</string>
-    <string name="dialog_delete_label_message">Delete the label \"%1$s\"? Recipes with this label will be kept.</string>
+    <string name="dialog_delete_label_message">Delete the label "%1$s"? Recipes with this label will be kept.</string>
     <string name="toast_label_name_required">Enter a label name.</string>
     <!-- Accessibility: core flows -->
     <string name="desc_sort_recipes_current">Sort recipes. Current: %1$s</string>
@@ -1245,4 +1256,28 @@
     
     <string name="empty_label_title">No recipes here yet</string>
     
+    <!-- Grocery merge, aisle order, nutrition targets, batch receipt, first launch samples -->
+    <string name="grocery_tools_opt_aisle_order">Reorder store aisles</string>
+    <string name="grocery_aisle_order_title">Store aisle order</string>
+    <string name="grocery_aisle_order_message">Move aisles up or down. Sorting by category follows this order.</string>
+    <string name="toast_grocery_item_merged">Merged with the item already on your list</string>
+    <string name="planner_targets_title">Daily nutrition targets</string>
+    <string name="planner_targets_message">Set your own daily targets. These are personal goals, not medical advice.</string>
+    <string name="planner_targets_set_button">Set daily targets</string>
+    <string name="planner_targets_use_defaults">Use defaults</string>
+    <string name="planner_targets_invalid">Enter valid target values</string>
+    <string name="planner_targets_saved">Daily targets saved</string>
+    <string name="planner_target_calories_hint">Calorie target (kcal)</string>
+    <string name="planner_target_protein_hint">Protein target (g)</string>
+    <string name="planner_target_carbs_hint">Carbs target (g)</string>
+    <string name="planner_target_fats_hint">Fats target (g)</string>
+    <string name="planner_target_fiber_hint">Fiber target (g)</string>
+    <string name="planner_targets_progress_format" tools:ignore="PluralsCandidate">Targets: %1$d/%2$d kcal (%3$d%%) · Protein %4$d/%5$dg (%6$d%%) · Carbs %7$d/%8$dg (%9$d%%) · Fats %10$d/%11$dg (%12$d%%) · Fiber %13$d/%14$dg (%15$d%%)</string>
+    <string name="planner_macro_adherence_format" tools:ignore="PluralsCandidate">Calories: %1$d%% | Protein: %2$d%% | Carbs: %3$d%% | Fats: %4$d%% | Fiber: %5$d%%</string>
+    <string name="planner_macro_weekly_format" tools:ignore="PluralsCandidate">Weekly total: %1$.0f kcal | Protein %2$.0fg | Carbs %3$.0fg | Fats %4$.0fg | Fiber %5$.0fg\n\nDaily average against your %6$d kcal target:\n%7$s</string>
+    <string name="receipt_batch_pick_btn">Pick multiple photos</string>
+    <string name="receipt_batch_diag_format" tools:ignore="PluralsCandidate">%1$d items from %2$d photos</string>
+    <string name="receipt_batch_failed_format" tools:ignore="PluralsCandidate">%1$d photos could not be read</string>
+    <string name="dialog_first_launch_samples_title">Start with starter recipes?</string>
+    <string name="dialog_first_launch_samples_message">Your recipe list is empty. You can add 58 everyday Indian starter recipes with photos, or add them later from Settings.</string>
 </resources>

@@ -16,6 +16,7 @@ public class RecipeDetailViewModel extends AndroidViewModel {
 
     private final RecipeRepository repository;
     private final MutableLiveData<Integer> currentServings = new MutableLiveData<>(2);
+    private kotlinx.coroutines.flow.StateFlow<Integer> currentServingsStateFlow;
 
     public RecipeDetailViewModel(@NonNull Application application) {
         super(application);
@@ -32,6 +33,15 @@ public class RecipeDetailViewModel extends AndroidViewModel {
 
     public LiveData<Integer> getCurrentServings() {
         return currentServings;
+    }
+
+    /** Cached StateFlow bridge; same instance on every call. */
+    public synchronized kotlinx.coroutines.flow.StateFlow<Integer> getCurrentServingsStateFlow() {
+        if (currentServingsStateFlow == null) {
+            currentServingsStateFlow = ViewModelCoroutinesExtensionsKt.toStateFlow(
+                    currentServings, this, 2);
+        }
+        return currentServingsStateFlow;
     }
 
     public void setCurrentServings(int servings) {

@@ -17,7 +17,6 @@ import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Dialog helper providing ICS calendar export, weekly macro adherence summary,
@@ -127,19 +126,17 @@ public final class MealPlannerToolsDialogHelper {
         }
         MealPlannerNutritionHelper.NutritionTotals totals =
                 MealPlannerNutritionHelper.computeTotals(allPlans, byId);
-        WellnessNutritionAndGroceryUtil.MacroTargets avgDaily =
-                new WellnessNutritionAndGroceryUtil.MacroTargets(
-                        totals.calories / 7.0,
-                        totals.protein / 7.0,
-                        totals.carbs / 7.0,
-                        totals.fats / 7.0,
-                        totals.fiber / 7.0);
-        WellnessNutritionAndGroceryUtil.MacroTargets refTarget =
-                new WellnessNutritionAndGroceryUtil.MacroTargets(2000.0, 60.0, 250.0, 65.0, 28.0);
-        String adherence = WellnessNutritionAndGroceryUtil.evaluateWeeklyAdherence(avgDaily, refTarget);
-        String msg = String.format(Locale.ROOT,
-                "Weekly total: %.0f kcal | P %.0fg | C %.0fg | F %.0fg | Fib %.0fg\n\nDaily avg vs 2000 kcal ref:\n%s",
-                totals.calories, totals.protein, totals.carbs, totals.fats, totals.fiber, adherence);
+        MealPlannerNutritionHelper.DailyTargets targets =
+                MealPlannerNutritionHelper.loadTargets(activity);
+        String adherence = activity.getString(R.string.planner_macro_adherence_format,
+                MealPlannerNutritionHelper.percentOf(totals.calories / 7.0, targets.calories),
+                MealPlannerNutritionHelper.percentOf(totals.protein / 7.0, targets.protein),
+                MealPlannerNutritionHelper.percentOf(totals.carbs / 7.0, targets.carbs),
+                MealPlannerNutritionHelper.percentOf(totals.fats / 7.0, targets.fats),
+                MealPlannerNutritionHelper.percentOf(totals.fiber / 7.0, targets.fiber));
+        String msg = activity.getString(R.string.planner_macro_weekly_format,
+                totals.calories, totals.protein, totals.carbs, totals.fats, totals.fiber,
+                targets.calories, adherence);
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.planner_tools_opt_macros)
                 .setMessage(msg)

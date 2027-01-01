@@ -643,30 +643,14 @@ public final class PantrySuggestionsDialogHelper {
                 }
                 if (selected.isEmpty()) return;
                 diskExecutor.execute(() -> {
-                    List<GroceryItemEntity> existing = db.groceryDao().getAllGroceryItemsList();
-                    Set<String> existingKeys = new LinkedHashSet<>();
-                    for (GroceryItemEntity gi : existing) {
-                        if (gi != null && !gi.isPurchased() && gi.getName() != null) {
-                            existingKeys.add(PantryMatchIntelligenceUtil.cleanIngredientText(gi.getName()));
-                        }
-                    }
-                    int added = 0;
-                    int skipped = 0;
+                    List<GroceryItemEntity> selectedItems = new ArrayList<>();
                     for (String item : selected) {
-                        String key = PantryMatchIntelligenceUtil.cleanIngredientText(item);
-                        if (existingKeys.contains(key)) {
-                            skipped++;
-                        } else {
-                            if (!db.groceryDao().insertGroceryItemIfAbsent(
-                                    new GroceryItemEntity(item, match.recipe.getName()))) {
-                                skipped++;
-                                existingKeys.add(key);
-                                continue;
-                            }
-                            existingKeys.add(key);
-                            added++;
-                        }
+                        selectedItems.add(new GroceryItemEntity(item, match.recipe.getName()));
                     }
+                    GroceryRepository.AddResult addResult =
+                            new GroceryRepository(db).addOrMerge(selectedItems);
+                    int added = addResult.changedCount();
+                    int skipped = addResult.duplicateCount;
                     int finalAdded = added;
                     int finalSkipped = skipped;
                     activity.runOnUiThread(() -> {

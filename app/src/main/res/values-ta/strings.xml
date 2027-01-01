@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- App Information -->
     <string name="app_name">அன்னபூர்ணா</string>
@@ -178,6 +178,16 @@
     <string name="action_pause">रोकें</string>
     <string name="action_reset">रीसेट</string>
     <string name="label_serving_size">सर्विंग आकार:</string>
+    <string name="action_scale_by_available">உள்ள அளவுக்கு ஏற்ப மாற்றவும்</string>
+    <string name="dialog_scale_by_available_title">உள்ள பொருளின் அளவுக்கு ஏற்ப மாற்றவும்</string>
+    <string name="dialog_scale_by_available_pick">குறிப்பிட்ட அளவில் உங்களிடம் உள்ள பொருளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="dialog_scale_by_available_amount">செய்முறையில் %1$s உள்ளது. உங்களிடம் எவ்வளவு உள்ளது என்பதை அதே அலகில் எழுதவும்.</string>
+    <string name="hint_available_quantity">உங்களிடம் உள்ள அளவு</string>
+    <string name="error_available_quantity_invalid">பூஜ்ஜியத்தை விட அதிகமான அளவை எழுதவும்.</string>
+    <string name="error_no_quantified_ingredients">இந்த செய்முறையில் அளவிட எந்தப் பொருளுக்கும் அளவு இல்லை.</string>
+    <string name="toast_scaled_by_available">%2$s அடிப்படையில் %1$s க்கு மாற்றப்பட்டது.</string>
+    <string name="nav_recipes_selected">செய்முறைகள், தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="desc_custom_timer">தனிப்பயன் நேரங்காட்டியை அமைக்கவும்</string>
     <string name="symbol_minus">-</string>
     <string name="symbol_plus">+</string>
     <plurals name="servings_count_plurals">
@@ -506,6 +516,7 @@
     <string name="option_export_zip_with_videos">फ़ोटो और वीडियो सहित पूर्ण ZIP (.zip)</string>
     <string name="option_share_zip_bundle">व्यंजन बंडल साझा करें (.zip)</string>
     <string name="toast_share_bundle_failed">व्यंजन बंडल बनाया नहीं जा सका।</string>
+    <string name="toast_shared_content_rejected">பகிரப்பட்ட உள்ளடக்கத்தை ஏற்க முடியவில்லை.</string>
     <string name="detail_pane_placeholder">यहाँ देखने के लिए कोई व्यंजन चुनें</string>
     <string name="action_open_full_recipe">पूरा व्यंजन खोलें</string>
     <string name="hint_recipe_labels">लेबल (कॉमा से अलग, जैसे त्योहार, बच्चों की पसंद)</string>
@@ -517,7 +528,7 @@
     <string name="hint_label_name">लेबल का नाम</string>
     <string name="action_rename">नाम बदलें</string>
     <string name="dialog_delete_label_title">लेबल हटाएं</string>
-    <string name="dialog_delete_label_message">\"%1$s\" लेबल हटाएं? इस लेबल वाली रेसिपी बनी रहेंगी।</string>
+    <string name="dialog_delete_label_message">"%1$s" लेबल हटाएं? इस लेबल वाली रेसिपी बनी रहेंगी।</string>
     <string name="toast_label_name_required">लेबल का नाम दर्ज करें।</string>
     <!-- Accessibility: core flows -->
     <string name="desc_sort_recipes_current">व्यंजन क्रमबद्ध करें। वर्तमान: %1$s</string>
@@ -1243,4 +1254,28 @@
     <string name="action_add_recipes">ரெசிபிகளைச் சேர்</string>
     <string name="empty_label_title">இங்கே இன்னும் ரெசிபிகள் இல்லை</string>
     <string name="empty_label_subtitle">ரெசிபிகளை இங்கே காண, அவற்றை இந்த லேபிளில் சேர்க்கவும்.</string>
+    <!-- Grocery merge, aisle order, nutrition targets, batch receipt, first launch samples -->
+    <string name="grocery_tools_opt_aisle_order">கடை வரிசைகளின் ஒழுங்கை மாற்றவும்</string>
+    <string name="grocery_aisle_order_title">கடை வரிசை ஒழுங்கு</string>
+    <string name="grocery_aisle_order_message">மேலே அல்லது கீழே பொத்தான்களால் வரிசைகளின் ஒழுங்கை மாற்றவும். வகை வாரியான ஒழுங்கு இதையே பின்பற்றும்.</string>
+    <string name="toast_grocery_item_merged">பட்டியலில் ஏற்கனவே உள்ள பொருளுடன் இணைக்கப்பட்டது</string>
+    <string name="planner_targets_title">தினசரி ஊட்டச்சத்து இலக்குகள்</string>
+    <string name="planner_targets_message">உங்கள் தினசரி இலக்குகளை நீங்களே அமைக்கவும். இவை உங்கள் தனிப்பட்ட இலக்குகள், மருத்துவ ஆலோசனை அல்ல.</string>
+    <string name="planner_targets_set_button">தினசரி இலக்குகளை அமைக்கவும்</string>
+    <string name="planner_targets_use_defaults">இயல்புநிலையைப் பயன்படுத்தவும்</string>
+    <string name="planner_targets_invalid">சரியான இலக்கு மதிப்புகளை உள்ளிடவும்</string>
+    <string name="planner_targets_saved">தினசரி இலக்குகள் சேமிக்கப்பட்டன</string>
+    <string name="planner_target_calories_hint">கலோரி இலக்கு (kcal)</string>
+    <string name="planner_target_protein_hint">புரத இலக்கு (கிராம்)</string>
+    <string name="planner_target_carbs_hint">கார்ப்ஸ் இலக்கு (கிராம்)</string>
+    <string name="planner_target_fats_hint">கொழுப்பு இலக்கு (கிராம்)</string>
+    <string name="planner_target_fiber_hint">நார்ச்சத்து இலக்கு (கிராம்)</string>
+    <string name="planner_targets_progress_format" tools:ignore="PluralsCandidate">இலக்கு: %1$d/%2$d kcal (%3$d%%) · புரதம் %4$d/%5$dg (%6$d%%) · கார்ப்ஸ் %7$d/%8$dg (%9$d%%) · கொழுப்பு %10$d/%11$dg (%12$d%%) · நார்ச்சத்து %13$d/%14$dg (%15$d%%)</string>
+    <string name="planner_macro_adherence_format" tools:ignore="PluralsCandidate">கலோரி: %1$d%% | புரதம்: %2$d%% | கார்ப்ஸ்: %3$d%% | கொழுப்பு: %4$d%% | நார்ச்சத்து: %5$d%%</string>
+    <string name="planner_macro_weekly_format" tools:ignore="PluralsCandidate">வார மொத்தம்: %1$.0f kcal | புரதம் %2$.0fg | கார்ப்ஸ் %3$.0fg | கொழுப்பு %4$.0fg | நார்ச்சத்து %5$.0fg\n\nஉங்கள் %6$d kcal இலக்குடன் ஒப்பிட்ட தினசரி சராசரி:\n%7$s</string>
+    <string name="receipt_batch_pick_btn">பல புகைப்படங்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="receipt_batch_diag_format" tools:ignore="PluralsCandidate">%2$d புகைப்படங்களில் இருந்து %1$d பொருட்கள் கிடைத்தன</string>
+    <string name="receipt_batch_failed_format" tools:ignore="PluralsCandidate">%1$d புகைப்படங்களைப் படிக்க முடியவில்லை</string>
+    <string name="dialog_first_launch_samples_title">ஸ்டார்டர் சமையல் குறிப்புகளுடன் தொடங்கவா?</string>
+    <string name="dialog_first_launch_samples_message">உங்கள் சமையல் பட்டியல் காலியாக உள்ளது. விரும்பினால் புகைப்படங்களுடன் 58 அன்றாட இந்திய ஸ்டார்டர் குறிப்புகளைச் சேர்க்கலாம். பின்னர் அமைப்புகளில் இருந்தும் சேர்க்கலாம்.</string>
 </resources>
