@@ -105,8 +105,32 @@ public class TtsLanguageHelperTest {
                         "नमक डालें और 2 मिनट पकाएँ", new Locale("hi", "IN")));
         assertEquals("Add 1 tsp salt",
                 TtsLanguageHelper.normalizeForSpeech("Add 1 tsp salt", Locale.ENGLISH));
-        assertEquals("चरण 2 / 5. नमक डालें",
-                TtsLanguageHelper.spokenStep("चरण 2 / 5", "नमक डालें",
+        assertEquals("कुल 5 चरणों में से चरण 2. नमक डालें",
+                TtsLanguageHelper.spokenStep("कुल 5 चरणों में से चरण 2", "नमक डालें",
                         new Locale("hi", "IN")));
+    }
+
+    @Test
+    public void stepCompletionAnnouncementUsesLocalisedTemplate() {
+        assertEquals("Step 2 of 5 completed.",
+                TtsLanguageHelper.formatStepCompletionAnnouncement(
+                        "Step %1$d of %2$d completed.", 2, 5));
+        // Hindi puts the total first; positional placeholders must reorder.
+        assertEquals("कुल 5 चरणों में से चरण 2 पूरा हुआ।",
+                TtsLanguageHelper.formatStepCompletionAnnouncement(
+                        "कुल %2$d चरणों में से चरण %1$d पूरा हुआ।", 2, 5));
+        assertEquals("", TtsLanguageHelper.formatStepCompletionAnnouncement(null, 2, 5));
+        assertEquals("", TtsLanguageHelper.formatStepCompletionAnnouncement("  ", 2, 5));
+    }
+
+    @Test
+    public void allStepsCompletedAnnouncementUsesLocalisedTemplate() {
+        assertEquals("All 5 steps completed. Enjoy your meal!",
+                TtsLanguageHelper.formatAllStepsCompletedAnnouncement(
+                        "All %1$d steps completed. Enjoy your meal!", 5));
+        assertEquals("सभी 5 चरण पूरे हो गए। भोजन का आनंद लें!",
+                TtsLanguageHelper.formatAllStepsCompletedAnnouncement(
+                        "सभी %1$d चरण पूरे हो गए। भोजन का आनंद लें!", 5));
+        assertEquals("", TtsLanguageHelper.formatAllStepsCompletedAnnouncement(null, 5));
     }
 }

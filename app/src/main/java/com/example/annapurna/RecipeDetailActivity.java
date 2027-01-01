@@ -210,6 +210,10 @@ public class RecipeDetailActivity extends BaseActivity {
 
                     @Override
                     public void onCountdownCompletedInForeground(String recipeName) {
+                        if (textToSpeech != null && isTtsReady) {
+                            textToSpeech.speak(getString(R.string.tts_timer_finished_prompt),
+                                    TextToSpeech.QUEUE_ADD, null, "tts_timer_finished");
+                        }
                         if (!isFinishing() && !isDestroyed()) {
                             new MaterialAlertDialogBuilder(RecipeDetailActivity.this)
                                     .setTitle(R.string.timer_finished_title)
@@ -423,6 +427,7 @@ public class RecipeDetailActivity extends BaseActivity {
                 getResources().getQuantityString(R.plurals.desc_timer_preset_plurals, 10, 10));
         binding.btnTimer15m.setContentDescription(
                 getResources().getQuantityString(R.plurals.desc_timer_preset_plurals, 15, 15));
+        addPortionChips();
         binding.btnTimer20m.setContentDescription(
                 getResources().getQuantityString(R.plurals.desc_timer_preset_plurals, 20, 20));
         binding.btnTimer30m.setContentDescription(
@@ -438,9 +443,32 @@ public class RecipeDetailActivity extends BaseActivity {
         return currentRecipe != null ? currentRecipe.getServings() : RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
     }
 
+    /** Adds one chip per portion size; a tap sets the servings, which rescales the ingredients. */
+    private void addPortionChips() {
+        int[] labels = {R.string.portion_multiplier_half, R.string.portion_multiplier_1x,
+                R.string.portion_multiplier_2x, R.string.portion_multiplier_3x};
+        for (int i = 0; i < labels.length; i++) {
+            double multiplier = RecipeDetailHelper.PORTION_MULTIPLIERS[i];
+            Chip chip = new Chip(this);
+            chip.setText(labels[i]);
+            chip.setContentDescription(
+                    getString(R.string.desc_portion_multiplier, getString(labels[i])));
+            chip.setCheckable(true);
+            chip.setOnClickListener(v -> {
+                servingCount = RecipeDetailHelper.servingsForMultiplier(getBaseServings(), multiplier);
+                updateServingDisplay();
+            });
+            binding.chipGroupPortions.addView(chip);
+        }
+    }
+
     private void updateServingDisplay() {
         binding.txtServingCount.setText(getResources().getQuantityString(
                 R.plurals.servings_count_plurals, servingCount, servingCount));
+        int selected = RecipeDetailHelper.selectedPortionIndex(getBaseServings(), servingCount);
+        for (int i = 0; i < binding.chipGroupPortions.getChildCount(); i++) {
+            ((Chip) binding.chipGroupPortions.getChildAt(i)).setChecked(i == selected);
+        }
         if (currentRecipe != null) {
             KitchenFeatureHelpers.savePreferredServings(this, currentRecipe.getId(), servingCount);
             populateNutrition(currentRecipe);
@@ -700,9 +728,19 @@ public class RecipeDetailActivity extends BaseActivity {
         binding.cookingMode.btnCookingNext.setOnClickListener(v -> {
             if (currentStepIndex + 1 < instructionSteps.size()) {
                 UiPolishHelper.performGentleHaptic(v);
+                int completedStep = currentStepIndex + 1;
                 currentStepIndex++;
                 updateStepIndicator();
                 renderCookingOverlayStep();
+                if (textToSpeech != null && isTtsReady) {
+                    String announcement = TtsLanguageHelper.formatStepCompletionAnnouncement(
+                            getString(R.string.tts_step_completed),
+                            completedStep, instructionSteps.size());
+                    if (!announcement.isEmpty()) {
+                        textToSpeech.speak(announcement, TextToSpeech.QUEUE_FLUSH,
+                                null, "tts_step_completed_" + completedStep);
+                    }
+                }
             }
         });
         binding.cookingMode.btnCookingSpeak.setOnClickListener(v -> {
@@ -1132,6 +1170,20 @@ public class RecipeDetailActivity extends BaseActivity {
                             if (isTtsPlayingAll && currentStepIndex + 1 < instructionSteps.size()) {
                                 speakStepAt(currentStepIndex + 1);
                             } else {
+                                if (isTtsPlayingAll && !instructionSteps.isEmpty()
+                                        && utteranceId != null
+                                        && utteranceId.startsWith(TTS_STEP_UTTERANCE_PREFIX)
+                                        && textToSpeech != null && isTtsReady) {
+                                    String announcement = TtsLanguageHelper
+                                            .formatAllStepsCompletedAnnouncement(
+                                                    getString(R.string.tts_all_steps_completed),
+                                                    instructionSteps.size());
+                                    if (!announcement.isEmpty()) {
+                                        textToSpeech.speak(announcement,
+                                                TextToSpeech.QUEUE_ADD, null,
+                                                "tts_all_steps_completed");
+                                    }
+                                }
                                 isTtsPlayingAll = false;
                                 binding.btnSpeakInstructions.setText(R.string.action_read_aloud);
                             }

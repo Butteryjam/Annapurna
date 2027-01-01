@@ -179,11 +179,22 @@ public final class TtsLanguageHelper {
         return stepIndicator.trim() + ". " + body;
     }
 
-    /** Spoken announcement for completing a cooking step. */
-    public static String formatStepCompletionAnnouncement(int stepNumber, int totalSteps, Locale locale) {
-        if (locale != null && "hi".equals(locale.getLanguage())) {
-            return "कदम " + stepNumber + " पूर्ण हुआ।";
-        }
-        return "Step " + stepNumber + " completed.";
+    /**
+     * Spoken announcement for completing a cooking step, from a localised
+     * string-resource template (e.g. R.string.tts_step_completed). Positional
+     * placeholders let each language order step/total naturally (Hindi puts
+     * the total first). Returns "" for a missing template so callers can skip
+     * speaking instead of crashing.
+     */
+    public static String formatStepCompletionAnnouncement(String template,
+                                                          int stepNumber, int totalSteps) {
+        if (template == null || template.trim().isEmpty()) return "";
+        return String.format(Locale.ROOT, template, stepNumber, totalSteps);
+    }
+
+    /** Spoken announcement when every cooking step is complete. */
+    public static String formatAllStepsCompletedAnnouncement(String template, int totalSteps) {
+        if (template == null || template.trim().isEmpty()) return "";
+        return String.format(Locale.ROOT, template, totalSteps);
     }
 }

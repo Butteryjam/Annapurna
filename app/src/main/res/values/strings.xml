@@ -52,7 +52,10 @@
     <string name="empty_recipes_subtitle">Your kitchen vault is empty. Tap below to save your first secret family recipe!</string>
     <string name="empty_filtered_title">No Matching Recipes</string>
     <string name="empty_filtered_subtitle">Try clearing your search query or switching category filters.</string>
-    <string name="action_clear_filters">Clear search and filters</string> <string name="action_add_first_recipe">Add your first recipe</string><string name="action_add_recipes">Add recipes</string><string name="empty_label_subtitle">Add recipes to this label to see them here.</string>   
+    <string name="action_clear_filters">Clear search and filters</string>
+    <string name="action_add_first_recipe">Add your first recipe</string>
+    <string name="action_add_recipes">Add recipes</string>
+    <string name="empty_label_subtitle">Add recipes to this label to see them here.</string>
     <string name="label_by_chef">by %1$s</string>
     <string name="desc_sort_recipes">Sort recipes</string>
     <string name="desc_surprise_me">Surprise me with a random recipe</string>
@@ -178,6 +181,11 @@
     <string name="action_pause">Pause</string>
     <string name="action_reset">Reset</string>
     <string name="label_serving_size">Serving Size:</string>
+    <string name="portion_multiplier_half">0.5x</string>
+    <string name="portion_multiplier_1x">1x</string>
+    <string name="portion_multiplier_2x">2x</string>
+    <string name="portion_multiplier_3x">3x</string>
+    <string name="desc_portion_multiplier">Portion size: %1$s</string>
     <string name="action_scale_by_available">Scale by what I have</string>
     <string name="dialog_scale_by_available_title">Scale by available ingredient</string>
     <string name="dialog_scale_by_available_pick">Pick an ingredient you have a set amount of.</string>
@@ -203,6 +211,9 @@
     <string name="action_prev_step">Prev</string>
     <string name="action_next_step">Next</string>
     <string name="tts_step_indicator">Step %1$d of %2$d</string>
+    <string name="tts_step_completed">Step %1$d of %2$d completed.</string>
+    <string name="tts_all_steps_completed">All %1$d steps completed. Enjoy your meal!</string>
+    <string name="tts_timer_finished_prompt">Cooking timer finished.</string>
     <string name="label_additional_notes">Additional Notes</string>
     <string name="action_add_to_grocery_list">Add to Grocery List</string>
     <string name="action_add_to_meal_plan">Add to Meal Plan</string>
@@ -283,6 +294,14 @@
     <string name="label_source_prefix">Source: %1$s</string>
     <string name="toast_item_added">Item added</string>
     <string name="toast_cleared_purchased">Cleared purchased items</string>
+    <string name="dialog_clear_purchased_message">Also add these items to your pantry? Items already there are skipped.</string>
+    <string name="action_clear_and_add_to_pantry">Clear and add to pantry</string>
+    <string name="action_clear_only">Clear only</string>
+    <string name="toast_cleared_purchased_already_in_pantry">Cleared purchased items. All were already in your pantry.</string>
+    <plurals name="toast_cleared_purchased_to_pantry_plurals">
+        <item quantity="one">Cleared purchased items. Added %1$d item to pantry.</item>
+        <item quantity="other">Cleared purchased items. Added %1$d items to pantry.</item>
+    </plurals>
     <string name="dialog_clear_grocery_title">Clear Shopping List</string>
     <string name="dialog_clear_grocery_message">Are you sure you want to delete all items from your grocery list?</string>
     <string name="toast_shopping_list_cleared">Shopping list cleared</string>
@@ -513,6 +532,30 @@
     <string name="dialog_copy_week_entry">%1$s, %2$s: %3$s</string>
     <string name="dialog_copy_week_conflict">%1$s, %2$s: keep %3$s or replace it with %4$s</string>
     <string name="action_copy_week">Copy Week</string>
+    <string name="action_weekly_templates">Weekly Templates</string>
+    <string name="action_save_week_template">Save This Week</string>
+    <string name="empty_weekly_templates">No saved templates yet. Plan your week, then save it here to use it again.</string>
+    <string name="hint_template_name">Template name</string>
+    <string name="error_template_name_required">Enter a template name</string>
+    <string name="action_replace_template">Replace</string>
+    <string name="dialog_replace_template_message">A template named %1$s already exists. Replace it?</string>
+    <string name="dialog_delete_template_message">Delete this template? Your planned meals will not change.</string>
+    <string name="toast_template_saved">Saved template %1$s</string>
+    <string name="toast_template_deleted">Deleted template %1$s</string>
+    <string name="toast_template_applied">Applied template %1$s</string>
+    <string name="toast_template_recipes_deleted">Every recipe in this template has been deleted. Your week was not changed.</string>
+    <plurals name="weekly_template_meals">
+        <item quantity="one">%1$d meal</item>
+        <item quantity="other">%1$d meals</item>
+    </plurals>
+    <plurals name="dialog_apply_template_conflict">
+        <item quantity="one">This week already has %1$d planned meal. Applying this template will replace it.</item>
+        <item quantity="other">This week already has %1$d planned meals. Applying this template will replace them.</item>
+    </plurals>
+    <plurals name="toast_template_applied_skipped">
+        <item quantity="one">Applied template %2$s. Skipped %1$d meal because its recipe was deleted.</item>
+        <item quantity="other">Applied template %2$s. Skipped %1$d meals because their recipes were deleted.</item>
+    </plurals>
     <string name="action_copy_to_empty_slots">Copy to Empty Slots</string>
     <string name="action_overwrite_meals">Overwrite Listed Meals</string>
     <string name="toast_week_copy_complete" tools:ignore="PluralsCandidate">Copied %1$d meals from last week.</string>
@@ -529,6 +572,17 @@
     <string name="detail_pane_placeholder">Select a recipe to see it here</string>
     <string name="action_open_full_recipe">Open Full Recipe</string>
     <string name="hint_recipe_labels">Labels (comma-separated, e.g. Festival, Kids favorites)</string>
+    <string name="action_select_recipes">Select recipes</string>
+    <plurals name="recipes_selected_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="action_add_to_collection">Add to collection</string>
+    <string name="action_create_collection">Create new collection</string>
+    <string name="hint_collection_name">Collection name</string>
+    <string name="error_collection_name">Enter a name without commas.</string>
+    <string name="collection_result">Added %1$d, skipped %2$d</string>
+    <string name="collection_add_failed">Could not add recipes. Please try again.</string>
     <string name="cat_all_labels">All Labels</string>
     <string name="action_manage_labels">Manage Labels</string>
     <string name="action_add_label">Add Label</string>
@@ -623,6 +677,10 @@
     <string name="desc_set_pantry_expiry">Set or change expiry date for %1$s</string>
     <string name="desc_edit_pantry_stock">Edit stock for %1$s</string>
     <string name="desc_clear_pantry_expiry">Clear expiry date for %1$s</string>
+    <string name="pantry_expiry_preset_3_days">3 days</string>
+    <string name="pantry_expiry_preset_1_week">1 week</string>
+    <string name="pantry_expiry_preset_1_month">1 month</string>
+    <string name="desc_pantry_expiry_preset">Set expiry date: %1$s</string>
     <string name="settings_backup_reminder_label">Remind me to back up</string>
     <string name="settings_backup_reminder_summary">Get a reminder if you have not exported a backup within the chosen period.</string>
     <string name="settings_backup_last_never">Last backup: never</string>
@@ -1253,8 +1311,29 @@
     <string name="kitchen_tools_leftover_banana">Ripe bananas</string>
     <string name="kitchen_tools_leftover_whey">Sour milk / whey</string>
     <string name="kitchen_tools_leftover_sabzi">Leftover sabzi</string>
-    
+
+    <string name="action_paste_recipe_text">Paste Recipe Text</string>
+    <string name="paste_recipe_text_helper">Paste the complete recipe text below. Parsing works offline.</string>
+    <string name="hint_paste_recipe_text">Paste recipe text</string>
+    <string name="dialog_paste_recipe_text_title">Recipe text</string>
+    <string name="action_parse_recipe_text">Parse Recipe</string>
+    <string name="action_clear_pasted_recipe_text">Clear text</string>
+    <string name="dialog_recipe_text_preview_title">Recipe preview</string>
+    <string name="paste_recipe_preview_helper">Review and edit every field. Nothing is saved until you use Save in the recipe form.</string>
+    <string name="paste_recipe_title_field">Recipe title</string>
+    <string name="paste_recipe_ingredients_field">Ingredients</string>
+    <string name="paste_recipe_instructions_field">Cooking instructions</string>
+    <string name="paste_recipe_leftovers_field">Unrecognized text</string>
+    <string name="action_paste_move_to_ingredients">Move leftover text to ingredients</string>
+    <string name="action_paste_move_to_instructions">Move leftover text to instructions</string>
+    <string name="action_paste_clear_leftovers">Clear leftover text</string>
+    <string name="action_paste_use_in_form">Use in recipe form</string>
+    <string name="toast_paste_recipe_text_empty">Paste or type recipe text first.</string>
+    <string name="toast_paste_review_leftovers">Move, discard, or edit the unrecognized text before continuing.</string>
+
     <string name="empty_label_title">No recipes here yet</string>
+
+
     
     <!-- Grocery merge, aisle order, nutrition targets, batch receipt, first launch samples -->
     <string name="grocery_tools_opt_aisle_order">Reorder store aisles</string>
