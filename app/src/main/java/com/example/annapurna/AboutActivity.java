@@ -38,6 +38,7 @@ public class AboutActivity extends BaseActivity {
         ComposeView composeView = new ComposeView(this);
         AboutActivityHelper.setupComposeView(
                 composeView,
+                BuildConfig.VERSION_NAME,
                 this::finish,
                 this::showMitLicenseDialog,
                 () -> openUrl(GITHUB_REPO),

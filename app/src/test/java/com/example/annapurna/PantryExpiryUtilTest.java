@@ -5,6 +5,7 @@ package com.example.annapurna;
 
 import org.junit.Test;
 
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
@@ -43,6 +44,17 @@ public class PantryExpiryUtilTest {
         assertTrue(PantryExpiryUtil.isExpiringSoonOrExpired(item(2, "Curd", startOfTodayPlusDays(0)), now));
         assertTrue(PantryExpiryUtil.isExpiringSoonOrExpired(item(3, "Paneer", startOfTodayPlusDays(3)), now));
         assertFalse(PantryExpiryUtil.isExpiringSoonOrExpired(item(4, "Rice", startOfTodayPlusDays(10)), now));
+    }
+
+    @Test
+    public void expiryWindowIncludesExactlyThreeDays() {
+        long now = Instant.parse("2026-07-01T12:00:00Z").toEpochMilli();
+        for (int days = 0; days <= 3; days++) {
+            PantryItemEntity milk = item(1, "Milk", now + days * DAY);
+            assertTrue("Expiry in " + days + " days", PantryExpiryUtil.isExpiringSoonOrExpired(milk, now));
+        }
+        PantryItemEntity outside = item(1, "Milk", now + 3 * DAY + 1);
+        assertFalse(PantryExpiryUtil.isExpiringSoonOrExpired(outside, now));
     }
 
     @Test

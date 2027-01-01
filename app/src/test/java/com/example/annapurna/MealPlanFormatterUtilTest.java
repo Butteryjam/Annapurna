@@ -85,4 +85,24 @@ public class MealPlanFormatterUtilTest {
         assertTrue(formatted.contains("*Day:Tuesday*\n • Flexible / Rest\n"));
         assertTrue(formatted.endsWith("\nPlanned with Annapurna"));
     }
+
+    @Test
+    public void getPlansToClear_returnsOnlySelectedDay() {
+        MealPlanEntity breakfast = new MealPlanEntity("Monday", "Breakfast", 1, "Poha");
+        MealPlanEntity dinner = new MealPlanEntity("Monday", "Dinner", 2, "Dal Tadka");
+        MealPlanEntity tuesday = new MealPlanEntity("Tuesday", "Lunch", 3, "Chai");
+
+        assertEquals(Arrays.asList(breakfast, dinner), MealPlanFormatterUtil.getPlansToClear(
+                Arrays.asList(breakfast, tuesday, null, dinner), "Monday"));
+    }
+
+    @Test
+    public void getPlansToClear_returnsEmptyWhenNothingMatches() {
+        List<MealPlanEntity> plans = Collections.singletonList(
+                new MealPlanEntity("Tuesday", "Lunch", 3, "Chai"));
+
+        assertTrue(MealPlanFormatterUtil.getPlansToClear(plans, "Monday").isEmpty());
+        assertTrue(MealPlanFormatterUtil.getPlansToClear(plans, null).isEmpty());
+        assertTrue(MealPlanFormatterUtil.getPlansToClear(null, "Monday").isEmpty());
+    }
 }

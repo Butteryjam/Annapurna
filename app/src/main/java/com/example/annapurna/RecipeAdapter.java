@@ -251,7 +251,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                 StringBuilder meta = new StringBuilder();
                 int totalTime = recipe.getPrepTimeMinutes() + recipe.getCookTimeMinutes();
                 if (totalTime > 0) {
-                    meta.append(totalTime).append("m");
+                    meta.append(ctx.getString(R.string.meta_total_mins, totalTime));
                 }
                 if (recipe.getDifficulty() != null && !recipe.getDifficulty().trim().isEmpty()) {
                     if (meta.length() > 0) meta.append(" • ");

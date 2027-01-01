@@ -35,8 +35,8 @@ jobs:
       - name: Head coverage
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest jacocoTestReport
-          cp app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml /tmp/head-coverage.xml
+          ./gradlew --init-script .github/coverage-data.init.gradle.kts testDebugUnitTest testDebugUnitTestCoverage
+          cp app/build/reports/jacoco/testDebugUnitTestCoverage/testDebugUnitTestCoverage.xml /tmp/head-coverage.xml
       - name: Checkout base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,8 +47,8 @@ jobs:
         working-directory: base
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest jacocoTestReport || echo "::warning::Base coverage run failed; delta will be reported as unavailable"
-          cp app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml /tmp/base-coverage.xml || true
+          ./gradlew --init-script ../.github/coverage-data.init.gradle.kts testDebugUnitTest testDebugUnitTestCoverage || echo "::warning::Base coverage run failed; delta will be reported as unavailable"
+          cp app/build/reports/jacoco/testDebugUnitTestCoverage/testDebugUnitTestCoverage.xml /tmp/base-coverage.xml || true
       - name: Compute delta and upsert PR comment
         if: github.event.pull_request.head.repo.full_name == github.repository
         env:

@@ -23,6 +23,16 @@ public class RecipeScalerUtilTest {
                 RecipeScalerUtil.scaleIngredientLine("2 cups Rice", -2, 4));
     }
     @Test
+        public void testEmptyQuantityReturnsUnchanged() {
+        // blank input has nothing to scale, so it comes back as it was
+        assertEquals("", RecipeScalerUtil.scaleIngredientLine("", 2, 4));
+        assertEquals("   ", RecipeScalerUtil.scaleIngredientLine("   ", 2, 4));
+        assertEquals("  ", RecipeScalerUtil.convertIngredientLineToMetric("  "));
+        assertEquals("", RecipeScalerUtil.scaleNutritionValue("", 2, 4));
+        assertEquals(" ", RecipeScalerUtil.scaleNutritionValue(" ", 2, 4));
+    }
+
+    @Test
     public void testScaleNutritionWithInvalidBaseServings() {
         assertEquals("250 kcal",
                 RecipeScalerUtil.scaleNutritionValue("250 kcal", 0, 4));
@@ -117,7 +127,7 @@ public class RecipeScalerUtilTest {
     @Test
     public void testNonNumericIngredientRemainsUnchanged() {
         assertEquals("Salt to taste", RecipeScalerUtil.scaleIngredientLine("Salt to taste", 2, 6));
-        assertEquals("", RecipeScalerUtil.scaleIngredientLine("   ", 2, 6));
+        assertEquals("   ", RecipeScalerUtil.scaleIngredientLine("   ", 2, 6));
     }
 
     @Test
@@ -260,5 +270,57 @@ public class RecipeScalerUtilTest {
             assertFalse(recipe.getInstructions().trim().isEmpty());
             assertTrue(recipe.getServings() >= 1);
         }
+    }
+
+    @Test
+    public void testHugeQuantityNeverScalesToInfinity() {
+        String huge = "9".repeat(400) + " cup rice";
+        assertEquals(huge, RecipeScalerUtil.scaleIngredientLine(huge, 2, 4));
+        assertEquals(huge, RecipeScalerUtil.convertIngredientLineToMetric(huge));
+        String range = "9".repeat(400) + " - " + "9".repeat(400) + " cup rice";
+        assertFalse(RecipeScalerUtil.scaleIngredientLine(range, 2, 4).contains("Infinity"));
+        // Finite but beyond long rounding range must not saturate.
+        String finiteHuge = "100000000000000000000 cup rice";
+        assertEquals("200000000000000000000 cup rice",
+                RecipeScalerUtil.scaleIngredientLine(finiteHuge, 2, 4));
+    }
+    public void testParseLeadingQuantityForScaleByAvailable() {
+        assertEquals(200.0, RecipeScalerUtil.parseLeadingQuantity("200g Paneer"), 0.001);
+        assertEquals(1.5, RecipeScalerUtil.parseLeadingQuantity("1 1/2 cups Rice"), 0.001);
+        assertEquals(0.5, RecipeScalerUtil.parseLeadingQuantity("½ tsp Salt"), 0.001);
+        assertEquals(1.0, RecipeScalerUtil.parseLeadingQuantity("1 tomato, chopped"), 0.001);
+        assertEquals(null, RecipeScalerUtil.parseLeadingQuantity("Salt to taste"));
+        assertEquals(null, RecipeScalerUtil.parseLeadingQuantity("2-3 cloves garlic"));
+        assertEquals(null, RecipeScalerUtil.parseLeadingQuantity(""));
+        assertEquals(null, RecipeScalerUtil.parseLeadingQuantity(null));
+    }
+
+    @Test
+    public void testParseAvailableQuantity() {
+        assertEquals(300.0, RecipeScalerUtil.parseAvailableQuantity("300"), 0.001);
+        assertEquals(1.5, RecipeScalerUtil.parseAvailableQuantity("1.5"), 0.001);
+        assertEquals(0.5, RecipeScalerUtil.parseAvailableQuantity("1/2"), 0.001);
+        assertEquals(1.5, RecipeScalerUtil.parseAvailableQuantity("1 1/2"), 0.001);
+        assertEquals(null, RecipeScalerUtil.parseAvailableQuantity("300g"));
+        assertEquals(null, RecipeScalerUtil.parseAvailableQuantity("0"));
+        assertEquals(null, RecipeScalerUtil.parseAvailableQuantity("-2"));
+        assertEquals(null, RecipeScalerUtil.parseAvailableQuantity("abc"));
+        assertEquals(null, RecipeScalerUtil.parseAvailableQuantity(""));
+    }
+
+    @Test
+    public void testServingsForAvailableQuantity() {
+        // 200 g paneer for 2 servings, 300 g on hand gives 3 servings.
+        assertEquals(3, RecipeScalerUtil.servingsForAvailableQuantity(2, 200, 300));
+        assertEquals(2, RecipeScalerUtil.servingsForAvailableQuantity(2, 200, 200));
+        assertEquals(1, RecipeScalerUtil.servingsForAvailableQuantity(4, 2, 0.5));
+        // Whole servings only, nearest: 2.5 rounds to 3, tiny amounts stay at 1.
+        assertEquals(3, RecipeScalerUtil.servingsForAvailableQuantity(2, 200, 250));
+        assertEquals(1, RecipeScalerUtil.servingsForAvailableQuantity(2, 200, 10));
+        assertEquals(50, RecipeScalerUtil.servingsForAvailableQuantity(2, 1, 500));
+        assertEquals(-1, RecipeScalerUtil.servingsForAvailableQuantity(0, 200, 300));
+        assertEquals(-1, RecipeScalerUtil.servingsForAvailableQuantity(2, 0, 300));
+        assertEquals(-1, RecipeScalerUtil.servingsForAvailableQuantity(2, 200, 0));
+        assertEquals(-1, RecipeScalerUtil.servingsForAvailableQuantity(2, 200, Double.NaN));
     }
 }

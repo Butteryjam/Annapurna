@@ -214,10 +214,10 @@ public class RecipeEntity {
     private int servings = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
 
     public int getPrepTimeMinutes() { return prepTimeMinutes; }
-    public void setPrepTimeMinutes(int prepTimeMinutes) { this.prepTimeMinutes = prepTimeMinutes; }
+    public void setPrepTimeMinutes(int prepTimeMinutes) { this.prepTimeMinutes = Math.max(0, Math.min(10080, prepTimeMinutes)); }
 
     public int getCookTimeMinutes() { return cookTimeMinutes; }
-    public void setCookTimeMinutes(int cookTimeMinutes) { this.cookTimeMinutes = cookTimeMinutes; }
+    public void setCookTimeMinutes(int cookTimeMinutes) { this.cookTimeMinutes = Math.max(0, Math.min(10080, cookTimeMinutes)); }
 
     public String getDifficulty() { return difficulty; }
     public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
@@ -227,7 +227,8 @@ public class RecipeEntity {
     }
 
     public void setServings(int servings) {
-        this.servings = servings > 0 ? servings : RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
+        this.servings = servings > 0 ? Math.min(50, servings)
+                : RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
     }
 
     // MICRONUTRIENTS, PROVENANCE, ORIGINAL TRANSLATION, AND CULINARY SIGNALS (Schema v11)

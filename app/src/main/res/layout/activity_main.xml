@@ -6,32 +6,21 @@
     android:layout_height="match_parent">
 
     <!-- Top App Bar -->
-    <RelativeLayout
-        android:id="@+id/headerLayout"
+    <LinearLayout
+        android:id="@+id/greetingContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingTop="14dp"
-        android:paddingEnd="14dp"
+        android:paddingEnd="26dp"
         android:paddingBottom="10dp">
-
-        <LinearLayout
-            android:id="@+id/greetingContainer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="12dp"
-        
-            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/txtGreetingHeader"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
                 android:fontFamily="sans-serif-bold"
-                android:maxLines="1"
                 android:textColor="?attr/kitchenTextMain"
                 android:textSize="22sp" />
 
@@ -39,21 +28,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:ellipsize="end"
                 android:fontFamily="sans-serif"
-                android:maxLines="1"
                 android:text="@string/app_tagline"
                 android:textColor="?attr/kitchenTextSecondary"
                 android:textSize="13sp" />
-        </LinearLayout>
-
-
-    </RelativeLayout>      <!-- Material 3 Search Bar -->
+        </LinearLayout>      <!-- Material 3 Search Bar -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardSearch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/headerLayout"
+        android:layout_below="@id/greetingContainer"
         android:layout_marginHorizontal="16dp"
         android:layout_marginBottom="10dp"
         app:cardBackgroundColor="?attr/kitchenSurfaceTonal"
@@ -348,6 +332,9 @@
             android:clickable="true"
             android:focusable="true"
             android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
             android:paddingHorizontal="12dp"
             android:paddingVertical="5dp"
             android:textColor="?attr/kitchenOnPrimaryContainer"
@@ -374,11 +361,11 @@
 
         <ImageButton
             android:id="@+id/btnDensityToggle"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/home_density_toggle_desc"
-            android:padding="9dp"
+            android:padding="13dp"
             android:src="@drawable/ic_sort"
             app:tint="?attr/kitchenTextSecondary" />
     </LinearLayout>
@@ -453,12 +440,9 @@
                         android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif"
                         android:gravity="center"
-                        android:text="@string/empty_recipes_subtitle"
-                        android:textColor="?attr/kitchenTextSecondary"
-                        android:textSize="13sp" />
+                        android:text="@string/empty_recipes_subtitle" android:textColor="?attr/kitchenTextSecondary" android:textSize="13sp"/> <com.google.android.material.button.MaterialButton android:id="@+id/btnEmptyAddRecipe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:minHeight="48dp" android:text="@string/action_add_first_recipe"/> <com.google.android.material.button.MaterialButton android:id="@+id/btnClearFilters" style="?attr/materialButtonOutlinedStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:minHeight="48dp" android:text="@string/action_reset" android:visibility="gone"/>
 
 
-                    
                 </LinearLayout>
             </ScrollView>
 
@@ -558,6 +542,7 @@
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_marginEnd="8dp"
                         android:minWidth="0dp"
                         android:paddingHorizontal="14dp"
@@ -572,6 +557,7 @@
                         style="@style/Widget.Material3.Button"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_weight="1"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/action_open_full_recipe"
@@ -662,8 +648,9 @@
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
-            android:contentDescription="@string/nav_recipes"
+            android:contentDescription="@string/nav_recipes_selected"
             android:focusable="true"
+            android:importantForAccessibility="noHideDescendants"
             android:gravity="center"
             android:minHeight="52dp"
             android:orientation="vertical"
@@ -686,12 +673,13 @@
             </FrameLayout>
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:ellipsize="end"
+                android:gravity="center"
                 android:fontFamily="sans-serif-bold"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:text="@string/nav_recipes"
                 android:textColor="?attr/kitchenOnPrimaryContainer"
                 android:textSize="11sp" />
@@ -706,6 +694,7 @@
             android:clickable="true"
             android:contentDescription="@string/desc_meal_planner"
             android:focusable="true"
+            android:importantForAccessibility="noHideDescendants"
             android:gravity="center"
             android:minHeight="52dp"
             android:orientation="vertical"
@@ -726,12 +715,13 @@
             </FrameLayout>
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:ellipsize="end"
+                android:gravity="center"
                 android:fontFamily="sans-serif-medium"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:text="@string/nav_planner"
                 android:textColor="?attr/kitchenTextSecondary"
                 android:textSize="11sp" />
@@ -746,6 +736,7 @@
             android:clickable="true"
             android:contentDescription="@string/desc_grocery_list"
             android:focusable="true"
+            android:importantForAccessibility="noHideDescendants"
             android:gravity="center"
             android:minHeight="52dp"
             android:orientation="vertical"
@@ -762,12 +753,13 @@
                 app:tint="?attr/kitchenTextSecondary" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:ellipsize="end"
+                android:gravity="center"
                 android:fontFamily="sans-serif-medium"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:text="@string/action_grocery"
                 android:textColor="?attr/kitchenTextSecondary"
                 android:textSize="11sp" />
@@ -782,6 +774,7 @@
             android:clickable="true"
             android:contentDescription="@string/title_settings"
             android:focusable="true"
+            android:importantForAccessibility="noHideDescendants"
             android:gravity="center"
             android:minHeight="52dp"
             android:orientation="vertical"
@@ -798,12 +791,13 @@
                 app:tint="?attr/kitchenTextSecondary" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:ellipsize="end"
+                android:gravity="center"
                 android:fontFamily="sans-serif-medium"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:text="@string/title_settings"
                 android:textColor="?attr/kitchenTextSecondary"
                 android:textSize="11sp" />

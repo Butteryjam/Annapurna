@@ -118,7 +118,8 @@ public final class KitchenFeatureHelpers {
         if (context == null || recipeId <= 0) return fallback;
         int saved = context.getSharedPreferences(PREFS_SERVINGS, Context.MODE_PRIVATE)
                 .getInt("r_" + recipeId, 0);
-        return saved > 0 ? saved : fallback;
+        int value = saved > 0 ? saved : fallback;
+        return value > 0 ? Math.max(1, Math.min(50, value)) : value;
     }
 
     /** Persists checked ingredient indices across rotations and screen locks. */

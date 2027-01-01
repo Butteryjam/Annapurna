@@ -98,6 +98,23 @@ public final class MealPlanFormatterUtil {
         return sb.toString();
     }
 
+    /**
+     * Returns only the plans that belong to the given day, so that clearing a day
+     * (and undoing it) never touches the rest of the week.
+     */
+    public static List<MealPlanEntity> getPlansToClear(List<MealPlanEntity> allPlans, String day) {
+        List<MealPlanEntity> toClear = new ArrayList<>();
+        if (allPlans == null || day == null) {
+            return toClear;
+        }
+        for (MealPlanEntity plan : allPlans) {
+            if (plan != null && day.equalsIgnoreCase(plan.getDayOfWeek())) {
+                toClear.add(plan);
+            }
+        }
+        return toClear;
+    }
+
     private static String safe(String val) {
         return val != null ? val : "";
     }

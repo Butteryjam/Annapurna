@@ -12,7 +12,7 @@ This document summarizes all automated auditing, quality verification, and relea
 | `scripts/build_and_checksum_release_apks.py` | Compiles release APKs, calculates SHA-256 digests, and generates `SHA256SUMS.txt`. |
 | `scripts/publish_play_store_track.py` | Deploys release app bundle (`.aab`) to Play Store internal testing tracks using Fastlane supply. |
 | `.github/workflows/pages.yml` | Automatically deploys a single-page HTML landing site (`docs/index.html`) with direct download buttons and scannable QR code on tag release. |
-| `.github/workflows/release-tag-guard.yml` | Verifies pushed `v*` release tags match `versionName` in `app/build.gradle.kts` and `CITATION.cff`. |
+| `.github/workflows/release.yml` / `.github/workflows/deploy.yml` | Both verify pushed `v*` release tags match `versionName` in `app/build.gradle.kts` and `CITATION.cff` before building. |
 
 ---
 

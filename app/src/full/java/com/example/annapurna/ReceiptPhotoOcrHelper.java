@@ -28,6 +28,8 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -43,6 +45,7 @@ public final class ReceiptPhotoOcrHelper {
     private static final int MAX_DIMENSION_PX = 2048;
     private static final int MIN_DIMENSION_PX = 80;
     private static final int MAX_PDF_PAGES = 3;
+    private static final long MAX_SOURCE_PIXELS = 80_000_000L;
 
     /** Configurable scan pipeline options for re scanning or crop/rotate passes. */
     public static final class ScanOptions {
@@ -130,45 +133,52 @@ public final class ReceiptPhotoOcrHelper {
     private ReceiptPhotoOcrHelper() {
     }
 
-    public static void recognizeTextFromUri(
+    public static Future<?> recognizeTextFromUri(
             Context context, Uri imageUri, Executor executor, Callback callback) {
-        recognizeTextFromUri(context, imageUri, new ScanOptions(), executor, callback);
+        return recognizeTextFromUri(context, imageUri, new ScanOptions(), executor, callback);
     }
 
-    /** Loads, rotates, crops, enhances, checks quality, and runs OCR off the main thread. */
-    public static void recognizeTextFromUri(
+    /**
+     * Loads, rotates, crops, enhances, checks quality, and runs OCR off
+     * the main thread. The returned Future cancels queued work and flips
+     * the scan token, so running work stops at its next check and no
+     * late callback is delivered after cancellation.
+     */
+    public static Future<?> recognizeTextFromUri(
             Context context,
             Uri imageUri,
             ScanOptions options,
             Executor executor,
             Callback callback) {
-        if (context == null || imageUri == null || callback == null) return;
-        final ScanOptions opts = options != null ? options : new ScanOptions();
+        final ScanOptions opts = withToken(options);
+        if (context == null || imageUri == null || callback == null || executor == null) {
+            return completedFuture(opts);
+        }
         Context appCtx = context.getApplicationContext();
-        executor.execute(() -> {
+        FutureTask<Void> task = new FutureTask<Void>(() -> {
             Bitmap original = null;
             Bitmap rotated = null;
             Bitmap cropped = null;
             Bitmap enhanced = null;
             try {
-                if (opts.isCancelled()) return;
+                if (opts.isCancelled()) return null;
                 int exifDeg = readExifRotationDegrees(appCtx, imageUri);
                 int totalDeg = (exifDeg + opts.extraRotationDegrees) % 360;
 
                 original = decodeDownsampledBitmap(appCtx, imageUri, MAX_DIMENSION_PX);
                 if (original == null) {
-                    callback.onError(new IllegalStateException("Could not decode image"));
-                    return;
+                    deliverError(opts, callback, new IllegalStateException("Could not decode image"));
+                    return null;
                 }
                 if (original.getWidth() < MIN_DIMENSION_PX || original.getHeight() < MIN_DIMENSION_PX) {
                     safeRecycle(original);
                     original = null;
-                    callback.onError(new IllegalArgumentException("Image resolution too small for receipt OCR"));
-                    return;
+                    deliverError(opts, callback, new IllegalArgumentException("Image resolution too small for receipt OCR"));
+                    return null;
                 }
                 if (opts.isCancelled()) {
                     safeRecycle(original);
-                    return;
+                    return null;
                 }
 
                 rotated = ReceiptImageProcessorUtil.rotateDegrees(original, totalDeg);
@@ -197,7 +207,7 @@ public final class ReceiptPhotoOcrHelper {
                     safeRecycle(cropped);
                     safeRecycle(enhanced);
                     safeRecycle(previewThumb);
-                    return;
+                    return null;
                 }
 
                 final Bitmap enhancedRef = enhanced;
@@ -221,38 +231,76 @@ public final class ReceiptPhotoOcrHelper {
                 safeRecycle(rotated);
                 safeRecycle(cropped);
                 safeRecycle(enhanced);
-                callback.onError(e);
+                deliverError(opts, callback, e);
             }
+            return null;
         });
+        executor.execute(task);
+        return new CancellableFuture<>(task, opts.cancelled);
     }
 
     /** #7 Renders digital PDF invoice pages via PdfRenderer and runs offline OCR across pages. */
-    public static void recognizePdfFromUri(
+    public static Future<?> recognizePdfFromUri(
             Context context,
             Uri pdfUri,
             ScanOptions options,
             Executor executor,
             Callback callback) {
-        if (context == null || pdfUri == null || callback == null) return;
-        final ScanOptions opts = options != null ? options : new ScanOptions();
+        final ScanOptions opts = withToken(options);
+        if (context == null || pdfUri == null || callback == null || executor == null) {
+            return completedFuture(opts);
+        }
         Context appCtx = context.getApplicationContext();
-        executor.execute(() -> {
+        FutureTask<Void> task = new FutureTask<Void>(() -> {
             List<Bitmap> pages = ReceiptImageProcessorUtil.renderPdfPagesForOcr(
-                    appCtx, pdfUri, MAX_PDF_PAGES, 1800);
+                    appCtx, pdfUri, MAX_PDF_PAGES, 1800, opts.cancelled);
             if (pages.isEmpty()) {
-                callback.onError(new IllegalStateException("Could not render PDF invoice"));
-                return;
+                deliverError(opts, callback,
+                        new IllegalStateException("Could not render PDF invoice"));
+                return null;
             }
             if (opts.isCancelled()) {
-                for (Bitmap p : pages) safeRecycle(p);
-                return;
+                ReceiptImageProcessorUtil.recycleAll(pages);
+                return null;
             }
             Bitmap previewThumb = createPreviewThumbnail(pages.get(0), 420);
             String previewPath = savePreviewThumbnail(appCtx, previewThumb);
             TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
             runPdfPageSequence(recognizer, pages, 0, new StringBuilder(), 0,
                     previewThumb, previewPath, opts, callback);
+            return null;
         });
+        executor.execute(task);
+        return new CancellableFuture<>(task, opts.cancelled);
+    }
+
+    private static ScanOptions withToken(ScanOptions options) {
+        ScanOptions opts = options != null ? options : new ScanOptions();
+        if (opts.cancelled != null) return opts;
+        return new ScanOptions(opts.extraRotationDegrees, opts.contrastPreset,
+                opts.removeShadows, opts.cropRect, new AtomicBoolean(false));
+    }
+
+    private static Future<?> completedFuture(ScanOptions opts) {
+        FutureTask<Void> task = new FutureTask<Void>(() -> null);
+        task.run();
+        return new CancellableFuture<>(task, opts.cancelled);
+    }
+
+    /** Late callback guard: nothing is delivered after cancellation. */
+    private static void deliverError(ScanOptions opts, Callback callback, Exception error) {
+        if (!opts.isCancelled()) {
+            callback.onError(error);
+        }
+    }
+
+    private static void deliverCompleted(
+            ScanOptions opts, Callback callback, OcrScanResult result) {
+        if (opts.isCancelled()) {
+            safeRecycle(result.previewBitmap);
+            return;
+        }
+        callback.onScanCompleted(result);
     }
 
     private static void runPdfPageSequence(
@@ -273,7 +321,7 @@ public final class ReceiptPhotoOcrHelper {
         }
         if (index >= pages.size()) {
             recognizer.close();
-            callback.onScanCompleted(new OcrScanResult(
+            deliverCompleted(opts, callback, new OcrScanResult(
                     combinedText.toString(), totalLines, 0, false,
                     previewThumb, previewPath, null, 0.0, pages.size()));
             return;
@@ -342,7 +390,7 @@ public final class ReceiptPhotoOcrHelper {
                     safeRecycle(bitmap);
                     safeRecycle(fallbackBitmap);
                     recognizer.close();
-                    callback.onScanCompleted(new OcrScanResult(
+                    deliverCompleted(opts, callback, new OcrScanResult(
                             reconstructed, lineCount, rotationApplied, isFallback,
                             previewThumb, previewPath, quality, tilt, 1));
                 })
@@ -357,17 +405,18 @@ public final class ReceiptPhotoOcrHelper {
                     safeRecycle(fallbackBitmap);
                     safeRecycle(previewThumb);
                     recognizer.close();
-                    callback.onError(err);
+                    deliverError(opts, callback, err);
                 });
     }
 
     private static void trySmallRetry(
             Context context, Uri uri, ScanOptions opts, Callback callback) {
+        if (opts.isCancelled()) return;
         Bitmap small = null;
         try {
             small = decodeDownsampledBitmap(context, uri, 1024);
             if (small == null) {
-                callback.onError(new IllegalStateException("Could not decode image"));
+                deliverError(opts, callback, new IllegalStateException("Could not decode image"));
                 return;
             }
             Bitmap preview = createPreviewThumbnail(small, 320);
@@ -376,7 +425,7 @@ public final class ReceiptPhotoOcrHelper {
             runPass(recognizer, small, true, 0, null, preview, previewPath, null, opts, callback);
         } catch (Exception e) {
             safeRecycle(small);
-            callback.onError(e);
+            deliverError(opts, callback, e);
         }
     }
 
@@ -451,7 +500,8 @@ public final class ReceiptPhotoOcrHelper {
             if (in == null) return null;
             BitmapFactory.decodeStream(in, null, bounds);
         }
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0
+                || (long) bounds.outWidth * bounds.outHeight > MAX_SOURCE_PIXELS) {
             return null;
         }
         int sampleSize = computeInSampleSize(bounds.outWidth, bounds.outHeight, maxDim);
@@ -513,8 +563,6 @@ public final class ReceiptPhotoOcrHelper {
     }
 
     private static void safeRecycle(Bitmap bmp) {
-        if (bmp != null && !bmp.isRecycled()) {
-            bmp.recycle();
-        }
+        ReceiptImageProcessorUtil.safeRecycle(bmp);
     }
 }

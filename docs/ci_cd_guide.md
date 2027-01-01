@@ -46,7 +46,7 @@ You do not need to install Gradle. Use the included wrapper: `./gradlew` on macO
 
 The default branch is `master`. A `v*` tag is any tag starting with `v`, such as `v2.18.0`.
 
-The repository has other workflows too, including security scans, size checks and store publishing. They are not covered here, but their results can also appear on your pull request. [pr-checklist.yml](../.github/workflows/pr-checklist.yml) is one: despite its name, it does not read your pull request description. It runs `scripts/check_markdown_links.py`, which reports broken links in its log but does not fail the job.
+The PR Quality audit suite (`scripts/run_all_audits.py`) runs `check_markdown_links.py` and the other repository audits on pushes and pull requests.
 
 ### Android CI / Build & Test (android.yml)
 
@@ -222,7 +222,7 @@ It does not run the instrumented tests.
 | `Annapurna.apk` | All supported devices |
 | `SHA256SUMS.txt` | Checksums for the APKs |
 
-Other workflows also react to the tag. [release-tag-guard.yml](../.github/workflows/release-tag-guard.yml) checks that the tag matches both version files. It runs separately and **does not block** `release.yml`, so check the versions before tagging.
+The `release.yml` and `deploy.yml` workflows each verify the release tag and version consistency before building, so a mismatched tag fails before anything is published.
 
 ## GitHub Pages deployment
 

@@ -121,9 +121,9 @@ public class RecipeScalerUtil {
             Pattern.compile("\\s*(?:[-–]|to)\\s*", Pattern.CASE_INSENSITIVE);
 
     public static String scaleIngredientLine(String line, int baseServings, int targetServings) {
-        if (line == null) return "";
+        if (line == null || line.trim().isEmpty()) return line == null ? "" : line;
         String trimmed = line.trim();
-        if (trimmed.isEmpty() || baseServings <= 0 || targetServings <= 0 || baseServings == targetServings) {
+        if (baseServings <= 0 || targetServings <= 0 || baseServings == targetServings) {
             return trimmed;
         }
 
@@ -145,12 +145,15 @@ public class RecipeScalerUtil {
             Matcher end = LEADING_QUANTITY_PATTERN.matcher(remainder.substring(separator.end()));
             if (end.matches()) {
                 Double upper = parseQuantity(end.group(1));
-                if (upper == null) return trimmed;
+                if (upper == null || !Double.isFinite(parsed * factor)
+                        || !Double.isFinite(upper * factor)) return trimmed;
                 return formatQuantity(parsed * factor) + separator.group()
                         + formatQuantity(upper * factor) + end.group(2);
             }
         }
-        return formatQuantity(parsed * factor) + remainder;
+        double scaled = parsed * factor;
+        if (!Double.isFinite(scaled)) return trimmed;
+        return formatQuantity(scaled) + remainder;
     }
 
     /**
@@ -158,9 +161,8 @@ public class RecipeScalerUtil {
      * in a single ingredient line to metric equivalents (ml or g) using linear scanning.
      */
     public static String convertIngredientLineToMetric(String line) {
-        if (line == null) return "";
+        if (line == null || line.trim().isEmpty()) return line == null ? "" : line;
         String trimmed = line.trim();
-        if (trimmed.isEmpty()) return "";
 
         Matcher matcher = LEADING_QUANTITY_PATTERN.matcher(trimmed);
         if (!matcher.matches()) {
@@ -187,6 +189,7 @@ public class RecipeScalerUtil {
                 if (afterIdx == remainderTrimmed.length() || isUnitBoundary(remainderTrimmed.charAt(afterIdx))) {
                     MetricRule rule = entry.getValue();
                     double converted = quantity * rule.factor;
+                    if (!Double.isFinite(converted)) return trimmed;
                     String rest = remainderTrimmed.substring(afterIdx);
                     return formatQuantity(converted) + " " + rule.targetUnit + rest;
                 }
@@ -199,15 +202,64 @@ public class RecipeScalerUtil {
         return Character.isWhitespace(c) || c == ',' || c == ';' || c == ')' || c == '-';
     }
 
+    /**
+     * Leading quantity of an ingredient line ("200g Paneer" gives 200,
+     * "1 1/2 cups Rice" gives 1.5), or null when the line has no leading
+     * quantity or starts with a range, which has no single amount to
+     * scale from.
+     */
+    public static Double parseLeadingQuantity(String line) {
+        if (line == null || line.trim().isEmpty()) return null;
+        Matcher matcher = LEADING_QUANTITY_PATTERN.matcher(line.trim());
+        if (!matcher.matches()) return null;
+        String remainder = matcher.group(2) != null ? matcher.group(2) : "";
+        Matcher separator = RANGE_SEPARATOR.matcher(remainder);
+        if (separator.lookingAt()
+                && LEADING_QUANTITY_PATTERN.matcher(remainder.substring(separator.end())).matches()) {
+            return null;
+        }
+        Double parsed = parseQuantity(matcher.group(1));
+        return parsed != null && parsed > 0 && Double.isFinite(parsed) ? parsed : null;
+    }
+
+    /**
+     * Parses a user entered amount on its own ("300", "1.5", "1/2",
+     * "1 1/2", "½"), or null when it is not a positive quantity.
+     */
+    public static Double parseAvailableQuantity(String input) {
+        if (input == null || input.trim().isEmpty()) return null;
+        Double parsed = parseQuantity(input.trim());
+        return parsed != null && parsed > 0 && Double.isFinite(parsed) ? parsed : null;
+    }
+
+    /**
+     * Servings that use up an available amount of one ingredient: the
+     * recipe quantity is for baseServings, so servings scale by
+     * availableQuantity / recipeQuantity. Servings stay whole, matching
+     * the serving stepper, so the result is rounded to the nearest whole
+     * serving and kept within 1 to 50. Returns -1 for invalid input.
+     */
+    public static int servingsForAvailableQuantity(int baseServings, double recipeQuantity,
+                                                   double availableQuantity) {
+        if (baseServings <= 0 || !(recipeQuantity > 0) || !(availableQuantity > 0)
+                || !Double.isFinite(recipeQuantity) || !Double.isFinite(availableQuantity)) {
+            return -1;
+        }
+        double exact = baseServings * (availableQuantity / recipeQuantity);
+        if (!Double.isFinite(exact)) return -1;
+        long rounded = Math.round(exact);
+        return (int) Math.max(1, Math.min(50, rounded));
+    }
+
     public static String scaleAndConvertIngredientLine(String line, int baseServings, int targetServings, boolean convertToMetric) {
         String scaled = scaleIngredientLine(line, baseServings, targetServings);
         return convertToMetric ? convertIngredientLineToMetric(scaled) : scaled;
     }
 
     public static String scaleNutritionValue(String rawValue, int baseServings, int targetServings) {
-        if (rawValue == null) return "";
+        if (rawValue == null || rawValue.trim().isEmpty()) return rawValue == null ? "" : rawValue;
         String trimmed = rawValue.trim();
-        if (trimmed.isEmpty() || baseServings <= 0 || targetServings <= 0 || baseServings == targetServings) {
+        if (baseServings <= 0 || targetServings <= 0 || baseServings == targetServings) {
             return trimmed;
         }
         Matcher matcher = NUTRITION_VALUE_PATTERN.matcher(trimmed);
@@ -229,7 +281,7 @@ public class RecipeScalerUtil {
     }
 
     static Double parseQuantity(String token) {
-        if (token == null) return null;
+        if (token == null || token.trim().isEmpty()) return null;
         String clean = expandVulgarFractions(token).trim().replaceAll("\\s+", " ");
         try {
             if (clean.contains(" ") && clean.contains("/")) {
@@ -238,14 +290,17 @@ public class RecipeScalerUtil {
                 String[] frac = parts[1].split("/");
                 double denom = Double.parseDouble(frac[1]);
                 if (denom == 0) return null;
-                return whole + (Double.parseDouble(frac[0]) / denom);
+                double mixed = whole + (Double.parseDouble(frac[0]) / denom);
+                return Double.isFinite(mixed) ? mixed : null;
             } else if (clean.contains("/")) {
                 String[] frac = clean.split("/");
                 double denom = Double.parseDouble(frac[1]);
                 if (denom == 0) return null;
-                return Double.parseDouble(frac[0]) / denom;
+                double fraction = Double.parseDouble(frac[0]) / denom;
+                return Double.isFinite(fraction) ? fraction : null;
             } else {
-                return Double.parseDouble(clean);
+                double value = Double.parseDouble(clean);
+                return Double.isFinite(value) ? value : null;
             }
         } catch (Exception e) {
             return null;
@@ -263,6 +318,12 @@ public class RecipeScalerUtil {
     }
 
     static String formatQuantity(double value) {
+        if (!Double.isFinite(value)) return "";
+        if (Math.abs(value) >= 1.0e15) {
+            return java.math.BigDecimal.valueOf(value)
+                    .setScale(2, java.math.RoundingMode.HALF_UP)
+                    .stripTrailingZeros().toPlainString();
+        }
         long roundedInt = Math.round(value);
         if (Math.abs(value - roundedInt) < 0.01) {
             return String.valueOf(roundedInt);

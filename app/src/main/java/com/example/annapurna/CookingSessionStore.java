@@ -187,7 +187,10 @@ final class CookingSessionStore {
     private static void clear(Context context, String owner, boolean cancelCountdownAlert) {
         SharedPreferences prefs = prefs(context);
         if (owner == null || !owner.equals(prefs.getString("id", null))) return;
+        // Capture the stored recipe before clearing, so only its own timer
+        // alert is cancelled and other recipes keep theirs.
+        int recipeId = prefs.getInt("recipe", -1);
         prefs.edit().clear().apply();
-        if (cancelCountdownAlert) TimerAlertReceiver.cancelCountdownAlert(context);
+        if (cancelCountdownAlert) TimerAlertReceiver.cancelCountdownAlert(context, recipeId);
     }
 }

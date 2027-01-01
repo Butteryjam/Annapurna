@@ -2,7 +2,7 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:tools="http://schemas.android.com/tools" tools:ignore="TooManyViews"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -10,7 +10,8 @@
     <!-- Top App Bar / Header -->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
+        android:minHeight="60dp"
         android:paddingHorizontal="16dp">
 
         <ImageView
@@ -38,7 +39,7 @@
             android:ellipsize="end"
             android:fontFamily="sans-serif-bold"
             android:gravity="center"
-            android:maxLines="1"
+            android:maxLines="2"
             android:text="@string/title_new_recipe"
             android:textColor="?attr/kitchenTextMain"
             android:textSize="19sp" />
@@ -75,7 +76,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical" tools:ignore="TooManyViews">
 
             <!-- Card 1: Essential Recipe Details -->
             <com.google.android.material.card.MaterialCardView
@@ -361,6 +362,14 @@
                             android:textColor="?attr/kitchenTextMain" />
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReorderIngredients"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="@string/recipe_reorder_ingredients" />
+
                     <TextView
                         android:id="@+id/txtIngredientsCountHelper"
                         android:layout_width="wrap_content"
@@ -394,6 +403,14 @@
                             android:minLines="4"
                             android:textColor="?attr/kitchenTextMain" />
                     </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReorderInstructions"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="@string/recipe_reorder_steps" />
 
                     <TextView
                         android:id="@+id/txtStepsCountHelper"
@@ -432,6 +449,7 @@
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:gravity="start|center_vertical"
                         android:paddingHorizontal="0dp"
                         android:text="@string/section_special_touches"
@@ -598,7 +616,8 @@
                             android:id="@+id/btnImportWebUrl"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="40dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:text="@string/action_import_web_recipe"
@@ -671,6 +690,7 @@
                                 style="@style/Widget.Material3.Button.OutlinedButton"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:minHeight="48dp"
                                 android:fontFamily="sans-serif-bold"
                                 android:paddingVertical="14dp"
                                 android:text="@string/action_attach_recipe_photo"
@@ -710,6 +730,7 @@
                                 style="@style/Widget.Material3.Button.OutlinedButton"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:minHeight="48dp"
                                 android:fontFamily="sans-serif-bold"
                                 android:paddingVertical="14dp"
                                 android:text="@string/action_attach_gallery_video"
@@ -785,7 +806,8 @@
                             android:id="@+id/btnClearVideo"
                             style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="34dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
                             android:layout_gravity="bottom|end"
                             android:layout_margin="8dp"
                             android:backgroundTint="#CC000000"

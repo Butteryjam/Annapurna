@@ -125,7 +125,8 @@ public final class AddRecipeDialogHelper {
     public static void showNearDuplicateConfirmDialog(
             Context context,
             List<RecipeCraftMediaAndDiffUtil.DuplicateCandidate> dupes,
-            Runnable onSaveAnyway) {
+            Runnable onSaveAnyway,
+            Runnable onCancel) {
         StringBuilder sb = new StringBuilder();
         sb.append(context.getString(R.string.add_recipe_duplicate_message)).append("\n\n");
         for (RecipeCraftMediaAndDiffUtil.DuplicateCandidate c : dupes) {
@@ -136,7 +137,12 @@ public final class AddRecipeDialogHelper {
                 .setTitle(R.string.add_recipe_duplicate_title)
                 .setMessage(sb.toString().trim())
                 .setPositiveButton(R.string.add_recipe_save_anyway, (d, w) -> onSaveAnyway.run())
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel, (d, w) -> {
+                    if (onCancel != null) onCancel.run();
+                })
+                .setOnCancelListener(d -> {
+                    if (onCancel != null) onCancel.run();
+                })
                 .show();
     }
 }

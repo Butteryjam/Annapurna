@@ -114,6 +114,15 @@ public class RecipeRepository {
             }
         }));
     }
+    /** Assigns existing recipes to a label, keeping their other labels. */
+    public void addRecipesToLabel(int labelId, List<Integer> recipeIds) {
+        if (labelId <= 0 || recipeIds.isEmpty()) return;
+        List<RecipeLabelCrossRef> refs = new ArrayList<>();
+        for (int recipeId : recipeIds) {
+            refs.add(new RecipeLabelCrossRef(recipeId, labelId));
+        }
+        executorService.execute(() -> labelDao.insertCrossRefs(refs));
+    }
 
     /** Removes a label and its assignments; recipes themselves are kept. */
     public void deleteLabel(int labelId) {
@@ -136,13 +145,81 @@ public class RecipeRepository {
 
     public void updateWithLabels(RecipeEntity recipe, List<String> labelNames) {
         executorService.execute(() -> {
-            db.runInTransaction(() -> {
-                recipeDao.updateRecipe(recipe);
-                replaceLabels(recipe.getId(), labelNames);
-            });
+            boolean updated = updateWithLabelsIfExists(db, recipe, labelNames);
+            if (!updated) return;
             mealPlanDao.updateRecipeNameForMealPlans(recipe.getId(), recipe.getName());
             MediaStorageCleanupUtil.cleanupOrphanedLocalMedia(appContext);
             TodayMealWidgetProvider.sendRefreshBroadcast(appContext);
+        });
+    }
+
+    /**
+     * Updates a recipe and its labels only when the row still exists, in one
+     * transaction. Returns false without writing label cross refs when the
+     * recipe was deleted after the edit form opened. Call off main thread.
+     */
+    static boolean updateWithLabelsIfExists(AppDatabase db, RecipeEntity recipe,
+                                            List<String> labelNames) {
+        return db.runInTransaction(() -> {
+            if (!db.recipeDao().recipeExists(recipe.getId())) return false;
+            db.recipeDao().updateRecipe(recipe);
+            RecipeLabelDao labelDao = db.recipeLabelDao();
+            labelDao.deleteCrossRefsForRecipe(recipe.getId());
+            List<RecipeLabelCrossRef> refs = new ArrayList<>();
+            for (String name : RecipeLabelUtil.normalizeNames(labelNames)) {
+                RecipeLabelEntity existing = labelDao.getLabelByName(name);
+                int labelId;
+                if (existing != null) {
+                    labelId = existing.getId();
+                } else {
+                    long inserted = labelDao.insertLabel(new RecipeLabelEntity(name));
+                    if (inserted > 0) {
+                        labelId = (int) inserted;
+                    } else {
+                        RecipeLabelEntity raced = labelDao.getLabelByName(name);
+                        labelId = raced != null ? raced.getId() : -1;
+                    }
+                }
+                if (labelId > 0) refs.add(new RecipeLabelCrossRef(recipe.getId(), labelId));
+            }
+            if (!refs.isEmpty()) labelDao.insertCrossRefs(refs);
+            return true;
+        });
+    }
+
+    /**
+     * Inserts a duplicated recipe with the source's labels. Call off the main
+     * thread. Returns minus one without inserting anything when the source
+     * recipe no longer exists, so a stale detail screen cannot resurrect a
+     * deleted recipe through Duplicate.
+     */
+    static long insertDuplicate(AppDatabase db, RecipeEntity copy, int sourceId) {
+        return db.runInTransaction(() -> {
+            if (!db.recipeDao().recipeExists(sourceId)) return -1L;
+            long newId = db.recipeDao().insertRecipe(copy);
+            db.recipeLabelDao().copyCrossRefs(sourceId, (int) newId);
+            return newId;
+        });
+    }
+
+    /**
+     * Adds the selected ingredients to the grocery list for a recipe. The
+     * existence check, the duplicate check and the insert share one
+     * transaction. Returns null without inserting anything when the recipe
+     * no longer exists. Call off the main thread.
+     */
+    static GroceryRepository.AddResult insertSelectedIngredientsToGrocery(
+            AppDatabase db, int recipeId, List<String> selectedNames, String recipeName) {
+        return db.runInTransaction(() -> {
+            if (!db.recipeDao().recipeExists(recipeId)) return null;
+            java.util.Set<String> existingKeys = RecipeDetailHelper.groceryNameKeys(
+                    db.groceryDao().getUnpurchasedNames());
+            RecipeDetailHelper.GroceryInsertPlan plan =
+                    RecipeDetailHelper.planGroceryInsert(selectedNames, existingKeys, recipeName);
+            if (!plan.itemsToAdd.isEmpty()) {
+                db.groceryDao().insertGroceryItems(plan.itemsToAdd);
+            }
+            return new GroceryRepository.AddResult(plan.itemsToAdd.size(), 0, plan.skippedDuplicates);
         });
     }
 
@@ -171,6 +248,7 @@ public class RecipeRepository {
 
     public void update(RecipeEntity recipe) {
         executorService.execute(() -> {
+            if (!recipeDao.recipeExists(recipe.getId())) return;
             recipeDao.updateRecipe(recipe);
             mealPlanDao.updateRecipeNameForMealPlans(recipe.getId(), recipe.getName());
             MediaStorageCleanupUtil.cleanupOrphanedLocalMedia(appContext);
@@ -222,5 +300,20 @@ public class RecipeRepository {
 
     public void updateFavoriteStatus(int id, boolean isFavorite) {
         executorService.execute(() -> recipeDao.updateFavoriteStatus(id, isFavorite));
+    }
+
+    /**
+     * Atomically flips the stored favourite value. The completion callback,
+     * when given, runs on the main thread after the write finishes or fails,
+     * so callers can release an in flight guard either way.
+     */
+    public void toggleFavoriteStatus(int id, Runnable onComplete) {
+        executorService.execute(() -> {
+            try {
+                recipeDao.toggleFavoriteStatus(id);
+            } finally {
+                if (onComplete != null) mainHandler.post(onComplete);
+            }
+        });
     }
 }

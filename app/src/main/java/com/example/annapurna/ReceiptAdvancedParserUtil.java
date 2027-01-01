@@ -40,7 +40,7 @@ public final class ReceiptAdvancedParserUtil {
     private static final String KEY_SHELF_LIFE = "category_shelf_life";
 
     private static final Pattern WEIGH_STICKER_PATTERN = Pattern.compile(
-            "^\\s{0,6}([A-Za-z][A-Za-z\\s]{1,36}?)\\s{1,6}(\\d+(?:\\.\\d{1,3})?)\\s{0,3}(kg|g|gm|gms)\\s{0,4}(?:@|x)\\s{0,4}(?:₹|rs\\.?)?\\s{0,3}(\\d+(?:\\.\\d{1,2})?)\\s{0,4}(?:=|rs\\.?)?\\s{0,4}(?:₹|rs\\.?)?\\s{0,3}(\\d+(?:\\.\\d{1,2})?)?\\s{0,6}$",
+            "^\\s{0,6}([\\p{L}][\\p{L}\\s]{1,36}?)\\s{1,6}(\\d+(?:\\.\\d{1,3})?)\\s{0,3}(kg|g|gm|gms)\\s{0,4}(?:@|x)\\s{0,4}(?:₹|rs\\.?)?\\s{0,3}(\\d+(?:\\.\\d{1,2})?)\\s{0,4}(?:=|rs\\.?)?\\s{0,4}(?:₹|rs\\.?)?\\s{0,3}(\\d+(?:\\.\\d{1,2})?)?\\s{0,6}$",
             Pattern.CASE_INSENSITIVE);
 
     private static final Pattern EXP_DATE_DMY_PATTERN = Pattern.compile(

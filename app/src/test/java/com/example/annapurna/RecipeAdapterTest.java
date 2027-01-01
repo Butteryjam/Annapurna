@@ -10,6 +10,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.core.view.ViewCompat;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -17,8 +19,12 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
@@ -45,6 +51,35 @@ public class RecipeAdapterTest {
 
         assertTrue(RecipeAdapter.DIFF_CALLBACK.areItemsTheSame(original, updated));
         assertFalse(RecipeAdapter.DIFF_CALLBACK.areContentsTheSame(original, updated));
+    }
+
+    @Test
+    public void diffCallback_distinguishesIdenticalCopiesFromDifferentIds() {
+        RecipeEntity original = chaiWithId();
+        RecipeEntity copy = chaiWithId();
+
+        assertTrue(RecipeAdapter.DIFF_CALLBACK.areItemsTheSame(original, copy));
+        assertTrue(RecipeAdapter.DIFF_CALLBACK.areContentsTheSame(original, copy));
+
+        copy.setId(43);
+
+        assertFalse(RecipeAdapter.DIFF_CALLBACK.areItemsTheSame(original, copy));
+    }
+
+    @Test
+    public void diffCallback_detectsIndividualFieldChangesForSameId() {
+        assertContentChange("name", recipe -> recipe.setName("Masala Chai"));
+        assertContentChange("chef", recipe -> recipe.setChef("Dad"));
+        assertContentChange("category", recipe -> recipe.setCategory("Breakfast"));
+        assertContentChange("favorite", recipe -> recipe.setFavorite(true));
+        assertContentChange("video path", recipe -> recipe.setVideoPath("content://test/chai.mp4"));
+        assertContentChange("thumbnail", recipe -> recipe.setThumbnailUrl("https://example.com/chai.jpg"));
+        assertContentChange("prep time", recipe -> recipe.setPrepTimeMinutes(5));
+        assertContentChange("cook time", recipe -> recipe.setCookTimeMinutes(10));
+        assertContentChange("difficulty", recipe -> recipe.setDifficulty("Easy"));
+        assertContentChange("servings", recipe -> recipe.setServings(recipe.getServings() + 1));
+        assertContentChange("ingredients", recipe -> recipe.setIngredients("Tea leaves"));
+        assertContentChange("instructions", recipe -> recipe.setInstructions("Steep the tea"));
     }
 
     @Test
@@ -87,8 +122,7 @@ public class RecipeAdapterTest {
                 ((TextView) itemView.findViewById(R.id.txtItemCategory)).getText().toString());
         assertEquals(View.VISIBLE, itemView.findViewById(R.id.txtItemMeta).getVisibility());
         String meta = ((TextView) itemView.findViewById(R.id.txtItemMeta)).getText().toString();
-        assertTrue(meta.contains("20m"));
-        assertTrue(meta.contains(themedContext.getString(R.string.diff_easy)));
+        assertEquals("20m • " + themedContext.getString(R.string.diff_easy), meta);
         assertEquals(View.GONE, itemView.findViewById(R.id.imgThumbPlayOverlay).getVisibility());
     }
 
@@ -101,5 +135,117 @@ public class RecipeAdapterTest {
 
         assertEquals(View.VISIBLE, itemView.findViewById(R.id.imgThumbPlayOverlay).getVisibility());
         assertEquals(View.VISIBLE, itemView.findViewById(R.id.imgItemVideoBadge).getVisibility());
+    }
+
+    @Test
+    public void bind_showsPlayOverlayAndBadgeForInstagramSource() {
+        RecipeAdapter.RecipeViewHolder holder = createHolder();
+        RecipeEntity recipe = new RecipeEntity("Chai", "", "Beverages", "https://example.com/reel");
+        recipe.setVideoSource(LinkParserUtil.SOURCE_INSTAGRAM);
+
+        holder.bind(recipe, null);
+
+        assertEquals(View.VISIBLE, holder.itemView.findViewById(R.id.imgThumbPlayOverlay).getVisibility());
+        assertEquals(View.VISIBLE, holder.itemView.findViewById(R.id.imgItemVideoBadge).getVisibility());
+    }
+
+    @Test
+    public void bind_showsPlayOverlayAndBadgeForLocalVideo() {
+        RecipeAdapter.RecipeViewHolder holder = createHolder();
+        RecipeEntity recipe = new RecipeEntity("Chai", "", "Beverages", "content://test/chai.mp4");
+
+        holder.bind(recipe, null);
+
+        assertEquals(View.VISIBLE, holder.itemView.findViewById(R.id.imgThumbPlayOverlay).getVisibility());
+        assertEquals(View.VISIBLE, holder.itemView.findViewById(R.id.imgItemVideoBadge).getVisibility());
+    }
+
+    @Test
+    public void bind_showsOnlyBadgeForGenericWebLink() {
+        RecipeAdapter.RecipeViewHolder holder = createHolder();
+        RecipeEntity recipe = new RecipeEntity("Chai", "", "Beverages", "https://example.com/chai");
+
+        holder.bind(recipe, null);
+
+        assertEquals(View.GONE, holder.itemView.findViewById(R.id.imgThumbPlayOverlay).getVisibility());
+        assertEquals(View.VISIBLE, holder.itemView.findViewById(R.id.imgItemVideoBadge).getVisibility());
+    }
+
+    @Test
+    public void bind_replacesOptionalDetailsAndFavoriteStateWhenReusingHolder() {
+        RecipeAdapter.RecipeViewHolder holder = createHolder();
+        View itemView = holder.itemView;
+        TextView chef = itemView.findViewById(R.id.txtItemChef);
+        TextView category = itemView.findViewById(R.id.txtItemCategory);
+        TextView meta = itemView.findViewById(R.id.txtItemMeta);
+        View favorite = itemView.findViewById(R.id.btnItemFavorite);
+        RecipeEntity first = new RecipeEntity("Chai", "  Mom  ", "Beverages", "https://youtu.be/abc123");
+        first.setFavorite(true);
+        first.setCookTimeMinutes(10);
+        holder.bind(first, null);
+
+        assertEquals(View.VISIBLE, chef.getVisibility());
+        String chefLabel = themedContext.getString(R.string.label_by_chef, "Mom");
+        assertEquals(chefLabel, chef.getText().toString());
+        assertEquals(View.VISIBLE, category.getVisibility());
+        assertEquals(View.VISIBLE, meta.getVisibility());
+        assertEquals("10m", meta.getText().toString());
+        assertEquals(themedContext.getString(R.string.desc_remove_from_favorites, "Chai"),
+                favorite.getContentDescription());
+        assertEquals(themedContext.getString(R.string.a11y_favorite),
+                ViewCompat.getStateDescription(favorite));
+
+        RecipeEntity second = new RecipeEntity("Poha", null, null, "   ");
+        AtomicReference<RecipeEntity> toggledRecipe = new AtomicReference<>();
+        holder.bind(second, new RecipeAdapter.OnRecipeClickListener() {
+            @Override
+            public void onRecipeClick(RecipeEntity recipe) {
+                throw new AssertionError("Favorite click opened the recipe");
+            }
+
+            @Override
+            public void onFavoriteToggle(RecipeEntity recipe) {
+                toggledRecipe.set(recipe);
+            }
+        });
+
+        assertHiddenAndEmpty(chef);
+        assertHiddenAndEmpty(category);
+        assertHiddenAndEmpty(meta);
+        assertEquals(View.GONE, itemView.findViewById(R.id.imgThumbPlayOverlay).getVisibility());
+        assertEquals(View.GONE, itemView.findViewById(R.id.imgItemVideoBadge).getVisibility());
+        String notFavorite = themedContext.getString(R.string.a11y_not_favorite);
+        assertEquals(themedContext.getString(R.string.desc_open_recipe, "Poha", notFavorite),
+                itemView.getContentDescription());
+        assertEquals(themedContext.getString(R.string.desc_add_to_favorites, "Poha"),
+                favorite.getContentDescription());
+        assertEquals(notFavorite, ViewCompat.getStateDescription(favorite));
+        assertTrue(favorite.performClick());
+        assertSame(second, toggledRecipe.get());
+    }
+
+    private RecipeAdapter.RecipeViewHolder createHolder() {
+        View itemView = LayoutInflater.from(themedContext).inflate(R.layout.item_recipe, null, false);
+        return new RecipeAdapter.RecipeViewHolder(itemView);
+    }
+
+    private static void assertHiddenAndEmpty(TextView view) {
+        assertEquals(View.GONE, view.getVisibility());
+        assertEquals("", view.getText().toString());
+    }
+
+    private static RecipeEntity chaiWithId() {
+        RecipeEntity recipe = new RecipeEntity("Chai", "Mom", "Beverages", "");
+        recipe.setId(42);
+        return recipe;
+    }
+
+    private static void assertContentChange(String field, Consumer<RecipeEntity> change) {
+        RecipeEntity original = chaiWithId();
+        RecipeEntity updated = chaiWithId();
+        change.accept(updated);
+
+        assertTrue(field, RecipeAdapter.DIFF_CALLBACK.areItemsTheSame(original, updated));
+        assertFalse(field, RecipeAdapter.DIFF_CALLBACK.areContentsTheSame(original, updated));
     }
 }

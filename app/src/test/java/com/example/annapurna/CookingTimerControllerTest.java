@@ -183,4 +183,26 @@ public class CookingTimerControllerTest {
                 "Add 250 ml milk and 2 cups flour."));
         assertEquals(0, CookingTimerController.extractStepDurationMinutes(""));
     }
+
+    @Test
+    public void parseCustomTimerMinutes_acceptsWholeMinutesFromOneTo600() {
+        assertEquals(1, CookingTimerController.parseCustomTimerMinutes("1"));
+        assertEquals(20, CookingTimerController.parseCustomTimerMinutes("20"));
+        assertEquals(600, CookingTimerController.parseCustomTimerMinutes("600"));
+        assertEquals(20, CookingTimerController.parseCustomTimerMinutes(" 20 "));
+        assertEquals(7, CookingTimerController.parseCustomTimerMinutes("007"));
+    }
+
+    @Test
+    public void parseCustomTimerMinutes_rejectsEmptyZeroOverLimitAndOverflow() {
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes(null));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes(""));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes("   "));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes("0"));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes("-5"));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes("601"));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes("99999999999999999999"));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes("abc"));
+        assertEquals(0, CookingTimerController.parseCustomTimerMinutes("1.5"));
+    }
 }

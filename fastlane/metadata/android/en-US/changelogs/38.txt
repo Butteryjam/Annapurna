@@ -1,0 +1,1 @@
+v3.0.1 adds Annapurna-foss.apk, a smaller free and open source build without Google ML Kit for IzzyOnDroid and F-Droid. The main Annapurna.apk keeps every feature. Both builds share the same package and signing key, so installing one replaces the other.

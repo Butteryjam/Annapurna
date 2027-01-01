@@ -62,6 +62,10 @@ public interface RecipeLabelDao {
     @Query("DELETE FROM recipe_label_cross_ref WHERE recipeId = :recipeId")
     void deleteCrossRefsForRecipe(int recipeId);
 
+    @Query("INSERT OR IGNORE INTO recipe_label_cross_ref (recipeId, labelId) " +
+            "SELECT :toRecipeId, labelId FROM recipe_label_cross_ref WHERE recipeId = :fromRecipeId")
+    void copyCrossRefs(int fromRecipeId, int toRecipeId);
+
     @Query("UPDATE OR IGNORE recipe_label_cross_ref SET labelId = :newLabelId WHERE labelId = :oldLabelId")
     void moveCrossRefs(int oldLabelId, int newLabelId);
 }

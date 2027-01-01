@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release:
-    name: Build & Publish Release APKs
+    name: 'Build & Publish Release APKs'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -26,6 +26,22 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Verify Release Tag and Version Consistency
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#v}"
+          gradle_ver="$(grep -E 'versionName[[:space:]]*=' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')"
+          citation_ver="$(grep -E '^version:' CITATION.cff | head -n1 | sed -E 's/^version:[[:space:]]*"?([^"[:space:]]+)"?.*/\1/')"
+          echo "Tag version: $tag"
+          echo "Gradle versionName: $gradle_ver"
+          echo "CITATION.cff version: $citation_ver"
+          if [ "$tag" != "$gradle_ver" ] || [ "$tag" != "$citation_ver" ]; then
+          echo "::error::Release tag v$tag does not match Gradle versionName $gradle_ver or CITATION.cff version $citation_ver."
+          exit 1
+          fi
+          echo "Release tag and version metadata are consistent: $tag"
       - name: Set up JDK 17
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -75,8 +91,11 @@ jobs:
           rm -rf release-assets
           mkdir -p release-assets
           cp app/build/outputs/apk/release/app-universal-release.apk release-assets/Annapurna.apk
+          ./gradlew assembleRelease -Pfoss=true --stacktrace
+          cp app/build/outputs/apk/release/app-universal-release*.apk release-assets/Annapurna-foss.apk
+          python3 scripts/check_foss_apk.py release-assets/Annapurna-foss.apk --require-signed --expected-fingerprint "0F2104F5481E18CA3BD3D1DBD1C2D75488140D23019FAE68FEBAD799F3C1802E"
           cd release-assets
-          sha256sum *.apk > SHA256SUMS.txt
+          sha256sum -- *.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - name: Verify release artifacts (version, ABI, universal contents)
         env:
@@ -84,14 +103,14 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f scripts/verify_release_artifacts.py ]; then python3 scripts/verify_release_artifacts.py || echo "::warning::verify_release_artifacts.py reported issues"; else echo "Skipping absent scripts/verify_release_artifacts.py"; fi
-          aapt="$(ls "$ANDROID_HOME"/build-tools/*/aapt 2>/dev/null | sort -V | tail -n1)"
+          aapt="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -name aapt -type f 2>/dev/null | sort -V | tail -n1)"
           
           expected="${TAG_NAME#v}"; fp=
-          test "$(ls release-assets/*.apk | wc -l)" -eq 1 && for apk in release-assets/*.apk; do
+          test "$(find release-assets -maxdepth 1 -name '*.apk' | wc -l)" -eq 2 && for apk in release-assets/*.apk; do
             badging="$("$aapt" dump badging "$apk" | head -n1)"
             echo "$apk: $badging"
-            echo "$badging" | grep -q "versionName='$expected'" || { echo "::error::$apk versionName does not match tag $TAG_NAME"; exit 1; }
-              echo "$badging" | grep -q "name='io.github.shashanks1011.annapurna'" || exit 1
+            grep -q "versionName='$expected'" <<<"$badging" || { echo "::error::$apk versionName does not match tag $TAG_NAME"; exit 1; }
+              grep -q "name='io.github.shashanks1011.annapurna'" <<<"$badging" || exit 1
                       c=$("${aapt%/*}/apksigner" verify --print-certs "$apk" | grep -i SHA-256); echo "$c"; [ -z "$fp" ] && fp="$c"; [ "$fp" = "$c" ] || exit 1
           done
           python3 - <<'PY'
@@ -101,6 +120,8 @@ jobs:
               with zipfile.ZipFile(p) as z:
                   return z.namelist()
           universal = names('release-assets/Annapurna.apk')
+          foss = names('release-assets/Annapurna-foss.apk')
+          assert not any(n.startswith('lib/') and not n.endswith('/libandroidx.graphics.path.so') for n in foss), 'FOSS APK contains an unexpected native library'
           for required in ('AndroidManifest.xml', 'classes.dex'):
               assert any(n == required or n.endswith('/' + required) for n in universal), f'universal missing {required}'
           for abi in abis:
@@ -114,7 +135,7 @@ jobs:
           PY
           (cd release-assets && sha256sum -c SHA256SUMS.txt)
       - name: Generate SBOM (SPDX JSON)
-        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .
           format: spdx-json
@@ -122,11 +143,11 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: "release-assets/*.apk"
       - name: Attest SBOM
-        uses: actions/attest-sbom@bd218ad0dbcb3e146bd073d1d9c6d78e08aa8a0b # v2
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
         with:
           subject-path: "release-assets/Annapurna.apk"
           sbom-path: "release-assets/annapurna-sbom.spdx.json"
@@ -136,6 +157,24 @@ jobs:
         run: >-
           gh release create "$GITHUB_REF_NAME"
           release-assets/Annapurna.apk
+          release-assets/Annapurna-foss.apk
           release-assets/annapurna-sbom.spdx.json
           release-assets/SHA256SUMS.txt
           --generate-notes --verify-tag
+      - name: Add download guidance to release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" --json body --jq .body > release-notes.md
+          cat >> release-notes.md <<'EOF'
+
+          ## Which file should I download
+
+          Most people should download Annapurna.apk. It is the main build and includes every feature.
+
+          Annapurna-foss.apk is the free and open source build for IzzyOnDroid and F-Droid users. It leaves out Google ML Kit, so imported recipe metadata translation and receipt photo text recognition are not available in that build. Plain text bill import, the Hindi interface, sample recipes and read aloud still work.
+
+          Both builds use the same package name and signing key, so they cannot sit side by side on one phone. Installing one replaces the other.
+          EOF
+          gh release edit "$TAG" --notes-file release-notes.md

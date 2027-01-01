@@ -86,6 +86,83 @@ public class SampleRecipeSeederTest {
         }
     }
 
+    private static boolean hasDevanagari(String text) {
+        if (text == null) return false;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 'ऀ' && c <= 'ॿ') return true;
+        }
+        return false;
+    }
+
+    private static int lineCount(String text) {
+        return text == null || text.isEmpty() ? 0 : text.split("\n", -1).length;
+    }
+
+    @Test
+    public void hindiStartersHaveFullHindiBodiesAndLocalizedStructuredFields() {
+        List<RecipeEntity> english = SampleRecipeSeeder.createStarterRecipes("en");
+        List<RecipeEntity> hindi = SampleRecipeSeeder.createStarterRecipes("hi");
+        assertEquals(58, hindi.size());
+        java.util.Set<String> occasions = new HashSet<>();
+        for (int i = 0; i < hindi.size(); i++) {
+            RecipeEntity en = english.get(i);
+            RecipeEntity hi = hindi.get(i);
+            String label = en.getName();
+            assertTrue("Hindi ingredients for " + label, hasDevanagari(hi.getIngredients()));
+            assertTrue("Hindi instructions for " + label, hasDevanagari(hi.getInstructions()));
+            assertTrue("Hindi secret tip for " + label, hasDevanagari(hi.getSecretTip()));
+            assertTrue("Hindi cooking notes for " + label, hasDevanagari(hi.getCookingNotes()));
+            assertEquals("Ingredient line count for " + label,
+                    lineCount(en.getIngredients()), lineCount(hi.getIngredients()));
+            assertEquals("Instruction line count for " + label,
+                    lineCount(en.getInstructions()), lineCount(hi.getInstructions()));
+            assertTrue("Hindi cookware for " + label, hasDevanagari(hi.getCookware()));
+            assertTrue("Hindi dietary tags for " + label, hasDevanagari(hi.getDietaryTags()));
+            assertTrue("Hindi yield for " + label, hasDevanagari(hi.getYieldText()));
+            assertTrue("Hindi occasion for " + label, hasDevanagari(hi.getOccasion()));
+            occasions.add(hi.getOccasion());
+            assertEquals("hi", hi.getSourceLanguage());
+            assertEquals(en.getCategory(), hi.getCategory());
+            assertEquals(en.getDifficulty(), hi.getDifficulty());
+            assertEquals(en.getName(), hi.getOriginalName());
+            assertEquals(SampleRecipeSeeder.sampleKeyFor(en),
+                    SampleRecipeSeeder.sampleKeyFor(hi));
+            // Leading quantity and unit tokens survive for the scaler.
+            String[] enLines = en.getIngredients().split("\n", -1);
+            String[] hiLines = hi.getIngredients().split("\n", -1);
+            for (int j = 0; j < enLines.length; j++) {
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("^(\\d+(?:\\.\\d+)?(?:/\\d+)?)\\s+(cup|cups|tbsp|tsp|g|cloves|pinch|sprig|inch)\\b")
+                        .matcher(enLines[j]);
+                if (m.find()) {
+                    assertTrue("Unit token kept for " + label + ": " + enLines[j],
+                            hiLines[j].startsWith(m.group(1) + " " + m.group(2)));
+                    String scaled = RecipeScalerUtil.scaleIngredientLine(hiLines[j], 2, 4);
+                    assertFalse("Hindi line scales for " + label + ": " + hiLines[j],
+                            scaled.equals(hiLines[j]));
+                }
+            }
+        }
+        assertTrue("Occasions are per recipe, not one generic string: " + occasions.size(),
+                occasions.size() > 40);
+    }
+
+    @Test
+    public void filterNewStartersPreventsDuplicatesAcrossLanguageSwitch() {
+        List<RecipeEntity> english = SampleRecipeSeeder.createStarterRecipes("en");
+        List<RecipeEntity> hindi = SampleRecipeSeeder.createStarterRecipes("hi");
+        assertTrue(SampleRecipeSeeder.filterNewStarters(english, hindi).isEmpty());
+        assertTrue(SampleRecipeSeeder.filterNewStarters(hindi, english).isEmpty());
+        assertEquals(58, SampleRecipeSeeder.filterNewStarters(
+                java.util.Collections.emptyList(), hindi).size());
+        // Legacy rows seeded before originalName existed on English starters.
+        List<RecipeEntity> legacy = SampleRecipeSeeder.createStarterRecipes("en");
+        for (RecipeEntity recipe : legacy) recipe.setOriginalName(null);
+        assertTrue(SampleRecipeSeeder.filterNewStarters(legacy,
+                SampleRecipeSeeder.createStarterRecipes("hi")).isEmpty());
+    }
+
     @Test
     public void hindiAndMarathiStartersStayLocalizedWithCanonicalCategories() {
         String[] langs = {"hi", "mr", "gu", "ta", "bn"};
@@ -100,5 +177,25 @@ public class SampleRecipeSeederTest {
                 assertFalse(localized.get(i).getName().trim().isEmpty());
             }
         }
+    }
+
+    @Test
+    public void relocalizeExistingStartersUpdatesUntouchedEnglishRowsOnly() {
+        List<RecipeEntity> english = SampleRecipeSeeder.createStarterRecipes("en");
+        RecipeEntity untouched = english.get(0);
+        untouched.setId(41);
+        untouched.setFavorite(true);
+        RecipeEntity edited = english.get(1);
+        edited.setId(42);
+        edited.setIngredients("my own edited ingredients");
+
+        List<RecipeEntity> updated = SampleRecipeSeeder.relocalizeExistingStarters(
+                java.util.Arrays.asList(untouched, edited),
+                SampleRecipeSeeder.createStarterRecipes("hi"));
+
+        assertEquals(1, updated.size());
+        assertEquals(41, updated.get(0).getId());
+        assertTrue(updated.get(0).isFavorite());
+        assertFalse(updated.get(0).getIngredients().equals(untouched.getIngredients()));
     }
 }

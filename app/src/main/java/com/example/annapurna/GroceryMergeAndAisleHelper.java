@@ -9,58 +9,430 @@ import org.json.JSONArray;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
  * Smart unit merging, customizable store aisle ordering, and aisle grouped
  * WhatsApp export formatting for the grocery list.
+ *
+ * <p>Aisle names here are the same categories {@link GroceryGroupingHelper}
+ * classifies items into, so a saved custom order drives the category sort,
+ * the sticky header, and aisle grouped sharing with one vocabulary.
  */
 public final class GroceryMergeAndAisleHelper {
 
     private static final String PREFS = "grocery_aisle_order";
     private static final String KEY_ORDER = "aisle_order_v1";
+    private static final String AMOUNT = "(\\d+(?:\\s+\\d+/\\d+|/\\d+|\\.\\d+)?)";
+    private static final String UNIT =
+            "(kg|kgs|g|gm|gms|grams?|ml|l|ltr|litres?|liters?|cups?|tbsp|tablespoons?|tsp|teaspoons?|pcs?|pieces?|dozen|doz)";
     private static final Pattern QTY_UNIT_PATTERN = Pattern.compile(
-            "^\\s*(\\d+(?:\\s+\\d+/\\d+|/\\d+|\\.\\d+)?)\\s*([A-Za-z]+)?\\s*$");
+            "^\\s*" + AMOUNT + "\\s*([A-Za-z]+)?\\s*$");
+    private static final Pattern LEADING_QTY_PATTERN = Pattern.compile(
+            "^\\s*" + AMOUNT + "\\s*" + UNIT + "?\\s+(.+)$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern LEADING_MULTIPLIER_PATTERN = Pattern.compile(
+            "^\\s*(\\d+)\\s*[xX]\\s+(.+)$");
+    private static final Pattern TRAILING_QTY_PATTERN = Pattern.compile(
+            "^(.+?)\\s+" + AMOUNT + "\\s*" + UNIT + "?\\s*$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern TRAILING_PAREN_QTY_PATTERN = Pattern.compile(
+            "^(.+?)\\s*\\(\\s*" + AMOUNT + "\\s*" + UNIT + "?\\s*\\)\\s*$",
+            Pattern.CASE_INSENSITIVE);
 
+    /** Default store walk order, matching GroceryGroupingHelper categories. */
     public static final List<String> DEFAULT_AISLE_ORDER = Arrays.asList(
-            "Produce", "Dairy", "Grains", "Spices", "Frozen", "Other"
+            "Produce", "Dairy", "Spices", "Grains & Pulses", "General"
     );
 
     private GroceryMergeAndAisleHelper() {
     }
 
-    /** Merges compatible quantities (e.g. "200g" + "250g" -> "450g", "1 cup" + "1/2 cup" -> "1 1/2 cup"). */
+    // ------------------------------------------------------------------
+    // Quantity merging
+    // ------------------------------------------------------------------
+
+    /**
+     * Merges compatible quantities (e.g. "200g" + "250g" -> "450g",
+     * "1 cup" + "1/2 cup" -> "1 1/2 cup", "500g" + "1kg" -> "1.5kg").
+     * Incompatible or unparseable labels keep both parts ("200g + 1 cup").
+     */
     public static String mergeQuantityLabels(String first, String second) {
         String a = first == null ? "" : first.trim();
         String b = second == null ? "" : second.trim();
         if (a.isEmpty()) return b;
         if (b.isEmpty()) return a;
-        Matcher ma = QTY_UNIT_PATTERN.matcher(a);
-        Matcher mb = QTY_UNIT_PATTERN.matcher(b);
-        if (ma.matches() && mb.matches()) {
-            String unitA = ma.group(2) == null ? "" : ma.group(2).toLowerCase(Locale.ROOT);
-            String unitB = mb.group(2) == null ? "" : mb.group(2).toLowerCase(Locale.ROOT);
-            if (normalizeUnit(unitA).equals(normalizeUnit(unitB))) {
-                double sum = parseAmount(ma.group(1)) + parseAmount(mb.group(1));
-                String formatted = unitA.equals("g") || unitA.equals("gm") || unitA.equals("ml")
-                        ? VideoSignalExtractor.formatClean(sum)
-                        : KitchenFeatureHelpers.formatKitchenFraction(sum);
-                String outUnit = unitA.isEmpty() ? "" : (unitA.equals("g") || unitA.equals("ml") ? unitA : " " + unitA);
-                return formatted + outUnit;
-            }
+        Quantity qa = parseQuantityLabel(a);
+        Quantity qb = parseQuantityLabel(b);
+        if (qa != null && qb != null) {
+            String merged = mergeQuantities(qa, qb);
+            if (merged != null) return merged;
         }
         return a + " + " + b;
     }
 
+    /** One parsed amount plus unit, converted to its family base unit. */
+    static final class Quantity {
+        final double baseAmount;
+        final String family; // g, ml, tsp, or count
+        final String displayUnit;
+
+        Quantity(double baseAmount, String family, String displayUnit) {
+            this.baseAmount = baseAmount;
+            this.family = family;
+            this.displayUnit = displayUnit;
+        }
+    }
+
+    static Quantity parseQuantityLabel(String label) {
+        if (label == null) return null;
+        Matcher m = QTY_UNIT_PATTERN.matcher(label.trim());
+        if (!m.matches()) return null;
+        return quantityOf(parseAmount(m.group(1)), m.group(2));
+    }
+
+    private static Quantity quantityOf(double amount, String rawUnit) {
+        String unit = rawUnit == null ? "" : rawUnit.toLowerCase(Locale.ROOT);
+        switch (unit) {
+            case "":
+            case "pc":
+            case "pcs":
+            case "piece":
+            case "pieces":
+                return new Quantity(amount, "count", "");
+            case "dozen":
+            case "doz":
+                return new Quantity(amount * 12.0, "count", "dozen");
+            case "g":
+            case "gm":
+            case "gms":
+            case "gram":
+            case "grams":
+                return new Quantity(amount, "g", "g");
+            case "kg":
+            case "kgs":
+                return new Quantity(amount * 1000.0, "g", "kg");
+            case "ml":
+                return new Quantity(amount, "ml", "ml");
+            case "l":
+            case "ltr":
+            case "litre":
+            case "litres":
+            case "liter":
+            case "liters":
+                return new Quantity(amount * 1000.0, "ml", "l");
+            case "tsp":
+            case "teaspoon":
+            case "teaspoons":
+                return new Quantity(amount, "tsp", "tsp");
+            case "tbsp":
+            case "tablespoon":
+            case "tablespoons":
+                return new Quantity(amount * 3.0, "tsp", "tbsp");
+            case "cup":
+            case "cups":
+                return new Quantity(amount * 48.0, "tsp", "cup");
+            default:
+                // Unknown unit: only merges with the identical unit.
+                return new Quantity(amount, "unit:" + unit, unit);
+        }
+    }
+
+    /** Merged label, or null when the two quantities cannot be combined. */
+    static String mergeQuantities(Quantity a, Quantity b) {
+        if (a == null || b == null || !a.family.equals(b.family)) return null;
+        double sum = a.baseAmount + b.baseAmount;
+        switch (a.family) {
+            case "g":
+                return sum >= 1000.0
+                        ? formatCleanNumber(sum / 1000.0) + "kg"
+                        : formatCleanNumber(sum) + "g";
+            case "ml":
+                return sum >= 1000.0
+                        ? formatCleanNumber(sum / 1000.0) + "l"
+                        : formatCleanNumber(sum) + "ml";
+            case "tsp": {
+                String unit = largerSpoonUnit(a.displayUnit, b.displayUnit);
+                double divisor = "cup".equals(unit) ? 48.0 : "tbsp".equals(unit) ? 3.0 : 1.0;
+                return KitchenFeatureHelpers.formatKitchenFraction(sum / divisor) + " " + unit;
+            }
+            case "count":
+                if ("dozen".equals(a.displayUnit) && "dozen".equals(b.displayUnit)) {
+                    return KitchenFeatureHelpers.formatKitchenFraction(sum / 12.0) + " dozen";
+                }
+                return formatCleanNumber(sum);
+            default:
+                return formatCleanNumber(sum) + " " + a.displayUnit;
+        }
+    }
+
+    private static String largerSpoonUnit(String a, String b) {
+        if ("cup".equals(a) || "cup".equals(b)) return "cup";
+        if ("tbsp".equals(a) || "tbsp".equals(b)) return "tbsp";
+        return "tsp";
+    }
+
+    private static String formatCleanNumber(double value) {
+        if (Math.abs(value - Math.rint(value)) < 0.001) {
+            return String.valueOf(Math.round(value));
+        }
+        String s = String.format(Locale.ROOT, "%.2f", value);
+        while (s.endsWith("0")) s = s.substring(0, s.length() - 1);
+        if (s.endsWith(".")) s = s.substring(0, s.length() - 1);
+        return s;
+    }
+
+    // ------------------------------------------------------------------
+    // Whole item merging (item 31)
+    // ------------------------------------------------------------------
+
+    /** A grocery name split into its base item and optional quantity. */
+    static final class ParsedName {
+        final String base;
+        final Quantity quantity; // null when the name carries no quantity
+        final String key;
+
+        ParsedName(String base, Quantity quantity) {
+            this.base = base;
+            this.quantity = quantity;
+            this.key = normalizeItemKey(base);
+        }
+    }
+
+    /**
+     * Splits names like "200g Paneer", "Paneer 200g", "2 Onions",
+     * "Eggs 12", or "Milk (500ml)" into base plus quantity. A name with no
+     * recognizable quantity keeps the whole text as its base.
+     */
+    static ParsedName parseGroceryName(String name) {
+        String trimmed = name == null ? "" : name.trim();
+        Matcher multiplier = LEADING_MULTIPLIER_PATTERN.matcher(trimmed);
+        if (multiplier.matches()) {
+            return new ParsedName(multiplier.group(2).trim(),
+                    quantityOf(parseAmount(multiplier.group(1)), ""));
+        }
+        Matcher leading = LEADING_QTY_PATTERN.matcher(trimmed);
+        if (leading.matches() && hasLetter(leading.group(3))) {
+            return new ParsedName(leading.group(3).trim(),
+                    quantityOf(parseAmount(leading.group(1)), leading.group(2)));
+        }
+        Matcher paren = TRAILING_PAREN_QTY_PATTERN.matcher(trimmed);
+        if (paren.matches() && hasLetter(paren.group(1))) {
+            return new ParsedName(paren.group(1).trim(),
+                    quantityOf(parseAmount(paren.group(2)), paren.group(3)));
+        }
+        Matcher trailing = TRAILING_QTY_PATTERN.matcher(trimmed);
+        if (trailing.matches() && hasLetter(trailing.group(1))
+                && (trailing.group(3) != null || isPlainCountBase(trailing.group(1)))) {
+            return new ParsedName(trailing.group(1).trim(),
+                    quantityOf(parseAmount(trailing.group(2)), trailing.group(3)));
+        }
+        return new ParsedName(trimmed, null);
+    }
+
+    private static boolean hasLetter(String s) {
+        if (s == null) return false;
+        for (int i = 0; i < s.length(); i++) {
+            if (Character.isLetter(s.charAt(i))) return true;
+        }
+        return false;
+    }
+
+    // A trailing bare number only reads as a count for short plain item
+    // names ("Eggs 12", "Onions 2"), not longer descriptive labels.
+    private static boolean isPlainCountBase(String base) {
+        String b = base.trim();
+        return !b.isEmpty() && b.split("\\s+").length <= 3 && !b.contains(",");
+    }
+
+    /**
+     * Match key for deduplication: case, spacing, punctuation, a trailing
+     * descriptor after a comma, and simple plurals are ignored, so
+     * "2 Onions", "onion", and "Onion, chopped" all match.
+     */
+    static String normalizeItemKey(String base) {
+        if (base == null) return "";
+        String s = base.toLowerCase(Locale.ROOT);
+        int comma = s.indexOf(',');
+        if (comma >= 0) s = s.substring(0, comma);
+        s = s.replaceAll("[^\\p{L}\\p{N} ]", " ").replaceAll("\\s+", " ").trim();
+        if (s.isEmpty()) return s;
+        String[] words = s.split(" ");
+        StringBuilder sb = new StringBuilder();
+        for (String word : words) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(singularize(word));
+        }
+        return sb.toString();
+    }
+
+    private static String singularize(String word) {
+        if (word.length() <= 3) return word;
+        if (word.endsWith("ies")) return word.substring(0, word.length() - 3) + "y";
+        if (word.endsWith("oes")) return word.substring(0, word.length() - 2);
+        if (word.endsWith("ses") || word.endsWith("xes") || word.endsWith("zes")
+                || word.endsWith("ches") || word.endsWith("shes")) {
+            return word.substring(0, word.length() - 2);
+        }
+        if (word.endsWith("s") && !word.endsWith("ss") && !word.endsWith("us")
+                && !word.endsWith("is")) {
+            return word.substring(0, word.length() - 1);
+        }
+        return word;
+    }
+
+    /** Outcome of planning a merged grocery insert. */
+    public static final class MergePlan {
+        public final List<GroceryItemEntity> toInsert = new ArrayList<>();
+        public final List<GroceryItemEntity> toUpdate = new ArrayList<>();
+        public int addedCount;
+        public int mergedCount;
+        public int duplicateCount;
+    }
+
+    private static final class WorkingItem {
+        GroceryItemEntity entity;
+        ParsedName parsed;
+        boolean isExisting;
+
+        WorkingItem(GroceryItemEntity entity, ParsedName parsed, boolean isExisting) {
+            this.entity = entity;
+            this.parsed = parsed;
+            this.isExisting = isExisting;
+        }
+    }
+
+    /**
+     * Plans adding {@code incoming} to the unpurchased rows of
+     * {@code existing}. Same item with compatible quantities merges into one
+     * row with summed quantity; a plain repeat counts as a duplicate; an
+     * item already bought does not block a fresh row. Duplicates inside the
+     * incoming batch merge with each other too. Existing rows are never
+     * mutated: updates are detached copies in {@link MergePlan#toUpdate}.
+     */
+    public static MergePlan planMerge(
+            List<GroceryItemEntity> existing, List<GroceryItemEntity> incoming) {
+        MergePlan plan = new MergePlan();
+        Map<String, List<WorkingItem>> byKey = new HashMap<>();
+        if (existing != null) {
+            for (GroceryItemEntity item : existing) {
+                if (item == null || item.isPurchased()
+                        || item.getName() == null || item.getName().trim().isEmpty()) {
+                    continue;
+                }
+                ParsedName parsed = parseGroceryName(item.getName());
+                if (parsed.key.isEmpty()) continue;
+                byKey.computeIfAbsent(parsed.key, k -> new ArrayList<>())
+                        .add(new WorkingItem(item, parsed, true));
+            }
+        }
+        Set<Integer> updateIds = new HashSet<>();
+        if (incoming == null) return plan;
+        for (GroceryItemEntity candidate : incoming) {
+            if (candidate == null || candidate.getName() == null
+                    || candidate.getName().trim().isEmpty()) {
+                continue;
+            }
+            ParsedName parsed = parseGroceryName(candidate.getName());
+            List<WorkingItem> matches = parsed.key.isEmpty()
+                    ? null : byKey.get(parsed.key);
+            WorkingItem target = null;
+            String mergedName = null;
+            boolean plainDuplicate = false;
+            if (matches != null) {
+                for (WorkingItem match : matches) {
+                    String name = mergedDisplayName(match.parsed, parsed);
+                    if (name != null) {
+                        target = match;
+                        mergedName = name;
+                        break;
+                    }
+                    if (match.parsed.quantity == null || parsed.quantity == null) {
+                        plainDuplicate = true;
+                    }
+                }
+            }
+            if (target != null) {
+                if (mergedName.equals(target.entity.getName().trim())) {
+                    plan.duplicateCount++;
+                } else {
+                    applyMergedName(plan, target, mergedName, updateIds);
+                    plan.mergedCount++;
+                }
+            } else if (plainDuplicate) {
+                plan.duplicateCount++;
+            } else {
+                plan.toInsert.add(candidate);
+                plan.addedCount++;
+                if (!parsed.key.isEmpty()) {
+                    byKey.computeIfAbsent(parsed.key, k -> new ArrayList<>())
+                            .add(new WorkingItem(candidate, parsed, false));
+                }
+            }
+        }
+        return plan;
+    }
+
+    private static void applyMergedName(
+            MergePlan plan, WorkingItem target, String mergedName, Set<Integer> updateIds) {
+        if (target.isExisting) {
+            GroceryItemEntity copy = GroceryGroupingHelper.copyItem(target.entity);
+            copy.setName(mergedName);
+            if (updateIds.add(copy.getId())) {
+                plan.toUpdate.add(copy);
+            } else {
+                for (GroceryItemEntity pending : plan.toUpdate) {
+                    if (pending.getId() == copy.getId()) pending.setName(mergedName);
+                }
+            }
+            target.entity = copy;
+            target.isExisting = false;
+        } else {
+            target.entity.setName(mergedName);
+        }
+        target.parsed = parseGroceryName(mergedName);
+    }
+
+    /**
+     * Display name after merging {@code incoming} into {@code existing}, or
+     * null when quantities are incompatible and both rows should stay.
+     * The existing base wording wins so the row the user already sees keeps
+     * its name, only its quantity grows.
+     */
+    private static String mergedDisplayName(ParsedName existing, ParsedName incoming) {
+        if (existing.quantity == null && incoming.quantity == null) {
+            return existing.base;
+        }
+        if (existing.quantity == null) {
+            return quantityLabel(incoming.quantity) + " " + existing.base;
+        }
+        if (incoming.quantity == null) {
+            return quantityLabel(existing.quantity) + " " + existing.base;
+        }
+        String merged = mergeQuantities(existing.quantity, incoming.quantity);
+        return merged == null ? null : merged + " " + existing.base;
+    }
+
+    private static String quantityLabel(Quantity quantity) {
+        String merged = mergeQuantities(
+                new Quantity(0.0, quantity.family, quantity.displayUnit), quantity);
+        return merged != null ? merged : formatCleanNumber(quantity.baseAmount);
+    }
+
+    // ------------------------------------------------------------------
+    // Aisle order (item 35)
+    // ------------------------------------------------------------------
+
     public static void saveAisleOrder(Context context, List<String> order) {
         if (context == null || order == null || order.isEmpty()) return;
         JSONArray arr = new JSONArray();
-        for (String aisle : order) arr.put(aisle);
+        for (String aisle : normalizeAisleOrder(order)) arr.put(aisle);
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putString(KEY_ORDER, arr.toString()).apply();
     }
@@ -70,15 +442,31 @@ public final class GroceryMergeAndAisleHelper {
         String raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getString(KEY_ORDER, "");
         if (raw == null || raw.isEmpty()) return new ArrayList<>(DEFAULT_AISLE_ORDER);
-        List<String> out = new ArrayList<>();
+        List<String> stored = new ArrayList<>();
         try {
             JSONArray arr = new JSONArray(raw);
             for (int i = 0; i < arr.length(); i++) {
                 String v = arr.optString(i, "").trim();
-                if (!v.isEmpty() && !out.contains(v)) out.add(v);
+                if (!v.isEmpty()) stored.add(v);
             }
         } catch (Exception e) {
             AppLog.warn("AisleOrder", "Corrupt aisle order JSON", e);
+        }
+        return normalizeAisleOrder(stored);
+    }
+
+    /**
+     * Maps any stored order onto the five known categories, translating the
+     * older Grains/Frozen/Other names, dropping duplicates and unknowns,
+     * and appending any missing category in default order.
+     */
+    public static List<String> normalizeAisleOrder(List<String> order) {
+        List<String> out = new ArrayList<>();
+        if (order != null) {
+            for (String aisle : order) {
+                String mapped = mapLegacyAisle(aisle);
+                if (mapped != null && !out.contains(mapped)) out.add(mapped);
+            }
         }
         for (String def : DEFAULT_AISLE_ORDER) {
             if (!out.contains(def)) out.add(def);
@@ -86,21 +474,46 @@ public final class GroceryMergeAndAisleHelper {
         return out;
     }
 
+    private static String mapLegacyAisle(String aisle) {
+        if (aisle == null) return null;
+        switch (aisle.trim()) {
+            case "Produce":
+            case "Dairy":
+            case "Spices":
+            case "Grains & Pulses":
+            case "General":
+                return aisle.trim();
+            case "Grains":
+                return "Grains & Pulses";
+            case "Frozen":
+            case "Other":
+                return "General";
+            default:
+                return null;
+        }
+    }
+
+    /** Moves one aisle up or down, returning the new order. */
+    public static List<String> moveAisle(List<String> order, int index, int delta) {
+        List<String> out = normalizeAisleOrder(order);
+        int target = index + delta;
+        if (index < 0 || index >= out.size() || target < 0 || target >= out.size()) {
+            return out;
+        }
+        String moved = out.remove(index);
+        out.add(target, moved);
+        return out;
+    }
+
     public static String guessAisle(String itemName) {
-        String lower = itemName == null ? "" : itemName.toLowerCase(Locale.ROOT);
-        if (containsAny(lower, "onion", "tomato", "potato", "spinach", "palak", "coriander", "garlic", "ginger", "chilli", "chili", "lemon", "apple", "banana", "carrot")) return "Produce";
-        if (containsAny(lower, "milk", "paneer", "curd", "dahi", "butter", "cheese", "ghee", "cream", "yogurt")) return "Dairy";
-        if (containsAny(lower, "rice", "atta", "flour", "dal", "lentil", "oats", "quinoa", "poha", "suji", "besan", "bread")) return "Grains";
-        if (containsAny(lower, "turmeric", "haldi", "cumin", "jeera", "masala", "salt", "pepper", "cardamom", "cinnamon", "clove", "mustard", "spice")) return "Spices";
-        if (containsAny(lower, "frozen", "ice cream", "peas frozen")) return "Frozen";
-        return "Other";
+        return GroceryGroupingHelper.classifyAisleCategory(itemName);
     }
 
     /** Formats grocery items grouped neatly by aisle for WhatsApp / text sharing. */
     public static String formatGroceryListByAisle(
             List<GroceryItemEntity> items, List<String> aisleOrder, boolean includeCheckboxes) {
         if (items == null || items.isEmpty()) return "";
-        List<String> order = (aisleOrder == null || aisleOrder.isEmpty()) ? DEFAULT_AISLE_ORDER : aisleOrder;
+        List<String> order = normalizeAisleOrder(aisleOrder);
         Map<String, List<GroceryItemEntity>> grouped = new LinkedHashMap<>();
         for (String aisle : order) grouped.put(aisle, new ArrayList<>());
         for (GroceryItemEntity item : items) {
@@ -119,14 +532,6 @@ public final class GroceryMergeAndAisleHelper {
             }
         }
         return sb.toString().trim();
-    }
-
-    private static String normalizeUnit(String unit) {
-        if ("gm".equals(unit) || "gram".equals(unit) || "grams".equals(unit)) return "g";
-        if ("cups".equals(unit)) return "cup";
-        if ("tbsps".equals(unit) || "tablespoon".equals(unit) || "tablespoons".equals(unit)) return "tbsp";
-        if ("tsps".equals(unit) || "teaspoon".equals(unit) || "teaspoons".equals(unit)) return "tsp";
-        return unit;
     }
 
     private static double parseAmount(String raw) {
@@ -149,12 +554,5 @@ public final class GroceryMergeAndAisleHelper {
         if (parts.length != 2) return 0.0;
         double den = Double.parseDouble(parts[1]);
         return den == 0.0 ? 0.0 : Double.parseDouble(parts[0]) / den;
-    }
-
-    private static boolean containsAny(String haystack, String... needles) {
-        for (String n : needles) {
-            if (haystack.contains(n)) return true;
-        }
-        return false;
     }
 }

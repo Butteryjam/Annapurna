@@ -6,7 +6,7 @@ This document contains ready-to-use submission templates for adding Annapurna to
 
 ## 1. IzzyOnDroid Submission Template
 
-Create a new issue on the [IzzyOnDroid Submission Repository](https://gitlab.com/IzzyOnDroid/repo/-/issues/new):
+Create a new issue on the [IzzyOnDroid Submission Repository](https://codeberg.org/IzzyOnDroid/repodata/issues/new):
 
 ### Issue Title
 ```text
@@ -30,7 +30,7 @@ Features:
 - Offline-first Room database (no account required).
 - Material 3 Spice Themes (Kesar, Tulsi, Mitti, Masala, Haldi).
 - Full Light & Dark Mode support.
-- 5 localized languages (English, Hindi, Marathi, Gujarati, Tamil).
+- 6 localized languages (English, Hindi, Marathi, Gujarati, Tamil, Bengali).
 - Hands-free cooking mode with wake lock and TTS.
 - Weekly meal planner and auto-grouped grocery shopping list.
 - ZIP/JSON full vault backup and restore.
@@ -66,9 +66,9 @@ RepoType: git
 Repo: https://github.com/ShashankS1011/Annapurna.git
 
 Builds:
-  - versionName: 2.15.0
-    versionCode: 31
-    commit: v2.15.0
+  - versionName: 3.0.2
+    versionCode: 37
+    commit: v3.0.2
     subdir: app
     gradle:
       - yes

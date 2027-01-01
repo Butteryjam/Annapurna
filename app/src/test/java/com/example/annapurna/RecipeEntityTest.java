@@ -117,9 +117,9 @@ public class RecipeEntityTest {
         recipe.setServings(6);
         assertEquals(6, recipe.getServings());
 
-        // There is no upper clamp: large positive values are kept as-is.
+        // Servings are bounded: large positive values clamp to 50.
         recipe.setServings(Integer.MAX_VALUE);
-        assertEquals(Integer.MAX_VALUE, recipe.getServings());
+        assertEquals(50, recipe.getServings()); // servings bounded to 50
     }
 
     @Test

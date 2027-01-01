@@ -4,6 +4,7 @@
 package com.example.annapurna;
 
 import android.app.Application;
+import android.content.Intent;
 import android.os.Looper;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -67,6 +68,35 @@ public class MainActivityClearFiltersTest {
     @After
     public void tearDown() throws InterruptedException {
         runOffMainThread(db::clearAllTables);
+    }
+
+    @Test
+    public void searchIntentAppliesOnLaunchAndWhenActivityReceivesNewIntent()
+            throws InterruptedException {
+        runOffMainThread(() -> db.recipeDao().insertRecipe(
+                new RecipeEntity("Masala Dosa", "Mom", "Breakfast", "")));
+
+        Intent launchIntent = new Intent(RuntimeEnvironment.getApplication(), MainActivity.class);
+        launchIntent.putExtra(MainActivity.EXTRA_SEARCH_QUERY, "  masala  ");
+        try (ActivityController<MainActivity> controller =
+                     Robolectric.buildActivity(MainActivity.class, launchIntent)) {
+            MainActivity activity = controller.setup().get();
+            EditText search = activity.findViewById(R.id.etSearch);
+            RecyclerView recipes = activity.findViewById(R.id.rvRecipes);
+
+            assertEquals("masala", search.getText().toString());
+            awaitCondition(() -> recipes.getAdapter() != null
+                            && recipes.getAdapter().getItemCount() == 1,
+                    "Expected the launch query to filter recipes");
+
+            Intent nextIntent = new Intent(RuntimeEnvironment.getApplication(), MainActivity.class);
+            nextIntent.putExtra(MainActivity.EXTRA_SEARCH_QUERY, "poha");
+            activity.onNewIntent(nextIntent);
+
+            assertEquals("poha", search.getText().toString());
+            awaitCondition(() -> recipes.getAdapter().getItemCount() == 0,
+                    "Expected the new intent query to update recipe results");
+        }
     }
 
     @Test

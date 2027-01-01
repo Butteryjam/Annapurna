@@ -57,8 +57,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class ReceiptScannerDialogHelper {
 
+    /** Most photos one batch scan will read, one after another. */
+    public static final int MAX_BATCH_PHOTOS = 10;
+
     public interface ScanActions {
         void onPickPhoto();
+
+        /** Batch multi photo pick; hosts without it keep single pick only. */
+        default void onPickMultiplePhotos() {
+        }
         void onTakePhoto();
         void onPickPdf();
         void onAddPage();
@@ -168,11 +175,13 @@ public final class ReceiptScannerDialogHelper {
         LinearLayout utilRow = new LinearLayout(activity);
         utilRow.setOrientation(LinearLayout.HORIZONTAL);
         utilRow.setGravity(Gravity.CENTER_VERTICAL);
+        MaterialButton btnBatch = makeOutlinedButton(activity, R.string.receipt_batch_pick_btn);
         MaterialButton btnHistory = makeOutlinedButton(activity, R.string.receipt_pro_history);
         MaterialButton btnShelfLife = makeOutlinedButton(activity, R.string.receipt_pro_shelf_life);
         CheckBox cbStripBrands = new CheckBox(activity);
         cbStripBrands.setText(R.string.receipt_pro_strip_brands);
         cbStripBrands.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        utilRow.addView(btnBatch);
         utilRow.addView(btnHistory);
         utilRow.addView(btnShelfLife);
         container.addView(utilRow);
@@ -240,6 +249,10 @@ public final class ReceiptScannerDialogHelper {
                 billInput.setText(clip);
                 billInput.setSelection(clip.length());
             }
+        });
+        btnBatch.setOnClickListener(v -> {
+            dialog.dismiss();
+            actions.onPickMultiplePhotos();
         });
         btnHistory.setOnClickListener(v -> showHistoryDialog(activity));
         btnShelfLife.setOnClickListener(v -> showCategoryShelfLifeDialog(activity));
@@ -385,6 +398,67 @@ public final class ReceiptScannerDialogHelper {
 
         handleRawInputWithItems(activity, result.text, result.previewBitmap,
                 result.previewFilePath, diag.toString(), combined, meta, db, diskExecutor, actions);
+    }
+
+
+    /**
+     * Caps a multi pick selection at {@link #MAX_BATCH_PHOTOS}, dropping
+     * nulls and repeats while keeping pick order.
+     */
+    static <T> List<T> capBatchSelection(List<T> selected) {
+        List<T> out = new ArrayList<>();
+        if (selected != null) {
+            for (T item : selected) {
+                if (item != null && !out.contains(item)) {
+                    out.add(item);
+                    if (out.size() >= MAX_BATCH_PHOTOS) break;
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Folds per photo parsed items into one combined review list. */
+    static List<BillTextParserUtil.ParsedBillItem> mergeBatchItems(
+            List<List<BillTextParserUtil.ParsedBillItem>> perPhotoItems) {
+        List<BillTextParserUtil.ParsedBillItem> combined = new ArrayList<>();
+        if (perPhotoItems != null) {
+            for (List<BillTextParserUtil.ParsedBillItem> items : perPhotoItems) {
+                combined = ReceiptAdvancedParserUtil.mergeMultiPhotoBillItems(combined, items);
+            }
+        }
+        return combined;
+    }
+
+    /**
+     * Combined review for a batch scan: items already merged across photos,
+     * with a diagnostic line saying how many photos were read. When no
+     * photo produced items the entry dialog returns with the paste path,
+     * which is also what the FOSS build lands on, since its OCR stub
+     * reports every photo as unreadable.
+     */
+    public static void handleBatchOcrResults(
+            @NonNull Activity activity,
+            @NonNull List<BillTextParserUtil.ParsedBillItem> combinedItems,
+            @Nullable String combinedRawText,
+            @Nullable Bitmap previewThumb,
+            @Nullable String previewFilePath,
+            int photosRead,
+            int photosFailed,
+            @NonNull AppDatabase db,
+            @NonNull ExecutorService diskExecutor,
+            @NonNull ScanActions actions) {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        StringBuilder diag = new StringBuilder(activity.getString(
+                R.string.receipt_batch_diag_format, combinedItems.size(), photosRead));
+        if (photosFailed > 0) {
+            diag.append("\n").append(activity.getString(
+                    R.string.receipt_batch_failed_format, photosFailed));
+        }
+        ReceiptOcrEnhancerUtil.ReceiptMeta meta =
+                ReceiptOcrEnhancerUtil.extractReceiptMeta(combinedRawText);
+        handleRawInputWithItems(activity, combinedRawText, previewThumb, previewFilePath,
+                diag.toString(), combinedItems, meta, db, diskExecutor, actions);
     }
 
     public static void handleRawInput(

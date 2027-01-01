@@ -281,7 +281,7 @@ public final class HouseholdPlannerAndAutomationUtil {
             if (p == null) continue;
             int idx = dayOffset(p.getDayOfWeek());
             int shifted = ((idx + dayShift) % n + n) % n;
-            out.add(new MealPlanEntity(WEEK_DAYS.get(shifted), p.getMealType(), p.getRecipeId(), p.getRecipeName()));
+            out.add(new MealPlanEntity(p.getWeekStartDate(), WEEK_DAYS.get(shifted), p.getMealType(), p.getRecipeId(), p.getRecipeName()));
         }
         return out;
     }

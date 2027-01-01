@@ -37,6 +37,9 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipOutputStream;
 
 public class BackupHelper {
@@ -62,6 +65,8 @@ public class BackupHelper {
     public static class BackupBundle {
         public final List<RecipeEntity> recipes = new ArrayList<>();
         public final List<MealPlanEntity> mealPlans = new ArrayList<>();
+        // Source IDs belong to the backup only, never assign them as local Room IDs.
+        final Map<Integer, RecipeEntity> recipesBySourceId = new HashMap<>();
         public final List<GroceryItemEntity> groceryItems = new ArrayList<>();
         public final List<PantryItemEntity> pantryItems = new ArrayList<>();
         // Imported rows have no database IDs until Room inserts them.
@@ -81,12 +86,24 @@ public class BackupHelper {
     }
 
     public static boolean exportFullBackupToJson(Context context, Uri destinationUri, BackupBundle bundle) {
+        return exportFullBackupToJson(context, destinationUri, bundle, null);
+    }
+
+    /**
+     * Token aware export. Returns false when cancelled; a destination
+     * stream that was already opened may hold a partial file, which the
+     * caller should not treat as a finished backup.
+     */
+    public static boolean exportFullBackupToJson(
+            Context context, Uri destinationUri, BackupBundle bundle, AtomicBoolean cancelled) {
+        if (CancellableFuture.isCancelled(cancelled)) return false;
         try {
             String json = serializeBackupBundleToJsonString(bundle);
+            if (CancellableFuture.isCancelled(cancelled)) return false;
             try (OutputStream outputStream = context.getContentResolver().openOutputStream(destinationUri)) {
-                if (outputStream != null) {
+                if (outputStream != null && !CancellableFuture.isCancelled(cancelled)) {
                     outputStream.write(json.getBytes(StandardCharsets.UTF_8));
-                    return true;
+                    return !CancellableFuture.isCancelled(cancelled);
                 }
             }
         } catch (Exception e) {
@@ -105,17 +122,53 @@ public class BackupHelper {
             BackupBundle bundle,
             boolean includeVideos
     ) {
+        return exportFullBackupToZip(context, destinationUri, bundle, includeVideos, null);
+    }
+
+    /** Token aware ZIP export; see the JSON variant for partial file notes. */
+    public static boolean exportFullBackupToZip(
+            Context context,
+            Uri destinationUri,
+            BackupBundle bundle,
+            boolean includeVideos,
+            AtomicBoolean cancelled
+    ) {
+        if (CancellableFuture.isCancelled(cancelled)) return false;
         try (OutputStream outputStream = context.getContentResolver().openOutputStream(destinationUri)) {
             if (outputStream == null) return false;
             File photosDir = new File(context.getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_PHOTOS);
             File videosDir = includeVideos
                     ? new File(context.getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_VIDEOS)
                     : null;
-            return writeBackupZipToStream(outputStream, bundle, photosDir, videosDir);
+            return writeBackupZipToStream(outputStream, bundle, photosDir, videosDir, cancelled);
         } catch (Exception e) {
             e.printStackTrace();
             return false;
         }
+    }
+
+    /**
+     * Submits a ZIP export and returns its Future. Cancelling the Future
+     * flips the token so queued work never starts and running work stops
+     * between entries and copy chunks.
+     */
+    public static Future<Boolean> submitExportFullBackupToZip(
+            ExecutorService executor, Context context, Uri destinationUri,
+            BackupBundle bundle, boolean includeVideos, AtomicBoolean cancelled) {
+        AtomicBoolean token = cancelled != null ? cancelled : new AtomicBoolean(false);
+        Context appContext = context.getApplicationContext();
+        return new CancellableFuture<>(executor.submit(
+                () -> exportFullBackupToZip(appContext, destinationUri, bundle, includeVideos, token)),
+                token);
+    }
+
+    /** Submits a backup import; a cancelled import returns an empty bundle. */
+    public static Future<BackupBundle> submitImportFullBackup(
+            ExecutorService executor, Context context, Uri sourceUri, AtomicBoolean cancelled) {
+        AtomicBoolean token = cancelled != null ? cancelled : new AtomicBoolean(false);
+        Context appContext = context.getApplicationContext();
+        return new CancellableFuture<>(executor.submit(
+                () -> importFullBackup(appContext, sourceUri, token)), token);
     }
 
     /**
@@ -126,7 +179,19 @@ public class BackupHelper {
             RecipeEntity recipe,
             boolean includeVideos
     ) {
-        if (context == null || recipe == null) return null;
+        return exportSingleRecipeBundleToCache(context, recipe, includeVideos, null);
+    }
+
+    /** Token aware variant; the partial cache file is deleted on cancel. */
+    public static File exportSingleRecipeBundleToCache(
+            Context context,
+            RecipeEntity recipe,
+            boolean includeVideos,
+            AtomicBoolean cancelled
+    ) {
+        if (context == null || recipe == null || CancellableFuture.isCancelled(cancelled)) {
+            return null;
+        }
         File shareDir = new File(context.getCacheDir(), "shared_bundles");
         if (!shareDir.exists() && !shareDir.mkdirs()) {
             return null;
@@ -163,7 +228,7 @@ public class BackupHelper {
                 ? new File(context.getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_VIDEOS)
                 : null;
         try (FileOutputStream fos = new FileOutputStream(outFile)) {
-            if (writeBackupZipToStream(fos, singleBundle, photosDir, videosDir)) {
+            if (writeBackupZipToStream(fos, singleBundle, photosDir, videosDir, cancelled)) {
                 return outFile;
             }
         } catch (Exception e) {
@@ -186,7 +251,23 @@ public class BackupHelper {
             File photosDir,
             File videosDir
     ) {
-        if (outputStream == null) return false;
+        return writeBackupZipToStream(outputStream, bundle, photosDir, videosDir, null);
+    }
+
+    /**
+     * Token aware ZIP write. Cancellation is checked before collecting
+     * media, before the JSON entry, and between media files and copy
+     * chunks; a cancelled write returns false and the stream holds at
+     * most a partial archive.
+     */
+    public static boolean writeBackupZipToStream(
+            OutputStream outputStream,
+            BackupBundle bundle,
+            File photosDir,
+            File videosDir,
+            AtomicBoolean cancelled
+    ) {
+        if (outputStream == null || CancellableFuture.isCancelled(cancelled)) return false;
         try (ZipOutputStream zos = new ZipOutputStream(outputStream)) {
             Map<String, File> zipMediaEntries = new LinkedHashMap<>();
             Map<Integer, String> recipeThumbOverrides = new HashMap<>();
@@ -199,24 +280,29 @@ public class BackupHelper {
                         ZIP_VIDEOS_DIR_PREFIX, false, zipMediaEntries, recipeVideoOverrides);
             }
 
+            if (CancellableFuture.isCancelled(cancelled)) return false;
             String json = serializeBackupBundleToJsonString(bundle, recipeThumbOverrides, recipeVideoOverrides);
+            if (CancellableFuture.isCancelled(cancelled)) return false;
             zos.putNextEntry(new ZipEntry(ZIP_BACKUP_JSON_ENTRY));
             zos.write(json.getBytes(StandardCharsets.UTF_8));
             zos.closeEntry();
 
             byte[] buffer = new byte[16 * 1024];
             for (Map.Entry<String, File> entry : zipMediaEntries.entrySet()) {
+                if (CancellableFuture.isCancelled(cancelled)) return false;
                 zos.putNextEntry(new ZipEntry(entry.getKey()));
                 try (InputStream fis = new FileInputStream(entry.getValue())) {
                     int read;
                     while ((read = fis.read(buffer)) != -1) {
+                        if (CancellableFuture.isCancelled(cancelled)) return false;
                         zos.write(buffer, 0, read);
                     }
                 }
                 zos.closeEntry();
             }
+            if (CancellableFuture.isCancelled(cancelled)) return false;
             zos.finish();
-            return true;
+            return !CancellableFuture.isCancelled(cancelled);
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -321,6 +407,17 @@ public class BackupHelper {
      * Imports either a portable .zip backup (with recipe_photos/ and optional recipe_videos/) or a plain .json backup.
      */
     public static BackupBundle importFullBackup(Context context, Uri sourceUri) {
+        return importFullBackup(context, sourceUri, null);
+    }
+
+    /**
+     * Token aware import. A cancelled import returns an empty bundle and
+     * any media extracted before cancellation is rolled back, so callers
+     * never restore from a half read archive.
+     */
+    public static BackupBundle importFullBackup(
+            Context context, Uri sourceUri, AtomicBoolean cancelled) {
+        if (CancellableFuture.isCancelled(cancelled)) return new BackupBundle();
         try (InputStream rawStream = context.getContentResolver().openInputStream(sourceUri)) {
             if (rawStream == null) return new BackupBundle();
             BufferedInputStream bis = new BufferedInputStream(rawStream);
@@ -332,10 +429,11 @@ public class BackupHelper {
             if (n == 2 && magic[0] == 'P' && magic[1] == 'K') {
                 File targetPhotosDir = new File(context.getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_PHOTOS);
                 File targetVideosDir = new File(context.getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_VIDEOS);
-                return importZip(bis, context.getCacheDir(), targetPhotosDir, targetVideosDir);
+                return importZip(bis, context.getCacheDir(), targetPhotosDir, targetVideosDir, cancelled);
             }
 
-            return parseBackupBundleFromJsonString(readPlainJsonBounded(bis));
+            return CancellableFuture.isCancelled(cancelled) ? new BackupBundle()
+                    : parseBackupBundleFromJsonString(readPlainJsonBounded(bis, cancelled));
         } catch (IOException | JSONException | RuntimeException e) {
             // Settings shows the localized failure dialog for an empty result.
             return new BackupBundle();
@@ -346,11 +444,19 @@ public class BackupHelper {
     // cut short. Check the central directory before extracting any media.
     static BackupBundle importZip(InputStream input, File cache, File photos, File videos)
             throws IOException {
+        return importZip(input, cache, photos, videos, null);
+    }
+
+    static BackupBundle importZip(
+            InputStream input, File cache, File photos, File videos, AtomicBoolean cancelled)
+            throws IOException {
+        if (CancellableFuture.isCancelled(cancelled)) return new BackupBundle();
         File archive = File.createTempFile("restore-", ".zip", cache);
         try {
             // Allow header overhead even for stored (uncompressed) media.
-            if (!writeStreamBounded(input, archive, MAX_ZIP_TOTAL_UNCOMPRESSED_BYTES + MAX_ZIP_JSON_BYTES)) {
-                throw new IOException("Empty or oversized backup archive");
+            if (!writeStreamBounded(input, archive,
+                    MAX_ZIP_TOTAL_UNCOMPRESSED_BYTES + MAX_ZIP_JSON_BYTES, cancelled)) {
+                throw new IOException("Empty, oversized or cancelled backup archive");
             }
             try (ZipFile zip = new ZipFile(archive)) {
                 if (zip.size() > MAX_ZIP_ENTRIES || zip.getEntry(ZIP_BACKUP_JSON_ENTRY) == null) {
@@ -358,7 +464,8 @@ public class BackupHelper {
                 }
             }
             try (InputStream stream = new BufferedInputStream(new FileInputStream(archive))) {
-                return readBackupZipFromStream(stream, photos, videos);
+                return readBackupZipFromStream(stream, photos, videos,
+                        MAX_ZIP_TOTAL_UNCOMPRESSED_BYTES, MAX_ZIP_COMPRESSION_RATIO, cancelled);
             }
         } finally {
             //noinspection ResultOfMethodCallIgnored
@@ -375,8 +482,18 @@ public class BackupHelper {
             File targetPhotosDir,
             File targetVideosDir
     ) {
+        return readBackupZipFromStream(inputStream, targetPhotosDir, targetVideosDir, null);
+    }
+
+    /** Token aware ZIP read; cancellation rolls back extracted media. */
+    public static BackupBundle readBackupZipFromStream(
+            InputStream inputStream,
+            File targetPhotosDir,
+            File targetVideosDir,
+            AtomicBoolean cancelled
+    ) {
         return readBackupZipFromStream(inputStream, targetPhotosDir, targetVideosDir,
-                MAX_ZIP_TOTAL_UNCOMPRESSED_BYTES, MAX_ZIP_COMPRESSION_RATIO);
+                MAX_ZIP_TOTAL_UNCOMPRESSED_BYTES, MAX_ZIP_COMPRESSION_RATIO, cancelled);
     }
 
     // Package-private so tests can exercise the whole-archive limits
@@ -388,7 +505,21 @@ public class BackupHelper {
             long maxTotalUncompressedBytes,
             int maxCompressionRatio
     ) {
-        if (inputStream == null) return new BackupBundle();
+        return readBackupZipFromStream(inputStream, targetPhotosDir, targetVideosDir,
+                maxTotalUncompressedBytes, maxCompressionRatio, null);
+    }
+
+    static BackupBundle readBackupZipFromStream(
+            InputStream inputStream,
+            File targetPhotosDir,
+            File targetVideosDir,
+            long maxTotalUncompressedBytes,
+            int maxCompressionRatio,
+            AtomicBoolean cancelled
+    ) {
+        if (inputStream == null || CancellableFuture.isCancelled(cancelled)) {
+            return new BackupBundle();
+        }
         String jsonContent = null;
         Map<String, String> restoredPhotoUris = new HashMap<>();
         Map<String, String> restoredVideoUris = new HashMap<>();
@@ -422,6 +553,10 @@ public class BackupHelper {
                 if (entry == null) {
                     break;
                 }
+                if (CancellableFuture.isCancelled(cancelled)) {
+                    deleteExtractedFiles(extractedFiles);
+                    return new BackupBundle();
+                }
                 entryCount++;
                 if (entryCount > MAX_ZIP_ENTRIES) {
                     throw new IOException("ZIP backup exceeds maximum entry limit");
@@ -440,31 +575,36 @@ public class BackupHelper {
                 if (!entry.isDirectory()) {
                     if (ZIP_BACKUP_JSON_ENTRY.equals(entryName)) {
                         if (jsonContent != null) throw new ZipException("Duplicate backup.json");
-                        jsonContent = readUtf8Bounded(entryStream);
+                        jsonContent = readUtf8Bounded(entryStream, cancelled);
                     } else if (entryName.startsWith(ZIP_PHOTOS_DIR_PREFIX) && canonicalPhotosRoot != null) {
                         extractBoundedMediaEntry(entryStream, entryName, ZIP_PHOTOS_DIR_PREFIX,
                                 targetPhotosDir, canonicalPhotosRoot, MAX_ZIP_PHOTO_BYTES,
-                                restoredPhotoUris, extractedFiles);
+                                restoredPhotoUris, extractedFiles, cancelled);
                     } else if (entryName.startsWith(ZIP_VIDEOS_DIR_PREFIX) && canonicalVideosRoot != null) {
                         extractBoundedMediaEntry(entryStream, entryName, ZIP_VIDEOS_DIR_PREFIX,
                                 targetVideosDir, canonicalVideosRoot, MAX_ZIP_VIDEO_BYTES,
-                                restoredVideoUris, extractedFiles);
+                                restoredVideoUris, extractedFiles, cancelled);
                     }
                 }
                 // Drain whatever was not consumed above (unknown or
                 // rejected entries, and the tail of an entry that hit its
                 // per-entry cap) through the bounded stream instead of
                 // letting closeEntry() decompress it uncounted.
-                drainEntry(entryStream);
+                drainEntry(entryStream, cancelled);
                 zis.closeEntry();
             }
 
-            if (jsonContent == null || jsonContent.trim().isEmpty()) {
+            if (CancellableFuture.isCancelled(cancelled)
+                    || jsonContent == null || jsonContent.trim().isEmpty()) {
                 deleteExtractedFiles(extractedFiles);
                 return new BackupBundle();
             }
 
             BackupBundle bundle = parseBackupBundleFromJsonString(jsonContent);
+            if (CancellableFuture.isCancelled(cancelled)) {
+                deleteExtractedFiles(extractedFiles);
+                return new BackupBundle();
+            }
             if (bundle.isEmpty()) {
                 deleteExtractedFiles(extractedFiles);
                 return bundle;
@@ -505,10 +645,14 @@ public class BackupHelper {
         extractedFiles.clear();
     }
 
-    private static void drainEntry(InputStream entryStream) throws IOException {
+    private static void drainEntry(InputStream entryStream, AtomicBoolean cancelled)
+            throws IOException {
         byte[] buffer = new byte[16 * 1024];
         while (entryStream.read(buffer) != -1) {
             // Discard; the bounded stream enforces the archive limits.
+            if (CancellableFuture.isCancelled(cancelled)) {
+                throw new IOException("Backup import cancelled");
+            }
         }
     }
 
@@ -586,12 +730,20 @@ public class BackupHelper {
     // Plain (non-zip) JSON backups get the same size cap as the zip
     // backup.json entry instead of being read into memory unbounded.
     static String readPlainJsonBounded(InputStream in) throws IOException {
+        return readPlainJsonBounded(in, null);
+    }
+
+    static String readPlainJsonBounded(InputStream in, AtomicBoolean cancelled)
+            throws IOException {
         BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8.newDecoder()));
         StringBuilder sb = new StringBuilder();
         char[] buffer = new char[8192];
         long totalChars = 0L;
         int read;
         while ((read = reader.read(buffer)) != -1) {
+            if (CancellableFuture.isCancelled(cancelled)) {
+                throw new IOException("Backup import cancelled");
+            }
             totalChars += read;
             if (totalChars > MAX_ZIP_JSON_BYTES) {
                 throw new IOException("JSON backup exceeds maximum allowed size");
@@ -620,7 +772,8 @@ public class BackupHelper {
             String canonicalRoot,
             long maxBytes,
             Map<String, String> outUris,
-            List<File> extractedFiles
+            List<File> extractedFiles,
+            AtomicBoolean cancelled
     ) throws IOException {
         String relativeName = entryName.substring(prefix.length());
         String decodedRelativeName = relativeName;
@@ -635,7 +788,7 @@ public class BackupHelper {
         if (outFile.getCanonicalPath().startsWith(canonicalRoot)) {
             if (!outFile.createNewFile()) throw new IOException("Restore filename already in use");
             extractedFiles.add(outFile);
-            if (writeStreamBounded(entryStream, outFile, maxBytes)) {
+            if (writeStreamBounded(entryStream, outFile, maxBytes, cancelled)) {
                 String uriStr = toFileUriString(outFile);
                 outUris.put(entryName, uriStr);
                 outUris.put(prefix + relativeName, uriStr);
@@ -708,12 +861,15 @@ public class BackupHelper {
         }
     }
 
-    private static String readUtf8Bounded(InputStream in) throws IOException {
+    private static String readUtf8Bounded(InputStream in, AtomicBoolean cancelled) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[8192];
         long total = 0L;
         int read;
         while ((read = in.read(buf)) != -1) {
+            if (CancellableFuture.isCancelled(cancelled)) {
+                throw new IOException("Backup import cancelled");
+            }
             total += read;
             if (total > MAX_ZIP_JSON_BYTES) {
                 throw new IOException("ZIP JSON entry exceeds maximum allowed size");
@@ -723,13 +879,19 @@ public class BackupHelper {
         return StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(out.toByteArray())).toString();
     }
 
-    private static boolean writeStreamBounded(InputStream in, File destFile, long maxBytes) throws IOException {
+    private static boolean writeStreamBounded(
+            InputStream in, File destFile, long maxBytes, AtomicBoolean cancelled)
+            throws IOException {
         long total = 0L;
         boolean exceeded = false;
         try (FileOutputStream fos = new FileOutputStream(destFile)) {
             byte[] buf = new byte[16 * 1024];
             int read;
             while ((read = in.read(buf)) != -1) {
+                if (CancellableFuture.isCancelled(cancelled)) {
+                    exceeded = true;
+                    break;
+                }
                 total += read;
                 if (total > maxBytes) {
                     exceeded = true;
@@ -777,6 +939,7 @@ public class BackupHelper {
             for (int i = 0; i < bundle.recipes.size(); i++) {
                 RecipeEntity recipe = bundle.recipes.get(i);
                 JSONObject obj = new JSONObject();
+                if (recipe.getId() > 0) obj.put("recipeId", recipe.getId());
                 obj.put("name", nonNull(recipe.getName()));
                 obj.put("chef", nonNull(recipe.getChef()));
                 obj.put("category", nonNull(recipe.getCategory()));
@@ -993,6 +1156,10 @@ public class BackupHelper {
                 recipe.setThumbnailUrl(obj.optString("thumbnailUrl", ""));
                 recipe.setVideoPlaybackPosition(obj.optLong("videoPlaybackPosition", 0L));
                 recipe.setLabelNames(parseLabelNames(optionalArray(obj, "labels")));
+                int sourceId = obj.optInt("recipeId", 0);
+                if (sourceId > 0 && bundle.recipesBySourceId.put(sourceId, recipe) != null) {
+                    throw new JSONException("Duplicate backup recipe ID");
+                }
                 bundle.recipes.add(recipe);
             } else {
                 throw new JSONException("Missing recipe name or chef");
@@ -1091,6 +1258,17 @@ public class BackupHelper {
                 seenKeys.add(recipeDedupKey(r));
             }
         }
+        return deduplicateIncoming(seenKeys, incoming);
+    }
+
+    static List<RecipeEntity> deduplicateByIdentity(List<RecipeDao.RecipeIdentity> existing,
+                                                     List<RecipeEntity> incoming) {
+        Set<String> seenKeys = new HashSet<>();
+        for (RecipeDao.RecipeIdentity r : existing) seenKeys.add(recipeDedupKey(r.name, r.chef));
+        return deduplicateIncoming(seenKeys, incoming);
+    }
+
+    private static List<RecipeEntity> deduplicateIncoming(Set<String> seenKeys, List<RecipeEntity> incoming) {
         List<RecipeEntity> unique = new ArrayList<>();
         if (incoming != null) {
             for (RecipeEntity r : incoming) {
@@ -1103,11 +1281,64 @@ public class BackupHelper {
         return unique;
     }
 
+    /**
+     * Restore children only after parent recipes exist. Newer backups carry a source ID
+     * per recipe; older ones can be mapped only by an unambiguous recipe name.
+     */
+    static void restoreMealPlans(AppDatabase db, BackupBundle bundle,
+                                 List<RecipeDao.RecipeIdentity> existing, List<RecipeEntity> inserted,
+                                 Map<String, Integer> recipeIdsByKey) {
+        Map<String, Integer> idsByName = new HashMap<>();
+        for (RecipeDao.RecipeIdentity recipe : existing) addUniqueRecipeName(idsByName, recipe.name, recipe.id);
+        for (RecipeEntity recipe : inserted) addUniqueRecipeName(idsByName, recipe.getName(), recipe.getId());
+        db.runInTransaction(() -> {
+            MealPlanDao dao = db.mealPlanDao();
+            for (MealPlanEntity plan : bundle.mealPlans) {
+                if (dao.getMealPlan(plan.getWeekStartDate(), plan.getDayOfWeek(), plan.getMealType()) != null) continue;
+                Integer targetId;
+                if (!bundle.recipesBySourceId.isEmpty()) {
+                    RecipeEntity source = bundle.recipesBySourceId.get(plan.getRecipeId());
+                    targetId = source == null ? null
+                            : recipeIdsByKey.get(recipeDedupKeyForRestore(source));
+                } else {
+                    String name = plan.getRecipeName() == null ? ""
+                            : plan.getRecipeName().trim().toLowerCase(Locale.ROOT);
+                    targetId = idsByName.get(name);
+                }
+                // Never trust a numeric ID from a different database, nor restore an orphan.
+                if (targetId != null && targetId > 0) {
+                    dao.insertIfRecipeExists(new MealPlanEntity(plan.getWeekStartDate(), plan.getDayOfWeek(),
+                            plan.getMealType(), targetId, plan.getRecipeName()));
+                }
+            }
+        });
+    }
+
+    static void addUniqueRecipeNameForRestore(Map<String, Integer> idsByName, String recipeName, int id) {
+        addUniqueRecipeName(idsByName, recipeName, id);
+    }
+
+    private static void addUniqueRecipeName(Map<String, Integer> idsByName, String recipeName, int id) {
+        if (recipeName == null) return;
+        String name = recipeName.trim().toLowerCase(Locale.ROOT);
+        if (name.isEmpty()) return;
+        Integer previous = idsByName.putIfAbsent(name, id);
+        if (previous != null && previous != id) idsByName.put(name, 0);
+    }
+
     static String recipeDedupKeyForRestore(RecipeEntity r) { return recipeDedupKey(r); }
 
+    static String recipeDedupKeyForRestore(RecipeDao.RecipeIdentity r) {
+        return recipeDedupKey(r.name, r.chef);
+    }
+
     private static String recipeDedupKey(RecipeEntity r) {
-        String name = r.getName() != null ? r.getName().trim().toLowerCase(Locale.ROOT) : "";
-        String chef = r.getChef() != null ? r.getChef().trim().toLowerCase(Locale.ROOT) : "";
+        return recipeDedupKey(r.getName(), r.getChef());
+    }
+
+    private static String recipeDedupKey(String recipeName, String chefName) {
+        String name = recipeName != null ? recipeName.trim().toLowerCase(Locale.ROOT) : "";
+        String chef = chefName != null ? chefName.trim().toLowerCase(Locale.ROOT) : "";
         return name + "|" + chef;
     }
 

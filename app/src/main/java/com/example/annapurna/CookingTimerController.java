@@ -10,10 +10,14 @@ import android.media.ToneGenerator;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -419,7 +423,7 @@ public class CookingTimerController {
             return;
         }
         state.pause();
-        TimerAlertReceiver.cancelCountdownAlert(appContext);
+        TimerAlertReceiver.cancelCountdownAlert(appContext, currentRecipeId());
         renderTimerText();
         notifyTimerChanged();
         announceState(R.string.announce_timer_paused);
@@ -433,7 +437,7 @@ public class CookingTimerController {
 
     public void resetTimer() {
         closeSession();
-        TimerAlertReceiver.cancelCountdownAlert(appContext);
+        TimerAlertReceiver.cancelCountdownAlert(appContext, currentRecipeId());
         notifyTimerChanged();
         announceState(R.string.announce_timer_reset);
     }
@@ -455,31 +459,68 @@ public class CookingTimerController {
         timerHandler.postDelayed(timerRunnable, 1000L);
     }
 
+    /**
+     * Parses custom countdown minutes typed by the user. Returns the value
+     * when it is a whole number from 1 to 600, or 0 for empty, zero,
+     * negative, over limit or overflowing input.
+     */
+    static int parseCustomTimerMinutes(String raw) {
+        if (raw == null) return 0;
+        String trimmed = raw.trim();
+        if (trimmed.isEmpty()) return 0;
+        try {
+            int minutes = Integer.parseInt(trimmed);
+            return minutes >= 1 && minutes <= 600 ? minutes : 0;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
     public void showCustomTimerDialog(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         EditText input = new EditText(activity);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setSingleLine(true);
         input.setHint(R.string.hint_minutes);
+        input.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                input.setError(null);
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
         int pad = (int) (16 * activity.getResources().getDisplayMetrics().density);
         FrameLayout container = new FrameLayout(activity);
         container.setPadding(pad, pad / 2, pad, 0);
         container.addView(input);
 
-        new MaterialAlertDialogBuilder(activity)
+        // Null positive listener first, then override the button click so an
+        // invalid value keeps the dialog open with an inline error instead of
+        // silently dismissing. Same pattern as the pantry stock dialog.
+        AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.dialog_custom_timer_title)
                 .setView(container)
-                .setPositiveButton(R.string.action_set, (d, w) -> {
-                    String raw = input.getText() != null ? input.getText().toString().trim() : "";
-                    try {
-                        int mins = Integer.parseInt(raw);
-                        if (mins > 0 && mins <= 600) {
-                            startCountdownMinutes(mins);
-                        }
-                    } catch (NumberFormatException ignored) {
-                    }
-                })
+                .setPositiveButton(R.string.action_set, null)
                 .setNegativeButton(R.string.action_cancel, null)
                 .show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String raw = input.getText() != null ? input.getText().toString() : "";
+            int minutes = parseCustomTimerMinutes(raw);
+            if (minutes == 0) {
+                input.setError(activity.getString(R.string.error_custom_timer_minutes));
+                input.requestFocus();
+                return;
+            }
+            startCountdownMinutes(minutes);
+            dialog.dismiss();
+        });
     }
 
     void restoreSession(TimerState restored) {
@@ -490,7 +531,7 @@ public class CookingTimerController {
             // Same PendingIntent replaces a surviving alarm, or re-arms it after force-stop.
             scheduleBackgroundAlert(state.getLastTickElapsedMs());
         } else if (state.isFinished()) {
-            TimerAlertReceiver.cancelCountdownAlert(appContext);
+            TimerAlertReceiver.cancelCountdownAlert(appContext, currentRecipeId());
         }
         renderTimerText();
         if (state.isRunning()) postNextTick();
@@ -505,7 +546,7 @@ public class CookingTimerController {
         if (state.isRunning()) {
             timerHandler.removeCallbacks(timerRunnable);
             if (state.tick(SystemClock.elapsedRealtime())) {
-                TimerAlertReceiver.cancelCountdownAlert(appContext);
+                TimerAlertReceiver.cancelCountdownAlert(appContext, currentRecipeId());
                 notifyTimerChanged();
             }
             renderTimerText();
@@ -593,8 +634,12 @@ public class CookingTimerController {
         timerHandler.removeCallbacks(timerRunnable);
     }
 
+    private int currentRecipeId() {
+        return callbacks != null ? callbacks.getRecipeId() : -1;
+    }
+
     private void scheduleBackgroundAlert(long nowElapsedMs) {
-        int recipeId = callbacks != null ? callbacks.getRecipeId() : -1;
+        int recipeId = currentRecipeId();
         String recipeName = callbacks != null ? callbacks.getRecipeName() : appContext.getString(R.string.app_name);
         long triggerAtMs = nowElapsedMs + (state.getCountdownRemainingSeconds() * 1000L);
         TimerAlertReceiver.scheduleCountdownAlert(appContext, triggerAtMs, recipeId, recipeName);
@@ -602,7 +647,7 @@ public class CookingTimerController {
 
     private void handleCountdownComplete() {
         notifyTimerChanged();
-        TimerAlertReceiver.cancelCountdownAlert(appContext);
+        TimerAlertReceiver.cancelCountdownAlert(appContext, currentRecipeId());
         renderTimerText();
 
         try {

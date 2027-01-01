@@ -45,29 +45,18 @@ public class AnnapurnaAppFunctionService extends Service {
     }
 
     public boolean handleAppFunction(String functionName, String functionArg) {
-        if (functionName == null) {
-            return false;
-        }
-        switch (functionName) {
-            case "addGroceryStaple":
-                if (functionArg != null && !functionArg.trim().isEmpty()) {
-                    AppDatabase database = AppDatabase.getInstance(getApplicationContext());
-                    database.groceryDao().insertGroceryItem(new GroceryItemEntity(functionArg.trim(), "Voice Assistant"));
-                    return true;
-                }
-                break;
-            case "searchRecipeVault":
-                Intent searchIntent = new Intent(this, MainActivity.class);
-                searchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                if (functionArg != null) {
-                    searchIntent.putExtra("searchQuery", functionArg);
-                }
-                startActivity(searchIntent);
-                return true;
-            default:
-                AppLog.warn("AppFunctionService", "Unknown function request: " + functionName);
-                break;
-        }
-        return false;
+        AnnapurnaApp app = (AnnapurnaApp) getApplication();
+        AppFunctionDispatcher dispatcher = new AppFunctionDispatcher(
+                app.getDiskIOExecutor(),
+                item -> new GroceryRepository(
+                        AppDatabase.getInstance(getApplicationContext()))
+                        .addOrMerge(item, "Voice Assistant"),
+                query -> {
+                    Intent searchIntent = new Intent(this, MainActivity.class);
+                    searchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    searchIntent.putExtra(MainActivity.EXTRA_SEARCH_QUERY, query);
+                    startActivity(searchIntent);
+                });
+        return dispatcher.dispatch(functionName, functionArg);
     }
 }

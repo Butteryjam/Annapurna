@@ -5,9 +5,10 @@ package com.example.annapurna;
 
 import androidx.room.Entity;
 import androidx.room.Ignore;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "pantry_items")
+@Entity(tableName = "pantry_items", indices = {@Index("expiryDateMillis")})
 public class PantryItemEntity {
 
     @PrimaryKey(autoGenerate = true)

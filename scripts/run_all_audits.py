@@ -57,6 +57,8 @@ AUDIT_SCRIPTS = [
     "check_accessibility_focus_order.py",
     "check_wear_companion_sync.py",
     "check_fastlane_metadata.py",
+    "check_codeowners.py",
+    "check_manifest_security.py",
 ]
 
 def main():

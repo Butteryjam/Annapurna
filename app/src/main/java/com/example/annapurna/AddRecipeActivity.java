@@ -57,11 +57,25 @@ public class AddRecipeActivity extends BaseActivity {
     private String lastAutoImportedUrl = "";
     private boolean isPopulatingExistingRecipe = false;
     private boolean labelsLoaded = false;
+    // True when this instance recreated a form that was already populated, so
+    // Android view state plus the saved snapshot own the field contents and
+    // late LiveData emissions must not overwrite unsaved edits.
+    private boolean restoredForm = false;
+    private boolean awaitingViewStateRestore = false;
+    private boolean missingRecipeHandled = false;
+    private boolean saveInFlight = false;
+    private int restoredCategoryPosition = -1;
+    private int restoredDifficultyPosition = -1;
+
+    static final int MAX_SERVINGS = 50;
+    static final int MAX_TIME_MINUTES = 10080;
     private volatile boolean isCopyingLocalVideo = false;
     private volatile boolean isCopyingLocalPhoto = false;
     private int localVideoCopyGeneration = 0;
     private int localPhotoCopyGeneration = 0;
     private boolean isCurrentlyImporting = false;
+    private java.util.concurrent.Future<?> sharedFileFuture;
+    private java.util.concurrent.atomic.AtomicBoolean sharedFileCancelToken;
     // Schema v11 metadata carried through rotation and saved cleanly on saveRecipe()
     private String metaFiber = "";
     private String metaSugar = "";
@@ -164,43 +178,24 @@ public class AddRecipeActivity extends BaseActivity {
         observeImportViewModel();
         setupChefSuggestions();
 
-        if (getIntent() != null) {
+        if (getIntent() != null
+                && SharedIntentValidator.shouldHonorRecipeIdExtra(getIntent().getAction())) {
             recipeId = getIntent().getIntExtra(EXTRA_RECIPE_ID, -1);
             if (recipeId == -1) {
                 recipeId = getIntent().getIntExtra("EXTRA_RECIPE_ID", -1);
             }
-        }
-
-        if (recipeId != -1) {
-            binding.txtAddRecipeTitle.setText(R.string.title_edit_recipe);
-            binding.btnSaveRecipe.setText(R.string.action_update_recipe);
-            loadExistingRecipe(recipeId);
-        } else {
-            binding.editServings.setText(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS));
-            handleIncomingSharedText(getIntent());
-            maybeOfferDraftRecovery(getIntent());
-            initialSnapshot = captureFormSnapshot();
-        }
-
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                attemptExitWithUnsavedCheck();
+            if (recipeId < 0) {
+                recipeId = -1;
             }
-        });
-        binding.btnBack.setOnClickListener(v -> attemptExitWithUnsavedCheck());
-        binding.btnSaveRecipe.setOnClickListener(v -> saveRecipe());
-        binding.btnToggleOptionalDetails.setOnClickListener(v -> {
-            boolean show = binding.layoutOptionalDetails.getVisibility() != View.VISIBLE;
-            binding.layoutOptionalDetails.setVisibility(show ? View.VISIBLE : View.GONE);
-            updateOptionalDetailsLabel();
-        });
-        binding.btnPasteVideoUrl.setOnClickListener(v -> pasteUrlFromClipboard());
-        refreshPasteUrlTint();
-        attachPolishWatchers();
-        updateOptionalDetailsLabel();
+        }
 
         if (savedInstanceState != null) {
+            // Restore before observing the recipe or handling shared text so a
+            // recreated form keeps its unsaved edits, media and snapshot.
+            // STATE_FORM_RESTORED is only set when the previous instance had a
+            // populated form; a rotation during the first load still populates.
+            restoredForm = savedInstanceState.getBoolean("STATE_FORM_RESTORED", true);
+            awaitingViewStateRestore = true;
             selectedVideoPath = savedInstanceState.getString("STATE_VIDEO_PATH", "");
             currentVideoSource = savedInstanceState.getString("STATE_VIDEO_SOURCE", LinkParserUtil.SOURCE_LOCAL);
             generatedThumbnailUrl = savedInstanceState.getString("STATE_THUMBNAIL_URL", "");
@@ -219,8 +214,74 @@ public class AddRecipeActivity extends BaseActivity {
             metaOriginalIngredients = savedInstanceState.getString("STATE_META_ORIGINAL_ING", "");
             metaOriginalInstructions = savedInstanceState.getString("STATE_META_ORIGINAL_INST", "");
             labelsLoaded = savedInstanceState.getBoolean("STATE_LABELS_LOADED", false);
+            initialSnapshot = savedInstanceState.getString("STATE_INITIAL_SNAPSHOT", "");
+            restoredCategoryPosition = savedInstanceState.getInt("STATE_CATEGORY_POSITION", -1);
+            restoredDifficultyPosition = savedInstanceState.getInt("STATE_DIFFICULTY_POSITION", -1);
+            applyRestoredSpinnerSelections();
             updateVideoPreviewUi();
         }
+
+        if (recipeId != -1) {
+            binding.txtAddRecipeTitle.setText(R.string.title_edit_recipe);
+            binding.btnSaveRecipe.setText(R.string.action_update_recipe);
+            loadExistingRecipe(recipeId);
+        } else if (!restoredForm) {
+            binding.editServings.setText(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS));
+            handleIncomingSharedText(getIntent());
+            maybeOfferDraftRecovery(getIntent());
+            initialSnapshot = captureFormSnapshot();
+        }
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                attemptExitWithUnsavedCheck();
+            }
+        });
+        binding.btnBack.setOnClickListener(v -> attemptExitWithUnsavedCheck());
+        binding.btnSaveRecipe.setOnClickListener(v -> saveRecipe());
+        
+        binding.btnReorderIngredients.setOnClickListener(v -> RecipeLineReorderDialog.show(
+                this, getString(R.string.recipe_reorder_ingredients), safeText(binding.editIngredients),
+                reordered -> binding.editIngredients.setText(reordered)));
+        binding.btnReorderInstructions.setOnClickListener(v -> RecipeLineReorderDialog.show(
+                this, getString(R.string.recipe_reorder_steps), safeText(binding.editInstructions),
+                reordered -> binding.editInstructions.setText(reordered)));
+        binding.btnToggleOptionalDetails.setOnClickListener(v -> {
+            boolean show = binding.layoutOptionalDetails.getVisibility() != View.VISIBLE;
+            binding.layoutOptionalDetails.setVisibility(show ? View.VISIBLE : View.GONE);
+            updateOptionalDetailsLabel();
+        });
+        binding.btnPasteVideoUrl.setOnClickListener(v -> pasteUrlFromClipboard());
+        refreshPasteUrlTint();
+        attachPolishWatchers();
+        updateOptionalDetailsLabel();
+    }
+
+    private void applyRestoredSpinnerSelections() {
+        if (restoredCategoryPosition >= 0 && restoredCategoryPosition < CATEGORY_KEYS.length) {
+            binding.spinnerCategory.setSelection(restoredCategoryPosition);
+        }
+        if (restoredDifficultyPosition >= 0 && restoredDifficultyPosition < DIFFICULTY_KEYS.length) {
+            binding.spinnerDifficulty.setSelection(restoredDifficultyPosition);
+        }
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle savedInstanceState) {
+        // View state restoration replays the video URL text through its watcher;
+        // awaitingViewStateRestore keeps that replay from mutating saved media.
+        super.onRestoreInstanceState(savedInstanceState);
+        awaitingViewStateRestore = false;
+        applyRestoredSpinnerSelections();
+        updateVideoPreviewUi();
+        updateUnsavedIndicator();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        awaitingViewStateRestore = false;
     }
 
     @Override
@@ -244,6 +305,22 @@ public class AddRecipeActivity extends BaseActivity {
         outState.putString("STATE_META_ORIGINAL_ING", metaOriginalIngredients);
         outState.putString("STATE_META_ORIGINAL_INST", metaOriginalInstructions);
         outState.putBoolean("STATE_LABELS_LOADED", labelsLoaded);
+        outState.putBoolean("STATE_FORM_RESTORED", recipeId == -1 || existingRecipe != null || formHasUserText());
+        outState.putString("STATE_INITIAL_SNAPSHOT", initialSnapshot);
+        outState.putInt("STATE_CATEGORY_POSITION", binding.spinnerCategory.getSelectedItemPosition());
+        outState.putInt("STATE_DIFFICULTY_POSITION", binding.spinnerDifficulty.getSelectedItemPosition());
+    }
+
+    private boolean formHasUserText() {
+        return !safeText(binding.editRecipeName).isEmpty()
+                || !safeText(binding.editChefName).isEmpty()
+                || !safeText(binding.editIngredients).isEmpty()
+                || !safeText(binding.editInstructions).isEmpty()
+                || !safeText(binding.editLabels).isEmpty()
+                || !safeText(binding.editPrepTime).isEmpty()
+                || !safeText(binding.editCookTime).isEmpty()
+                || !safeText(binding.editSecretTip).isEmpty()
+                || !safeText(binding.editNotes).isEmpty();
     }
 
     private void updateVideoPreviewUi() {
@@ -278,6 +355,26 @@ public class AddRecipeActivity extends BaseActivity {
         binding.editSecretTip.addTextChangedListener(liveWatcher);
         binding.editOccasion.addTextChangedListener(liveWatcher);
         binding.editNotes.addTextChangedListener(liveWatcher);
+        binding.editPrepTime.addTextChangedListener(liveWatcher);
+        binding.editCookTime.addTextChangedListener(liveWatcher);
+        binding.editServings.addTextChangedListener(liveWatcher);
+        binding.editLabels.addTextChangedListener(liveWatcher);
+        binding.nutritionSection.editCalories.addTextChangedListener(liveWatcher);
+        binding.nutritionSection.editProtein.addTextChangedListener(liveWatcher);
+        binding.nutritionSection.editCarbs.addTextChangedListener(liveWatcher);
+        binding.nutritionSection.editFats.addTextChangedListener(liveWatcher);
+        android.widget.AdapterView.OnItemSelectedListener spinnerWatcher =
+                new android.widget.AdapterView.OnItemSelectedListener() {
+                    @Override public void onItemSelected(android.widget.AdapterView<?> parent,
+                                                         View view, int position, long id) {
+                        updateUnsavedIndicator();
+                    }
+                    @Override public void onNothingSelected(android.widget.AdapterView<?> parent) {
+                        updateUnsavedIndicator();
+                    }
+                };
+        binding.spinnerCategory.setOnItemSelectedListener(spinnerWatcher);
+        binding.spinnerDifficulty.setOnItemSelectedListener(spinnerWatcher);
         updateLineCounters();
     }
 
@@ -542,7 +639,7 @@ public class AddRecipeActivity extends BaseActivity {
             @Override public String getIngredientsText() { return safeText(binding.editIngredients); }
             @Override public String getInstructionsText() { return safeText(binding.editInstructions); }
             @Override public int getServings() {
-                int s = parseNonNegativeInt(binding.editServings);
+                int s = parseBoundedIntOrInvalid(binding.editServings, 1, MAX_SERVINGS);
                 return s > 0 ? s : RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
             }
             @Override public String getCurrentUrl() {
@@ -686,19 +783,52 @@ public class AddRecipeActivity extends BaseActivity {
 
     private void loadExistingRecipe(int id) {
         recipeViewModel.getLabelsForRecipe(id).observe(this, labels -> {
+            if (missingRecipeHandled) {
+                return;
+            }
+            if (restoredForm && labelsLoaded) {
+                return;
+            }
+            if (restoredForm && !safeText(binding.editLabels).isEmpty()) {
+                // Labels typed before recreation are authoritative; do not
+                // overwrite them and do not discard them on save.
+                labelsLoaded = true;
+                return;
+            }
             if (!labelsLoaded) {
                 labelsLoaded = true;
                 List<String> names = new java.util.ArrayList<>();
                 if (labels != null) {
                     for (RecipeLabelEntity label : labels) names.add(label.getName());
                 }
+                boolean wasClean = Objects.equals(captureFormSnapshot(), initialSnapshot);
                 binding.editLabels.setText(RecipeLabelUtil.formatLabelInput(names));
-                initialSnapshot = captureFormSnapshot();
+                if (wasClean || existingRecipe == null) {
+                    initialSnapshot = captureFormSnapshot();
+                }
+                updateUnsavedIndicator();
             }
         });
         recipeViewModel.getRecipeById(id).observe(this, recipe -> {
-            if (recipe != null && existingRecipe == null) {
+            if (recipe == null) {
+                // A null emission means the row is gone; no emission yet is the
+                // normal loading state and never reaches this branch.
+                if (!missingRecipeHandled) {
+                    missingRecipeHandled = true;
+                    Toast.makeText(this, R.string.toast_recipe_not_found, Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+                return;
+            }
+            if (existingRecipe == null) {
                 existingRecipe = recipe;
+                if (restoredForm) {
+                    // Keep the entity for save identity only. Restored view state,
+                    // media, metadata and the initial snapshot already describe
+                    // the form, including any unsaved edits.
+                    updateUnsavedIndicator();
+                    return;
+                }
                 binding.editRecipeName.setText(recipe.getName());
                 binding.editChefName.setText(recipe.getChef());
                 binding.editSecretTip.setText(recipe.getSecretTip());
@@ -768,6 +898,7 @@ public class AddRecipeActivity extends BaseActivity {
                     Glide.with(this).load(generatedThumbnailUrl).into(binding.imgVideoPreview);
                 }
                 initialSnapshot = captureFormSnapshot();
+                updateUnsavedIndicator();
             }
         });
     }
@@ -786,11 +917,22 @@ public class AddRecipeActivity extends BaseActivity {
     }
 
     private String captureFormSnapshot() {
+        int catIdx = binding.spinnerCategory.getSelectedItemPosition();
+        String categoryKey = (catIdx >= 0 && catIdx < CATEGORY_KEYS.length) ? CATEGORY_KEYS[catIdx] : "";
+        int diffIdx = binding.spinnerDifficulty.getSelectedItemPosition();
+        String difficultyKey = (diffIdx >= 0 && diffIdx < DIFFICULTY_KEYS.length) ? DIFFICULTY_KEYS[diffIdx] : "";
         return safeText(binding.editRecipeName) + "|" + safeText(binding.editChefName) + "|"
                 + safeText(binding.editIngredients) + "|" + safeText(binding.editInstructions) + "|"
                 + safeText(binding.editSecretTip) + "|" + safeText(binding.editOccasion) + "|"
                 + safeText(binding.editNotes) + "|" + safeText(binding.editVideoUrl) + "|"
-                + selectedVideoPath + "|" + generatedThumbnailUrl + "|" + safeText(binding.editLabels);
+                + selectedVideoPath + "|" + currentVideoSource + "|" + generatedThumbnailUrl + "|"
+                + safeText(binding.editLabels) + "|"
+                + safeText(binding.editPrepTime) + "|" + safeText(binding.editCookTime) + "|"
+                + safeText(binding.editServings) + "|" + categoryKey + "|" + difficultyKey + "|"
+                + safeText(binding.nutritionSection.editCalories) + "|"
+                + safeText(binding.nutritionSection.editProtein) + "|"
+                + safeText(binding.nutritionSection.editCarbs) + "|"
+                + safeText(binding.nutritionSection.editFats);
     }
 
     private void attemptExitWithUnsavedCheck() {
@@ -835,18 +977,52 @@ public class AddRecipeActivity extends BaseActivity {
 
     private void handleIncomingSharedText(Intent intent) {
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
-        String type = intent.getType() != null ? intent.getType() : "";
+        String type = SharedIntentValidator.normalizeMime(intent.getType());
+        if (!SharedIntentValidator.isAddRecipeShareMime(type)) {
+            Toast.makeText(this, R.string.toast_shared_content_rejected,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Uri streamUri = null;
+        String rawShared = null;
+        try {
+            streamUri = androidx.core.content.IntentCompat.getParcelableExtra(
+                    intent, Intent.EXTRA_STREAM, Uri.class);
+            rawShared = intent.getStringExtra(Intent.EXTRA_TEXT);
+        } catch (Exception e) {
+            // Wrong typed extras from another app must not crash the form.
+            Toast.makeText(this, R.string.toast_shared_content_rejected,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!SharedIntentValidator.isSharedTextWithinLimit(rawShared)) {
+            Toast.makeText(this, R.string.toast_shared_content_rejected,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         // Handle shared offline files (.html, .txt, .url) via EXTRA_STREAM.
-        Uri streamUri = androidx.core.content.IntentCompat.getParcelableExtra(
-                intent, Intent.EXTRA_STREAM, Uri.class);
-        if (streamUri != null && (type.contains("html") || type.contains("octet-stream")
-                || intent.getStringExtra(Intent.EXTRA_TEXT) == null)) {
-            ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
+        if (streamUri != null && ("text/html".equals(type)
+                || "application/octet-stream".equals(type) || rawShared == null)) {
+            if (!SharedIntentValidator.isAllowedStreamScheme(streamUri.getScheme())
+                    || !SharedIntentValidator.isSharedStreamSizeWithinLimit(
+                            SharedIntentValidator.queryStreamSizeBytes(this, streamUri))) {
+                Toast.makeText(this, R.string.toast_shared_content_rejected,
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+            cancelSharedFileImport();
+            java.util.concurrent.atomic.AtomicBoolean cancelToken =
+                    new java.util.concurrent.atomic.AtomicBoolean(false);
+            sharedFileCancelToken = cancelToken;
+            Uri sharedFileUri = streamUri;
+            sharedFileFuture = ((AnnapurnaApp) getApplication()).getDiskIOExecutor().submit(() -> {
+                if (cancelToken.get()) return;
                 SharedFileImportHelper.SharedFileResult fileRes =
-                        SharedFileImportHelper.parseSharedFile(this, streamUri, type);
+                        SharedFileImportHelper.parseSharedFile(this, sharedFileUri, type);
                 runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) return;
+                    if (cancelToken.get() || isFinishing() || isDestroyed()) return;
                     if (!fileRes.extractedUrl.isEmpty()) {
                         showShareQuickSaveSheet(fileRes.extractedUrl);
                     } else if (fileRes.parsedRecipe != null) {
@@ -858,8 +1034,7 @@ public class AddRecipeActivity extends BaseActivity {
             return;
         }
 
-        if ("text/plain".equals(type)) {
-            String rawShared = intent.getStringExtra(Intent.EXTRA_TEXT);
+        if ("text/plain".equals(type) || "text/html".equals(type)) {
             String sharedText = ReliabilityAndStorageUtil.sanitizeIncomingShareText(rawShared);
             if (!sharedText.isEmpty()) {
                 if (LinkParserUtil.isUnsupportedSocialUrl(sharedText)) {
@@ -874,7 +1049,7 @@ public class AddRecipeActivity extends BaseActivity {
                     if (extractedUrl.startsWith("https://") || extractedUrl.startsWith("http://")) {
                         showShareQuickSaveSheet(extractedUrl);
                     } else {
-                        // Treat plain multi-line OCR/recipe text directly via OcrImportHelper.
+                        // Treat plain multi line OCR or recipe text directly.
                         WebRecipeParserUtil.ParsedWebRecipe ocrParsed =
                                 OcrImportHelper.toParsedRecipe(sharedText);
                         if (ocrParsed.hasRichDetails) {
@@ -885,6 +1060,16 @@ public class AddRecipeActivity extends BaseActivity {
                     }
                 }
             }
+        }
+    }
+
+    private void cancelSharedFileImport() {
+        if (sharedFileCancelToken != null) {
+            sharedFileCancelToken.set(true);
+        }
+        if (sharedFileFuture != null) {
+            sharedFileFuture.cancel(true);
+            sharedFileFuture = null;
         }
     }
 
@@ -907,6 +1092,10 @@ public class AddRecipeActivity extends BaseActivity {
     }
 
     private void processEnteredUrl(String rawText) {
+        if (awaitingViewStateRestore) {
+            // Replayed restored text must not clear or replace saved media.
+            return;
+        }
         if (pendingAutoImportRunnable != null) {
             autoImportHandler.removeCallbacks(pendingAutoImportRunnable);
             pendingAutoImportRunnable = null;
@@ -935,9 +1124,8 @@ public class AddRecipeActivity extends BaseActivity {
             return;
         }
 
-        binding.txtSelectedVideoPath.setVisibility(View.GONE);
-
         if (LinkParserUtil.isUnsupportedSocialUrl(rawText)) {
+            binding.txtSelectedVideoPath.setVisibility(View.GONE);
             currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
             selectedVideoPath = "";
             if (!hasCustomLocalPhoto()) {
@@ -949,6 +1137,15 @@ public class AddRecipeActivity extends BaseActivity {
         }
 
         String cleanUrl = LinkParserUtil.normalizeWebUrl(rawText);
+        if (!isHttpWebUrl(cleanUrl)) {
+            // Plain text or a local path typed over an attached video or photo
+            // must not silently clear that media. Show the invalid link error
+            // the same way the unsupported social branch reports its error.
+            binding.txtDetectedSource.setText(getString(R.string.toast_invalid_web_url));
+            return;
+        }
+
+        binding.txtSelectedVideoPath.setVisibility(View.GONE);
         String detectedSource = LinkParserUtil.detectSource(cleanUrl);
         String previousVideoPath = selectedVideoPath;
 
@@ -1037,28 +1234,68 @@ public class AddRecipeActivity extends BaseActivity {
         return pathStart > 0 && pathStart < cleanUrl.length() - 2;
     }
 
-    private int parseNonNegativeInt(TextInputEditText field) {
-        if (field == null || field.getText() == null) return 0;
-        String text = field.getText().toString().trim();
-        if (text.isEmpty()) return 0;
+    static boolean isHttpWebUrl(String url) {
+        return url != null && (url.startsWith("https://") || url.startsWith("http://"));
+    }
+
+    /**
+     * Parses a bounded whole number for the editor. Empty text returns 0 so
+     * callers keep their existing default behaviour. Invalid text, overflow
+     * and values outside the range return -1 so saving can show a field error
+     * instead of silently storing 0.
+     */
+    static int parseBoundedIntOrInvalid(String rawText, int minValue, int maxValue) {
+        if (rawText == null || rawText.trim().isEmpty()) return 0;
         try {
-            return Math.max(0, Integer.parseInt(text));
+            long value = Long.parseLong(rawText.trim());
+            if (value < minValue || value > maxValue) return -1;
+            return (int) value;
         } catch (NumberFormatException e) {
-            return 0;
+            return -1;
         }
+    }
+
+    private int parseBoundedIntOrInvalid(TextInputEditText field, int minValue, int maxValue) {
+        if (field == null || field.getText() == null) return 0;
+        return parseBoundedIntOrInvalid(field.getText().toString(), minValue, maxValue);
     }
 
     private String safeText(EditText field) {
         return field != null && field.getText() != null ? field.getText().toString().trim() : "";
     }
 
+    private void setSaveInFlight(boolean inFlight) {
+        saveInFlight = inFlight;
+        if (binding != null) {
+            binding.btnSaveRecipe.setEnabled(!inFlight);
+        }
+    }
+
+    private void showNumericFieldError(TextInputEditText field, int minValue, int maxValue) {
+        field.setError(getString(R.string.error_invalid_number_range, minValue, maxValue));
+        field.requestFocus();
+        setSaveInFlight(false);
+    }
+
     private void saveRecipe() {
+        if (saveInFlight) {
+            return;
+        }
+        if (recipeId != -1 && existingRecipe == null) {
+            // Edit form has not loaded yet, or the recipe was deleted.
+            // Never fall through to insert, which would resurrect it.
+            Toast.makeText(this, R.string.toast_recipe_not_found, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        setSaveInFlight(true);
         if (isCopyingLocalVideo) {
             Toast.makeText(this, R.string.saving_local_video, Toast.LENGTH_SHORT).show();
+            setSaveInFlight(false);
             return;
         }
         if (isCopyingLocalPhoto) {
             Toast.makeText(this, R.string.saving_local_photo, Toast.LENGTH_SHORT).show();
+            setSaveInFlight(false);
             return;
         }
         String name = safeText(binding.editRecipeName);
@@ -1072,12 +1309,14 @@ public class AddRecipeActivity extends BaseActivity {
         if (name.isEmpty()) {
             binding.editRecipeName.setError(getString(R.string.error_recipe_title_required));
             binding.editRecipeName.requestFocus();
+            setSaveInFlight(false);
             return;
         }
 
         if (chef.isEmpty()) {
             binding.editChefName.setError(getString(R.string.error_chef_required));
             binding.editChefName.requestFocus();
+            setSaveInFlight(false);
             return;
         }
 
@@ -1086,10 +1325,38 @@ public class AddRecipeActivity extends BaseActivity {
         if (LinkParserUtil.isUnsupportedSocialUrl(typedUrl)) {
             binding.editVideoUrl.setError(getString(R.string.error_unsupported_social_link));
             binding.editVideoUrl.requestFocus();
+            setSaveInFlight(false);
             return;
         }
+        String normalizedUrl = typedUrl.isEmpty() ? "" : LinkParserUtil.normalizeWebUrl(typedUrl);
+        if (!typedUrl.isEmpty() && !isHttpWebUrl(normalizedUrl)) {
+            // Plain text must not replace attached local media on save either.
+            binding.editVideoUrl.setError(getString(R.string.toast_invalid_web_url));
+            binding.editVideoUrl.requestFocus();
+            setSaveInFlight(false);
+            return;
+        }
+
+        int parsedServings = parseBoundedIntOrInvalid(binding.editServings, 1, MAX_SERVINGS);
+        if (parsedServings < 0) {
+            showNumericFieldError(binding.editServings, 1, MAX_SERVINGS);
+            return;
+        }
+        if (parsedServings == 0) {
+            parsedServings = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
+        }
+        int parsedPrepTime = parseBoundedIntOrInvalid(binding.editPrepTime, 0, MAX_TIME_MINUTES);
+        if (parsedPrepTime < 0) {
+            showNumericFieldError(binding.editPrepTime, 0, MAX_TIME_MINUTES);
+            return;
+        }
+        int parsedCookTime = parseBoundedIntOrInvalid(binding.editCookTime, 0, MAX_TIME_MINUTES);
+        if (parsedCookTime < 0) {
+            showNumericFieldError(binding.editCookTime, 0, MAX_TIME_MINUTES);
+            return;
+        }
+
         if (!typedUrl.isEmpty()) {
-            String normalizedUrl = LinkParserUtil.normalizeWebUrl(typedUrl);
             selectedVideoPath = normalizedUrl;
             currentVideoSource = LinkParserUtil.detectSource(normalizedUrl);
             if (LinkParserUtil.SOURCE_YOUTUBE.equals(currentVideoSource)
@@ -1101,18 +1368,13 @@ public class AddRecipeActivity extends BaseActivity {
             }
         }
 
-        int parsedServings = parseNonNegativeInt(binding.editServings);
-        if (parsedServings <= 0) {
-            parsedServings = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
-        }
-
         RecipeEntity recipe = existingRecipe != null ? existingRecipe : new RecipeEntity();
         recipe.setName(name);
         recipe.setChef(chef);
         recipe.setCategory(category);
         recipe.setDifficulty(difficulty);
-        recipe.setPrepTimeMinutes(parseNonNegativeInt(binding.editPrepTime));
-        recipe.setCookTimeMinutes(parseNonNegativeInt(binding.editCookTime));
+        recipe.setPrepTimeMinutes(parsedPrepTime);
+        recipe.setCookTimeMinutes(parsedCookTime);
         recipe.setServings(parsedServings);
 
         recipe.setIngredients(safeText(binding.editIngredients));
@@ -1157,14 +1419,23 @@ public class AddRecipeActivity extends BaseActivity {
             finish();
         } else if (getApplication() instanceof AnnapurnaApp) {
             ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
-                List<RecipeEntity> all = AppDatabase.getInstance(getApplicationContext())
-                        .recipeDao().getAllRecipesList();
-                List<RecipeCraftMediaAndDiffUtil.DuplicateCandidate> dupes =
-                        RecipeCraftMediaAndDiffUtil.findNearDuplicates(recipe, all, 0.60);
+                List<RecipeEntity> all;
+                List<RecipeCraftMediaAndDiffUtil.DuplicateCandidate> dupes;
+                try {
+                    all = AppDatabase.getInstance(getApplicationContext())
+                            .recipeDao().getAllRecipesList();
+                    dupes = RecipeCraftMediaAndDiffUtil.findNearDuplicates(recipe, all, 0.60);
+                } catch (Exception e) {
+                    runOnUiThread(() -> setSaveInFlight(false));
+                    return;
+                }
                 runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    ReliabilityAndStorageUtil.clearDraft(this);
+                    if (isFinishing() || isDestroyed()) {
+                        setSaveInFlight(false);
+                        return;
+                    }
                     if (dupes.isEmpty()) {
+                        ReliabilityAndStorageUtil.clearDraft(this);
                         recipeViewModel.insertWithLabels(recipe, labelNames);
                         Toast.makeText(this, R.string.toast_recipe_saved, Toast.LENGTH_SHORT).show();
                         finish();
@@ -1174,7 +1445,7 @@ public class AddRecipeActivity extends BaseActivity {
                             recipeViewModel.insertWithLabels(recipe, labelNames);
                             Toast.makeText(this, R.string.toast_recipe_saved, Toast.LENGTH_SHORT).show();
                             finish();
-                        });
+                        }, () -> setSaveInFlight(false));
                     }
                 });
             });
@@ -1475,6 +1746,7 @@ public class AddRecipeActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        cancelSharedFileImport();
         super.onDestroy();
         AddRecipeImportHelper.setActiveStageListener(null);
         autoImportHandler.removeCallbacksAndMessages(null);

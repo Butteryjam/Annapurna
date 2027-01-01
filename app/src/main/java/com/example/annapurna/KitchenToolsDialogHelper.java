@@ -950,7 +950,7 @@ public final class KitchenToolsDialogHelper {
             String title = s.isInVault()
                     ? activity.getString(R.string.pairing_in_vault_label, s.matchedRecipeName, s.category)
                     : activity.getString(R.string.pairing_idea_label, s.label, s.category);
-            items[i] = title + "\n" + s.reason;
+            items[i] = title + "\n" + SmartGeneratedTextLocalizer.localize(activity, s.reason);
         }
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.kitchen_tools_opt_pairings)
@@ -982,7 +982,7 @@ public final class KitchenToolsDialogHelper {
         }
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.kitchen_tools_opt_grain_swaps)
-                .setMessage(sb.toString().trim())
+                .setMessage(SmartGeneratedTextLocalizer.localize(context, sb.toString().trim()))
                 .setPositiveButton(android.R.string.ok, null);
         if (!matched.isEmpty()) {
             builder.setNeutralButton(R.string.grain_swap_show_all, (d, w) -> {
@@ -994,7 +994,7 @@ public final class KitchenToolsDialogHelper {
                 }
                 new MaterialAlertDialogBuilder(context)
                         .setTitle(R.string.kitchen_tools_opt_grain_swaps)
-                        .setMessage(all.toString().trim())
+                        .setMessage(SmartGeneratedTextLocalizer.localize(context, all.toString().trim()))
                         .setPositiveButton(android.R.string.ok, null)
                         .show();
             });

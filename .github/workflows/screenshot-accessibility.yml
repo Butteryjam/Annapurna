@@ -28,7 +28,7 @@ permissions:
 
 concurrency:
   group: screenshot-accessibility-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   screenshot-accessibility:
@@ -47,7 +47,7 @@ jobs:
         run: ./gradlew :app:testDebugUnitTest --tests "*ScreenshotAccessibilityTest*" --stacktrace
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshot-accessibility
           path: app/build/screenshot-accessibility/

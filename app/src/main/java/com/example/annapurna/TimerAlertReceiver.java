@@ -12,6 +12,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
@@ -20,14 +21,28 @@ import androidx.core.content.ContextCompat;
 
 /**
  * Delivers background-safe cooking countdown timer alerts even if the user leaves the app.
+ *
+ * <p>Every recipe gets its own alarm and notification identity. PendingIntent
+ * identity ignores extras, so the recipe id rides in the intent data URI;
+ * notifications share one id but carry a per recipe tag. Without this, a
+ * second recipe timer would replace the first recipe alarm and notification,
+ * and pausing one recipe would cancel the other recipe alert.
  */
 public class TimerAlertReceiver extends BroadcastReceiver {
 
     public static final String EXTRA_RECIPE_NAME = "timer_recipe_name";
     public static final String EXTRA_RECIPE_ID = "timer_recipe_id";
 
-    private static final int NOTIFICATION_ID = 4001;
+    static final int NOTIFICATION_ID = 4001;
     private static final int ALARM_REQUEST_CODE = 4002;
+
+    static Uri timerUri(int recipeId) {
+        return Uri.parse("annapurna://timer/" + recipeId);
+    }
+
+    static String notificationTag(int recipeId) {
+        return "timer_recipe_" + recipeId;
+    }
 
     @Override
     public void onReceive(Context rawContext, Intent intent) {
@@ -54,6 +69,9 @@ public class TimerAlertReceiver extends BroadcastReceiver {
             openIntent = new Intent(context, MainActivity.class);
             openIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         }
+        // PendingIntent identity ignores extras, so the data URI keeps each
+        // recipe tap target separate from every other recipe.
+        openIntent.setData(timerUri(recipeId));
 
         PendingIntent contentIntent = PendingIntent.getActivity(
                 context,
@@ -75,7 +93,8 @@ public class TimerAlertReceiver extends BroadcastReceiver {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
                 || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
                 == PackageManager.PERMISSION_GRANTED) {
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, builder.build());
+            NotificationManagerCompat.from(context).notify(
+                    notificationTag(recipeId), NOTIFICATION_ID, builder.build());
         }
     }
 
@@ -107,7 +126,10 @@ public class TimerAlertReceiver extends BroadcastReceiver {
         AlarmManager alarmManager = (AlarmManager) appContext.getSystemService(Context.ALARM_SERVICE);
         if (alarmManager == null) return;
 
+        cancelLegacyAlert(appContext, alarmManager);
+
         Intent intent = new Intent(appContext, TimerAlertReceiver.class);
+        intent.setData(timerUri(recipeId));
         intent.putExtra(EXTRA_RECIPE_ID, recipeId);
         intent.putExtra(EXTRA_RECIPE_NAME, recipeName != null ? recipeName : "");
 
@@ -125,12 +147,16 @@ public class TimerAlertReceiver extends BroadcastReceiver {
         );
     }
 
-    public static void cancelCountdownAlert(Context context) {
+    /** Cancels only the given recipe alarm and notification, leaving other recipes alone. */
+    public static void cancelCountdownAlert(Context context, int recipeId) {
         if (context == null) return;
         Context appContext = context.getApplicationContext();
         AlarmManager alarmManager = (AlarmManager) appContext.getSystemService(Context.ALARM_SERVICE);
         if (alarmManager != null) {
+            // Reconstruct the exact identity used when scheduling: same
+            // component and data URI. Extras are not part of the identity.
             Intent intent = new Intent(appContext, TimerAlertReceiver.class);
+            intent.setData(timerUri(recipeId));
             PendingIntent existing = PendingIntent.getBroadcast(
                     appContext,
                     ALARM_REQUEST_CODE,
@@ -141,6 +167,32 @@ public class TimerAlertReceiver extends BroadcastReceiver {
                 alarmManager.cancel(existing);
                 existing.cancel();
             }
+            cancelLegacyAlert(appContext, alarmManager);
+        }
+        NotificationManager nm = (NotificationManager) appContext.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) {
+            nm.cancel(notificationTag(recipeId), NOTIFICATION_ID);
+            nm.cancel(NOTIFICATION_ID);
+        }
+    }
+
+    /**
+     * Migration cleanup for builds that used one shared identity for every
+     * recipe: an alarm PendingIntent with no data URI and an untagged
+     * notification. Either could belong to any recipe, so both are dropped
+     * whenever a per recipe alert is scheduled or cancelled.
+     */
+    private static void cancelLegacyAlert(Context appContext, AlarmManager alarmManager) {
+        Intent intent = new Intent(appContext, TimerAlertReceiver.class);
+        PendingIntent legacy = PendingIntent.getBroadcast(
+                appContext,
+                ALARM_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+        );
+        if (legacy != null) {
+            alarmManager.cancel(legacy);
+            legacy.cancel();
         }
         NotificationManager nm = (NotificationManager) appContext.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm != null) {

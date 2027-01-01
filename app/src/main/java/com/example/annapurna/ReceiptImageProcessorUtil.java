@@ -19,6 +19,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Offline image preprocessing helpers for receipt, bill, and PDF invoice OCR:
@@ -69,10 +70,34 @@ public final class ReceiptImageProcessorUtil {
         }
     }
 
+    /** Upper bound for one rendered PDF page edge, whatever the page size. */
+    static final int MAX_PDF_PAGE_EDGE_PX = 2600;
+
     private ReceiptImageProcessorUtil() {
     }
 
-    /** #2 Manual 90 degree rotation helper returning a rotated bitmap copy. */
+    /** Recycles a bitmap once; null and already recycled bitmaps are ignored. */
+    public static void safeRecycle(@Nullable Bitmap bitmap) {
+        if (bitmap != null && !bitmap.isRecycled()) {
+            bitmap.recycle();
+        }
+    }
+
+    /** Recycles every bitmap in the list once and clears the list. */
+    public static void recycleAll(@Nullable List<Bitmap> bitmaps) {
+        if (bitmaps == null) return;
+        for (Bitmap bitmap : bitmaps) {
+            safeRecycle(bitmap);
+        }
+        bitmaps.clear();
+    }
+
+    /**
+     * #2 Manual 90 degree rotation helper. A zero rotation returns the
+     * source itself, so callers must only recycle the result when it is
+     * not the same object as the source. No bitmap pool is used: pooled
+     * reuse risks handing a recycled or stale bitmap to OCR.
+     */
     @NonNull
     public static Bitmap rotateDegrees(@NonNull Bitmap source, int degrees) {
         int norm = ((degrees % 360) + 360) % 360;
@@ -83,16 +108,23 @@ public final class ReceiptImageProcessorUtil {
                 source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
     }
 
-    /** #1 Crops a bitmap using normalized [0..1] rectangle bounds safely. */
+    /**
+     * #1 Crops a bitmap using normalized [0..1] rectangle bounds safely.
+     * A source too small to crop is returned as is; callers must only
+     * recycle the result when it differs from the source.
+     */
     @NonNull
     public static Bitmap cropNormalized(@NonNull Bitmap source, @NonNull RectF normRect) {
         int w = source.getWidth();
         int h = source.getHeight();
+        if (w <= 2 || h <= 2) return source;
         int left = clampInt(Math.round(normRect.left * w), 0, w - 2);
         int top = clampInt(Math.round(normRect.top * h), 0, h - 2);
         int right = clampInt(Math.round(normRect.right * w), left + 2, w);
         int bottom = clampInt(Math.round(normRect.bottom * h), top + 2, h);
-        return Bitmap.createBitmap(source, left, top, right - left, bottom - top);
+        int cropW = Math.max(1, right - left);
+        int cropH = Math.max(1, bottom - top);
+        return Bitmap.createBitmap(source, left, top, cropW, cropH);
     }
 
     /** #10 Builds a grayscale contrast ColorMatrix for LOW, MEDIUM, or HIGH presets. */
@@ -174,8 +206,8 @@ public final class ReceiptImageProcessorUtil {
             boolean blurry = stdDev >= 12.0 && lapVar < 90.0;
             return new ImageQualityReport(status, mean, stdDev, Math.max(0.0, lapVar), blurry);
         } finally {
-            if (small != bitmap && !small.isRecycled()) {
-                small.recycle();
+            if (small != bitmap) {
+                safeRecycle(small);
             }
         }
     }
@@ -187,30 +219,42 @@ public final class ReceiptImageProcessorUtil {
         int h = source.getHeight();
         int bgW = Math.max(8, w / 24);
         int bgH = Math.max(8, h / 24);
-        Bitmap lowRes = Bitmap.createScaledBitmap(source, bgW, bgH, true);
-        Bitmap bgMap = Bitmap.createScaledBitmap(lowRes, w, h, true);
-        lowRes.recycle();
+        Bitmap lowRes = null;
+        Bitmap bgMap = null;
+        try {
+            lowRes = Bitmap.createScaledBitmap(source, bgW, bgH, true);
+            bgMap = Bitmap.createScaledBitmap(lowRes, w, h, true);
 
-        int[] srcPixels = new int[w * h];
-        int[] bgPixels = new int[w * h];
-        source.getPixels(srcPixels, 0, w, 0, 0, w, h);
-        bgMap.getPixels(bgPixels, 0, w, 0, 0, w, h);
-        bgMap.recycle();
+            int[] srcPixels = new int[w * h];
+            int[] bgPixels = new int[w * h];
+            source.getPixels(srcPixels, 0, w, 0, 0, w, h);
+            bgMap.getPixels(bgPixels, 0, w, 0, 0, w, h);
 
-        for (int i = 0; i < srcPixels.length; i++) {
-            int sp = srcPixels[i];
-            int bp = bgPixels[i];
-            int sr = Color.red(sp);
-            int sg = Color.green(sp);
-            int sb = Color.blue(sp);
-            int bgLuma = Math.max(24, (Color.red(bp) * 3 + Color.green(bp) * 6 + Color.blue(bp)) / 10);
-            int gray = (sr * 3 + sg * 6 + sb) / 10;
-            int lifted = clampInt(Math.round((gray * 240f) / bgLuma), 0, 255);
-            srcPixels[i] = Color.argb(255, lifted, lifted, lifted);
+            for (int i = 0; i < srcPixels.length; i++) {
+                int sp = srcPixels[i];
+                int bp = bgPixels[i];
+                int sr = Color.red(sp);
+                int sg = Color.green(sp);
+                int sb = Color.blue(sp);
+                int bgLuma = Math.max(24, (Color.red(bp) * 3 + Color.green(bp) * 6 + Color.blue(bp)) / 10);
+                int gray = (sr * 3 + sg * 6 + sb) / 10;
+                int lifted = clampInt(Math.round((gray * 240f) / bgLuma), 0, 255);
+                srcPixels[i] = Color.argb(255, lifted, lifted, lifted);
+            }
+            Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            out.setPixels(srcPixels, 0, w, 0, 0, w, h);
+            return out;
+        } finally {
+            // createScaledBitmap may return its input when the size already
+            // matches, so never recycle an alias of the source or of the
+            // other intermediate.
+            if (bgMap != lowRes && bgMap != source) {
+                safeRecycle(bgMap);
+            }
+            if (lowRes != source) {
+                safeRecycle(lowRes);
+            }
         }
-        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        out.setPixels(srcPixels, 0, w, 0, 0, w, h);
-        return out;
     }
 
     /** #11 Estimates dominant line tilt angle in degrees from text bounding corners (median angle). */
@@ -239,6 +283,20 @@ public final class ReceiptImageProcessorUtil {
     @NonNull
     public static List<Bitmap> renderPdfPagesForOcr(
             @NonNull Context context, @NonNull Uri pdfUri, int maxPages, int maxWidthPx) {
+        return renderPdfPagesForOcr(context, pdfUri, maxPages, maxWidthPx, null);
+    }
+
+    /**
+     * Token aware variant. Cancellation is checked before each page;
+     * pages rendered so far are recycled and an empty list is returned,
+     * so a cancelled render never hands bitmaps to a late callback.
+     * Page bitmap edges are capped so a huge page cannot allocate an
+     * unbounded bitmap.
+     */
+    @NonNull
+    public static List<Bitmap> renderPdfPagesForOcr(
+            @NonNull Context context, @NonNull Uri pdfUri, int maxPages, int maxWidthPx,
+            @Nullable AtomicBoolean cancelled) {
         List<Bitmap> pages = new ArrayList<>();
         ParcelFileDescriptor pfd = null;
         PdfRenderer renderer = null;
@@ -248,20 +306,31 @@ public final class ReceiptImageProcessorUtil {
             renderer = new PdfRenderer(pfd);
             int limit = Math.min(Math.max(1, maxPages), renderer.getPageCount());
             for (int i = 0; i < limit; i++) {
+                if (cancelled != null && cancelled.get()) {
+                    recycleAll(pages);
+                    return pages;
+                }
                 PdfRenderer.Page page = renderer.openPage(i);
-                int pw = page.getWidth();
-                int ph = page.getHeight();
-                float scale = pw > 0 ? Math.min(2.5f, Math.max(1.2f, maxWidthPx / (float) pw)) : 1.5f;
-                int bw = Math.max(100, Math.round(pw * scale));
-                int bh = Math.max(100, Math.round(ph * scale));
-                Bitmap bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
-                bmp.eraseColor(Color.WHITE);
-                page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-                page.close();
-                pages.add(bmp);
+                try {
+                    int pw = page.getWidth();
+                    int ph = page.getHeight();
+                    float scale = pw > 0 ? Math.min(2.5f, Math.max(1.2f, maxWidthPx / (float) pw)) : 1.5f;
+                    int bw = Math.min(MAX_PDF_PAGE_EDGE_PX, Math.max(100, Math.round(pw * scale)));
+                    int bh = Math.min(MAX_PDF_PAGE_EDGE_PX, Math.max(100, Math.round(ph * scale)));
+                    Bitmap bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+                    bmp.eraseColor(Color.WHITE);
+                    page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                    pages.add(bmp);
+                } finally {
+                    page.close();
+                }
+            }
+            if (cancelled != null && cancelled.get()) {
+                recycleAll(pages);
             }
         } catch (Exception e) {
             AppLog.warn("ReceiptPdf", "Failed rendering PDF invoice pages", e);
+            recycleAll(pages);
         } finally {
             if (renderer != null) {
                 try {

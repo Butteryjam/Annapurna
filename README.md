@@ -9,9 +9,9 @@
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 [![Good First Issues](https://img.shields.io/github/issues/ShashankS1011/Annapurna/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v14), MVVM architecture with ViewModels, Material Components, and Jetpack Media3 ExoPlayer.
+**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v16), MVVM architecture with ViewModels, Material Components, and Jetpack Media3 ExoPlayer.
 
-![Annapurna Showcase Banner](docs/social-preview-m3.png)
+![Annapurna Showcase Banner](docs/annapurna-banner-2560x1280.png)
 
 ---
 
@@ -25,10 +25,10 @@
 
 ## Download & Install
 
-[![Download Universal APK](https://img.shields.io/badge/Download_APK-v3.0.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) [![Obtainium 1-Tap](https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white)](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) [![F-Droid RFP](https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/fdroid/rfp/-/work_items/5117) [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Issue_%2343-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/IzzyOnDroid/applists/-/work_items/43)
+[![Download Universal APK](https://img.shields.io/badge/Download_APK-v3.0.2-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) [![Obtainium 1-Tap](https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white)](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) [![F-Droid RFP](https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/fdroid/rfp/-/work_items/5117) [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Issue_%2343-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/IzzyOnDroid/applists/-/work_items/43)
 
 ### How to Install on Android in 3 Easy Steps:
-1. **Tap Download**: Tap [Download Direct APK (v3.0.0)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) on your phone.
+1. **Tap Download**: Tap [Download Direct APK (v3.0.2)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) on your phone.
 2. **Open Downloaded File**: Tap **Open** in your browser's download notification when complete.
 3. **Allow & Install**: If Android prompts *"For your security, your phone is not allowed to install unknown apps"*, tap **Settings → Allow from this source**, then tap **Install**.
 
@@ -36,29 +36,42 @@
   <br />
   <a href="https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk"><img src="docs/download-qr.png" alt="Scan QR Code to Download Annapurna APK" width="220" style="border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.25);" /></a>
   <br />
-  <sub>Scan with your phone camera to download <strong>Annapurna v3.0.0 APK</strong> directly</sub>
+  <sub>Scan with your phone camera to download <strong>Annapurna v3.0.2 APK</strong> directly</sub>
 </div>
 
 <br />
 
-* **Direct Universal APK:** [Download Latest APK (v3.0.0)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) — download only this one APK; there is no second, FOSS, or ABI copy. | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **Direct Universal APK:** [Download Latest APK (v3.0.2)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) — this is the main build and includes every feature. | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **Free and open source build:** [Annapurna-foss.apk](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-foss.apk) is for IzzyOnDroid and F-Droid users. It leaves out Google ML Kit, so imported recipe metadata translation and receipt photo text recognition are not available in that build. Plain text bill import, the Hindi interface, sample recipes and read aloud still work. Both builds use the same package name and signing key, so they cannot sit side by side on one phone. Installing one replaces the other.
 * **1-Tap Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap [Add to Obtainium](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) on your phone or paste `https://github.com/ShashankS1011/Annapurna` to receive automatic release updates directly.
 
 ---
 
-## Screenshots
+<div align="center">
 
-### Light Mode
+## Screenshots & Visual Feature Gallery
 
-| Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Pantry List |
+### Light Mode Features
+
+| Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Progress |
 | :---: | :---: | :---: | :---: |
-| ![Recipe Vault Light](docs/screenshots/1.png) | ![Recipe Detail Light](docs/screenshots/2.png) | ![Weekly Meal Planner Light](docs/screenshots/3.png) | ![Grocery Shopping List Light](docs/screenshots/4.png) |
+| ![Recipe Vault Light](docs/screenshots/1.png) | ![Recipe Detail Light](docs/screenshots/2.png) | ![Weekly Meal Planner Light](docs/screenshots/9_light_meal_planner.png) | ![Grocery List Light](docs/screenshots/10_light_grocery_list.png) |
 
-### Dark Mode
-
-| Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Recipe Vault (Dark Mode) |
+| Thermal Receipt OCR | Pantry & What Can I Cook | Planner Schedule | Grocery & Pantry Overview |
 | :---: | :---: | :---: | :---: |
-| ![Hands-Free Cooking Mode Dark](docs/screenshots/5.png) | ![Add and Auto-Import Recipe Dark](docs/screenshots/6.png) | ![Settings and Spice Themes Dark](docs/screenshots/7.png) | ![Recipe Vault Dark](docs/screenshots/8.png) |
+| ![Thermal Receipt OCR Light](docs/screenshots/11_light_receipt_scan.png) | ![Pantry Intelligence Light](docs/screenshots/12_light_pantry_matcher.png) | ![Weekly Planner Light](docs/screenshots/3.png) | ![Grocery List Overview Light](docs/screenshots/4.png) |
+
+### Dark Mode Features
+
+| Dark Recipe Vault | Dark Meal Planner | Dark Grocery List | Compose M3 About Screen |
+| :---: | :---: | :---: | :---: |
+| ![Recipe Vault Dark](docs/screenshots/13_dark_recipe_vault.png) | ![Weekly Meal Planner Dark](docs/screenshots/14_dark_meal_planner.png) | ![Grocery List Dark](docs/screenshots/15_dark_grocery_list.png) | ![About Screen Dark](docs/screenshots/16_dark_about_compose.png) |
+
+| Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Dark Vault Card Grid |
+| :---: | :---: | :---: | :---: |
+| ![Hands-Free Cooking Mode Dark](docs/screenshots/5.png) | ![Add and Auto-Import Recipe Dark](docs/screenshots/6.png) | ![Settings and Spice Themes Dark](docs/screenshots/7.png) | ![Recipe Vault Card Grid Dark](docs/screenshots/8.png) |
+
+</div>
 
 ---
 
@@ -101,7 +114,7 @@ graph TD
     end
 
     subgraph Storage["Offline Storage & Platform"]
-        H[("Room SQLite Database v14")]
+        H[("Room SQLite Database v15")]
         I["Media3 ExoPlayer & Speech TTS Voice"]
         J["Spice Themes & 6 Languages"]
     end
@@ -153,7 +166,7 @@ graph TD
 
 ### 6. Themes, Portable ZIP Backup, Network Security & 6 Localized Languages
 * **5 Spice Themes + Appearance Modes:** Choose between Kesar (Saffron Orange), Tulsi (Botanical Green), Mitti (Terracotta Brown), Masala (Spiced Crimson), and Haldi (Turmeric Yellow), paired with Light, Dark, or System Default modes in Settings.
-* **Portable ZIP & Single Recipe JSON Export:** Export and import full backups as portable `.zip` archives or lightweight single recipe `.json` files (`BackupHelper.exportSingleRecipeToJson`), plus SQLite WAL maintenance (`AppDatabase.performDatabaseMaintenance`) and `network_security_config.xml` cleartext HTTPS protection.
+* **Portable ZIP & Single Recipe JSON Export:** Export and import full backups as portable `.zip` archives or lightweight single recipe `.json` files (`BackupHelper.exportSingleRecipeToJson`), plus SQLite WAL maintenance (`AppDatabase.performDatabaseMaintenance`) and `network_security_config.xml` cleartext HTTPS protection. See the [backup and restore format specification](docs/backup_format.md).
 * **Grouped Kitchen Tools, Hands Free Cooking & Smart Helpers:** Access grouped `Cooking and prep`, `Nutrition and wellness`, and `Share and export` tools (`KitchenToolsDialogHelper`) by long pressing the cooking mode button, including substitute lookup, pressure cooker whistle counter, tadka order guide, unit converter, balanced plate and dietary audit, portion intake calculator, hydration tracker, step appliance notes, shareable PNG recipe cards, Markdown YAML export, and mini cookbook PDF printing. Cooking Mode also supports hardware volume button step navigation and proximity wave advance.
 * **Quick Entry, Smart Shopping & Weekly Planning:** `AddRecipeActivity` includes a quick unit chips bar (`cup`, `tbsp`, `tsp`, `katori`, `g`, `ml`, `pinch`) and near duplicate warnings before saving. `GroceryListActivity` supports multi shop splitting and bulk buy price comparison (`GroceryToolsDialogHelper`), `MealPlannerActivity` supports `.ics` calendar export, weekly nutrition summaries, one day shifting, and Undo after clearing the week (`MealPlannerToolsDialogHelper`), and `MainActivity` registers dynamic `Tonight Dinner` launcher shortcuts.
 * **Smart Lab (28 Offline Features):** Parallel step scheduling, altitude and humidity adjustments, heat zone and doneness cues inside Cooking Mode, leftover cooling safety, cookware preheat guides, satiety and glycemic load estimates, sodium and hidden oil detection, household preference tweaks, outlier checks, and a multilingual kitchen glossary (`SmartLabDialogHelper`).
@@ -166,7 +179,7 @@ graph TD
 ```
 Annapurna/
 ├── app/
-│   ├── schemas/com.example.annapurna.AppDatabase/   # Exported Room schemas (v5-v14)
+│   ├── schemas/com.example.annapurna.AppDatabase/   # Exported Room schemas (versions 5 through 15)
 │   └── src/
 │       ├── main/
 │       │   ├── java/com/example/annapurna/
@@ -176,7 +189,7 @@ Annapurna/
 │       │   │   ├── AddRecipeActivity.java          # Create/edit recipes & multi-platform link UI
 │       │   │   ├── AddRecipeImportHelper.java      # Web URL fetch, translation & metadata merge
 │       │   │   ├── AnnapurnaApp.java               # App init, shortcuts & shared executor
-│       │   │   ├── AppDatabase.java                # Room database v14 & migrations
+│       │   │   ├── AppDatabase.java                # Room database v15 and migrations
 │       │   │   ├── BackupHelper.java               # v3 portable ZIP (+photos/videos), JSON backup & pre-restore summary
 │       │   │   ├── BackupReminderHelper.java       # Periodic backup reminder scheduler & state
 │       │   │   ├── BackupReminderReceiver.java     # Notification receiver for backup reminders
@@ -268,6 +281,8 @@ cd Annapurna
 ```
 
 New to the project? The step-by-step [Developer Setup Guide](docs/developer_setup.md) covers cloning, opening the project in Android Studio, running tests and lint, building a debug APK, and setting up an emulator.
+
+To run the Fastlane lanes, see the [Fastlane Execution Guide](docs/fastlane_guide.md).
 
 ---
 

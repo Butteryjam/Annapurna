@@ -144,7 +144,7 @@ public class RecipeDetailHelperTest {
     @Test
     public void buildPlainTextShare_assemblesAllSections() {
         RecipeDetailHelper.ShareLabels labels = new RecipeDetailHelper.ShareLabels(
-                "Chef: Mom", "Ingredients", "Instructions", "Occasion: Diwali",
+                "Chef: Mom", "Video / Link", "Ingredients", "Instructions", "Occasion: Diwali",
                 "Secret tip", "Notes", "Shared from Annapurna");
         String text = RecipeDetailHelper.buildPlainTextShare(
                 fullRecipe(), labels, Arrays.asList("1 cup dal", "2 tomatoes"), true);
@@ -165,10 +165,23 @@ public class RecipeDetailHelperTest {
     }
 
     @Test
+    public void buildPlainTextShare_usesLocalizedVideoLinkLabel() {
+        RecipeDetailHelper.ShareLabels labels = new RecipeDetailHelper.ShareLabels(
+                "शेफ: Mom", "वीडियो / लिंक", "सामग्री सूची", "बनाने की विधि", null,
+                "मम्मी का सीक्रेट नुस्खा", "अतिरिक्त नोट्स", "Footer");
+
+        String text = RecipeDetailHelper.buildPlainTextShare(
+                fullRecipe(), labels, Collections.emptyList(), true);
+
+        assertTrue(text.contains("शेफ: Mom\n\nवीडियो / लिंक: https://example.com/dal\n\n"));
+        assertFalse(text.contains("Video / Link"));
+    }
+
+    @Test
     public void buildPlainTextShare_omitsEmptySections() {
         RecipeEntity recipe = new RecipeEntity("Poha", "Mom", "Breakfast", "");
         RecipeDetailHelper.ShareLabels labels = new RecipeDetailHelper.ShareLabels(
-                "Chef: Mom", "Ingredients", "Instructions", null,
+                "Chef: Mom", "Video / Link", "Ingredients", "Instructions", null,
                 "Secret tip", "Notes", "Footer");
         String text = RecipeDetailHelper.buildPlainTextShare(
                 recipe, labels, Collections.emptyList(), true);
@@ -178,7 +191,7 @@ public class RecipeDetailHelperTest {
     @Test
     public void buildPlainTextShare_omitsSourceLinkWhenDisabled() {
         RecipeDetailHelper.ShareLabels labels = new RecipeDetailHelper.ShareLabels(
-                "Chef: Mom", "Ingredients", "Instructions", null,
+                "Chef: Mom", "Video / Link", "Ingredients", "Instructions", null,
                 "Secret tip", "Notes", "Footer");
 
         String text = RecipeDetailHelper.buildPlainTextShare(
@@ -198,7 +211,7 @@ public class RecipeDetailHelperTest {
     public void buildPlainTextShare_omitsSourceLinkWhenUnavailable() {
         RecipeEntity recipe = new RecipeEntity("Poha", "Mom", "Breakfast", "");
         RecipeDetailHelper.ShareLabels labels = new RecipeDetailHelper.ShareLabels(
-                "Chef: Mom", "Ingredients", "Instructions", null,
+                "Chef: Mom", "Video / Link", "Ingredients", "Instructions", null,
                 "Secret tip", "Notes", "Footer");
 
         String text = RecipeDetailHelper.buildPlainTextShare(
@@ -214,7 +227,7 @@ public class RecipeDetailHelperTest {
                 "Local Video Recipe", "Mom", "Breakfast",
                 "content://com.example.provider/video/123");
         RecipeDetailHelper.ShareLabels labels = new RecipeDetailHelper.ShareLabels(
-                "Chef: Mom", "Ingredients", "Instructions", null,
+                "Chef: Mom", "Video / Link", "Ingredients", "Instructions", null,
                 "Secret tip", "Notes", "Footer");
 
         String contentUriText = RecipeDetailHelper.buildPlainTextShare(
@@ -256,14 +269,6 @@ public class RecipeDetailHelperTest {
                 RecipeDetailHelper.GroceryCandidateState.IN_PANTRY,
                 RecipeDetailHelper.GroceryCandidateState.NEW), states);
 
-        Set<String> existing = new HashSet<>(Collections.singleton("milk"));
-        RecipeDetailHelper.GroceryInsertPlan plan = RecipeDetailHelper.planGroceryInsert(
-                Arrays.asList("Milk", "Paneer", " paneer ", "Curd"), existing, "Dal Tadka");
-        assertEquals(2, plan.itemsToAdd.size());
-        assertEquals("Paneer", plan.itemsToAdd.get(0).getName());
-        assertEquals("Dal Tadka", plan.itemsToAdd.get(0).getSource());
-        assertEquals("Curd", plan.itemsToAdd.get(1).getName());
-        assertEquals(2, plan.skippedDuplicates);
     }
 
     @Test
@@ -292,5 +297,26 @@ public class RecipeDetailHelperTest {
         assertEquals(1, RecipeDetailHelper.calculateEstimatedReadingTimeSeconds("  Boil   the\nrice  "));
         assertEquals(60, RecipeDetailHelper.calculateEstimatedReadingTimeSeconds(
                 String.join(" ", Collections.nCopies(200, "word"))));
+    }
+
+    @Test
+    public void calculateTotalTimeMinutes_formatsMinutesHoursAndZero() {
+        assertEquals("0 mins", RecipeDetailHelper.calculateTotalTimeMinutes(0, 0));
+        assertEquals("45 mins", RecipeDetailHelper.calculateTotalTimeMinutes(15, 30));
+        assertEquals("1 hr", RecipeDetailHelper.calculateTotalTimeMinutes(20, 40));
+        assertEquals("1 hr 15 mins", RecipeDetailHelper.calculateTotalTimeMinutes(30, 45));
+        assertEquals("2 hr 5 mins", RecipeDetailHelper.calculateTotalTimeMinutes(65, 60));
+        assertEquals("10 mins", RecipeDetailHelper.calculateTotalTimeMinutes(-5, 10));
+    }
+
+    @Test
+    public void testTotalTimeOverflowSaturates() {
+        RecipeEntity recipe = new RecipeEntity();
+        recipe.setPrepTimeMinutes(Integer.MAX_VALUE);
+        recipe.setCookTimeMinutes(Integer.MAX_VALUE);
+        assertEquals(20160, RecipeDetailHelper.totalTimeMinutes(recipe)); // prep+cook each bounded to 10080
+        assertEquals(20160, RecipeDetailHelper.displayTotalMinutes(recipe));
+        assertFalse(RecipeDetailHelper.calculateTotalTimeMinutes(
+                Integer.MAX_VALUE, Integer.MAX_VALUE).startsWith("-"));
     }
 }

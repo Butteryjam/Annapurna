@@ -4,23 +4,6 @@ on:
   schedule:
     - cron: "17 2 * * *" # nightly 02:17 UTC
   workflow_dispatch:
-  push:
-    branches: ["master", "main"]
-    paths:
-      - "app/schemas/**"
-      - "app/src/androidTest/**"
-      - "**/*Migration*"
-      - "**/*Database*"
-      - "**/data/**"
-      - ".github/workflows/instrumented-nightly.yml"
-  pull_request:
-    paths:
-      - "app/schemas/**"
-      - "app/src/androidTest/**"
-      - "**/*Migration*"
-      - "**/*Database*"
-      - "**/data/**"
-      - ".github/workflows/instrumented-nightly.yml"
 
 permissions:
   contents: read
@@ -47,11 +30,6 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: gradle
-      - name: Batch A migration script hooks (graceful if absent)
-        run: |
-          for s in scripts/check_migration_continuity.py scripts/check_room_schema_diff.py scripts/verify_room_migrations.py; do
-            if [ -f "$s" ]; then echo "Running $s"; python3 "$s" || echo "::warning::$s reported issues"; else echo "Skipping absent $s"; fi
-          done
       - run: chmod +x gradlew
       - name: Enable KVM
         run: |
@@ -59,7 +37,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Run Room migration instrumented tests
-        uses: ReactiveCircus/android-emulator-runner@1dcd0090116d15e7c562f8db72807de5e036a4ed # v2.34.0
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ matrix.api-level }}
           target: google_apis
@@ -69,7 +47,7 @@ jobs:
           script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.example.annapurna.AppDatabaseMigrationTest --stacktrace
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: room-migration-reports-api-${{ matrix.api-level }}
           path: |

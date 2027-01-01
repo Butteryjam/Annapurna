@@ -643,26 +643,14 @@ public final class PantrySuggestionsDialogHelper {
                 }
                 if (selected.isEmpty()) return;
                 diskExecutor.execute(() -> {
-                    List<GroceryItemEntity> existing = db.groceryDao().getAllGroceryItemsList();
-                    Set<String> existingKeys = new LinkedHashSet<>();
-                    for (GroceryItemEntity gi : existing) {
-                        if (gi != null && !gi.isPurchased() && gi.getName() != null) {
-                            existingKeys.add(PantryMatchIntelligenceUtil.cleanIngredientText(gi.getName()));
-                        }
-                    }
-                    int added = 0;
-                    int skipped = 0;
+                    List<GroceryItemEntity> selectedItems = new ArrayList<>();
                     for (String item : selected) {
-                        String key = PantryMatchIntelligenceUtil.cleanIngredientText(item);
-                        if (existingKeys.contains(key)) {
-                            skipped++;
-                        } else {
-                            db.groceryDao().insertGroceryItem(
-                                    new GroceryItemEntity(item, match.recipe.getName()));
-                            existingKeys.add(key);
-                            added++;
-                        }
+                        selectedItems.add(new GroceryItemEntity(item, match.recipe.getName()));
                     }
+                    GroceryRepository.AddResult addResult =
+                            new GroceryRepository(db).addOrMerge(selectedItems);
+                    int added = addResult.changedCount();
+                    int skipped = addResult.duplicateCount;
                     int finalAdded = added;
                     int finalSkipped = skipped;
                     activity.runOnUiThread(() -> {
@@ -693,12 +681,13 @@ public final class PantrySuggestionsDialogHelper {
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(recipe.getName())
                 .setItems(labels, (dlg, idx) -> diskExecutor.execute(() -> {
-                    db.mealPlanDao().insertOrUpdateMealPlan(new MealPlanEntity(
+                    boolean inserted = db.mealPlanDao().insertIfRecipeExists(new MealPlanEntity(
                             days[idx], slots[idx], recipe.getId(), recipe.getName()));
                     activity.runOnUiThread(() -> {
                         if (!activity.isFinishing() && !activity.isDestroyed()) {
-                            Toast.makeText(activity, activity.getString(
-                                    R.string.pantry_pro_planned_toast, days[idx], slots[idx]),
+                            Toast.makeText(activity, inserted ? activity.getString(
+                                    R.string.pantry_pro_planned_toast, days[idx], slots[idx])
+                                    : activity.getString(R.string.toast_recipe_not_found),
                                     Toast.LENGTH_SHORT).show();
                         }
                     });

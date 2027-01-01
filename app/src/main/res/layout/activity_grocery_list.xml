@@ -304,7 +304,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:minHeight="40dp"
+                android:minHeight="48dp"
                 android:paddingHorizontal="14dp"
                 android:text="@string/action_manage_pantry"
                 android:textColor="?attr/kitchenOnPrimaryContainer"
@@ -318,7 +318,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:minHeight="40dp"
+                android:minHeight="48dp"
                 android:paddingHorizontal="14dp"
                 android:text="@string/receipt_scan_btn_short"
                 android:textColor="?attr/kitchenOnPrimaryContainer"
@@ -332,7 +332,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:minHeight="40dp"
+                android:minHeight="48dp"
                 android:paddingHorizontal="14dp"
                 android:text="@string/action_check_pantry"
                 android:textColor="?attr/kitchenAccent"
@@ -345,7 +345,7 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:minHeight="40dp"
+                android:minHeight="48dp"
                 android:paddingHorizontal="14dp"
                 android:text="@string/action_clear_all"
                 android:textColor="@color/error"
@@ -353,6 +353,77 @@
                 app:cornerRadius="12dp"
                 app:strokeColor="@color/error" />
         </LinearLayout>
+    </HorizontalScrollView>
+
+    <HorizontalScrollView
+        android:id="@+id/scrollCategoryFilter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:clipToPadding="false"
+        android:fadingEdgeLength="20dp"
+        android:paddingHorizontal="16dp"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupCategoryFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="6dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFilterAll"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/cat_all"
+                app:chipCornerRadius="12dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFilterProduce"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/grocery_category_produce"
+                app:chipCornerRadius="12dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFilterDairy"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/grocery_category_dairy"
+                app:chipCornerRadius="12dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFilterSpices"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/grocery_category_spices"
+                app:chipCornerRadius="12dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFilterGrains"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/grocery_category_grains"
+                app:chipCornerRadius="12dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFilterGeneral"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/grocery_category_general"
+                app:chipCornerRadius="12dp" />
+        </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
     <TextView
@@ -377,6 +448,18 @@
         android:clipToPadding="false"
         android:paddingHorizontal="16dp"
         android:paddingBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvGroceryFilterEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:padding="24dp"
+        android:text="@string/grocery_filter_empty"
+        android:textColor="?attr/kitchenTextSecondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
     <!-- Empty State -->
     <ScrollView

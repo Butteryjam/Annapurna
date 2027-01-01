@@ -18,6 +18,10 @@ public class GroceryListViewModel extends AndroidViewModel {
     private final GroceryDao groceryDao;
     private final PantryDao pantryDao;
     private final ExecutorService executor;
+    private LiveData<List<GroceryItemEntity>> allGroceryItems;
+    private LiveData<List<PantryItemEntity>> allPantryItems;
+    private kotlinx.coroutines.flow.StateFlow<List<GroceryItemEntity>> groceryStateFlow;
+    private kotlinx.coroutines.flow.StateFlow<List<PantryItemEntity>> pantryStateFlow;
 
     public GroceryListViewModel(@NonNull Application application) {
         super(application);
@@ -27,23 +31,40 @@ public class GroceryListViewModel extends AndroidViewModel {
         executor = Executors.newSingleThreadExecutor();
     }
 
-    public LiveData<List<GroceryItemEntity>> getAllGroceryItems() {
-        return groceryDao.getAllGroceryItems();
+    public synchronized LiveData<List<GroceryItemEntity>> getAllGroceryItems() {
+        if (allGroceryItems == null) {
+            allGroceryItems = groceryDao.getAllGroceryItems();
+        }
+        return allGroceryItems;
     }
 
-    public kotlinx.coroutines.flow.StateFlow<List<GroceryItemEntity>> getGroceryStateFlow() {
-        return ViewModelCoroutinesExtensionsKt.toStateFlow(getAllGroceryItems(), this, java.util.Collections.emptyList());
+    /** Cached bridge: the same StateFlow instance on every call. */
+    public synchronized kotlinx.coroutines.flow.StateFlow<List<GroceryItemEntity>> getGroceryStateFlow() {
+        if (groceryStateFlow == null) {
+            groceryStateFlow = ViewModelCoroutinesExtensionsKt.toStateFlow(
+                    getAllGroceryItems(), this, java.util.Collections.emptyList());
+        }
+        return groceryStateFlow;
     }
 
-    public LiveData<List<PantryItemEntity>> getAllPantryItems() {
-        return pantryDao.getAllPantryItems();
+    public synchronized LiveData<List<PantryItemEntity>> getAllPantryItems() {
+        if (allPantryItems == null) {
+            allPantryItems = pantryDao.getAllPantryItems();
+        }
+        return allPantryItems;
+    }
+
+    /** Cached bridge: the same StateFlow instance on every call. */
+    public synchronized kotlinx.coroutines.flow.StateFlow<List<PantryItemEntity>> getPantryStateFlow() {
+        if (pantryStateFlow == null) {
+            pantryStateFlow = ViewModelCoroutinesExtensionsKt.toStateFlow(
+                    getAllPantryItems(), this, java.util.Collections.emptyList());
+        }
+        return pantryStateFlow;
     }
 
     public void insertGroceryItem(String name, String source) {
-        executor.execute(() -> {
-            GroceryItemEntity item = new GroceryItemEntity(name, source);
-            groceryDao.insertGroceryItem(item);
-        });
+        executor.execute(() -> new GroceryRepository(groceryDao).addOrMerge(name, source));
     }
 
     public void togglePurchased(GroceryItemEntity item) {

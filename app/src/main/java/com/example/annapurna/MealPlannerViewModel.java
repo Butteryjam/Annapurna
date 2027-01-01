@@ -17,6 +17,9 @@ public class MealPlannerViewModel extends AndroidViewModel {
 
     private final MealPlanDao mealPlanDao;
     private final ExecutorService executor;
+    private String cachedWeekStart;
+    private LiveData<List<MealPlanEntity>> allMealPlans;
+    private kotlinx.coroutines.flow.StateFlow<List<MealPlanEntity>> mealPlanStateFlow;
 
     public MealPlannerViewModel(@NonNull Application application) {
         super(application);
@@ -25,12 +28,27 @@ public class MealPlannerViewModel extends AndroidViewModel {
         executor = Executors.newSingleThreadExecutor();
     }
 
-    public LiveData<List<MealPlanEntity>> getAllMealPlans() {
-        return mealPlanDao.getMealPlansForWeekLive(MealPlanWeekUtil.getCurrentWeekStartDate());
+    public synchronized LiveData<List<MealPlanEntity>> getAllMealPlans() {
+        String weekStart = MealPlanWeekUtil.getCurrentWeekStartDate();
+        if (allMealPlans == null || !weekStart.equals(cachedWeekStart)) {
+            cachedWeekStart = weekStart;
+            allMealPlans = mealPlanDao.getMealPlansForWeekLive(weekStart);
+            mealPlanStateFlow = null;
+        }
+        return allMealPlans;
     }
 
-    public kotlinx.coroutines.flow.StateFlow<List<MealPlanEntity>> getMealPlanStateFlow() {
-        return ViewModelCoroutinesExtensionsKt.toStateFlow(getAllMealPlans(), this, java.util.Collections.emptyList());
+    /**
+     * Cached bridge for the current week. The cache is rebuilt when the
+     * week rolls over, so the flow never keeps serving last week.
+     */
+    public synchronized kotlinx.coroutines.flow.StateFlow<List<MealPlanEntity>> getMealPlanStateFlow() {
+        LiveData<List<MealPlanEntity>> liveData = getAllMealPlans();
+        if (mealPlanStateFlow == null) {
+            mealPlanStateFlow = ViewModelCoroutinesExtensionsKt.toStateFlow(
+                    liveData, this, java.util.Collections.emptyList());
+        }
+        return mealPlanStateFlow;
     }
 
     public void setMealPlan(String dayOfWeek, String mealType, int recipeId, String recipeTitle) {
@@ -38,7 +56,7 @@ public class MealPlannerViewModel extends AndroidViewModel {
             MealPlanEntity plan = new MealPlanEntity(
                     MealPlanWeekUtil.getCurrentWeekStartDate(),
                     dayOfWeek, mealType, recipeId, recipeTitle);
-            mealPlanDao.insertOrUpdateMealPlan(plan);
+            mealPlanDao.insertIfRecipeExists(plan);
         });
     }
 

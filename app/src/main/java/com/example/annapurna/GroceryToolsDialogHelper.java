@@ -6,10 +6,15 @@ package com.example.annapurna;
 import android.content.Context;
 import android.content.Intent;
 import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
@@ -26,45 +31,156 @@ public final class GroceryToolsDialogHelper {
     }
 
     public static void showMenu(Context context, List<GroceryItemEntity> items) {
-        showMenu(context, items, null);
+        showMenu(context, items, null, null);
     }
 
     public static void showMenu(Context context, List<GroceryItemEntity> items, Runnable onScanBill) {
+        showMenu(context, items, onScanBill, null);
+    }
+
+    public static void showMenu(
+            Context context, List<GroceryItemEntity> items,
+            Runnable onScanBill, Runnable onAisleOrderChanged) {
         if (context == null) return;
         List<CharSequence> optionsList = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
         optionsList.add(context.getString(R.string.grocery_tools_opt_split_shop));
+        actions.add(() -> showSplitByShopDialog(context, items));
         optionsList.add(context.getString(R.string.grocery_tools_opt_bulk_calc));
+        actions.add(() -> showBulkCalculatorDialog(context));
+        optionsList.add(context.getString(R.string.grocery_tools_opt_aisle_order));
+        actions.add(() -> showAisleOrderDialog(context, onAisleOrderChanged));
         optionsList.add(context.getString(R.string.grocery_tools_opt_export_csv));
+        actions.add(() -> {
+            String csv = CookingCraftAndPantryUtil.toGroceryCsv(items);
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("text/csv");
+            share.putExtra(Intent.EXTRA_TEXT, csv);
+            context.startActivity(Intent.createChooser(
+                    share, context.getString(R.string.grocery_tools_opt_export_csv)));
+        });
         optionsList.add(context.getString(R.string.smart_opt_nl_command));
+        actions.add(() -> SmartIntelligenceDialogHelper.showNaturalCommandDialog(context));
         optionsList.add(context.getString(R.string.smart_lab_title));
+        actions.add(() -> SmartLabDialogHelper.showGrocerySmartMenu(context));
         if (onScanBill != null) {
             optionsList.add(context.getString(R.string.action_import_from_bill));
+            actions.add(onScanBill);
         }
-        CharSequence[] options = optionsList.toArray(new CharSequence[0]);
         new MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.grocery_tools_title)
-                .setItems(options, (d, which) -> {
-                    if (which == 0) {
-                        showSplitByShopDialog(context, items);
-                    } else if (which == 1) {
-                        showBulkCalculatorDialog(context);
-                    } else if (which == 2) {
-                        String csv = CookingCraftAndPantryUtil.toGroceryCsv(items);
-                        Intent share = new Intent(Intent.ACTION_SEND);
-                        share.setType("text/csv");
-                        share.putExtra(Intent.EXTRA_TEXT, csv);
-                        context.startActivity(Intent.createChooser(
-                                share, context.getString(R.string.grocery_tools_opt_export_csv)));
-                    } else if (which == 3) {
-                        SmartIntelligenceDialogHelper.showNaturalCommandDialog(context);
-                    } else if (which == 4) {
-                        SmartLabDialogHelper.showGrocerySmartMenu(context);
-                    } else if (which == 5 && onScanBill != null) {
-                        onScanBill.run();
-                    }
-                })
+                .setItems(optionsList.toArray(new CharSequence[0]),
+                        (d, which) -> actions.get(which).run())
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
+    }
+
+    /** Localized label for a canonical aisle category name. */
+    public static String localizedAisleLabel(Context context, String category) {
+        if (category == null || category.trim().isEmpty()) return "";
+        switch (category.trim()) {
+            case "Produce":
+                return context.getString(R.string.grocery_category_produce);
+            case "Dairy":
+                return context.getString(R.string.grocery_category_dairy);
+            case "Spices":
+                return context.getString(R.string.grocery_category_spices);
+            case "Grains & Pulses":
+            case "Grains":
+                return context.getString(R.string.grocery_category_grains);
+            default:
+                return context.getString(R.string.grocery_category_general);
+        }
+    }
+
+    /**
+     * Reorder the store aisle walk order with move up and down buttons.
+     * Every change saves at once and refreshes the list behind the dialog,
+     * so category sorting follows the new order immediately.
+     */
+    public static void showAisleOrderDialog(Context context, Runnable onOrderChanged) {
+        if (context == null) return;
+        float density = context.getResources().getDisplayMetrics().density;
+        int pad = (int) (16 * density);
+        LinearLayout box = new LinearLayout(context);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, pad / 2, pad, 0);
+
+        TextView message = new TextView(context);
+        message.setText(R.string.grocery_aisle_order_message);
+        message.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        message.setPadding(0, 0, 0, pad / 2);
+        box.addView(message);
+
+        LinearLayout rows = new LinearLayout(context);
+        rows.setOrientation(LinearLayout.VERTICAL);
+        box.addView(rows);
+
+        List<String> order = GroceryMergeAndAisleHelper.loadAisleOrder(context);
+        Runnable[] rebuild = new Runnable[1];
+        rebuild[0] = () -> {
+            rows.removeAllViews();
+            for (int i = 0; i < order.size(); i++) {
+                final int index = i;
+                LinearLayout row = new LinearLayout(context);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setMinimumHeight((int) (48 * density));
+
+                TextView label = new TextView(context);
+                label.setText(localizedAisleLabel(context, order.get(index)));
+                label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+                row.addView(label, new LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+                MaterialButton btnUp = makeMoveButton(context, R.string.recipe_reorder_move_up);
+                btnUp.setEnabled(index > 0);
+                btnUp.setOnClickListener(v -> {
+                    List<String> moved = GroceryMergeAndAisleHelper.moveAisle(order, index, -1);
+                    order.clear();
+                    order.addAll(moved);
+                    GroceryMergeAndAisleHelper.saveAisleOrder(context, order);
+                    if (onOrderChanged != null) onOrderChanged.run();
+                    rebuild[0].run();
+                });
+                row.addView(btnUp);
+
+                MaterialButton btnDown = makeMoveButton(context, R.string.recipe_reorder_move_down);
+                btnDown.setEnabled(index < order.size() - 1);
+                btnDown.setOnClickListener(v -> {
+                    List<String> moved = GroceryMergeAndAisleHelper.moveAisle(order, index, 1);
+                    order.clear();
+                    order.addAll(moved);
+                    GroceryMergeAndAisleHelper.saveAisleOrder(context, order);
+                    if (onOrderChanged != null) onOrderChanged.run();
+                    rebuild[0].run();
+                });
+                row.addView(btnDown);
+                rows.addView(row);
+            }
+        };
+        rebuild[0].run();
+
+        ScrollView scroll = new ScrollView(context);
+        scroll.addView(box);
+        new MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.grocery_aisle_order_title)
+                .setView(scroll)
+                .setPositiveButton(android.R.string.ok, null)
+                .setNeutralButton(R.string.action_reset, (d, w) -> {
+                    GroceryMergeAndAisleHelper.saveAisleOrder(
+                            context, GroceryMergeAndAisleHelper.DEFAULT_AISLE_ORDER);
+                    if (onOrderChanged != null) onOrderChanged.run();
+                })
+                .show();
+    }
+
+    private static MaterialButton makeMoveButton(Context context, int textRes) {
+        MaterialButton button = new MaterialButton(
+                context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        button.setText(textRes);
+        button.setMinHeight((int) (48 * context.getResources().getDisplayMetrics().density));
+        return button;
     }
 
     public static void showSplitByShopDialog(Context context, List<GroceryItemEntity> items) {

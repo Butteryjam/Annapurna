@@ -45,7 +45,10 @@ public final class PantryExpiryNotifier {
     public static void ensureNotificationChannel(Context context) {
         if (context == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
         NotificationManager nm = context.getSystemService(NotificationManager.class);
-        if (nm == null || nm.getNotificationChannel(AnnapurnaApp.CHANNEL_ID_PANTRY_EXPIRY) != null) return;
+        if (nm == null) return;
+        // Always recreate with same id so localized name and description
+        // refresh on existing installs and language change. Android keeps
+        // user modified channel settings for the same id.
 
         NotificationChannel channel = new NotificationChannel(
                 AnnapurnaApp.CHANNEL_ID_PANTRY_EXPIRY,

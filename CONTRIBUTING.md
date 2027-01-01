@@ -104,7 +104,7 @@ Pull requests and pushes to `master` are checked automatically by GitHub Actions
 - **`PR Quality & Hygiene` (`.github/workflows/pr-quality.yml`):** Validates the Gradle wrapper checksum, checks dependency diffs on PRs for vulnerabilities/licenses, verifies that the current Room `@Database` version has a matching exported schema in `app/schemas/`, checks that `CITATION.cff` matches `versionName` in `app/build.gradle.kts`, enforces the emoji-free policy across code/resources/docs/metadata, and blocks committed `.jks`/`.keystore`/`keystore.properties` files.
 - **`Release Verification & Size Check` (`.github/workflows/release-verification.yml`):** Runs a strict zero-error/zero-warning Lint gate on `app/build/reports/lint-results-debug.xml`, builds unsigned release APKs (`./gradlew assembleRelease`), verifies R8 mapping generation, and logs APK sizes.
 - **`CodeQL` (`.github/workflows/codeql.yml`):** Scans Java sources for security issues such as polynomial regular expressions (`java/polynomial-redos`).
-- **`Release Tag & Version Guard` (`.github/workflows/release-tag-guard.yml`) & `Annapurna Release` (`.github/workflows/release.yml`):** Verifies that pushed `v*` tags match `versionName` and `CITATION.cff` and publishes signed ABI-split and universal APKs with `SHA256SUMS.txt`.
+- **`Annapurna Release` (`.github/workflows/release.yml`):** Verifies that pushed `v*` tags match `versionName` and `CITATION.cff` and publishes signed ABI-split and universal APKs with `SHA256SUMS.txt`.
 
 If your change modifies any workflow under `.github/workflows/`, keep every `uses:` reference pinned to its full 40-character commit SHA (required by repository Actions policy). Please also review [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) when participating in issues and pull requests.
 
@@ -113,3 +113,18 @@ If your change modifies any workflow under `.github/workflows/`, keep every `use
 ## AI Policy
 
 You may use AI tools to help with a contribution, but the work you submit is yours and you are responsible for every line of it. Make sure you understand your changes well enough to explain them, and test and verify them before you open a pull request. Write your issue comments and pull request descriptions in your own words. Please do not submit low effort or mass generated pull requests just to collect points. Those will be closed.
+
+
+## WOCS and SWOC
+
+Project admin for both programs in this repository is Shashank Singh, GitHub user ShashankS1011.
+
+WOCS and SWOC are separate programs here. Every issue and every pull request belongs to one program only. Credit, points, labels, and assignments never move between programs and never count for both.
+
+1. WOCS work uses the `wocs` label with one of `level 1`, `level 2`, or `level 3`.
+2. SWOC work uses the `SWoC27` label on the pull request with one of `Easy`, `Medium`, or `Hard`. The matching SWOC issue carries the same difficulty label and a SWOC title prefix.
+3. Never place WOCS labels and SWOC labels on the same issue or pull request.
+4. State the one program you are claiming in your first comment. If the program is unclear, the admin will ask before assigning or labeling.
+5. Comment with a short plan first and wait for assignment before you start. Keep at most two active assigned issues at a time across both programs. If there is no update for seven days, the admin may release the issue for someone else.
+6. The admin adds the correct program and difficulty labels before merge. Check your pull request labels before asking for a merge.
+7. Official SWOC site: https://www.swoc.in/projects . Join the SWOC Discord from that site and keep your GitHub username and Discord details correct in your SWOC profile.

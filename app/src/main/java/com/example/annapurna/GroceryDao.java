@@ -9,6 +9,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 
 import java.util.List;
@@ -22,8 +23,41 @@ public interface GroceryDao {
     @Query("SELECT * FROM grocery_items ORDER BY isPurchased ASC, id DESC")
     List<GroceryItemEntity> getAllGroceryItemsList();
 
+    @Query("SELECT * FROM grocery_items WHERE isPurchased = 1 ORDER BY id DESC")
+    List<GroceryItemEntity> getPurchasedItems();
+
+    @Query("SELECT * FROM grocery_items WHERE isPurchased = 0 ORDER BY id DESC")
+    List<GroceryItemEntity> getUnpurchasedItems();
+
+    @Query("SELECT name FROM grocery_items WHERE isPurchased = 0 AND name IS NOT NULL")
+    List<String> getUnpurchasedNames();
+
+    @Query("SELECT name FROM grocery_items WHERE name IS NOT NULL")
+    List<String> getNames();
+
+    // Keep Java's Unicode equalsIgnoreCase and trim semantics; SQLite NOCASE is ASCII-only.
+    default boolean hasUnpurchasedName(String name) {
+        if (name == null) return false;
+        for (String existing : getUnpurchasedNames()) {
+            if (existing.trim().equalsIgnoreCase(name)) return true;
+        }
+        return false;
+    }
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertGroceryItem(GroceryItemEntity item);
+
+    /**
+     * Inserts only when no unpurchased item already carries this name. The
+     * check and the insert share one transaction, so rapid repeated adds
+     * cannot both pass the check. Returns true when a row was inserted.
+     */
+    @Transaction
+    default boolean insertGroceryItemIfAbsent(GroceryItemEntity item) {
+        if (item == null || hasUnpurchasedName(item.getName())) return false;
+        insertGroceryItem(item);
+        return true;
+    }
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertGroceryItems(List<GroceryItemEntity> items);
