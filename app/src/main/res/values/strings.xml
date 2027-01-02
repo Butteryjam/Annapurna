@@ -1739,4 +1739,4 @@
     <string name="import_tools_queue_status_waiting">Waiting to import</string>
     <string name="import_tools_queue_status_retrying">Retrying…</string>
     <string name="import_tools_queue_retry_busy">This link is already being retried.</string>
-</resources>
+<string name="action_add_recipes">Add recipes</string>    <string name="empty_label_subtitle">No labels yet</string></resources>
