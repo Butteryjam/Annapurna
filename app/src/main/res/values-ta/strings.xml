@@ -4,23 +4,23 @@
     <!-- App Information -->
     <string name="app_name">அன்னபூர்ணா</string>
     <string name="app_tagline">வீட்டுச் சுவையின் சொந்தப் புத்தகம்.</string>
-    <string name="version_label">संस्करण %1$s</string>
+    <string name="version_label">பதிப்பு %1$s</string>
 
     <!-- Splash & About Screen -->
-    <string name="creator_credit">शशांक सिंह द्वारा निर्मित · GitHub पर देखें</string>
-    <string name="title_about">अन्नपूर्णा के बारे में</string>
-    <string name="about_developer_title">इस ऐप के पीछे</string>
-    <string name="about_developer_name">शशांक सिंह</string>
-    <string name="about_developer_bio">मैंने अन्नपूर्णा इसलिए बनाया क्योंकि परिवार की रेसिपीज़ पुराने चैट संदेशों में गुम होने से बेहतर जगह की हकदार हैं। मैं एक ऐसी जगह चाहता था जहाँ बचपन के स्वाद, सप्ताह भर की प्लानिंग और मम्मी के छोटे रसोई नुस्खे साथ रह सकें।\n\nइस ऐप का ज़्यादातर हिस्सा चाय और देर रात की कोडिंग में बना, साथ में घर फ़ोन करके यह पूछने के बीच कि दाल में एक सीटी लगानी है या तीन।</string>
-    <string name="about_mothers_tribute_title">उन माताओं के लिए जिन्होंने हमें खाना बनाना सिखाया</string>
-    <string name="about_mothers_tribute_body">चाहे दिन कितना भी थका देने वाला क्यों न हो, माँ फिर भी रसोई में जाकर सबके लिए अच्छा खाना बनाती हैं।\n\nहममें से ज़्यादातर लोगों ने मापने वाले चम्मच से खाना बनाना नहीं सीखा। हमने माँ के पास खड़े होकर, चखते हुए और &quot;थोड़ा सा नमक और डाल दो&quot; सुनकर सीखा है।\n\nमैंने अन्नपूर्णा अपनी माँ को ध्यान में रखकर बनाया है, ताकि घर से दूर रहने पर भी उनकी रेसिपीज़, उनकी छोटी आदतें और उनका स्नेह पास रहें।</string>
-    <string name="about_license_title">ओपन सोर्स और लाइसेंस</string>
-    <string name="about_license_summary">अन्नपूर्णा MIT लाइसेंस के अंतर्गत जारी एक ओपन-सोर्स सॉफ़्टवेयर है।\nCopyright © 2026 Shashank Singh</string>
-    <string name="about_action_view_license">MIT लाइसेंस</string>
-    <string name="about_action_source_code">सोर्स कोड</string>
+    <string name="creator_credit">உருவாக்கியவர் Shashank Singh · GitHub-இல் பார்க்கவும்</string>
+    <string name="title_about">அன்னபூர்ணா பற்றி</string>
+    <string name="about_developer_title">செயலியின் பின்னணி</string>
+    <string name="about_developer_name">Shashank Singh</string>
+    <string name="about_developer_bio">குடும்பச் சமையல் குறிப்புகள் பழைய அரட்டைகளில் தொலைந்து போகக் கூடாது என்பதற்காகவே அன்னபூர்ணாவை உருவாக்கினேன். நான் சாப்பிட்டு வளர்ந்த உணவுகள், வாராந்திர உணவுத் திட்டங்கள், அம்மாவின் சின்னச் சின்ன சமையல் குறிப்புகள் எல்லாம் ஒரே இடத்தில் இருக்க வேண்டும் என விரும்பினேன்.\n\nசெயலியின் பெரும்பகுதி தேநீரோடும் இரவு நேர விழிப்போடும் உருவானது; பருப்புக்கு ஒரு விசில் போதுமா, மூன்று வேண்டுமா எனக் கேட்க வீட்டுக்குச் சில அழைப்புகளும் உண்டு.</string>
+    <string name="about_mothers_tribute_title">சமைக்கக் கற்றுக்கொடுத்த அன்னையர்களுக்கு</string>
+    <string name="about_mothers_tribute_body">எவ்வளவு களைப்பாகவோ வேலையாகவோ இருந்தாலும், அம்மா சமையலறைக்குள் சென்று அனைவரும் நன்றாகச் சாப்பிடுவதை உறுதி செய்வார்.\n\nநம்மில் பலர் அளவுக் கரண்டிகளை வைத்துச் சமைக்கக் கற்கவில்லை. அம்மாவின் அருகில் நின்று, இடையிடையே ருசி பார்த்து, &quot;இன்னும் கொஞ்சம் உப்பு போடு&quot; என்பதைக் கேட்டே கற்றுக்கொண்டோம்.\n\nஎன் அம்மாவை மனதில் வைத்தே அன்னபூர்ணாவை உருவாக்கினேன்; நாம் வீட்டை விட்டுத் தொலைவில் இருந்தாலும் அவருடைய சமையல் குறிப்புகளும், சின்னப் பழக்கங்களும், அக்கறையும் நம் அருகிலேயே இருக்கட்டும்.</string>
+    <string name="about_license_title">திறந்த மூலம் &amp; உரிமம்</string>
+    <string name="about_license_summary">அன்னபூர்ணா என்பது MIT உரிமத்தின் கீழ் வெளியிடப்பட்ட திறந்த மூல மென்பொருள்.\nCopyright © 2026 Shashank Singh</string>
+    <string name="about_action_view_license">MIT உரிமம்</string>
+    <string name="about_action_source_code">மூலக் குறியீடு</string>
     <string name="desc_about_open_source_license">திறந்த மூல உரிமத்தைப் பார்க்கவும்</string>
-    <string name="toast_open_link_failed">लिंक नहीं खुल सका। इसे खोलने के लिए कोई ऐप नहीं मिला।</string>
-    <string name="dialog_mit_license_title">MIT लाइसेंस</string>
+    <string name="toast_open_link_failed">இணைப்பைத் திறக்க முடியவில்லை. அதைத் திறக்க எந்தச் செயலியும் இல்லை.</string>
+    <string name="dialog_mit_license_title">MIT உரிமம்</string>
     <string name="dialog_mit_license_body">Copyright © 2026 Shashank Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.</string>
 
     <!-- Greetings -->
@@ -28,158 +28,158 @@
     <string name="good_afternoon">மதிய வணக்கம்</string>
     <string name="good_evening">மாலை வணக்கம்</string>
     <string name="good_night">இரவு வணக்கம்</string>
-    <string name="greeting_chef">%1$s, शेफ!</string>
+    <string name="greeting_chef">%1$s, செஃப்!</string>
 
     <!-- Home Screen -->
-    <string name="search_recipes">व्यंजन खोजें&#8230;</string>
+    <string name="search_recipes">சமையல் குறிப்புகளைத் தேடுங்கள்&#8230;</string>
 
 <string name="search_recipes_shortcut">சமையல் குறிப்புகளைத் தேடுங்கள்&#8230; (Ctrl+K)</string>
     <string name="cat_all">அனைத்தும்</string>
     <string name="cat_favorites">பிடித்தவை</string>
-    <string name="cat_quick">त्वरित (&lt;30मि)</string>
+    <string name="cat_quick">விரைவு (&lt;30நி)</string>
     <string name="cat_breakfast">காலை உணவு</string>
     <string name="cat_main_course">முதன்மை உணவு</string>
     <string name="cat_sweets">இனிப்புகள்</string>
     <string name="cat_snacks">சிற்றுண்டி</string>
-    <string name="cat_beverages">पेय</string>
-    <string name="cat_side_dish">साइड डिश</string>
-    <string name="cat_general">सामान्य</string>
+    <string name="cat_beverages">பானங்கள்</string>
+    <string name="cat_side_dish">துணை உணவு</string>
+    <string name="cat_general">பொது</string>
     <string name="cat_with_count">%1$s (%2$d)</string>
-    <string name="diff_easy">आसान</string>
-    <string name="diff_medium">मध्यम</string>
-    <string name="diff_hard">कठिन</string>
-    <string name="empty_recipes_title">कोई व्यंजन नहीं मिला</string>
-    <string name="empty_recipes_subtitle">आपकी रसोई की किताब खाली है। अपना पहला पारिवारिक व्यंजन सहेजने के लिए नीचे टैप करें!</string>
-    <string name="empty_filtered_title">कोई मेल खाने वाला व्यंजन नहीं</string>
-    <string name="empty_filtered_subtitle">कृपया अपनी खोज या श्रेणी फ़िल्टर साफ़ करें।</string>
+    <string name="diff_easy">எளிது</string>
+    <string name="diff_medium">நடுத்தரம்</string>
+    <string name="diff_hard">கடினம்</string>
+    <string name="empty_recipes_title">சமையல் குறிப்புகள் இல்லை</string>
+    <string name="empty_recipes_subtitle">உங்கள் சமையலறைப் பெட்டகம் காலியாக உள்ளது. உங்கள் முதல் ரகசியக் குடும்பச் சமையல் குறிப்பைச் சேமிக்கக் கீழே தட்டவும்!</string>
+    <string name="empty_filtered_title">பொருந்தும் சமையல் குறிப்புகள் இல்லை</string>
+    <string name="empty_filtered_subtitle">தேடலை அழித்துப் பாருங்கள் அல்லது வகை வடிப்பானை மாற்றுங்கள்.</string>
     <string name="action_add_first_recipe">உங்கள் முதல் சமையல் குறிப்பைச் சேர்க்கவும்</string>
-    <string name="label_by_chef">द्वारा: %1$s</string>
-    <string name="desc_sort_recipes">व्यंजन क्रमबद्ध करें</string>
-    <string name="desc_surprise_me">रैंडम व्यंजन चुनें</string>
-    <string name="desc_clear_search">खोज साफ़ करें</string>
+    <string name="label_by_chef">ஆக்கம்: %1$s</string>
+    <string name="desc_sort_recipes">சமையல் குறிப்புகளை வரிசைப்படுத்து</string>
+    <string name="desc_surprise_me">ஏதேனும் ஒரு சமையல் குறிப்பைக் காட்டி ஆச்சரியப்படுத்து</string>
+    <string name="desc_clear_search">தேடலை அழி</string>
     <string name="action_clear_recent_searches">அழி</string>
     <string name="desc_clear_recent_searches">சமீபத்திய தேடல்களை அழி</string>
-    <string name="toast_surprise_recipe">आपके लिए चुना गया: %1$s</string>
-    <string name="sort_newest">नवीनतम पहले</string>
-    <string name="sort_az">नाम (A–Z)</string>
-    <string name="sort_quickest">सबसे तेज़ पहले</string>
-    <string name="sort_favorites">पसंदीदा पहले</string>
+    <string name="toast_surprise_recipe">உங்களுக்காகத் தேர்ந்தது: %1$s</string>
+    <string name="sort_newest">புதியவை முதலில்</string>
+    <string name="sort_az">பெயர் (A–Z)</string>
+    <string name="sort_quickest">விரைவானவை முதலில்</string>
+    <string name="sort_favorites">பிடித்தவை முதலில்</string>
 
     <!-- Theme Mode Toasts -->
-    <string name="theme_mode_light">लाइट मोड</string>
-    <string name="theme_mode_dark">डार्क मोड</string>
-    <string name="theme_mode_system">सिस्टम थीम</string>
+    <string name="theme_mode_light">ஒளிப் பயன்முறை</string>
+    <string name="theme_mode_dark">இருள் பயன்முறை</string>
+    <string name="theme_mode_system">அமைப்பின் தீம்</string>
     <string name="toast_switched_theme">%1$s -க்கு மாற்றப்பட்டது</string>
     <string name="desc_toggle_theme">தீமை மாற்று</string>
 
     <!-- New / Edit Recipe Screen -->
-    <string name="title_new_recipe">नया व्यंजन</string>
-    <string name="title_edit_recipe">व्यंजन संपादित करें</string>
-    <string name="section_recipe_essentials">मुख्य विवरण</string>
-    <string name="section_ingredients_steps">सामग्री और विधि</string>
-    <string name="section_special_touches">विशेष सुझाव और यादें</string>
-    <string name="section_nutrition_optional">पोषण जानकारी (वैकल्पिक)</string>
-    <string name="section_video_guide">कुकिंग वीडियो गाइड</string>
-    <string name="hint_recipe_title_required">व्यंजन का नाम *</string>
-    <string name="hint_chef_name">शेफ का नाम (उदा. मम्मी, दादी, आप)</string>
-    <string name="label_meal_category">भोजन श्रेणी</string>
-    <string name="label_difficulty">कठिनाई स्तर</string>
-    <string name="hint_prep_time">तैयारी समय (मिनट)</string>
-    <string name="hint_cook_time">पकाने का समय (मिनट)</string>
-    <string name="hint_servings">मूल सर्विंग्स (डिफ़ॉल्ट 2)</string>
-    <string name="hint_ingredients">सामग्री (प्रत्येक पंक्ति में एक, उदा. 2 कप चावल)</string>
-    <string name="hint_instructions">बनाने की चरण-दर-चरण विधि</string>
-    <string name="hint_secret_tip">मम्मी का सीक्रेट नुस्खा (वैकल्पिक)</string>
-    <string name="hint_occasion">अवसर (उदा. दिवाली, रविवार दावत)</string>
-    <string name="hint_additional_notes">अतिरिक्त कुकिंग नोट्स</string>
-    <string name="hint_calories">कैलोरी (kcal)</string>
-    <string name="hint_protein">प्रोटीन (g)</string>
-    <string name="hint_carbs">कार्ब्स (g)</string>
-    <string name="hint_fats">फैट्स (g)</string>
-    <string name="hint_video_url">YouTube, Instagram या रेसिपी पेज लिंक पेस्ट करें</string>
-    <string name="action_import_web_recipe">वीडियो / वेब जानकारी आयात करें</string>
-    <string name="action_clear_media">वीडियो हटाएं</string>
-    <string name="media_badge_youtube">YouTube वीडियो</string>
+    <string name="title_new_recipe">புதிய சமையல் குறிப்பு</string>
+    <string name="title_edit_recipe">சமையல் குறிப்பைத் திருத்து</string>
+    <string name="section_recipe_essentials">அடிப்படை விவரங்கள்</string>
+    <string name="section_ingredients_steps">தேவையான பொருட்கள் &amp; செய்முறை</string>
+    <string name="section_special_touches">சிறப்புக் குறிப்புகள் &amp; பாரம்பரியம்</string>
+    <string name="section_nutrition_optional">ஊட்டச்சத்து விவரம் (விருப்பம்)</string>
+    <string name="section_video_guide">வீடியோ சமையல் வழிகாட்டி</string>
+    <string name="hint_recipe_title_required">சமையல் குறிப்பின் பெயர் *</string>
+    <string name="hint_chef_name">சமைப்பவர் பெயர் (எ.கா. அம்மா, பாட்டி, நீங்கள்)</string>
+    <string name="label_meal_category">உணவு வகை</string>
+    <string name="label_difficulty">சிரம நிலை</string>
+    <string name="hint_prep_time">தயாரிப்பு நேரம் (நிமிடம்)</string>
+    <string name="hint_cook_time">சமையல் நேரம் (நிமிடம்)</string>
+    <string name="hint_servings">அடிப்படைப் பரிமாறும் எண்ணிக்கை (இயல்பு 2)</string>
+    <string name="hint_ingredients">தேவையான பொருட்கள் (வரிக்கு ஒன்று, எ.கா. 2 கப் அரிசி)</string>
+    <string name="hint_instructions">படிப்படியான செய்முறை</string>
+    <string name="hint_secret_tip">அம்மாவின் ரகசியக் குறிப்பு (விருப்பம்)</string>
+    <string name="hint_occasion">சிறப்பு நாள் (எ.கா. தீபாவளி, ஞாயிறு விருந்து)</string>
+    <string name="hint_additional_notes">கூடுதல் சமையல் குறிப்புகள்</string>
+    <string name="hint_calories">கலோரிகள் (kcal)</string>
+    <string name="hint_protein">புரதம் (g)</string>
+    <string name="hint_carbs">கார்ப்ஸ் (g)</string>
+    <string name="hint_fats">கொழுப்பு (g)</string>
+    <string name="hint_video_url">YouTube, Instagram அல்லது சமையல் பக்க இணைப்பை ஒட்டவும்</string>
+    <string name="action_import_web_recipe">வீடியோ / சமையல் விவரத்தை இறக்கு</string>
+    <string name="action_clear_media">வீடியோவை அகற்று</string>
+    <string name="media_badge_youtube">YouTube வீடியோ</string>
     <string name="media_badge_instagram">Instagram Reel</string>
-    <string name="media_badge_local">अपलोड किया गया वीडियो</string>
-    <string name="media_badge_web">वेब व्यंजन लिंक</string>
-    <string name="media_badge_tiktok">TikTok वीडियो</string>
-    <string name="media_badge_facebook">Facebook वीडियो</string>
-    <string name="media_badge_x">X पोस्ट</string>
-    <string name="media_badge_pinterest">Pinterest पिन</string>
-    <string name="source_tiktok_detected">स्रोत: TikTok वीडियो मिला</string>
-    <string name="source_facebook_detected">स्रोत: Facebook वीडियो मिला</string>
-    <string name="source_x_detected">स्रोत: X पोस्ट मिला</string>
-    <string name="source_pinterest_detected">स्रोत: Pinterest पिन मिला</string>
-    <string name="toast_tiktok_imported">TikTok वीडियो का विवरण आयात किया गया!</string>
-    <string name="toast_facebook_imported">Facebook वीडियो का विवरण आयात किया गया!</string>
-    <string name="toast_x_imported">X पोस्ट का विवरण आयात किया गया!</string>
-    <string name="toast_pinterest_imported">Pinterest पिन का विवरण आयात किया गया!</string>
-    <string name="action_open_in_tiktok">TikTok में खोलें</string>
-    <string name="action_open_in_facebook">Facebook में खोलें</string>
-    <string name="action_open_in_x">X में खोलें</string>
-    <string name="action_open_in_pinterest">Pinterest में खोलें</string>
-    <string name="label_or_divider">— या —</string>
-    <string name="action_attach_gallery_video">गैलरी से वीडियो चुनें</string>
-    <string name="saving_local_video">वीडियो वॉल्ट में सहेजा जा रहा है…</string>
-    <string name="label_video_selected">वीडियो संलग्न (देखने के लिए सहेजी गई रेसिपी खोलें)</string>
-    <string name="toast_video_saved_ready">वीडियो वॉल्ट में तैयार है! रेसिपी सहेजें और देखने के लिए उसे खोलें।</string>
-    <string name="action_save_recipe_vault">वॉल्ट में सहेजें</string>
-    <string name="action_update_recipe">व्यंजन अपडेट करें</string>
-    <string name="source_local_video">स्रोत: लोकल गैलरी वीडियो फ़ाइल</string>
-    <string name="source_youtube_detected">स्रोत: YouTube वीडियो मिला</string>
-    <string name="source_instagram_detected">स्रोत: Instagram Reel मिला</string>
-    <string name="source_external_web">स्रोत: बाहरी वेब लिंक</string>
-    <string name="error_unsupported_social_link">किसी खास YouTube, Instagram, TikTok, Facebook, X या Pinterest पोस्ट का लिंक डालें — चैनल, प्रोफ़ाइल और सर्च लिंक आयात नहीं हो सकते</string>
-    <string name="error_recipe_title_required">व्यंजन का नाम आवश्यक है</string>
-    <string name="error_chef_required">शेफ / लेखक का नाम आवश्यक है</string>
+    <string name="media_badge_local">பதிவேற்றிய வீடியோ</string>
+    <string name="media_badge_web">இணையச் சமையல் இணைப்பு</string>
+    <string name="media_badge_tiktok">TikTok வீடியோ</string>
+    <string name="media_badge_facebook">Facebook வீடியோ</string>
+    <string name="media_badge_x">X பதிவு</string>
+    <string name="media_badge_pinterest">Pinterest பின்</string>
+    <string name="source_tiktok_detected">மூலம்: TikTok வீடியோ கண்டறியப்பட்டது</string>
+    <string name="source_facebook_detected">மூலம்: Facebook வீடியோ கண்டறியப்பட்டது</string>
+    <string name="source_x_detected">மூலம்: X பதிவு கண்டறியப்பட்டது</string>
+    <string name="source_pinterest_detected">மூலம்: Pinterest பின் கண்டறியப்பட்டது</string>
+    <string name="toast_tiktok_imported">TikTok வீடியோ விவரங்கள் இறக்கப்பட்டன!</string>
+    <string name="toast_facebook_imported">Facebook வீடியோ விவரங்கள் இறக்கப்பட்டன!</string>
+    <string name="toast_x_imported">X பதிவு விவரங்கள் இறக்கப்பட்டன!</string>
+    <string name="toast_pinterest_imported">Pinterest பின் விவரங்கள் இறக்கப்பட்டன!</string>
+    <string name="action_open_in_tiktok">TikTok-இல் திற</string>
+    <string name="action_open_in_facebook">Facebook-இல் திற</string>
+    <string name="action_open_in_x">X-இல் திற</string>
+    <string name="action_open_in_pinterest">Pinterest-இல் திற</string>
+    <string name="label_or_divider">— அல்லது —</string>
+    <string name="action_attach_gallery_video">கேலரி வீடியோ கோப்பை இணை</string>
+    <string name="saving_local_video">வீடியோ சமையல் பெட்டகத்தில் சேமிக்கப்படுகிறது…</string>
+    <string name="label_video_selected">வீடியோ இணைக்கப்பட்டது (பார்க்கச் சேமித்த சமையல் குறிப்பைத் திறக்கவும்)</string>
+    <string name="toast_video_saved_ready">வீடியோ பெட்டகத்தில் சேமிக்கப்பட்டது! \'சமையல் குறிப்பைச் சேமி\' என்பதைத் தட்டி, பிறகு அதைத் திறந்து வீடியோவைப் பார்க்கவும்.</string>
+    <string name="action_save_recipe_vault">பெட்டகத்தில் சேமி</string>
+    <string name="action_update_recipe">சமையல் குறிப்பைப் புதுப்பி</string>
+    <string name="source_local_video">மூலம்: கேலரி வீடியோ கோப்பு</string>
+    <string name="source_youtube_detected">மூலம்: YouTube வீடியோ கண்டறியப்பட்டது</string>
+    <string name="source_instagram_detected">மூலம்: Instagram Reel கண்டறியப்பட்டது</string>
+    <string name="source_external_web">மூலம்: வெளி இணைய இணைப்பு</string>
+    <string name="error_unsupported_social_link">குறிப்பிட்ட ஒரு YouTube, Instagram, TikTok, Facebook, X அல்லது Pinterest பதிவின் இணைப்பை ஒட்டவும் — சேனல், சுயவிவரம், தேடல் இணைப்புகளை இறக்க முடியாது</string>
+    <string name="error_recipe_title_required">சமையல் குறிப்பின் பெயர் அவசியம்</string>
+    <string name="error_chef_required">சமைப்பவர் / ஆசிரியர் பெயர் அவசியம்</string>
     <string name="error_invalid_number_range">%1$d முதல் %2$d வரை முழு எண்ணை உள்ளிடவும்</string>
-    <string name="toast_recipe_updated">व्यंजन अपडेट हो गया!</string>
-    <string name="toast_recipe_saved">व्यंजन वॉल्ट में सहेजा गया!</string>
-    <string name="toast_invalid_web_url">कृपया पहले एक मान्य वेब लिंक दर्ज करें</string>
-    <string name="toast_web_title_imported">वेब से व्यंजन का शीर्षक आयात किया गया!</string>
-    <string name="toast_web_recipe_imported">वेब से व्यंजन का पूरा विवरण आयात किया गया!</string>
-    <string name="toast_youtube_imported">YouTube वीडियो का विवरण आयात किया गया!</string>
-    <string name="toast_instagram_imported">Instagram Reel का विवरण आयात किया गया!</string>
-    <string name="toast_web_import_failed">वेब पेज का विवरण प्राप्त नहीं हो सका</string>
-    <string name="toast_import_blocked_manual_entry">विवरण नहीं मिल सका — यह निजी हो सकता है या लॉगिन के पीछे हो सकता है। लिंक रखा गया है; कृपया नाम स्वयं लिखें।</string>
-    <string name="dialog_discard_title">बदलाव छोड़ें?</string>
-    <string name="dialog_discard_message">आपके पास सहेजे न गए बदलाव हैं। क्या आप सहेजे बिना बाहर जाना चाहते हैं?</string>
-    <string name="action_discard">छोड़ें</string>
-    <string name="action_keep_editing">संपादन जारी रखें</string>
+    <string name="toast_recipe_updated">சமையல் குறிப்பு புதுப்பிக்கப்பட்டது!</string>
+    <string name="toast_recipe_saved">சமையல் குறிப்பு பெட்டகத்தில் சேமிக்கப்பட்டது!</string>
+    <string name="toast_invalid_web_url">முதலில் சரியான இணையச் சமையல் இணைப்பை உள்ளிடவும்</string>
+    <string name="toast_web_title_imported">சமையல் குறிப்பின் பெயர் இணையத்திலிருந்து இறக்கப்பட்டது!</string>
+    <string name="toast_web_recipe_imported">முழுச் சமையல் விவரங்களும் இணையத்திலிருந்து இறக்கப்பட்டன!</string>
+    <string name="toast_youtube_imported">YouTube வீடியோ விவரங்கள் இறக்கப்பட்டன!</string>
+    <string name="toast_instagram_imported">Instagram Reel விவரங்கள் இறக்கப்பட்டன!</string>
+    <string name="toast_web_import_failed">இணையப் பக்க விவரங்களைப் பெற முடியவில்லை</string>
+    <string name="toast_import_blocked_manual_entry">விவரங்களைப் பெற முடியவில்லை — அது தனிப்பட்டதாகவோ உள்நுழைவு தேவைப்படுவதாகவோ இருக்கலாம். இணைப்பு வைக்கப்பட்டுள்ளது; பெயரை நீங்களே உள்ளிடவும்.</string>
+    <string name="dialog_discard_title">மாற்றங்களைக் கைவிடவா?</string>
+    <string name="dialog_discard_message">சேமிக்காத மாற்றங்கள் உள்ளன. சேமிக்காமல் நிச்சயமாக வெளியேற விரும்புகிறீர்களா?</string>
+    <string name="action_discard">கைவிடு</string>
+    <string name="action_keep_editing">தொடர்ந்து திருத்து</string>
 
     <!-- Recipe Detail Screen -->
-    <string name="label_chef_prefix">शेफ: %1$s</string>
-    <string name="meta_prep_mins">तैयारी: %1$dमि</string>
-    <string name="meta_cook_mins">पकाना: %1$dमि</string>
+    <string name="label_chef_prefix">சமைப்பவர்: %1$s</string>
+    <string name="meta_prep_mins">தயாரிப்பு: %1$dநி</string>
+    <string name="meta_cook_mins">சமையல்: %1$dநி</string>
     <string name="meta_total_mins">%1$dநி</string>
-    <string name="meta_servings">%1$d सर्विंग्स</string>
-    <string name="meta_occasion">अवसर: %1$s</string>
-    <string name="label_moms_secret_tip">मम्मी का सीक्रेट नुस्खा</string>
-    <string name="label_nutrition_info">पोषण जानकारी</string>
-    <string name="nut_calories_format">कैलोरी: %1$s kcal</string>
-    <string name="nut_protein_format">प्रोटीन: %1$sg</string>
-    <string name="nut_carbs_format">कार्ब्स: %1$sg</string>
-    <string name="nut_fats_format">फैट्स: %1$sg</string>
-    <string name="timer_initial">टाइमर: 00:00</string>
-    <string name="timer_running_format">बीता समय: %1$02d:%2$02d</string>
-    <string name="timer_countdown_format">शेष समय: %1$02d:%2$02d</string>
-    <string name="timer_preset_5m">5मि</string>
-    <string name="timer_preset_10m">10मि</string>
-    <string name="timer_preset_15m">15मि</string>
-    <string name="timer_preset_20m">20मि</string>
-    <string name="timer_preset_30m">30मि</string>
-    <string name="timer_preset_custom">कस्टम</string>
-    <string name="dialog_custom_timer_title">काउंटडाउन टाइमर सेट करें</string>
-    <string name="hint_minutes">मिनट (उदा. 20)</string>
+    <string name="meta_servings">%1$d பேருக்கு</string>
+    <string name="meta_occasion">சிறப்பு நாள்: %1$s</string>
+    <string name="label_moms_secret_tip">அம்மாவின் ரகசியக் குறிப்பு</string>
+    <string name="label_nutrition_info">ஊட்டச்சத்து விவரம்</string>
+    <string name="nut_calories_format">கலோரிகள்: %1$s kcal</string>
+    <string name="nut_protein_format">புரதம்: %1$sg</string>
+    <string name="nut_carbs_format">கார்ப்ஸ்: %1$sg</string>
+    <string name="nut_fats_format">கொழுப்பு: %1$sg</string>
+    <string name="timer_initial">டைமர்: 00:00</string>
+    <string name="timer_running_format">கடந்த நேரம்: %1$02d:%2$02d</string>
+    <string name="timer_countdown_format">மீதி நேரம்: %1$02d:%2$02d</string>
+    <string name="timer_preset_5m">5நி</string>
+    <string name="timer_preset_10m">10நி</string>
+    <string name="timer_preset_15m">15நி</string>
+    <string name="timer_preset_20m">20நி</string>
+    <string name="timer_preset_30m">30நி</string>
+    <string name="timer_preset_custom">தனிப்பயன்</string>
+    <string name="dialog_custom_timer_title">கவுண்ட்டவுன் டைமரை அமை</string>
+    <string name="hint_minutes">நிமிடங்கள் (எ.கா. 20)</string>
     <string name="error_custom_timer_minutes">1 முதல் 600 வரை முழு நிமிடங்களை உள்ளிடவும்.</string>
-    <string name="action_set">सेट करें</string>
+    <string name="action_set">அமை</string>
     <string name="timer_finished_title">டைமர் முடிந்தது!</string>
     <string name="timer_finished_toast">%1$s-க்கான சமையல் டைமர் முடிந்தது!</string>
-    <string name="action_start">शुरू करें</string>
-    <string name="action_pause">रोकें</string>
-    <string name="action_reset">रीसेट</string>
-    <string name="label_serving_size">सर्विंग आकार:</string>
+    <string name="action_start">தொடங்கு</string>
+    <string name="action_pause">இடைநிறுத்து</string>
+    <string name="action_reset">மீட்டமை</string>
+    <string name="label_serving_size">பரிமாறும் அளவு:</string>
     <string name="portion_multiplier_half">0.5x</string>
     <string name="portion_multiplier_1x">1x</string>
     <string name="portion_multiplier_2x">2x</string>
@@ -198,99 +198,99 @@
     <string name="symbol_minus">-</string>
     <string name="symbol_plus">+</string>
     <plurals name="servings_count_plurals">
-        <item quantity="one">%1$d सर्विंग</item>
-        <item quantity="other">%1$d सर्विंग्स</item>
+        <item quantity="one">%1$d பரிமாறல்</item>
+        <item quantity="other">%1$d பரிமாறல்கள்</item>
     </plurals>
-    <string name="label_ingredients_checklist">सामग्री सूची</string>
-    <string name="empty_ingredients_placeholder">कोई सामग्री नहीं जोड़ी गई।</string>
-    <string name="label_instructions">बनाने की विधि</string>
-    <string name="empty_instructions_placeholder">इस व्यंजन के लिए कोई चरण-दर-चरण विधि नहीं जोड़ी गई है।</string>
-    <string name="action_read_aloud">सुनें</string>
-    <string name="action_stop_reading">रोकें</string>
-    <string name="action_prev_step">पिछला</string>
-    <string name="action_next_step">अगला</string>
-    <string name="tts_step_indicator">चरण %1$d / %2$d</string>
-    <string name="label_additional_notes">अतिरिक्त नोट्स</string>
-    <string name="action_add_to_grocery_list">किराना सूची में जोड़ें</string>
-    <string name="action_add_to_meal_plan">मील प्लान में जोड़ें</string>
-    <string name="action_edit">संपादित करें</string>
-    <string name="action_open_link">लिंक खोलें</string>
-    <string name="action_open_in_youtube">YouTube में खोलें</string>
-    <string name="action_open_in_instagram">Instagram में खोलें</string>
-    <string name="action_play_here">यहाँ चलाएं</string>
-    <string name="action_pause_video">रोकें</string>
-    <string name="action_open_player">प्लेयर में खोलें</string>
-    <string name="action_show_cover">कवर</string>
-    <string name="hint_tap_to_play_video">वीडियो चलाने के लिए टैप करें</string>
-    <string name="hint_tap_to_play_local">अपलोड किया गया वीडियो चलाने के लिए टैप करें</string>
-    <string name="hint_tap_to_play_youtube">YouTube वीडियो देखने के लिए टैप करें</string>
-    <string name="hint_tap_to_play_instagram">Instagram Reel देखने के लिए टैप करें</string>
-    <string name="action_delete">हटाएं</string>
-    <string name="toast_recipe_not_found">व्यंजन नहीं मिला</string>
-    <string name="toast_no_valid_link">खोलने के लिए कोई मान्य लिंक नहीं है</string>
-    <string name="toast_no_instructions_tts">पढ़ने के लिए कोई निर्देश नहीं हैं</string>
-    <string name="toast_tts_not_ready">वॉयस सहायक तैयार हो रहा है या इस डिवाइस पर समर्थित नहीं है</string>
-    <string name="toast_no_ingredients_to_add">जोड़ने के लिए कोई सामग्री नहीं है</string>
-    <string name="toast_no_valid_ingredients">कोई मान्य सामग्री नहीं मिली</string>
+    <string name="label_ingredients_checklist">பொருட்கள் சரிபார்ப்புப் பட்டியல்</string>
+    <string name="empty_ingredients_placeholder">பொருட்கள் எதுவும் சேர்க்கப்படவில்லை.</string>
+    <string name="label_instructions">படிப்படியான செய்முறை</string>
+    <string name="empty_instructions_placeholder">இந்தச் சமையல் குறிப்புக்குப் படிப்படியான செய்முறை எதுவும் தரப்படவில்லை.</string>
+    <string name="action_read_aloud">உரக்கப் படி</string>
+    <string name="action_stop_reading">படிப்பதை நிறுத்து</string>
+    <string name="action_prev_step">முந்தையது</string>
+    <string name="action_next_step">அடுத்தது</string>
+    <string name="tts_step_indicator">படி %1$d / %2$d</string>
+    <string name="label_additional_notes">கூடுதல் குறிப்புகள்</string>
+    <string name="action_add_to_grocery_list">மளிகைப் பட்டியலில் சேர்</string>
+    <string name="action_add_to_meal_plan">உணவுத் திட்டத்தில் சேர்</string>
+    <string name="action_edit">திருத்து</string>
+    <string name="action_open_link">இணைப்பைத் திற</string>
+    <string name="action_open_in_youtube">YouTube-இல் திற</string>
+    <string name="action_open_in_instagram">Instagram-இல் திற</string>
+    <string name="action_play_here">இங்கே இயக்கு</string>
+    <string name="action_pause_video">இடைநிறுத்து</string>
+    <string name="action_open_player">பிளேயரைத் திற</string>
+    <string name="action_show_cover">அட்டைப்படம்</string>
+    <string name="hint_tap_to_play_video">வீடியோவை இயக்கத் தட்டவும்</string>
+    <string name="hint_tap_to_play_local">பதிவேற்றிய வீடியோவை இயக்கத் தட்டவும்</string>
+    <string name="hint_tap_to_play_youtube">YouTube வீடியோவைப் பார்க்கத் தட்டவும்</string>
+    <string name="hint_tap_to_play_instagram">Instagram Reel-ஐப் பார்க்கத் தட்டவும்</string>
+    <string name="action_delete">நீக்கு</string>
+    <string name="toast_recipe_not_found">சமையல் குறிப்பு கிடைக்கவில்லை</string>
+    <string name="toast_no_valid_link">திறக்கச் சரியான இணைப்பு இல்லை</string>
+    <string name="toast_no_instructions_tts">உரக்கப் படிக்கச் செய்முறை இல்லை</string>
+    <string name="toast_tts_not_ready">குரல் உதவியாளர் தயாராகிறது அல்லது இந்தச் சாதனத்தில் ஆதரிக்கப்படவில்லை</string>
+    <string name="toast_no_ingredients_to_add">சேர்க்கப் பொருட்கள் இல்லை</string>
+    <string name="toast_no_valid_ingredients">சரியான பொருட்கள் எதுவும் கிடைக்கவில்லை</string>
     <plurals name="toast_added_ingredients_grocery_plurals">
-        <item quantity="one">%2$s की %1$d सामग्री किराना सूची में जोड़ी गई!</item>
-        <item quantity="other">%2$s की %1$d सामग्रियाँ किराना सूची में जोड़ी गईं!</item>
+        <item quantity="one">%2$s-இலிருந்து %1$d பொருள் மளிகைப் பட்டியலில் சேர்க்கப்பட்டது!</item>
+        <item quantity="other">%2$s-இலிருந்து %1$d பொருட்கள் மளிகைப் பட்டியலில் சேர்க்கப்பட்டன!</item>
     </plurals>
     <plurals name="toast_grocery_skipped_duplicates_plurals">
-        <item quantity="one">%1$d सामग्री जोड़ी गई, %2$d पहले से सूची में</item>
-        <item quantity="other">%1$d सामग्रियां जोड़ी गईं, %2$d पहले से सूची में</item>
+        <item quantity="one">%1$d பொருள் சேர்க்கப்பட்டது, %2$d ஏற்கனவே பட்டியலில் உள்ளது</item>
+        <item quantity="other">%1$d பொருட்கள் சேர்க்கப்பட்டன, %2$d ஏற்கனவே பட்டியலில் உள்ளன</item>
     </plurals>
     <string name="dialog_select_day_title">வாரத்தின் நாளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="dialog_select_meal_type_title">%1$s-க்கான உணவு வகையைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="action_next">आगे</string>
-    <string name="action_save">सहेजें</string>
-    <string name="action_cancel">रद्द करें</string>
-    <string name="action_ok">ठीक है</string>
-    <string name="action_close">बंद करें</string>
-    <string name="toast_meal_planned">%2$s (%3$s) के लिए %1$s प्लान किया गया</string>
+    <string name="action_next">அடுத்து</string>
+    <string name="action_save">சேமி</string>
+    <string name="action_cancel">ரத்துசெய்</string>
+    <string name="action_ok">சரி</string>
+    <string name="action_close">மூடு</string>
+    <string name="toast_meal_planned">%1$s, %2$s (%3$s) அன்று திட்டமிடப்பட்டது</string>
     <string name="dialog_delete_recipe_title">செய்முறையை நீக்கவும்</string>
     <string name="dialog_delete_recipe_message">இந்தச் செய்முறையை நிச்சயமாக நீக்க விரும்புகிறீர்களா?</string>
-    <string name="toast_recipe_deleted">व्यंजन हटा दिया गया</string>
-    <string name="toast_local_video_access_error">लोकल वीडियो फ़ाइल तक पहुँच नहीं हो सकी।</string>
-    <string name="toast_local_video_load_error">लोकल वीडियो फ़ाइल लोड नहीं हो सकी</string>
+    <string name="toast_recipe_deleted">சமையல் குறிப்பு நீக்கப்பட்டது</string>
+    <string name="toast_local_video_access_error">உள்ளூர் வீடியோ கோப்பை அணுக முடியவில்லை.</string>
+    <string name="toast_local_video_load_error">உள்ளூர் வீடியோ கோப்பை ஏற்ற முடியவில்லை</string>
     <string name="share_video_link_label">வீடியோ / இணைப்பு</string>
-    <string name="share_footer">अन्नपूर्णा ऐप के माध्यम से साझा किया गया</string>
-    <string name="share_recipe_chooser">व्यंजन साझा करें</string>
-    <string name="unit_toggle_original">इकाई: मूल</string>
-    <string name="unit_toggle_metric">इकाई: मीट्रिक (g/ml)</string>
-    <string name="action_copy_ingredients">सामग्री कॉपी करें</string>
-    <string name="toast_ingredients_copied">सामग्री क्लिपबोर्ड पर कॉपी की गई</string>
-    <string name="toast_ingredients_copy_failed">सामग्री कॉपी करने में विफल</string>
+    <string name="share_footer">அன்னபூர்ணா வழியாகப் பகிரப்பட்டது</string>
+    <string name="share_recipe_chooser">சமையல் குறிப்பைப் பகிரும் வழி</string>
+    <string name="unit_toggle_original">அலகுகள்: அசல்</string>
+    <string name="unit_toggle_metric">அலகுகள்: மெட்ரிக் (g/ml)</string>
+    <string name="action_copy_ingredients">பொருட்களை நகலெடு</string>
+    <string name="toast_ingredients_copied">பொருட்கள் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டன</string>
+    <string name="toast_ingredients_copy_failed">பொருட்களை நகலெடுக்க முடியவில்லை</string>
     <string name="dialog_share_export_title">செய்முறையைப் பகிரவும் அல்லது ஏற்றுமதி செய்யவும்</string>
-    <string name="option_share_plain_text">साधारण टेक्स्ट साझा करें</string>
+    <string name="option_share_plain_text">எளிய உரையாகப் பகிர்</string>
     <string name="option_share_image">படமாகப் பகிரவும்</string>
-    <string name="option_share_markdown">Markdown साझा करें</string>
-    <string name="option_export_markdown">Markdown फ़ाइल (.md) सहेजें</string>
-    <string name="option_export_html">प्रिंट योग्य HTML (.html) सहेजें</string>
-    <string name="toast_recipe_exported">व्यंजन सफलतापूर्वक निर्यात किया गया!</string>
-    <string name="toast_recipe_export_failed">व्यंजन निर्यात करने में विफल</string>
+    <string name="option_share_markdown">Markdown ஆகப் பகிர்</string>
+    <string name="option_export_markdown">Markdown ஆகச் சேமி (.md)</string>
+    <string name="option_export_html">அச்சிடத்தக்க HTML ஆகச் சேமி (.html)</string>
+    <string name="toast_recipe_exported">சமையல் குறிப்பு வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது!</string>
+    <string name="toast_recipe_export_failed">சமையல் குறிப்பை ஏற்றுமதி செய்ய முடியவில்லை</string>
 
     <!-- Grocery & Pantry Screen -->
-    <string name="title_grocery_list">किराना शॉपिंग लिस्ट</string>
-    <string name="label_shopping_progress">खरीदारी की प्रगति</string>
+    <string name="title_grocery_list">மளிகை வாங்கும் பட்டியல்</string>
+    <string name="label_shopping_progress">வாங்குதல் முன்னேற்றம்</string>
     <plurals name="grocery_progress_count_plurals">
-        <item quantity="one">%2$d में से %1$d वस्तु</item>
-        <item quantity="other">%2$d में से %1$d वस्तुएं</item>
+        <item quantity="one">%2$d பொருளில் %1$d</item>
+        <item quantity="other">%2$d பொருட்களில் %1$d</item>
     </plurals>
-    <string name="hint_add_grocery_item">वस्तु जोड़ें (उदा. दूध, अंडे)</string>
-    <string name="action_add">जोड़ें</string>
-    <string name="action_manage_pantry">पैंट्री प्रबंधन</string>
-    <string name="action_check_pantry">पैंट्री जांचें</string>
-    <string name="action_clear_all">सभी साफ करें</string>
-    <string name="action_remove">हटाएं</string>
-    <string name="empty_grocery_title">आपकी शॉपिंग लिस्ट खाली है।</string>
-    <string name="empty_grocery_subtitle">ऊपर मैन्युअल रूप से आइटम जोड़ें, या व्यंजनों से सामग्री जोड़ें।</string>
-    <string name="toast_enter_item_name">कृपया वस्तु का नाम दर्ज करें</string>
-    <string name="toast_item_already_in_list">यह वस्तु पहले से आपकी किराना सूची में है</string>
-    <string name="source_manual_add">मैन्युअल</string>
-    <string name="label_source_prefix">स्रोत: %1$s</string>
-    <string name="toast_item_added">वस्तु जोड़ी गई</string>
-    <string name="toast_cleared_purchased">खरीदी गई वस्तुएं हटाई गईं</string>
+    <string name="hint_add_grocery_item">பொருளைச் சேர்க்கவும் (எ.கா. பால், முட்டை)</string>
+    <string name="action_add">சேர்</string>
+    <string name="action_manage_pantry">பேன்ட்ரியை நிர்வகி</string>
+    <string name="action_check_pantry">பேன்ட்ரியைச் சரிபார்</string>
+    <string name="action_clear_all">அனைத்தையும் அழி</string>
+    <string name="action_remove">அகற்று</string>
+    <string name="empty_grocery_title">உங்கள் வாங்கும் பட்டியல் காலியாக உள்ளது.</string>
+    <string name="empty_grocery_subtitle">மேலே பொருட்களை நீங்களே சேர்க்கவும், அல்லது சமையல் குறிப்புகளைத் தேர்ந்தெடுத்துப் பொருட்களைத் தானாகச் சேர்க்கவும்.</string>
+    <string name="toast_enter_item_name">பொருளின் பெயரை உள்ளிடவும்</string>
+    <string name="toast_item_already_in_list">இந்தப் பொருள் ஏற்கனவே உங்கள் மளிகைப் பட்டியலில் உள்ளது</string>
+    <string name="source_manual_add">நேரடியாகச் சேர்த்தது</string>
+    <string name="label_source_prefix">மூலம்: %1$s</string>
+    <string name="toast_item_added">பொருள் சேர்க்கப்பட்டது</string>
+    <string name="toast_cleared_purchased">வாங்கிய பொருட்கள் அகற்றப்பட்டன</string>
     <string name="dialog_clear_purchased_message">இந்தப் பொருட்களைச் சரக்கறையிலும் சேர்க்கவா? ஏற்கனவே உள்ளவை தவிர்க்கப்படும்.</string>
     <string name="action_clear_and_add_to_pantry">அகற்றி சரக்கறையில் சேர்</string>
     <string name="action_clear_only">அகற்று மட்டும்</string>
@@ -299,13 +299,13 @@
         <item quantity="one">வாங்கிய பொருட்கள் அகற்றப்பட்டன. சரக்கறையில் %1$d பொருள் சேர்க்கப்பட்டது.</item>
         <item quantity="other">வாங்கிய பொருட்கள் அகற்றப்பட்டன. சரக்கறையில் %1$d பொருட்கள் சேர்க்கப்பட்டன.</item>
     </plurals>
-    <string name="dialog_clear_grocery_title">शॉपिंग लिस्ट साफ करें</string>
-    <string name="dialog_clear_grocery_message">क्या आप वाकई किराना सूची की सभी वस्तुएं हटाना चाहते हैं?</string>
-    <string name="toast_shopping_list_cleared">शॉपिंग लिस्ट साफ हो गई</string>
-    <string name="toast_no_pantry_items">पैंट्री में कोई वस्तु नहीं है। पैंट्री प्रबंधन पर टैप करके जोड़ें।</string>
+    <string name="dialog_clear_grocery_title">வாங்கும் பட்டியலை அழி</string>
+    <string name="dialog_clear_grocery_message">உங்கள் மளிகைப் பட்டியலிலுள்ள அனைத்துப் பொருட்களையும் நிச்சயமாக நீக்க விரும்புகிறீர்களா?</string>
+    <string name="toast_shopping_list_cleared">வாங்கும் பட்டியல் அழிக்கப்பட்டது</string>
+    <string name="toast_no_pantry_items">ஒப்பிடப் பேன்ட்ரியில் பொருட்கள் இல்லை. அடிப்படைப் பொருட்களைச் சேர்க்க \'பேன்ட்ரியை நிர்வகி\' என்பதைத் தட்டவும்.</string>
     <plurals name="toast_matched_pantry_plurals">
-        <item quantity="one">पैंट्री से %1$d वस्तु मिल गई!</item>
-        <item quantity="other">पैंट्री से %1$d वस्तुएं मिल गईं!</item>
+        <item quantity="one">பேன்ட்ரியிலிருந்து %1$d பொருள் பொருந்தியது!</item>
+        <item quantity="other">பேன்ட்ரியிலிருந்து %1$d பொருட்கள் பொருந்தின!</item>
     </plurals>
     <string name="action_clear_expired_pantry">காலாவதியான சரக்கறை பொருட்களை அகற்று</string>
     <string name="toast_no_expired_pantry_items">சரக்கறையில் காலாவதியான பொருட்கள் இல்லை</string>
@@ -313,10 +313,10 @@
         <item quantity="one">சரக்கறையிலிருந்து காலாவதியான %1$d பொருள் அகற்றப்பட்டது</item>
         <item quantity="other">சரக்கறையிலிருந்து காலாவதியான %1$d பொருட்கள் அகற்றப்பட்டன</item>
     </plurals>
-    <string name="dialog_manage_pantry_title">पैंट्री सामग्री प्रबंधन</string>
+    <string name="dialog_manage_pantry_title">பேன்ட்ரி அடிப்படைப் பொருட்களை நிர்வகி</string>
     <string name="action_what_can_i_cook">என்ன சமைக்கலாம்?</string>
-    <string name="hint_pantry_item">पैंट्री वस्तु (उदा. हल्दी, नमक, चावल)</string>
-    <string name="pantry_dialog_hint">पैंट्री में मौजूद वस्तुएं \'पैंट्री जांचें\' दबाने पर अपने आप टिक हो जाती हैं।</string>
+    <string name="hint_pantry_item">அடிப்படைப் பொருள் (எ.கா. மஞ்சள், உப்பு, அரிசி)</string>
+    <string name="pantry_dialog_hint">\'பேன்ட்ரியைச் சரிபார்\' என்பதைத் தட்டும்போது, பேன்ட்ரியில் உள்ள பொருட்கள் தானாகவே குறியிடப்படும்.</string>
     <string name="pantry_stock_low">இருப்பு குறைவு</string>
     <string name="pantry_stock_summary">%1$s — %2$s</string>
     <string name="pantry_stock_edit">இருப்பை மாற்று</string>
@@ -325,15 +325,15 @@
     <string name="pantry_stock_threshold">குறைந்த இருப்பு வரம்பு (எ.கா. 1)</string>
     <string name="pantry_stock_help">அளவின் அதே அலகில் வரம்பை எண்களில் மட்டும் உள்ளிடவும். அறிவிப்புகளை நிறுத்தக் காலியாக விடவும்.</string>
     <string name="pantry_stock_unavailable">கையிருப்பு இல்லை</string>
-    <string name="pantry_empty_hint">अभी कोई पैंट्री वस्तु सहेजी नहीं गई है।</string>
+    <string name="pantry_empty_hint">பேன்ட்ரி பொருட்கள் எதுவும் இன்னும் சேமிக்கப்படவில்லை.</string>
     <string name="bullet_item_format">• %1$s</string>
-    <string name="toast_pantry_already_exists">यह वस्तु पहले से आपकी पैंट्री में है</string>
-    <string name="toast_no_unpurchased_grocery">साझा करने के लिए कोई बाकी वस्तु नहीं है</string>
-    <string name="share_grocery_chooser">किराना सूची साझा करें</string>
+    <string name="toast_pantry_already_exists">இந்தப் பொருள் ஏற்கனவே உங்கள் பேன்ட்ரியில் உள்ளது</string>
+    <string name="toast_no_unpurchased_grocery">பகிர வாங்காத பொருட்கள் எதுவும் இல்லை</string>
+    <string name="share_grocery_chooser">மளிகைப் பட்டியலைப் பகிரும் வழி</string>
     <string name="dialog_share_grocery_title">மளிகைப் பட்டியலைப் பகிரவும்</string>
     <string name="option_share_json">JSON ஆகப் பகிரவும்</string>
-    <string name="desc_sort_grocery">किराना सूची क्रमबद्ध करें</string>
-    <string name="sort_grocery_default">डिफ़ॉल्ट क्रम</string>
+    <string name="desc_sort_grocery">மளிகைப் பட்டியலை வரிசைப்படுத்து</string>
+    <string name="sort_grocery_default">இயல்பு வரிசை</string>
     <string name="sort_grocery_category">வகை வாரியாக</string>
     <string name="grocery_category_produce">பழங்கள் மற்றும் காய்கறிகள்</string>
     <string name="grocery_category_dairy">பால் பொருட்கள்</string>
@@ -344,177 +344,176 @@
     <string name="grocery_category_purchased">வாங்கியவை · %1$s</string>
 
     <!-- Meal Planner & Widget -->
-    <string name="meal_planner_header">साप्ताहिक भोजन योजनाकार</string>
-    <string name="title_meal_planner">साप्ताहिक भोजन योजना</string>
-    <string name="action_grocery">किराना</string>
-    <string name="action_share_plan">योजना साझा करें</string>
-    <string name="day_mon">सोम</string>
-    <string name="day_tue">मंगल</string>
-    <string name="day_wed">बुध</string>
-    <string name="day_thu">गुरु</string>
-    <string name="day_fri">शुक्र</string>
-    <string name="day_sat">शनि</string>
-    <string name="day_sun">रवि</string>
-    <string name="day_monday">सोमवार</string>
-    <string name="day_tuesday">मंगलवार</string>
-    <string name="day_wednesday">बुधवार</string>
-    <string name="day_thursday">गुरुवार</string>
-    <string name="day_friday">शुक्रवार</string>
-    <string name="day_saturday">शनिवार</string>
-    <string name="day_sunday">रविवार</string>
+    <string name="meal_planner_header">வாராந்திர உணவுத் திட்டமிடல்</string>
+    <string name="title_meal_planner">வாராந்திர உணவு அட்டவணை</string>
+    <string name="action_grocery">மளிகை</string>
+    <string name="action_share_plan">திட்டத்தைப் பகிர்</string>
+    <string name="day_mon">திங்</string>
+    <string name="day_tue">செவ்</string>
+    <string name="day_wed">புத</string>
+    <string name="day_thu">வியா</string>
+    <string name="day_fri">வெள்</string>
+    <string name="day_sat">சனி</string>
+    <string name="day_sun">ஞாயி</string>
+    <string name="day_monday">திங்கள்</string>
+    <string name="day_tuesday">செவ்வாய்</string>
+    <string name="day_wednesday">புதன்</string>
+    <string name="day_thursday">வியாழன்</string>
+    <string name="day_friday">வெள்ளி</string>
+    <string name="day_saturday">சனி</string>
+    <string name="day_sunday">ஞாயிறு</string>
     <string name="meal_breakfast">காலை உணவு</string>
-    <string name="meal_lunch">दोपहर का भोजन</string>
+    <string name="meal_lunch">மதிய உணவு</string>
     <string name="meal_snacks">சிற்றுண்டி</string>
-    <string name="meal_dinner">रात का खाना</string>
-    <string name="label_daily_nutrition_summary">दैनिक पोषण सारांश</string>
-    <string name="day_meal_schedule">%1$s की भोजन योजना</string>
-    <string name="daily_nutrition_format">कैलोरी: %1$s kcal | प्रोटीन: %2$sg | कार्ब्स: %3$sg | फैट्स: %4$sg</string>
-    <string name="action_change">बदलें</string>
-    <string name="action_plan_plus">+ जोड़ें</string>
-    <string name="label_no_meal_planned">कोई भोजन योजना नहीं</string>
-    <string name="toast_no_recipes_add_first">कोई व्यंजन नहीं मिला। पहले व्यंजन जोड़ें!</string>
-    <string name="action_clear_meal_plan">योजना हटाएं</string>
-    <string name="dialog_select_recipe_slot">%1$s %2$s के लिए व्यंजन चुनें</string>
-    <string name="toast_meal_cleared">%1$s %2$s हटाया गया</string>
-    <string name="toast_no_meals_planned_week">इस सप्ताह के लिए अभी कोई भोजन योजना नहीं है!</string>
-    <string name="dialog_grocery_generated_title">किराना सूची तैयार</string>
+    <string name="meal_dinner">இரவு உணவு</string>
+    <string name="label_daily_nutrition_summary">தினசரி ஊட்டச்சத்துச் சுருக்கம்</string>
+    <string name="day_meal_schedule">%1$s உணவு அட்டவணை</string>
+    <string name="daily_nutrition_format">கலோரிகள்: %1$s kcal | புரதம்: %2$sg | கார்ப்ஸ்: %3$sg | கொழுப்பு: %4$sg</string>
+    <string name="action_change">மாற்று</string>
+    <string name="action_plan_plus">+ திட்டமிடு</string>
+    <string name="label_no_meal_planned">உணவு எதுவும் திட்டமிடப்படவில்லை</string>
+    <string name="toast_no_recipes_add_first">சமையல் குறிப்புகள் இல்லை. முதலில் சமையல் குறிப்புகளைச் சேர்க்கவும்!</string>
+    <string name="action_clear_meal_plan">உணவுத் திட்டத்தை அழி</string>
+    <string name="dialog_select_recipe_slot">%1$s %2$s-க்கான சமையல் குறிப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="toast_meal_cleared">%1$s %2$s அழிக்கப்பட்டது</string>
+    <string name="toast_no_meals_planned_week">இந்த வாரத்திற்கு இன்னும் உணவு எதுவும் திட்டமிடப்படவில்லை!</string>
+    <string name="dialog_grocery_generated_title">மளிகைப் பட்டியல் உருவாக்கப்பட்டது</string>
     <plurals name="dialog_grocery_generated_plurals">
-        <item quantity="one">आपकी साप्ताहिक योजना से %1$d सामग्री किराना सूची में जोड़ी गई।</item>
-        <item quantity="other">आपकी साप्ताहिक योजना से %1$d सामग्रियाँ किराना सूची में जोड़ी गईं।</item>
+        <item quantity="one">உங்கள் வாராந்திர உணவுத் திட்டத்திலிருந்து %1$d பொருள் மளிகைப் பட்டியலில் சேர்க்கப்பட்டது.</item>
+        <item quantity="other">உங்கள் வாராந்திர உணவுத் திட்டத்திலிருந்து %1$d பொருட்கள் மளிகைப் பட்டியலில் சேர்க்கப்பட்டன.</item>
     </plurals>
-    <string name="action_view_grocery_list">किराना सूची देखें</string>
-    <string name="toast_no_meals_to_share">साझा करने के लिए कोई भोजन योजना नहीं है</string>
-    <string name="label_flexible_rest">लचीला / विश्राम</string>
-    <string name="share_meal_plan_footer">अन्नपूर्णा ऐप के साथ नियोजित</string>
-    <string name="share_meal_plan_chooser">साप्ताहिक भोजन योजना साझा करें</string>
-    <string name="dialog_share_meal_plan_title">भोजन योजना साझा करें</string>
-    <string name="option_share_selected_day">%1$s की योजना साझा करें</string>
-    <string name="option_share_full_week">पूरे सप्ताह की योजना साझा करें</string>
-    <string name="share_day_meal_plan_chooser">%1$s की भोजन योजना साझा करें</string>
-    <string name="action_clear_week">पूरा सप्ताह साफ करें</string>
-    <string name="dialog_clear_week_title">साप्ताहिक योजना साफ करें</string>
-    <string name="dialog_clear_week_message">क्या आप वाकई पूरे सप्ताह की सभी भोजन योजनाएं हटाना चाहते हैं?</string>
-    <string name="toast_week_cleared">साप्ताहिक भोजन योजना साफ हो गई</string>
-    <string name="dialog_clear_slot_message">%1$s के लिए %2$s हटाएं?</string>
-    <string name="widget_none">कोई नहीं</string>
-    <string name="widget_title_default">आज का भोजन</string>
-    <string name="widget_title_format">आज का भोजन (%1$s)</string>
-    <string name="widget_breakfast_format">नाश्ता: %1$s</string>
-    <string name="widget_lunch_format">दोपहर: %1$s</string>
-    <string name="widget_snacks_format">स्नैक्स: %1$s</string>
-    <string name="widget_dinner_format">रात: %1$s</string>
+    <string name="action_view_grocery_list">மளிகைப் பட்டியலைப் பார்</string>
+    <string name="toast_no_meals_to_share">பகிரத் திட்டமிட்ட உணவுகள் இல்லை</string>
+    <string name="label_flexible_rest">விருப்பம்போல் / ஓய்வு</string>
+    <string name="share_meal_plan_footer">அன்னபூர்ணா மூலம் திட்டமிடப்பட்டது</string>
+    <string name="share_meal_plan_chooser">வாராந்திர உணவுத் திட்டத்தைப் பகிரும் வழி</string>
+    <string name="dialog_share_meal_plan_title">உணவுத் திட்டத்தைப் பகிர்</string>
+    <string name="option_share_selected_day">%1$s திட்டத்தைப் பகிர்</string>
+    <string name="option_share_full_week">முழு வாரத்தையும் பகிர்</string>
+    <string name="share_day_meal_plan_chooser">%1$s உணவுத் திட்டத்தைப் பகிரும் வழி</string>
+    <string name="action_clear_week">முழு வாரத்தையும் அழி</string>
+    <string name="dialog_clear_week_title">வாராந்திர உணவுத் திட்டத்தை அழி</string>
+    <string name="dialog_clear_week_message">வாரம் முழுவதும் திட்டமிட்ட அனைத்து உணவுகளையும் நிச்சயமாக அகற்ற விரும்புகிறீர்களா?</string>
+    <string name="toast_week_cleared">வாராந்திர உணவுத் திட்டம் அழிக்கப்பட்டது</string>
+    <string name="dialog_clear_slot_message">%1$s-க்கான %2$s-ஐ அகற்றவா?</string>
+    <string name="widget_none">எதுவுமில்லை</string>
+    <string name="widget_title_default">இன்றைய உணவுகள்</string>
+    <string name="widget_title_format">இன்றைய உணவுகள் (%1$s)</string>
+    <string name="widget_breakfast_format">காலை உணவு: %1$s</string>
+    <string name="widget_lunch_format">மதிய உணவு: %1$s</string>
+    <string name="widget_snacks_format">சிற்றுண்டி: %1$s</string>
+    <string name="widget_dinner_format">இரவு உணவு: %1$s</string>
 
     <!-- Settings Screen -->
-    <string name="title_settings">सेटिंग्स</string>
-    <string name="settings_appearance_header">ऐप का स्वरूप</string>
-    <string name="settings_theme_header">किचन थीम</string>
-    <string name="theme_kesar">केसर (केसरिया नारंगी)</string>
-    <string name="theme_tulsi">तुलसी (वनस्पति हरा)</string>
-    <string name="theme_mitti">मिट्टी (टेराकोटा भूरा)</string>
-    <string name="theme_masala">मसाला (मसालेदार लाल)</string>
-    <string name="theme_haldi">हल्दी (सुनहरा पीला)</string>
-    <string name="settings_cooking_assistance">कुकिंग सहायता</string>
-    <string name="settings_cooking_mode_label">कुकिंग मोड (स्क्रीन चालू रखें)</string>
-    <string name="settings_backup_header">बैकअप और रिस्टोर</string>
-    <string name="btn_export_json">पूर्ण बैकअप निर्यात करें (ZIP / JSON)</string>
-    <string name="btn_import_json">बैकअप आयात करें (ZIP / JSON)</string>
-    <string name="btn_load_sample_recipes">स्टार्टर सैंपल व्यंजन जोड़ें</string>
-    <string name="action_delete_selected_recipes">चयनित व्यंजन हटाएं</string>
-    <string name="section_about">जानकारी</string>
-    <string name="dialog_load_samples_title">स्टार्टर व्यंजन जोड़ें</string>
+    <string name="title_settings">அமைப்புகள்</string>
+    <string name="settings_appearance_header">செயலியின் தோற்றம்</string>
+    <string name="settings_theme_header">சமையலறைத் தீம்</string>
+    <string name="theme_kesar">கேசர் (குங்குமப்பூ ஆரஞ்சு)</string>
+    <string name="theme_tulsi">துளசி (தாவரப் பச்சை)</string>
+    <string name="theme_mitti">மிட்டி (சுடுமண் பழுப்பு)</string>
+    <string name="theme_masala">மசாலா (காரச் செஞ்சிவப்பு)</string>
+    <string name="theme_haldi">ஹல்தி (மஞ்சள் நிறம்)</string>
+    <string name="settings_cooking_assistance">சமையல் உதவி</string>
+    <string name="settings_cooking_mode_label">சமையல் பயன்முறை (திரை அணையாது)</string>
+    <string name="settings_backup_header">காப்புப் பிரதி &amp; மீட்டெடுப்பு</string>
+    <string name="btn_export_json">முழுக் காப்புப் பிரதியை ஏற்றுமதி செய் (ZIP / JSON)</string>
+    <string name="btn_import_json">காப்புப் பிரதியை இறக்குமதி செய் (ZIP / JSON)</string>
+    <string name="btn_load_sample_recipes">மாதிரி தொடக்கச் சமையல் குறிப்புகளை ஏற்று</string>
+    <string name="action_delete_selected_recipes">தேர்ந்தெடுத்த சமையல் குறிப்புகளை நீக்கு</string>
+    <string name="section_about">பற்றி</string>
+    <string name="dialog_load_samples_title">தொடக்கச் சமையல் குறிப்புகளை ஏற்று</string>
     <string name="dialog_load_samples_message">உங்கள் தொகுப்பில் 58 தினசரி இந்திய சமையல் குறிப்புகளை (சைவம், முட்டை, சிக்கன், மீன், பானங்கள் மற்றும் துணை உணவுகள்) படங்களுடன் சேர்க்கவா? உள்ள குறிப்புகள் மீண்டும் சேர்க்கப்படாது.</string>
-    <string name="action_load_recipes">व्यंजन जोड़ें</string>
-    <string name="toast_sample_recipes_already_exist">स्टार्टर व्यंजन पहले से ही आपके वॉल्ट में मौजूद हैं</string>
+    <string name="action_load_recipes">சமையல் குறிப்புகளை ஏற்று</string>
+    <string name="toast_sample_recipes_already_exist">தொடக்கச் சமையல் குறிப்புகள் ஏற்கனவே உங்கள் பெட்டகத்தில் உள்ளன</string>
     <plurals name="toast_sample_recipes_loaded_plurals">
-        <item quantity="one">आपके वॉल्ट में %1$d स्टार्टर व्यंजन जोड़ा गया!</item>
-        <item quantity="other">आपके वॉल्ट में %1$d स्टार्टर व्यंजन जोड़े गए!</item>
+        <item quantity="one">%1$d தொடக்கச் சமையல் குறிப்பு உங்கள் பெட்டகத்தில் சேர்க்கப்பட்டது!</item>
+        <item quantity="other">%1$d தொடக்கச் சமையல் குறிப்புகள் உங்கள் பெட்டகத்தில் சேர்க்கப்பட்டன!</item>
     </plurals>
-    <string name="toast_no_recipes_to_delete">हटाने के लिए कोई व्यंजन नहीं मिला।</string>
-    <string name="dialog_delete_selected_title">हटाने के लिए व्यंजन चुनें</string>
-    <string name="action_delete_selected">चयनित हटाएं</string>
-    <string name="toast_no_recipes_selected">कोई व्यंजन चयनित नहीं है।</string>
+    <string name="toast_no_recipes_to_delete">நீக்கச் சமையல் குறிப்புகள் எதுவும் இல்லை.</string>
+    <string name="dialog_delete_selected_title">நீக்க வேண்டிய சமையல் குறிப்புகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="action_delete_selected">தேர்ந்தெடுத்தவற்றை நீக்கு</string>
+    <string name="toast_no_recipes_selected">சமையல் குறிப்புகள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை.</string>
     <plurals name="toast_recipes_deleted_plurals">
-        <item quantity="one">%1$d व्यंजन सफलतापूर्वक हटाया गया!</item>
-        <item quantity="other">%1$d व्यंजन सफलतापूर्वक हटाए गए!</item>
+        <item quantity="one">%1$d சமையல் குறிப்பு வெற்றிகரமாக நீக்கப்பட்டது!</item>
+        <item quantity="other">%1$d சமையல் குறிப்புகள் வெற்றிகரமாக நீக்கப்பட்டன!</item>
     </plurals>
-    <string name="toast_delete_recipes_failed">व्यंजन हटाने में विफल</string>
-    <string name="toast_export_success">बैकअप सफलतापूर्वक निर्यात किया गया!</string>
-    <string name="toast_export_failed">निर्यात विफल रहा</string>
+    <string name="toast_delete_recipes_failed">சமையல் குறிப்புகளை நீக்க முடியவில்லை</string>
+    <string name="toast_export_success">காப்புப் பிரதி வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது!</string>
+    <string name="toast_export_failed">ஏற்றுமதி தோல்வியடைந்தது</string>
     <plurals name="toast_import_summary_plurals">
-        <item quantity="one">%1$d व्यंजन आयात हुआ (%2$d डुप्लिकेट छोड़ा गया)</item>
-        <item quantity="other">%1$d व्यंजन आयात हुए (%2$d डुप्लिकेट छोड़े गए)</item>
+        <item quantity="one">%1$d சமையல் குறிப்பு இறக்குமதி செய்யப்பட்டது (%2$d நகல் தவிர்க்கப்பட்டது)</item>
+        <item quantity="other">%1$d சமையல் குறிப்புகள் இறக்குமதி செய்யப்பட்டன (%2$d நகல்கள் தவிர்க்கப்பட்டன)</item>
     </plurals>
 
     <!-- Content Descriptions -->
-    <string name="desc_new_recipe">नया व्यंजन बनाएं</string>
-    <string name="desc_back">वापस</string>
-    <string name="desc_favorite">पसंदीदा बदलें</string>
-    <string name="desc_share">व्यंजन साझा करें</string>
-    <string name="desc_meal_planner">भोजन योजनाकार</string>
-    <string name="desc_grocery_list">किराना सूची</string>
-    <string name="desc_share_grocery">किराना सूची साझा करें</string>
-    <string name="desc_copy_grocery">किराना सूची कॉपी करें</string>
-    <string name="toast_grocery_copied">किराना सूची क्लिपबोर्ड पर कॉपी की गई</string>
-    <string name="toast_grocery_copy_failed">किराना सूची कॉपी नहीं हो सकी</string>
-    <string name="desc_clear_purchased">खरीदी गई हटाएं</string>
-    <string name="desc_delete_item">वस्तु हटाएं</string>
-    <string name="desc_video_preview">व्यंजन वीडियो पूर्वावलोकन</string>
-    <string name="desc_play_video">व्यंजन वीडियो चलाएं</string>
-    <string name="desc_recipe_hero">व्यंजन की तस्वीर</string>
+    <string name="desc_new_recipe">புதிய சமையல் குறிப்பை உருவாக்கு</string>
+    <string name="desc_back">பின்செல்</string>
+    <string name="desc_favorite">பிடித்தவையில் சேர் / நீக்கு</string>
+    <string name="desc_share">சமையல் குறிப்பைப் பகிர்</string>
+    <string name="desc_meal_planner">உணவுத் திட்டமிடல்</string>
+    <string name="desc_grocery_list">மளிகைப் பட்டியல்</string>
+    <string name="desc_share_grocery">மளிகைப் பட்டியலைப் பகிர்</string>
+    <string name="desc_copy_grocery">மளிகைப் பட்டியலை நகலெடு</string>
+    <string name="toast_grocery_copied">மளிகைப் பட்டியல் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
+    <string name="toast_grocery_copy_failed">மளிகைப் பட்டியலை நகலெடுக்க முடியவில்லை</string>
+    <string name="desc_clear_purchased">வாங்கியவற்றை அகற்று</string>
+    <string name="desc_delete_item">பொருளை நீக்கு</string>
+    <string name="desc_video_preview">சமையல் வீடியோ முன்னோட்டம்</string>
+    <string name="desc_play_video">சமையல் வீடியோவை இயக்கு</string>
+    <string name="desc_recipe_hero">உணவின் படம்</string>
 
-    <string name="about_annapurna_title">माता अन्नपूर्णा</string>
-    <string name="about_annapurna_desc">यह नाम भोजन और पोषण की हिंदू देवी माता अन्नपूर्णा के नाम पर रखा गया है। संस्कृत में \'अन्न\' का अर्थ भोजन और \'पूर्णा\' का अर्थ पूर्ण होता है। इसका भाव यही है कि कोई भी घर या रसोई कभी भूखी न रहे।</string>
+    <string name="about_annapurna_title">மாதா அன்னபூர்ணா</string>
+    <string name="about_annapurna_desc">உணவுக்கும் ஊட்டத்துக்கும் உரிய இந்துத் தெய்வமான அன்னபூர்ணா தேவியின் பெயரே இது. சமஸ்கிருதத்தில் \'அன்ன\' என்றால் உணவு, \'பூர்ணா\' என்றால் நிறைவு. எந்த வீடும் சமையலறையும் பசியோடு இருக்கக் கூடாது என்ற எளிய விருப்பத்தை இப்பெயர் தாங்குகிறது.</string>
 
     <!-- Launcher App Shortcuts -->
-    <string name="shortcut_add_recipe_short">नया व्यंजन</string>
-    <string name="shortcut_add_recipe_long">नया पारिवारिक व्यंजन जोड़ें</string>
-    <string name="shortcut_grocery_short">किराना लिस्ट</string>
-    <string name="shortcut_grocery_long">स्मार्ट किराना शॉपिंग लिस्ट</string>
+    <string name="shortcut_add_recipe_short">குறிப்பைச் சேர்</string>
+    <string name="shortcut_add_recipe_long">புதிய குடும்பச் சமையல் குறிப்பைச் சேர்</string>
+    <string name="shortcut_grocery_short">மளிகைப் பட்டியல்</string>
+    <string name="shortcut_grocery_long">ஸ்மார்ட் மளிகை வாங்கும் பட்டியல்</string>
 
     <!-- Material 3 Polish & UX Features -->
-    <string name="action_new_recipe">नया व्यंजन</string>
-    <string name="action_undo">पूर्ववत करें</string>
-    <string name="toast_grocery_item_removed">%1$s हटाया गया</string>
-    <string name="toast_recipe_deleted_undo">%1$s हटाया गया</string>
-    <string name="toast_meal_cleared_undo">%1$s (%2$s) हटाया गया</string>
-    <string name="action_attach_recipe_photo">व्यंजन की फ़ोटो जोड़ें</string>
-    <string name="label_photo_attached">व्यंजन की फ़ोटो जोड़ी गई</string>
-    <string name="saving_local_photo">फ़ोटो सहेजी जा रही है…</string>
-    <string name="toast_photo_saved_ready">फ़ोटो सहेजी गई!</string>
-    <string name="toast_local_photo_access_error">चयनित फ़ोटो पढ़ी नहीं जा सकी।</string>
-    <string name="media_badge_photo">व्यंजन फ़ोटो</string>
-    <string name="action_start_cooking">कुकिंग मोड</string>
+    <string name="action_new_recipe">புதிய சமையல் குறிப்பு</string>
+    <string name="action_undo">செயல்தவிர்</string>
+    <string name="toast_grocery_item_removed">%1$s அகற்றப்பட்டது</string>
+    <string name="toast_recipe_deleted_undo">%1$s நீக்கப்பட்டது</string>
+    <string name="toast_meal_cleared_undo">%1$s (%2$s) அழிக்கப்பட்டது</string>
+    <string name="action_attach_recipe_photo">உணவின் படத்தை இணை</string>
+    <string name="label_photo_attached">உணவின் படம் இணைக்கப்பட்டது</string>
+    <string name="saving_local_photo">படம் சேமிக்கப்படுகிறது…</string>
+    <string name="toast_photo_saved_ready">படம் சமையல் பெட்டகத்தில் சேமிக்கப்பட்டது!</string>
+    <string name="toast_local_photo_access_error">தேர்ந்தெடுத்த படத்தைப் படிக்க முடியவில்லை.</string>
+    <string name="media_badge_photo">உணவின் படம்</string>
+    <string name="action_start_cooking">சமையல் பயன்முறை</string>
     <string name="resume_cooking_title">சமையலைத் தொடரவா?</string>
     <string name="resume_cooking_message">%1$s · படி %2$d</string>
     <string name="action_resume_cooking">தொடர்</string>
-    <string name="cooking_mode_title">चरण-दर-चरण कुकिंग</string>
+    <string name="cooking_mode_title">படிப்படியான சமையல்</string>
     <string name="action_keep_screen_on">திரையை இயக்கத்தில் வை</string>
-    <string name="action_read_step">चरण पढ़ें</string>
-    <string name="action_exit">बाहर निकलें</string>
-    <string name="cooking_mode_no_steps">इस व्यंजन के लिए अभी कोई निर्देश नहीं जोड़े गए हैं।</string>
-    <string name="action_ingredients">सामग्री</string>
+    <string name="action_read_step">படியைப் படி</string>
+    <string name="action_exit">வெளியேறு</string>
+    <string name="cooking_mode_no_steps">இந்தச் சமையல் குறிப்புக்கு இன்னும் செய்முறை சேர்க்கப்படவில்லை.</string>
+    <string name="action_ingredients">பொருட்கள்</string>
     <string name="cooking_ingredients_header_format">%1$s  •  %2$s</string>
-    <string name="cooking_ingredients_empty">इस व्यंजन के लिए कोई सामग्री सूचीबद्ध नहीं है।</string>
-    <string name="dialog_export_format_title">बैकअप फ़ॉर्मैट चुनें</string>
-    <string name="option_export_zip">फ़ोटो सहित पोर्टेबल ZIP (.zip)</string>
-    <string name="option_export_json">केवल हल्का डेटा (.json)</string>
-    <string name="action_duplicate">प्रतिलिपि बनाएं</string>
-    <string name="duplicate_recipe_name_format">%1$s (प्रतिलिपि)</string>
-    <string name="toast_recipe_duplicated">प्रतिलिपि बनाई गई: %1$s</string>
-    <string name="toast_recipe_duplicate_failed">இந்த செய்முறையை நகலெடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="desc_recipe_options">%1$s-க்கான விருப்பங்கள்</string>
-    <string name="notification_channel_timer_name">कुकिंग टाइमर</string>
-    <string name="notification_channel_timer_desc">जब किसी व्यंजन का काउंटडाउन टाइमर पूरा हो तब सूचना देता है</string>
-    <string name="timer_notification_title">टाइमर पूरा हुआ!</string>
-    <string name="timer_notification_body">%1$s कुकिंग टाइमर पूरा हो गया है।</string>
-    <string name="action_start_step_timer">%1$d मिनट टाइमर शुरू करें</string>
+    <string name="cooking_ingredients_empty">இந்தச் சமையல் குறிப்பில் பொருட்கள் எதுவும் பட்டியலிடப்படவில்லை.</string>
+    <string name="dialog_export_format_title">காப்புப் பிரதி வடிவத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="option_export_zip">படங்களுடன் எடுத்துச்செல்லத்தக்க ZIP (.zip)</string>
+    <string name="option_export_json">தரவு மட்டும், சிறிய கோப்பு (.json)</string>
+    <string name="action_duplicate">நகலாக்கு</string>
+    <string name="duplicate_recipe_name_format">%1$s (நகல்)</string>
+    <string name="toast_recipe_duplicated">நகல் உருவாக்கப்பட்டது: %1$s</string>
+  
+    <string name="notification_channel_timer_name">சமையல் டைமர்கள்</string>
+    <string name="notification_channel_timer_desc">சமையல் கவுண்ட்டவுன் டைமர் முடியும்போது எச்சரிக்கும்</string>
+    <string name="timer_notification_title">டைமர் முடிந்தது!</string>
+    <string name="timer_notification_body">%1$s சமையல் டைமர் முடிந்தது.</string>
+    <string name="action_start_step_timer">%1$dநி டைமரைத் தொடங்கு</string>
     <string name="dialog_select_grocery_ingredients_title">சேர்க்க வேண்டிய பொருட்களைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="action_add_selected">चयनित जोड़ें</string>
-    <string name="label_ingredient_in_pantry_format">%1$s (पैंट्री में उपलब्ध)</string>
-    <string name="label_ingredient_on_grocery_format">%1$s (सूची में पहले से)</string>
-    <string name="toast_no_ingredients_selected">कोई सामग्री नहीं चुनी गई।</string>
-    <string name="action_copy_day">दिन कॉपी करें</string>
-    <string name="dialog_copy_day_title">%1$s की योजना यहाँ कॉपी करें…</string>
+    <string name="action_add_selected">தேர்ந்தவற்றைச் சேர்</string>
+    <string name="label_ingredient_in_pantry_format">%1$s (பேன்ட்ரியில் உள்ளது)</string>
+    <string name="label_ingredient_on_grocery_format">%1$s (பட்டியலில் உள்ளது)</string>
+    <string name="toast_no_ingredients_selected">பொருட்கள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை.</string>
+    <string name="action_copy_day">நாளை நகலெடு</string>
+    <string name="dialog_copy_day_title">%1$s திட்டத்தை நகலெடுக்க…</string>
     <string name="action_copy_previous_week">முந்தைய வாரத்தை நகலெடு</string>
     <string name="dialog_copy_week_title">முந்தைய வாரத்தை நகலெடு</string>
     <string name="dialog_copy_week_summary">முந்தைய வாரத்தில் %1$d உணவுகள் திட்டமிடப்பட்டுள்ளன. அவற்றில் %2$d இடங்களில் இந்த வாரம் ஏற்கனவே உணவுகள் உள்ளன; %3$d இடங்கள் காலியாக உள்ளன. மாற்றி எழுதத் தேர்ந்தெடுக்காவிட்டால் இருக்கும் உணவுகள் மாறாது.</string>
@@ -551,16 +550,16 @@
     <string name="toast_week_copy_unchanged">உணவுகள் நகலெடுக்கப்படவில்லை; திட்டமிட்ட ஒவ்வொரு இடத்திலும் ஏற்கனவே உணவு உள்ளது.</string>
     <string name="toast_copy_week_preview_stale">உணவுத் திட்டம் மாறிவிட்டது. நகலெடுப்பதற்கு முன் புதுப்பிக்கப்பட்ட முன்னோட்டத்தைப் பார்க்கவும்.</string>
     <string name="toast_no_meals_to_copy">நகலெடுப்பதற்கு முன் குறைந்தது ஒரு உணவையாவது திட்டமிடுங்கள்.</string>
-    <string name="toast_day_plan_copied">%1$s की योजना %2$s में कॉपी की गई</string>
-    <string name="hint_filter_recipes">नाम या श्रेणी से व्यंजन खोजें…</string>
-    <string name="empty_picker_matches">कोई मिलता व्यंजन नहीं मिला।</string>
-    <string name="option_export_zip_with_videos">फ़ोटो और वीडियो सहित पूर्ण ZIP (.zip)</string>
-    <string name="option_share_zip_bundle">व्यंजन बंडल साझा करें (.zip)</string>
-    <string name="toast_share_bundle_failed">व्यंजन बंडल बनाया नहीं जा सका।</string>
+    <string name="toast_day_plan_copied">%1$s திட்டம் %2$s-க்கு நகலெடுக்கப்பட்டது</string>
+    <string name="hint_filter_recipes">பெயர் அல்லது வகையால் சமையல் குறிப்புகளை வடிகட்டவும்…</string>
+    <string name="empty_picker_matches">பொருந்தும் சமையல் குறிப்புகள் இல்லை.</string>
+    <string name="option_export_zip_with_videos">படங்கள் &amp; வீடியோக்களுடன் முழு ZIP (.zip)</string>
+    <string name="option_share_zip_bundle">சமையல் குறிப்புத் தொகுப்பைப் பகிர் (.zip)</string>
+    <string name="toast_share_bundle_failed">சமையல் குறிப்புத் தொகுப்பை உருவாக்க முடியவில்லை.</string>
     <string name="toast_shared_content_rejected">பகிரப்பட்ட உள்ளடக்கத்தை ஏற்க முடியவில்லை.</string>
-    <string name="detail_pane_placeholder">यहाँ देखने के लिए कोई व्यंजन चुनें</string>
-    <string name="action_open_full_recipe">पूरा व्यंजन खोलें</string>
-    <string name="hint_recipe_labels">लेबल (कॉमा से अलग, जैसे त्योहार, बच्चों की पसंद)</string>
+    <string name="detail_pane_placeholder">இங்கே பார்க்க ஒரு சமையல் குறிப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="action_open_full_recipe">முழுச் சமையல் குறிப்பைத் திற</string>
+    <string name="hint_recipe_labels">லேபிள்கள் (காற்புள்ளியால் பிரிக்கவும், எ.கா. பண்டிகை, குழந்தைகளுக்குப் பிடித்தவை)</string>
     <string name="action_select_recipes">சமையல் குறிப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <plurals name="recipes_selected_count">
         <item quantity="one">%1$d தேர்ந்தெடுக்கப்பட்டது</item>
@@ -572,89 +571,89 @@
     <string name="error_collection_name">காற்புள்ளி இல்லாமல் பெயரை உள்ளிடவும்.</string>
     <string name="collection_result">சேர்த்தவை %1$d, தவிர்த்தவை %2$d</string>
     <string name="collection_add_failed">சமையல் குறிப்புகளைச் சேர்க்க முடியவில்லை. மீண்டும் முயலவும்.</string>
-    <string name="action_manage_labels">लेबल प्रबंधित करें</string>
-    <string name="action_add_label">लेबल जोड़ें</string>
-    <string name="dialog_add_label_title">लेबल जोड़ें</string>
-    <string name="dialog_rename_label_title">लेबल का नाम बदलें</string>
-    <string name="hint_label_name">लेबल का नाम</string>
-    <string name="action_rename">नाम बदलें</string>
-    <string name="dialog_delete_label_title">लेबल हटाएं</string>
-    <string name="dialog_delete_label_message">"%1$s" लेबल हटाएं? इस लेबल वाली रेसिपी बनी रहेंगी।</string>
-    <string name="toast_label_name_required">लेबल का नाम दर्ज करें।</string>
+    <string name="action_manage_labels">லேபிள்களை நிர்வகி</string>
+    <string name="action_add_label">லேபிளைச் சேர்</string>
+    <string name="dialog_add_label_title">லேபிளைச் சேர்</string>
+    <string name="dialog_rename_label_title">லேபிளின் பெயரை மாற்று</string>
+    <string name="hint_label_name">லேபிளின் பெயர்</string>
+    <string name="action_rename">பெயர் மாற்று</string>
+    <string name="dialog_delete_label_title">லேபிளை நீக்கு</string>
+    <string name="dialog_delete_label_message">"%1$s" என்ற லேபிளை நீக்கவா? இந்த லேபிள் உள்ள சமையல் குறிப்புகள் அப்படியே இருக்கும்.</string>
+    <string name="toast_label_name_required">லேபிளின் பெயரை உள்ளிடவும்.</string>
     <!-- Accessibility: core flows -->
     <string name="desc_theme_current">தீம்: %1$s. தீமை மாற்று</string>
-    <string name="desc_sort_recipes_current">व्यंजन क्रमबद्ध करें। वर्तमान: %1$s</string>
-    <string name="desc_sort_grocery_current">किराना सूची क्रमबद्ध करें। वर्तमान: %1$s</string>
-    <string name="announce_sort_changed">%1$s के अनुसार क्रमबद्ध किया गया</string>
-    <string name="announce_filters_cleared">फ़िल्टर हटाए गए</string>
+    <string name="desc_sort_recipes_current">சமையல் குறிப்புகளை வரிசைப்படுத்து. தற்போது: %1$s</string>
+    <string name="desc_sort_grocery_current">மளிகைப் பட்டியலை வரிசைப்படுத்து. தற்போது: %1$s</string>
+    <string name="announce_sort_changed">%1$s முறையில் வரிசைப்படுத்தப்பட்டது</string>
+    <string name="announce_filters_cleared">வடிப்பான்கள் அழிக்கப்பட்டன</string>
     <plurals name="announce_recipe_results_plurals">
-        <item quantity="one">%1$d व्यंजन दिखाया गया</item>
-        <item quantity="other">%1$d व्यंजन दिखाए गए</item>
+        <item quantity="one">%1$d சமையல் குறிப்பு காட்டப்படுகிறது</item>
+        <item quantity="other">%1$d சமையல் குறிப்புகள் காட்டப்படுகின்றன</item>
     </plurals>
     <string name="desc_open_recipe">%1$s। %2$s</string>
-    <string name="a11y_recipe_video">वीडियो उपलब्ध है</string>
+    <string name="a11y_recipe_video">வீடியோ உள்ளது</string>
     <string name="a11y_favorite">பிடித்தவை</string>
-    <string name="a11y_not_favorite">पसंदीदा नहीं</string>
-    <string name="desc_add_to_favorites">%1$s, पसंदीदा में जोड़ें</string>
-    <string name="desc_remove_from_favorites">%1$s, पसंदीदा से हटाएं</string>
-    <string name="announce_favorite_added">%1$s पसंदीदा में जोड़ा गया</string>
-    <string name="announce_favorite_removed">%1$s पसंदीदा से हटाया गया</string>
-    <string name="desc_recipe_photo_for">%1$s की फ़ोटो</string>
-    <string name="desc_play_recipe_video">%1$s का वीडियो चलाएं</string>
-    <string name="desc_decrease_servings">सर्विंग घटाएं</string>
-    <string name="desc_increase_servings">सर्विंग बढ़ाएं</string>
+    <string name="a11y_not_favorite">பிடித்தவையில் இல்லை</string>
+    <string name="desc_add_to_favorites">%1$s, பிடித்தவையில் சேர்</string>
+    <string name="desc_remove_from_favorites">%1$s, பிடித்தவையிலிருந்து நீக்கு</string>
+    <string name="announce_favorite_added">%1$s பிடித்தவையில் சேர்க்கப்பட்டது</string>
+    <string name="announce_favorite_removed">%1$s பிடித்தவையிலிருந்து நீக்கப்பட்டது</string>
+    <string name="desc_recipe_photo_for">%1$s படம்</string>
+    <string name="desc_play_recipe_video">%1$s-க்கான வீடியோவை இயக்கு</string>
+    <string name="desc_decrease_servings">பரிமாறும் எண்ணிக்கையைக் குறை</string>
+    <string name="desc_increase_servings">பரிமாறும் எண்ணிக்கையை அதிகரி</string>
     <plurals name="desc_timer_preset_plurals">
-        <item quantity="one">%1$d मिनट का टाइमर</item>
-        <item quantity="other">%1$d मिनट का टाइमर</item>
+        <item quantity="one">%1$d நிமிட டைமர்</item>
+        <item quantity="other">%1$d நிமிட டைமர்</item>
     </plurals>
-    <string name="desc_start_timer">कुकिंग टाइमर शुरू करें</string>
-    <string name="desc_pause_timer">कुकिंग टाइमर रोकें</string>
-    <string name="desc_reset_timer">कुकिंग टाइमर रीसेट करें</string>
-    <string name="announce_timer_started">कुकिंग टाइमर शुरू हुआ</string>
-    <string name="announce_timer_paused">कुकिंग टाइमर रुका</string>
-    <string name="announce_timer_reset">कुकिंग टाइमर रीसेट हुआ</string>
+    <string name="desc_start_timer">சமையல் டைமரைத் தொடங்கு</string>
+    <string name="desc_pause_timer">சமையல் டைமரை இடைநிறுத்து</string>
+    <string name="desc_reset_timer">சமையல் டைமரை மீட்டமை</string>
+    <string name="announce_timer_started">சமையல் டைமர் தொடங்கியது</string>
+    <string name="announce_timer_paused">சமையல் டைமர் இடைநிறுத்தப்பட்டது</string>
+    <string name="announce_timer_reset">சமையல் டைமர் மீட்டமைக்கப்பட்டது</string>
     <plurals name="announce_countdown_started_plurals">
-        <item quantity="one">%1$d मिनट का टाइमर शुरू हुआ</item>
-        <item quantity="other">%1$d मिनट का टाइमर शुरू हुआ</item>
+        <item quantity="one">%1$d நிமிட டைமர் தொடங்கியது</item>
+        <item quantity="other">%1$d நிமிட டைமர் தொடங்கியது</item>
     </plurals>
     <string name="desc_meal_slot">%1$s, %2$s: %3$s</string>
-    <string name="desc_plan_meal_slot">%2$s के लिए %1$s की योजना बनाएं</string>
-    <string name="desc_change_meal_slot">%2$s के लिए %1$s बदलें, वर्तमान में %3$s</string>
-    <string name="announce_day_selected">%1$s चुना गया</string>
+    <string name="desc_plan_meal_slot">%2$s-க்கான %1$s-ஐத் திட்டமிடு</string>
+    <string name="desc_change_meal_slot">%2$s-க்கான %1$s-ஐ மாற்று, தற்போது %3$s</string>
+    <string name="announce_day_selected">%1$s தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="desc_grocery_item_with_source">%1$s, %2$s</string>
-    <string name="a11y_purchased">खरीदा गया</string>
-    <string name="a11y_not_purchased">नहीं खरीदा गया</string>
-    <string name="desc_delete_grocery_item">%1$s हटाएं</string>
-    <string name="announce_grocery_purchased">%1$s खरीदा गया चिह्नित हुआ</string>
-    <string name="announce_grocery_not_purchased">%1$s नहीं खरीदा गया चिह्नित हुआ</string>
-    <string name="desc_grocery_progress">खरेदी प्रगती: %1$s</string>
-    <string name="desc_add_grocery_item">किराना वस्तु जोड़ें</string>
-    <string name="desc_remove_pantry_item">पैंट्री से %1$s हटाएं</string>
-    <string name="pantry_item_removed">पैंट्री से %1$s हटाया गया</string>
-    <string name="announce_cooking_mode_closed">कुकिंग मोड बंद हुआ</string>
+    <string name="a11y_purchased">வாங்கப்பட்டது</string>
+    <string name="a11y_not_purchased">வாங்கப்படவில்லை</string>
+    <string name="desc_delete_grocery_item">%1$s-ஐ நீக்கு</string>
+    <string name="announce_grocery_purchased">%1$s வாங்கியதாகக் குறிக்கப்பட்டது</string>
+    <string name="announce_grocery_not_purchased">%1$s வாங்காததாகக் குறிக்கப்பட்டது</string>
+    <string name="desc_grocery_progress">வாங்குதல் முன்னேற்றம்: %1$s</string>
+    <string name="desc_add_grocery_item">மளிகைப் பொருளைச் சேர்</string>
+    <string name="desc_remove_pantry_item">%1$s-ஐப் பேன்ட்ரியிலிருந்து அகற்று</string>
+    <string name="pantry_item_removed">%1$s பேன்ட்ரியிலிருந்து அகற்றப்பட்டது</string>
+    <string name="announce_cooking_mode_closed">சமையல் பயன்முறை மூடப்பட்டது</string>
     <string name="desc_cooking_step">%1$s। %2$s</string>
-    <string name="desc_share_recipe">%1$s साझा करें</string>
-    <string name="desc_duplicate_recipe">%1$s की प्रतिलिपि बनाएं</string>
-    <string name="desc_add_pantry_item">पैंट्री वस्तु जोड़ें</string>
-    <string name="settings_import_header">आयातित रेसिपी</string>
-    <string name="settings_translate_imports_label">आयातित रेसिपी का ऐप की भाषा में अनुवाद करें</string>
-    <string name="settings_translate_imports_summary">दूसरी भाषा के शीर्षक, सामग्री और चरण इस डिवाइस पर चुनी हुई ऐप भाषा में अनुवादित होते हैं; मूल पाठ नोट्स में रखा जाता है। भाषा पैक (लगभग 30 MB) Wi-Fi पर डाउनलोड हो सकता है।</string>
+    <string name="desc_share_recipe">%1$s-ஐப் பகிர்</string>
+    <string name="desc_duplicate_recipe">%1$s-ஐ நகலாக்கு</string>
+    <string name="desc_add_pantry_item">பேன்ட்ரி பொருளைச் சேர்</string>
+    <string name="settings_import_header">இறக்குமதி செய்த சமையல் குறிப்புகள்</string>
+    <string name="settings_translate_imports_label">இறக்குமதி செய்யும் சமையல் குறிப்புகளைச் செயலியின் மொழிக்கு மொழிபெயர்</string>
+    <string name="settings_translate_imports_summary">வேறு மொழியில் உள்ள தலைப்புகள், பொருட்கள், செய்முறைப் படிகள் இந்தச் சாதனத்திலேயே செயலியில் தேர்ந்தெடுத்த மொழிக்கு மொழிபெயர்க்கப்படும்; அசல் உரை குறிப்புகளில் வைக்கப்படும். ஒரு மொழித் தொகுப்பு (சுமார் 30 MB) Wi-Fi வழியாகப் பதிவிறக்கப்படலாம்.</string>
     <string name="settings_translate_imports_foss_summary">இந்த பில்டில் இறக்குமதி மொழிபெயர்ப்பு கிடைக்காது, எனவே இறக்குமதி செய்யப்பட்ட சமையல் குறிப்புகள் அவற்றின் அசல் மொழியிலேயே இருக்கும்.</string>
-    <string name="import_original_text_header">मूल पाठ (%1$s), संदर्भ के लिए रखा गया:</string>
+    <string name="import_original_text_header">அசல் உரை (%1$s), பார்வைக்காக வைக்கப்பட்டுள்ளது:</string>
     <!-- Pantry expiry notifications -->
     <string name="settings_sharing_header">பகிர்வு</string>
     <string name="settings_include_source_link_label">சமையல் குறிப்புகளை உரையாகப் பகிரும்போது மூல இணைப்பைச் சேர்க்கவும்</string>
     <string name="settings_include_source_link_summary">கிடைக்கும்போது பகிரப்படும் உரையில் அசல் சமையல் குறிப்பு URL-ஐச் சேர்க்கவும்.</string>
-    <string name="settings_pantry_expiry_header">पैंट्री एक्सपायरी</string>
-    <string name="settings_pantry_expiry_label">एक्सपायरी सूचनाएं</string>
-    <string name="settings_pantry_expiry_summary">जब पैंट्री वस्तुएं 3 दिनों के भीतर एक्सपायर हों तो दैनिक रिमाइंडर पाएं। पैंट्री प्रबंधन में हर वस्तु की एक्सपायरी तारीख सेट करें।</string>
+    <string name="settings_pantry_expiry_header">பேன்ட்ரி காலாவதி</string>
+    <string name="settings_pantry_expiry_label">காலாவதி அறிவிப்புகள்</string>
+    <string name="settings_pantry_expiry_summary">பேன்ட்ரி பொருட்கள் 3 நாட்களுக்குள் காலாவதியாகும்போது தினசரி நினைவூட்டல் பெறுங்கள். \'பேன்ட்ரியை நிர்வகி\' பகுதியில் ஒவ்வொரு பொருளுக்கும் காலாவதி தேதியை அமைக்கவும்.</string>
     <string name="notification_channel_pantry_expiry_name">பேன்ட்ரி காலாவதி</string>
     <string name="notification_channel_pantry_expiry_desc">பேன்ட்ரி பொருட்கள் காலாவதியாகும் முன் நினைவூட்டுகிறது</string>
     <plurals name="pantry_expiry_notification_title_plurals">
         <item quantity="one">%1$d சமையலறைப் பொருள் விரைவில் காலாவதியாகும்</item>
         <item quantity="other">%1$d சமையலறைப் பொருட்கள் விரைவில் காலாவதியாகும்</item>
     </plurals>
-    <string name="pantry_expiry_notification_body">%1$s — तुमची पँट्री जांचें</string>
+    <string name="pantry_expiry_notification_body">%1$s — உங்கள் பேன்ட்ரியைச் சரிபார்க்கவும்</string>
     <string name="pantry_expiry_dialog_hint">விருப்பம்: காலாவதி தேதியை அமைக்கவும்; பொருள் காலாவதியாகும் முன் உங்களுக்கு நினைவூட்டப்படும்.</string>
     <string name="pantry_expiry_date_optional">காலாவதி தேதி (விருப்பம்)</string>
     <string name="pantry_expiry_set_date">காலாவதி தேதியை அமைக்கவும்</string>
@@ -669,24 +668,24 @@
     <string name="pantry_expiry_preset_1_week">1 வாரம்</string>
     <string name="pantry_expiry_preset_1_month">1 மாதம்</string>
     <string name="desc_pantry_expiry_preset">காலாவதி தேதியை அமை: %1$s</string>
-    <string name="settings_backup_reminder_label">बैकअप की याद दिलाएँ</string>
-    <string name="settings_backup_reminder_summary">यदि आपने चुनी गई अवधि में बैकअप निर्यात नहीं किया है तो अनुस्मारक पाएँ।</string>
-    <string name="settings_backup_last_never">अंतिम बैकअप: कभी नहीं</string>
-    <string name="settings_backup_last_on">अंतिम बैकअप: %1$s</string>
-    <string name="settings_backup_reminder_interval_7">हर 7 दिन</string>
-    <string name="settings_backup_reminder_interval_14">हर 14 दिन</string>
-    <string name="settings_backup_reminder_interval_30">हर 30 दिन</string>
-    <string name="settings_backup_reminder_interval_90">हर 90 दिन</string>
-    <string name="dialog_backup_reminder_title">बैकअप का समय?</string>
-    <string name="dialog_backup_reminder_message">आपके अंतिम बैकअप को काफी समय हो गया है। अभी एक बैकअप निर्यात करें ताकि फ़ोन बदलने या खोने पर आपकी रेसिपी सुरक्षित रहें।</string>
-    <string name="action_backup_now">अभी बैकअप लें</string>
-    <string name="action_backup_reminder_later">बाद में</string>
-    <string name="notification_channel_backup_name">बैकअप अनुस्मारक</string>
-    <string name="notification_channel_backup_desc">आपको अपनी रेसिपी का बैकअप निर्यात करने की याद दिलाता है</string>
-    <string name="backup_reminder_notification_title">अपनी रेसिपी का बैकअप लेने का समय</string>
-    <string name="backup_reminder_notification_body">आपके अंतिम बैकअप को काफी समय हो गया है। सेटिंग्स से बैकअप निर्यात करने के लिए टैप करें।</string>
+    <string name="settings_backup_reminder_label">காப்புப் பிரதி எடுக்க நினைவூட்டு</string>
+    <string name="settings_backup_reminder_summary">தேர்ந்தெடுத்த கால அளவுக்குள் காப்புப் பிரதியை ஏற்றுமதி செய்யவில்லை என்றால் நினைவூட்டல் பெறுங்கள்.</string>
+    <string name="settings_backup_last_never">கடைசிக் காப்புப் பிரதி: இதுவரை இல்லை</string>
+    <string name="settings_backup_last_on">கடைசிக் காப்புப் பிரதி: %1$s</string>
+    <string name="settings_backup_reminder_interval_7">7 நாட்களுக்கு ஒருமுறை</string>
+    <string name="settings_backup_reminder_interval_14">14 நாட்களுக்கு ஒருமுறை</string>
+    <string name="settings_backup_reminder_interval_30">30 நாட்களுக்கு ஒருமுறை</string>
+    <string name="settings_backup_reminder_interval_90">90 நாட்களுக்கு ஒருமுறை</string>
+    <string name="dialog_backup_reminder_title">காப்புப் பிரதி எடுக்கும் நேரமா?</string>
+    <string name="dialog_backup_reminder_message">கடைசியாகக் காப்புப் பிரதி எடுத்துச் சிறிது காலம் ஆகிவிட்டது. இந்தத் தொலைபேசியை மாற்றினாலோ தொலைத்தாலோ உங்கள் சமையல் குறிப்புகள் பாதுகாப்பாக இருக்க, இப்போதே ஒன்றை ஏற்றுமதி செய்யுங்கள்.</string>
+    <string name="action_backup_now">இப்போதே காப்புப் பிரதி எடு</string>
+    <string name="action_backup_reminder_later">பிறகு</string>
+    <string name="notification_channel_backup_name">காப்புப் பிரதி நினைவூட்டல்கள்</string>
+    <string name="notification_channel_backup_desc">உங்கள் சமையல் குறிப்புகளின் காப்புப் பிரதியை ஏற்றுமதி செய்ய நினைவூட்டும்</string>
+    <string name="backup_reminder_notification_title">உங்கள் சமையல் குறிப்புகளைக் காப்புப் பிரதி எடுக்கும் நேரம்</string>
+    <string name="backup_reminder_notification_body">கடைசியாகக் காப்புப் பிரதி எடுத்துச் சிறிது காலம் ஆகிவிட்டது. அமைப்புகளிலிருந்து ஏற்றுமதி செய்யத் தட்டவும்.</string>
     <string name="action_backup_reminder_snooze">ஒத்திவை</string>
-    <string name="settings_language_header">भाषा</string>
+    <string name="settings_language_header">மொழி</string>
     <string name="language_system">அமைப்பின் மொழி</string>
     <string name="language_english">English (ஆங்கிலம்)</string>
     <string name="language_hindi">இந்தி</string>
@@ -694,41 +693,41 @@
     <string name="language_gujarati">குஜராத்தி</string>
     <string name="language_tamil">தமிழ்</string>
     <string name="language_bengali">பெங்காலி (বাংলা)</string>
-    <string name="toast_tts_hindi_voice_missing">इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में हिंदी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
-    <string name="toast_tts_marathi_voice_missing">इस डिवाइस पर मराठी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में मराठी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
+    <string name="toast_tts_hindi_voice_missing">இந்தச் சாதனத்தில் இந்திக் குரல் இல்லை. உங்கள் சாதன அமைப்புகளில் இந்தி உரை-பேச்சுத் தரவை நிறுவவும்.</string>
+    <string name="toast_tts_marathi_voice_missing">இந்தச் சாதனத்தில் மராத்திக் குரல் இல்லை. உங்கள் சாதன அமைப்புகளில் மராத்தி உரை-பேச்சுத் தரவை நிறுவவும்.</string>
 
-    <string name="greeting_morning">सुप्रभात!</string>
+    <string name="greeting_morning">காலை வணக்கம்!</string>
 
-    <string name="greeting_afternoon">नमस्कार!</string>
+    <string name="greeting_afternoon">மதிய வணக்கம்!</string>
 
-    <string name="greeting_evening">शुभ संध्या!</string>
+    <string name="greeting_evening">மாலை வணக்கம்!</string>
 
-    <string name="greeting_late_night">देर रात खाना बना रहे हैं?</string>
+    <string name="greeting_late_night">நள்ளிரவுச் சமையலா?</string>
 
-    <string name="welcome_line_1">आज क्या बन रहा है?</string>
+    <string name="welcome_line_1">இன்று என்ன சமையல்?</string>
 
-    <string name="welcome_line_2">कुछ खास बनाते हैं।</string>
+    <string name="welcome_line_2">ஏதாவது சிறப்பாகச் செய்வோம்.</string>
 
-    <string name="welcome_line_3">एक और पारिवारिक रेसिपी के लिए तैयार हैं?</string>
+    <string name="welcome_line_3">இன்னொரு குடும்பச் சமையலுக்குத் தயாரா?</string>
 
-    <string name="welcome_line_4">रेसिपी एक याद है जिसका स्वाद लिया जा सकता है।</string>
+    <string name="welcome_line_4">சமையல் குறிப்பு என்பது சுவைக்கக்கூடிய ஒரு நினைவு.</string>
 
-    <string name="welcome_line_5">हर व्यंजन की एक कहानी होती है।</string>
+    <string name="welcome_line_5">ஒவ்வொரு உணவுக்கும் ஒரு கதை உண்டு.</string>
 
-    <string name="action_check_for_updates">अपडेट की जांच करें</string>
-    <string name="toast_checking_for_updates">अपडेट की जांच हो रही है…</string>
-    <string name="toast_latest_version">अन्नपूर्णा नवीनतम संस्करण (%1$s) पर है</string>
-    <string name="toast_update_check_failed">अपडेट की जांच नहीं हो सकी। कृपया अपना कनेक्शन जांचकर फिर प्रयास करें।</string>
-    <string name="update_available_dialog_title">नया अपडेट उपलब्ध है</string>
-    <string name="update_available_dialog_msg">अन्नपूर्णा का नया संस्करण (%1$s) GitHub पर उपलब्ध है।</string>
-    <string name="action_download_update">डाउनलोड करें</string>
-    <string name="update_available_format">नवीन अपडेट उपलब्ध है (%1$s)</string>
+    <string name="action_check_for_updates">புதுப்பிப்புகளைச் சரிபார்</string>
+    <string name="toast_checking_for_updates">புதுப்பிப்புகள் சரிபார்க்கப்படுகின்றன…</string>
+    <string name="toast_latest_version">அன்னபூர்ணா புதிய பதிப்பில் உள்ளது (v%1$s)</string>
+    <string name="toast_update_check_failed">புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="update_available_dialog_title">புதுப்பிப்பு உள்ளது</string>
+    <string name="update_available_dialog_msg">அன்னபூர்ணாவின் புதிய பதிப்பு (v%1$s) வந்துள்ளது. சமீபத்திய புதுப்பிப்பை இப்போது பதிவிறக்க விரும்புகிறீர்களா?</string>
+    <string name="action_download_update">புதுப்பிப்பைப் பதிவிறக்கு</string>
+    <string name="update_available_format">புதிய புதுப்பிப்பு உள்ளது (%1$s)</string>
 
-    <string name="nav_recipes">रेसिपी</string>
+    <string name="nav_recipes">செய்முறைகள்</string>
 
-    <string name="nav_planner">प्लानर</string>
+    <string name="nav_planner">திட்டம்</string>
 
-    <string name="settings_theme_preview">सक्रिय पैलेट पूर्वावलोकन</string>
+    <string name="settings_theme_preview">தற்போதைய வண்ணங்களின் முன்னோட்டம்</string>
 
     <string name="desc_recipe_thumbnail">சமையல் முன்னோட்ட படம்</string>
     <string name="share_qr_dialog_title">பதிவிறக்க QR குறியீட்டை ஸ்கேன் செய்யவும்</string>
@@ -1350,384 +1349,386 @@
     <string name="receipt_batch_failed_format" tools:ignore="PluralsCandidate">%1$d புகைப்படங்களைப் படிக்க முடியவில்லை</string>
     <string name="dialog_first_launch_samples_title">ஸ்டார்டர் சமையல் குறிப்புகளுடன் தொடங்கவா?</string>
     <string name="dialog_first_launch_samples_message">உங்கள் சமையல் பட்டியல் காலியாக உள்ளது. விரும்பினால் புகைப்படங்களுடன் 58 அன்றாட இந்திய ஸ்டார்டர் குறிப்புகளைச் சேர்க்கலாம். பின்னர் அமைப்புகளில் இருந்தும் சேர்க்கலாம்.</string>
-    <string name="smart_gen_001" tools:ignore="PluralsCandidate">"1 கிண்ணம் = %1$.0f ml\n1 கப் மாவு = %2$.0f g\n1 கப் அரிசி = %3$.0f g\n1 மேசைக்கரண்டி = %4$.0f ml\n1 தேக்கரண்டி = %5$.0f ml\n1 oz = %6$.1f g\n1 lb = %7$.2f kg\n180 C = %8$.0f F\n350 F = %9$.0f C"</string>
-    <string name="smart_gen_002" tools:ignore="PluralsCandidate">"பர்னர் சுமை %d பர்னர்களை மீறுகிறது (%d செயலில் உள்ள அடுப்பு உணவுகள்). மெதுவாக வேகும் கறி அல்லது சாதத்தை முதலில் தொடங்கி, விரைவான பக்க உணவுகளை முடிக்கும் போது மூடி வையுங்கள்."</string>
-    <string name="smart_gen_003" tools:ignore="PluralsCandidate">"ஓவன் வெப்பநிலை மோதல்: %s. குறைந்த வெப்பநிலை உணவை முதலில் பேக் செய்து, மூடி வைத்து, பின் மொறுமொறுப்புக்கு வெப்பத்தை உயர்த்துங்கள்."</string>
-    <string name="smart_gen_004" tools:ignore="PluralsCandidate">"முழுமையான அமினோ அமிலங்களுக்காக பருப்பு உணவுகளுடன் தானியங்கள் (சாதம், ரொட்டி அல்லது தினை) சேர்க்கப்படவில்லை."</string>
-    <string name="smart_gen_005" tools:ignore="PluralsCandidate">"பல்வகைமைக்காக பன்னீர், முளைகட்டிய பயறு, டோஃபு, முட்டை அல்லது மீன் போன்ற மற்றொரு புரத மூலத்தைச் சேர்க்கவும்."</string>
-    <string name="smart_gen_006" tools:ignore="PluralsCandidate">"ஒரு தானியம் சுண்ணாம்பு போன்ற வெள்ளை மையம் இல்லாமல் சுத்தமாக மசியும்; உதிர்க்கும் முன் 5 நிமிடங்கள் மூடி வையுங்கள்."</string>
-    <string name="smart_gen_007" tools:ignore="PluralsCandidate">"புரதக் குறைவு (~%d g): 2 வேகவைத்த முட்டைகள், 150 g தயிர், 50 g வறுத்த கொண்டைக்கடலை அல்லது 1 கிண்ணம் முளைகட்டிய பயறு சேர்க்கவும்."</string>
-    <string name="smart_gen_008" tools:ignore="PluralsCandidate">"ஆற்றல் குறைவு (~%d kcal): ஒரு கைப்பிடி பாதாம், வேர்க்கடலை வெண்ணெய் டோஸ்ட் அல்லது ஒரு கிளாஸ் லஸ்ஸி சேர்க்கவும்."</string>
-    <string name="smart_gen_009" tools:ignore="PluralsCandidate">"பாத்திர விளிம்புகளில் சிறிய மின்னும் எண்ணெய்த் துளிகள் தோன்றும், மசாலா ஒரே பளபளப்பான பசையாக நகரும்."</string>
-    <string name="smart_gen_010" tools:ignore="PluralsCandidate">"கொழுப்பு சேர்க்கும் பல நிலைகள் கண்டறியப்பட்டன; ~90 kcal சேமிக்க ஒரு நிலையில் உலர் வறுவல் அல்லது ஏர் ஃப்ரை செய்து பார்க்கவும்."</string>
-    <string name="smart_gen_011" tools:ignore="PluralsCandidate">"புலாவ், எலுமிச்சை சாதம் மற்றும் தயிர் சாதத்திற்கு மென்மையாகப் பிரிந்த தானியங்களும் நிலையான ஆற்றலும்."</string>
-    <string name="smart_gen_012" tools:ignore="PluralsCandidate">"நீங்கள் சமீபத்தில் பெரும்பாலும் %s சமைத்துள்ளீர்கள். மாற்றத்திற்காக சூப், சாலட் அல்லது தென்னிந்திய உணவை முயற்சிக்கவும்."</string>
-    <string name="smart_gen_013" tools:ignore="PluralsCandidate">"குறைந்த GI, கொட்டை போன்ற நறுமணம் மற்றும் சற்று உறுதியான அமைப்பு; தட்டையான ரொட்டிகள் மற்றும் பான்கேக்குகளுக்கு சிறந்தது."</string>
-    <string name="smart_gen_014" tools:ignore="PluralsCandidate">"விதைகள் 5 முதல் 8 வினாடிகள் வேகமாக வெடித்து, கருகாமல் கொட்டை போன்ற மணத்தை வெளியிடும்."</string>
-    <string name="smart_gen_015" tools:ignore="PluralsCandidate">"விரலால் அழுத்துங்கள்: மாவில் மென்மையான குழி விழுந்து, ஒட்டாமல் சிறிது மீண்டும் எழும்."</string>
-    <string name="smart_gen_016" tools:ignore="PluralsCandidate">"இரு பக்கங்களிலும் லேசான தேன் பொன்னிற மேல்படலம்; துண்டுகள் மென்மையாக இருக்க உடனே வெப்பத்திலிருந்து எடுக்கவும்."</string>
-    <string name="smart_gen_017" tools:ignore="PluralsCandidate">"குறிப்பிட்ட கலோரிகள் ஒரு பரிமாறலுக்கு மிக அதிகமாகத் தெரிகின்றன (மொத்த அளவின் கூட்டுத்தொகை அல்லது தட்டச்சுப் பிழையாக இருக்கலாம்)."</string>
-    <string name="smart_gen_018" tools:ignore="PluralsCandidate">"நார்ச்சத்துக் குறைவு (~%d g): வெள்ளரி கேரட் சாலட், 1 கொய்யா அல்லது ஆப்பிள், அல்லது 1 மேசைக்கரண்டி ஆளிவிதை சேர்க்கவும்."</string>
-    <string name="smart_gen_019" tools:ignore="PluralsCandidate">"உப்புச் சுவையை அதிகரிக்கும் பொருட்களைப் பாதியாகக் குறைத்து, இறுதியில் எண்ணெய் சேர்க்கும் ஒரு நிலையைத் தவிர்க்கவும்; புத்துணர்ச்சிக்கு எலுமிச்சைச் சாறு சேர்க்கவும்."</string>
-    <string name="smart_gen_020" tools:ignore="PluralsCandidate">"மாவு சிறிது நேரம் ரிப்பன் போல மடியும்; பேக் செய்த கேக் அழுத்தினால் மீண்டும் எழும், டூத்பிக் சுத்தமாக வெளிவரும்."</string>
-    <string name="smart_gen_021" tools:ignore="PluralsCandidate">"மீன் ஒளிபுகாமல் எளிதாக அடுக்குகளாகப் பிரியும்; கோழியின் தடிமனான துண்டிலிருந்து தெளிவான சாறு வரும் (உள்ளே 74 C)."</string>
-    <string name="smart_gen_022" tools:ignore="PluralsCandidate">"ஒரு நிறம் ஆழ்ந்த பொன்னிறமாகி, வறுத்த மணம் வந்து, பாத்திரம் சற்று உலர்ந்ததாக இருக்கும்."</string>
-    <string name="smart_gen_023" tools:ignore="PluralsCandidate">"%s பெரிய பொட்டலம் ~%.0f நாட்கள் நீடிக்கும், ஆனால் அதன் அடுக்கு ஆயுள் %d நாட்கள் மட்டுமே. வீணாவதைத் தடுக்க சிறியதாக வாங்கவும்."</string>
-    <string name="smart_gen_024" tools:ignore="PluralsCandidate">"அதிக கரையக்கூடிய நார்ச்சத்தும் கிரீமியான சுவையும்; கிச்சடி மற்றும் இட்லி மாவில் எளிதாகக் கலக்கும்."</string>
-    <string name="smart_gen_025" tools:ignore="PluralsCandidate">"அதிக பழுப்பு நிறம் கண்டறியப்பட்டது. ஸ்மூத்தி, பேக்கிங் அல்லது சமைத்த உணவுகளில் விரைவில் பயன்படுத்துவது சிறந்தது."</string>
-    <string name="smart_gen_026" tools:ignore="PluralsCandidate">"கடுகு எண்ணெயை லேசான புகை வரும் வரை சூடாக்கி, தாளிக்கும் முன் 15 வினாடிகள் குளிரவையுங்கள்."</string>
-    <string name="smart_gen_027" tools:ignore="PluralsCandidate">"மண் சுவை, தாதுக்கள் மற்றும் நார்ச்சத்து நிறைந்தது, தூய்மையாகப் பயன்படுத்தினால் இயற்கையாகவே குளூட்டன் இல்லாதது."</string>
-    <string name="smart_gen_028" tools:ignore="PluralsCandidate">"பால் சார்ந்த உணவுகளில் வெல்லத்தைக் கரைக்கும் முன் அடுப்பை அணைக்கவும் அல்லது வெப்பத்தைக் குறைக்கவும்."</string>
-    <string name="smart_gen_029" tools:ignore="PluralsCandidate">"கடந்த 30 நாட்களில் சமீபத்திய சமையல் பதிவுகள் இல்லை. இன்று இரவு சேமித்த விருப்பமான சமையல் குறிப்பை மீண்டும் சமைக்கவும்!"</string>
-    <string name="smart_gen_030" tools:ignore="PluralsCandidate">"பாத்திரம் சூடானதும் எண்ணெய் ஊற்றி, லேசான மின்னலுக்காகக் காத்திருந்து, முழு மசாலாக்களைச் சேர்க்கவும்."</string>
-    <string name="smart_gen_031" tools:ignore="PluralsCandidate">"கூர்மையான இனிப்பு உயர்வைத் தவிர்த்து கேரமல் ஆழத்தையும் சுவடு தாதுக்களையும் சேர்க்கிறது."</string>
-    <string name="smart_gen_032" tools:ignore="PluralsCandidate">"ஆழ்ந்த கேரமல் சுவை கிடைக்கும்; திரவ வெல்லம் பயன்படுத்தினால் சேர்க்கும் நீரைச் சற்று குறைக்கவும்."</string>
-    <string name="smart_gen_033" tools:ignore="PluralsCandidate">"பாதியாக உடைக்கும்போது வெளியே மென்மையாகவும் நடுவில் மெல்லிய உறுதியான புள்ளியும் இருக்கும்."</string>
-    <string name="smart_gen_034" tools:ignore="PluralsCandidate">"குறைந்த குளுட்டன் காரணமாக பார்ச்மென்ட் இடையே மெதுவாக உருட்டவும் அல்லது சற்று தடிமனான வட்டங்கள் செய்யவும்."</string>
-    <string name="smart_gen_035" tools:ignore="PluralsCandidate">"அதிகம் வீணாகும் பொருட்களுக்கு சிறிய பொட்டலங்களை வாங்கி, வாரத்தின் நடுவில் முதலில் பயன்படுத்துங்கள் சமையல் குறிப்புகளைச் சமைக்கவும்."</string>
-    <string name="smart_gen_036" tools:ignore="PluralsCandidate">"2 கப் தேநீர்: %1$d ml நீர், %2$d ml பால், %3$.0f தேக்கரண்டி தேயிலை, %4$.0f தேக்கரண்டி சர்க்கரை"</string>
-    <string name="smart_gen_037" tools:ignore="PluralsCandidate">"சர்க்கரை அல்லாத இனிப்பூட்டிகள் பேக் செய்த இனிப்புகளில் கேரமலாதலையும் பழுப்பு நிறத்தையும் குறைக்கும்."</string>
-    <string name="smart_gen_038" tools:ignore="PluralsCandidate">"அதிக புகைப் புள்ளி கொழுப்பு: கடும் புகையின்றி சூடான தாளிப்புக்கும் வறுப்பதற்கும் சிறந்தது."</string>
-    <string name="smart_gen_039" tools:ignore="PluralsCandidate">"லீடன்ஃப்ராஸ்ட் குறி: எண்ணெய் ஊற்றும் முன் ஒரு சிறிய நீர்த் துளி முத்து போல உருளும்."</string>
-    <string name="smart_gen_040" tools:ignore="PluralsCandidate">"தலைப்பு: %1$s\nபரிமாறல்கள்: %2$d\nசமையல் நிமிடம்: %3$d\n\nபொருட்கள்:\n%4$s\n\nபடிகள்:\n%5$s"</string>
-    <string name="smart_gen_041" tools:ignore="PluralsCandidate">"தயிர் சேர்க்கும் முன் வெப்பத்தைக் குறைத்து நன்றாகக் கலக்குங்கள், குழம்பு பிரியாமல் இருக்கும்."</string>
-    <string name="smart_gen_042" tools:ignore="PluralsCandidate">"நீர்த் துளிகள் வழுக்கி சுத்தமாக ஆவியாகும்; நிலையான சம வெப்பம் தக்கவைக்கப்படும்."</string>
-    <string name="smart_gen_043" tools:ignore="PluralsCandidate">"காலை உப்புமா, சில்லா மற்றும் இட்லிக்கு நிறைவான மெல்லும் தன்மையும் மிக அதிக நார்ச்சத்தும்."</string>
-    <string name="smart_gen_044" tools:ignore="PluralsCandidate">"சமையலறை சேமிப்பின் பயன்பாடு மிகச் சிறப்பாக உள்ளது. புதிய அத்தியாவசியப் பொருட்களைச் சரியான அளவிலான பொட்டலங்களில் வாங்கிக் கொண்டே இருங்கள்."</string>
-    <string name="smart_gen_045" tools:ignore="PluralsCandidate">"அடுத்த படி, மீண்டும் சொல், டைமர் நிலை என்று சொல்லவும், அல்லது ஒரு பொருளின் அளவைக் கேட்கவும்."</string>
-    <string name="smart_gen_046" tools:ignore="PluralsCandidate">"10 பெரியவர்களுக்கு விருந்து: %1$d ரொட்டிகள், %2$d கப் சாதம், %3$dg பனீர், %4$dg பருப்பு"</string>
-    <string name="smart_gen_047" tools:ignore="PluralsCandidate">"பிசையும்போது வெதுவெதுப்பான நீர் பயன்படுத்தி, மென்மையாகப் பிணைய மாவை 15 நிமிடங்கள் வையுங்கள்."</string>
-    <string name="smart_gen_048" tools:ignore="PluralsCandidate">"தனிப்பயனாக்கப்பட்ட சுவை மாற்ற நுண்ணறிவைப் பெற சில சேமித்த சமையல் குறிப்புகளைச் சமைக்கவும்."</string>
-    <string name="smart_gen_049" tools:ignore="PluralsCandidate">"புதிய மூலிகைகளின் புளிப்பு நிறைவான அடைத்த ரொட்டிகள் மற்றும் மசாலா உள்ளடக்கங்களை சமநிலைப்படுத்துகிறது."</string>
-    <string name="smart_gen_050" tools:ignore="PluralsCandidate">"வறுத்த கடலை பூந்தி மசாலா சாத வகைகளுடன் இனிய மொறுமொறுப்பைத் தருகிறது."</string>
-    <string name="smart_gen_051" tools:ignore="PluralsCandidate">"கூடுதல் தாவர புரதம் மற்றும் குறைந்த ஸ்டார்ச் அடர்த்தியுடன் மொறுமொறுப்பான பொன்னிற மேல்படலம்."</string>
-    <string name="smart_gen_052" tools:ignore="PluralsCandidate">"டோஃபுவை வறுக்கும் அல்லது மெதுவாக வேகவைக்கும் முன் அதிக நீரை நீக்க 15 நிமிடங்கள் அழுத்தி வையுங்கள்."</string>
-    <string name="smart_gen_053" tools:ignore="PluralsCandidate">"தேங்காய்ப் பால் ஊற்றிய பின் கடும் கொதிப்பைத் தவிர்க்கவும், பிரிவதைத் தடுக்க."</string>
-    <string name="smart_gen_054" tools:ignore="PluralsCandidate">"மீன் குழம்பை அதிக வெப்பத்தில் கொதிக்க வைக்காதீர்கள், இல்லையெனில் துண்டுகள் உடைந்து உலர்ந்துவிடும்."</string>
-    <string name="smart_gen_055" tools:ignore="PluralsCandidate">"நடுத்தர புகைப் புள்ளி எண்ணெய்: பூண்டு அல்லது மசாலா சேர்க்கும் முன் வெப்பத்தைக் குறைக்கவும்."</string>
-    <string name="smart_gen_056" tools:ignore="PluralsCandidate">"%s தொடர்ச்சியாக %s மற்றும் %s அன்று உள்ளது. பல்வகைமைக்காக ஒரு நாளை மாற்றுவதைப் பரிசீலிக்கவும்."</string>
-    <string name="smart_gen_057" tools:ignore="PluralsCandidate">"மென்மையான உலர் வறுத்த ரொட்டிகள் குழம்புகளையும் உலர் காய்கறிகளையும் எளிதாக எடுக்கின்றன."</string>
-    <string name="smart_gen_058" tools:ignore="PluralsCandidate">"மசாலா மோர் சுவையை புத்துணர்ச்சியாக்கி உணவுக்குப் பின் செரிமானத்திற்கு உதவுகிறது."</string>
-    <string name="smart_gen_059" tools:ignore="PluralsCandidate">"மொத்தம்: %1$d kcal | %2$.1fg P | %3$.1fg C | %4$.1fg F | %5$.1fg நார்ச்சத்து"</string>
-    <string name="smart_gen_060" tools:ignore="PluralsCandidate">"சமீபத்திய முக்கிய கருப்பொருள்: %s (%d முறை சமைத்தது). %d வகைகளில் நல்ல பன்முகத்தன்மை!"</string>
-    <string name="smart_gen_061" tools:ignore="PluralsCandidate">"இஞ்சி மற்றும் ஏலக்காய் தேநீர் காலை மற்றும் மாலையின் சிறந்த இணை."</string>
-    <string name="smart_gen_062" tools:ignore="PluralsCandidate">"வலுவான டிகாக்ஷன் காபி பாரம்பரிய தென்னிந்திய காலை உணவை நிறைவு செய்கிறது."</string>
-    <string name="smart_gen_063" tools:ignore="PluralsCandidate">"எதிர்கால இறக்குமதிகளில் மிளகாய் வரிகளைத் தானாகச் சரிசெய்ய கீழே விருப்பத்தை மாற்றவும்."</string>
-    <string name="smart_gen_064" tools:ignore="PluralsCandidate">"கிரீமி புளிப்பைக் காக்க அதிக வெப்பத்தில் 3 முதல் 5 நிமிடங்கள் குறைவாக மெதுவாகக் கொதிக்க வையுங்கள்."</string>
-    <string name="smart_gen_065" tools:ignore="PluralsCandidate">"விளிம்புகள் ஒளிபுகும் நிலையிலிருந்து அம்பர் நிறமாகச் சுருளும், இனிய மணம் வரும், கச்சா கடும் வாசனை இருக்காது."</string>
-    <string name="smart_gen_066" tools:ignore="PluralsCandidate">"வலுவான வெப்பம் விரைவான ஆவியாதல், மொறுமொறுப்பான விளிம்புகள் அல்லது கடும் கொதிப்பைத் தரும்."</string>
-    <string name="smart_gen_067" tools:ignore="PluralsCandidate">"மூடிய பாத்திரத்தில் 1 மேசைக்கரண்டி நீர் தெளித்து அல்லது மூடி நடுத்தரத்தில் மைக்ரோவேவ் செய்யவும்"</string>
-    <string name="smart_gen_068" tools:ignore="PluralsCandidate">"வயிறு நிறைவு நிலை %d/100 (%s). புரதம் %.0fg, நார்ச்சத்து %.0fg, நிகர கார்ப்ஸ் ~%.0fg."</string>
-    <string name="smart_gen_069" tools:ignore="PluralsCandidate">"இலேசான மொறுமொறுப்பு மென்மையான குழம்புகள் மற்றும் ஆறுதலான பருப்புகளுடன் நல்ல மாறுபாட்டைத் தருகிறது."</string>
-    <string name="smart_gen_070" tools:ignore="PluralsCandidate">"புளிப்பான ஊறுகாயின் ஒரு சிறிய கரண்டி எளிய அன்றாட ஆறுதல் உணவை உயர்த்துகிறது."</string>
-    <string name="smart_gen_071" tools:ignore="PluralsCandidate">"டிக்கிகளைப் பிணைக்க கூடுதல் திரவம் தேவையில்லை; உலர்ந்திருந்தால் 1 மேசைக்கரண்டி தயிர் சேர்க்கவும்."</string>
-    <string name="smart_gen_072" tools:ignore="PluralsCandidate">"பட்டியலிடப்பட்ட நேரம்: %1$d நிமிடம்\nஉங்கள் சரிசெய்யப்பட்ட மதிப்பீடு: %2$d நிமிடம் (%3$.2fx)"</string>
-    <string name="smart_gen_073" tools:ignore="PluralsCandidate">"டோஃபுவை இறுதி 4 நிமிடங்களில் சேர்க்கவும், துண்டுகள் மசாலாவை உறிஞ்சி உடையாமல் இருக்கும்."</string>
-    <string name="smart_gen_074" tools:ignore="PluralsCandidate">"தேங்காயின் மென்மையான கிரீம் தன்மை புளித்த மாவுப் பதார்த்தங்களை நிறைவு செய்கிறது."</string>
-    <string name="smart_gen_075" tools:ignore="PluralsCandidate">"குளிர்ந்த எலுமிச்சையும் கருப்பு உப்பும் மொறுமொறுப்பான மற்றும் காரமான சிற்றுண்டிகளின் கனத்தைக் குறைக்கின்றன."</string>
-    <string name="smart_gen_076" tools:ignore="PluralsCandidate">"மீண்டும் சூடாக்கிய பின் புதிய கொத்தமல்லி அல்லது எலுமிச்சைச் சாறு சேர்த்து முடிக்கவும்."</string>
-    <string name="smart_gen_077" tools:ignore="PluralsCandidate">"தயாரிப்பு, ஓய்வு அல்லது இறுதி நிலைக்கு செயலில் உள்ள பர்னர் வெப்பம் தேவையில்லை."</string>
-    <string name="smart_gen_078" tools:ignore="PluralsCandidate">"நீராவி உதிர்ந்த தானியங்களை மீட்கும்; ஒரு முறை மட்டும் நன்றாகச் சூடாகும் வரை மீண்டும் சூடாக்கவும்."</string>
-    <string name="smart_gen_079" tools:ignore="PluralsCandidate">"ரொட்டிகளை மூடாமல் மைக்ரோவேவ் செய்யாதீர்கள், இல்லையெனில் ஒரு நிமிடத்தில் மெல்லும் தன்மை கொண்டதாகிவிடும்."</string>
-    <string name="smart_gen_080" tools:ignore="PluralsCandidate">"வெற்றுப் பாத்திரத்தை அதிக வெப்பத்தில் ஒருபோதும் முன்சூடாக்காதீர்கள்; எண்ணெய் அல்லது பொருட்களை முன்னதாகச் சேர்க்கவும்."</string>
-    <string name="smart_gen_081" tools:ignore="PluralsCandidate">"%s சிறந்தது (100g க்கு %.1f%%% சேமிப்பு) மற்றும் ~%.0f நாட்களுக்குள் முடிந்துவிடும்."</string>
-    <string name="smart_gen_082" tools:ignore="PluralsCandidate">"%s இல் உள்ள மறைந்த உப்பைக் கவனிக்கவும்; முக்கிய குழம்பில் உப்பு சேர்க்கும் முன் சுவைத்துப் பார்க்கவும்."</string>
-    <string name="smart_gen_083" tools:ignore="PluralsCandidate">"ஒரு கப்புக்கு 1 முதல் 2 மேசைக்கரண்டி கூடுதல் சூடான நீர் சேர்த்து மாவை 15 நிமிடம் வைக்கவும்."</string>
-    <string name="smart_gen_084" tools:ignore="PluralsCandidate">"கட்டுப்படுத்தப்பட்ட ஆவியாதல் மற்றும் நிறத்திற்கான வழக்கமான பாதுகாப்பான சமையல் வெப்பம்."</string>
-    <string name="smart_gen_085" tools:ignore="PluralsCandidate">"பால் இனிப்புகளைக் குறைந்த வெப்பத்தில் மெதுவாகச் சூடாக்கவும்; உலர் இனிப்புகளை அறை வெப்பநிலையில் பரிமாறவும்"</string>
-    <string name="smart_gen_086" tools:ignore="PluralsCandidate">"%s ஐ இப்போதே சேர்க்கவும்: ~%d நாட்களில் தீர்ந்துவிடும் (அடுத்ததற்கு அடுத்த கொள்முதல் பயணத்திற்கு முன்)."</string>
-    <string name="smart_gen_087" tools:ignore="PluralsCandidate">"%s க்கு ~%d நாட்கள் மீதமுள்ளன; உங்கள் அடுத்த கொள்முதல் பயணம் வரை காத்திருக்கவும்."</string>
-    <string name="smart_gen_088" tools:ignore="PluralsCandidate">"சமநிலையான வெப்பம் எண்ணெயில் புகை எழாமல் நறுமணப் பொருட்களைச் சமமாக மலரச் செய்யும்."</string>
-    <string name="smart_gen_089" tools:ignore="PluralsCandidate">"1 கப் ஊறவைத்த சிறுதானியத்திற்கு 2 கப் நீர் பயன்படுத்தவும் (முதலில் 20 நிமிடம் ஊறவைக்கவும்)."</string>
-    <string name="smart_gen_090" tools:ignore="PluralsCandidate">"ஸ்டார்ச் பிணைப்பைச் செயல்படுத்த சூடான நீரில் பிசையவும்; மெதுவாக உருட்டவும்."</string>
-    <string name="smart_gen_091" tools:ignore="PluralsCandidate">"அடர்த்தியான குளிர்ந்த தயிர் வலுவான கரம் மசாலா மற்றும் மிளகாய் காரத்தை அமைதிப்படுத்துகிறது."</string>
-    <string name="smart_gen_092" tools:ignore="PluralsCandidate">"ஈரமான பேரிச்சை பசையைப் பயன்படுத்தும்போது ஒரு கப்புக்கு திரவத்தை 2 மேசைக்கரண்டி குறைக்கவும்."</string>
-    <string name="smart_gen_093" tools:ignore="PluralsCandidate">"மென்மையான நிலையான வெப்பம் கருகுவதைத் தடுத்து சுவைகள் கலக்க விடும்."</string>
-    <string name="smart_gen_094" tools:ignore="PluralsCandidate">"வெப்ப அதிர்ச்சியால் விரிசலைத் தடுக்க எப்போதும் குறைந்த வெப்பத்தில் தொடங்கவும்."</string>
-    <string name="smart_gen_095" tools:ignore="PluralsCandidate">"குறிப்பிட்ட %d kcal, மேக்ரோ ஆற்றல் %d kcal இலிருந்து %.0f%%% வேறுபடுகிறது."</string>
-    <string name="smart_gen_096" tools:ignore="PluralsCandidate">"குளிர்ந்த தயிரும் மொறுமொறுப்பான வெள்ளரியும் சூடான மசாலாக்களை மென்மையாக்குகின்றன."</string>
-    <string name="smart_gen_097" tools:ignore="PluralsCandidate,TypographyFractions">"முதலில் 3 நிமிடம் உலர வறுத்து ஒரு கப்புக்கு 1/4 கப் கூடுதல் நீர் சேர்க்கவும்."</string>
-    <string name="smart_gen_098" tools:ignore="PluralsCandidate">"அடுத்த படி, மீண்டும் சொல், எவ்வளவு நேரம் மீதம், அல்லது எவ்வளவு உப்பு என்று கேட்டுப் பார்க்கவும்."</string>
-    <string name="smart_gen_099" tools:ignore="PluralsCandidate">"பாயசம் இரவில் கெட்டியானால் சிறிது வெதுவெதுப்பான பால் கலக்கவும்."</string>
-    <string name="smart_gen_100" tools:ignore="PluralsCandidate">"இந்த சமையல் குறிப்பில் எண்ணெய் மற்றும் சோடியத்தின் சமநிலையான அறிகுறிகள் கண்டறியப்பட்டன."</string>
-    <string name="smart_gen_101" tools:ignore="PluralsCandidate">"இலகுவான நீர்ச்சத்துள்ள சுரைக்காய், இதமான பொரியல் மற்றும் கோஃப்தாவிற்கு ஏற்றது."</string>
-    <string name="smart_gen_102" tools:ignore="PluralsCandidate">"தென்னிந்திய மற்றும் குஜராத்தி தாளிப்பில் எலுமிச்சை போன்ற வறுத்த மணம்."</string>
-    <string name="smart_gen_103" tools:ignore="PluralsCandidate">"பிரகாசமான பச்சை நிறம் கண்டறியப்பட்டது. இன்னும் உறுதியாகவும் புதியதாகவும் இருக்கலாம்."</string>
-    <string name="smart_gen_104" tools:ignore="PluralsCandidate">"குழம்பு பளபளப்பாக இருக்க ஒரு கரண்டி வெதுவெதுப்பான நீர் அல்லது ஸ்டாக் சேர்க்கவும்."</string>
-    <string name="smart_gen_105" tools:ignore="PluralsCandidate">"இரட்டிப்பு அளவு சமைத்து, பாதியை நாளைய மதிய உணவுப் பெட்டிக்காக வைக்கவும்."</string>
-    <string name="smart_gen_106" tools:ignore="PluralsCandidate">"மென்மையான புகைச் சுவையுள்ள சதை, வறுப்பதற்கும் கெட்டியான குழம்புகளுக்கும் சிறந்தது."</string>
-    <string name="smart_gen_107" tools:ignore="PluralsCandidate">"வெப்பமான கசப்பு-இனிப்பு மூலிகை, ரொட்டிகள், பருப்புகள் மற்றும் கறிகளின் சுவையை உயர்த்தும்."</string>
-    <string name="smart_gen_108" tools:ignore="PluralsCandidate">"சட்னி, லட்டு மற்றும் கறிகளுக்கு வறுத்த கொட்டை போன்ற மொறுமொறுப்பு."</string>
-    <string name="smart_gen_109" tools:ignore="PluralsCandidate">"கால்சியம் நிறைந்த மண் சுவை சிறுதானியம், ரொட்டி மற்றும் கஞ்சிக்கு சிறந்தது."</string>
-    <string name="smart_gen_110" tools:ignore="PluralsCandidate">"மென்மையான மசாலாக்களும் கொட்டைகளும் மென்மையான வெப்பத்திற்கு மேல் விரைவாகக் கருகும்."</string>
-    <string name="smart_gen_111" tools:ignore="PluralsCandidate">"%s (%s): உறைந்த பொருட்களை இரவு முழுவதும் உருக குளிர்சாதனப் பெட்டியில் வைக்கவும்."</string>
-    <string name="smart_gen_112" tools:ignore="PluralsCandidate">"மென்மையான புல் போன்ற சுவையுள்ள காய்கறி, உலர வதக்கினால் மொறுமொறுப்பாகும்."</string>
-    <string name="smart_gen_113" tools:ignore="PluralsCandidate">"தொடர்: %1$d நிமிடம் | இணை: %2$d நிமிடம் | சேமிப்பு: %3$d நிமிடம்"</string>
-    <string name="smart_gen_114" tools:ignore="PluralsCandidate">"முழுவதும் நீராவி எழும் வரை அடுப்பில் மெதுவாகக் கொதிக்க வையுங்கள் (74 C)"</string>
-    <string name="smart_gen_115" tools:ignore="PluralsCandidate">"சூடான எண்ணெய் அல்லது நெய்யில் வெளிப்படும் வெங்காயம்-பூண்டு போன்ற காரச் சுவை மணம்."</string>
-    <string name="smart_gen_116" tools:ignore="PluralsCandidate">"மாவுக் கலவை, கடி மற்றும் லட்டுவிற்கு கொட்டைச் சுவையுள்ள குளுட்டன் இல்லாத மாவு."</string>
-    <string name="smart_gen_117" tools:ignore="PluralsCandidate">"சாம்பார், ரசம் மற்றும் சாட்டின் ஆழமான இனிப்பு-புளிப்பு அடித்தளம்."</string>
-    <string name="smart_gen_118" tools:ignore="PluralsCandidate">"மொறுமொறுப்பான காரச் சிற்றுண்டிக்கு விரைவில் ஊறும் அரிசி அவல்."</string>
-    <string name="smart_gen_119" tools:ignore="PluralsCandidate">"மென்மையான நறுமண சாதம் வீட்டு முறை நிறைவான குழம்பை உறிஞ்சுகிறது."</string>
-    <string name="smart_gen_120" tools:ignore="PluralsCandidate">"பிரியாணி, ஊறுகாய் மற்றும் தேநீரில் அதிமதுரம் போன்ற இனிப்பு வெப்பம்."</string>
-    <string name="smart_gen_121" tools:ignore="PluralsCandidate">"குறைந்த வெப்பத்தில் மூடிய பாத்திரத்தில் 3 முதல் 4 நிமிடங்கள் மெதுவாகச் சூடாக்கவும்"</string>
-    <string name="smart_gen_122" tools:ignore="PluralsCandidate">"நீராவி வெளியேற 10 நிமிடங்கள் மூடாமல் குளிரவைத்து, பின் சுற்றவும்"</string>
-    <string name="smart_gen_123" tools:ignore="PluralsCandidate">"நடுத்தர குறைந்த வெப்பத்தில் மூடிய சாஸ்பேனில், இடையில் கிளறிக்கொண்டு"</string>
-    <string name="smart_gen_124" tools:ignore="PluralsCandidate">"தைம் போன்ற வலுவான மணம், பராத்தாக்கள் மற்றும் பக்கோடாக்களில் சிறந்தது."</string>
-    <string name="smart_gen_125" tools:ignore="PluralsCandidate">"புளிப்பைச் சமநிலைப்படுத்தும் கேரமல் போன்ற சுத்திகரிக்கப்படாத கரும்பு இனிப்பு."</string>
-    <string name="smart_gen_126" tools:ignore="PluralsCandidate">"நீரை 20%% அதிகரித்து 8 முதல் 10 நிமிடம் கூடுதலாக மெதுவாக வேகவைக்கவும்."</string>
-    <string name="smart_gen_127" tools:ignore="PluralsCandidate">"அன்றாட இந்தியத் தாளிப்பின் மண் போன்ற புகைச் சுவை அடித்தளம்."</string>
-    <string name="smart_gen_128" tools:ignore="PluralsCandidate">"தேநீர், பாயசம் மற்றும் பிரியாணிக்கு மலர் போன்ற இனிப்பு மணம்."</string>
-    <string name="smart_gen_129" tools:ignore="PluralsCandidate">"முழு மசாலா சாதம் மற்றும் கறிகளில் இனிப்பான மரம் போன்ற வெப்பம்."</string>
-    <string name="smart_gen_130" tools:ignore="PluralsCandidate">"இன்று மேலும் %d கிளாஸ் குடிக்க இலக்கு வைக்கவும் (%d/%d இலக்கு%s)."</string>
-    <string name="smart_gen_131" tools:ignore="PluralsCandidate">"நீண்ட சமையல் நேரம் (%d நிமிடம்): நிமிடங்களா மணிநேரமா எனச் சரிபார்க்கவும்."</string>
-    <string name="smart_gen_132" tools:ignore="PluralsCandidate">"மாவுடன் 50:50 இல் தொடங்கி, பயிற்சியுடன் 100%% வரை செல்லவும்"</string>
-    <string name="smart_gen_133" tools:ignore="PluralsCandidate,TypographyFractions">"1 கப் சர்க்கரைக்கு 3/4 கப் பேரிச்சை பசை அல்லது வெல்லம் பயன்படுத்தவும்"</string>
-    <string name="smart_gen_134" tools:ignore="PluralsCandidate">"மதிப்பெண்: %1$d/100\nபயன்படுத்தியவை: %2$d | வீண்/காலாவதி: %3$d"</string>
-    <string name="smart_gen_135" tools:ignore="PluralsCandidate">"மென்மையான மாணிக்க நிறத்துடன் கடலோரப் பழம் போன்ற புதிய புளிப்பு."</string>
-    <string name="smart_gen_136" tools:ignore="PluralsCandidate">"பழுத்ததாகத் தெரிகிறது, இன்று அல்லது நாளை சாப்பிடத் தயாராக உள்ளது."</string>
-    <string name="smart_gen_137" tools:ignore="PluralsCandidate">"சரிசெய்யப்பட்ட செயலில் சமையல் நேரம்: %d நிமிடங்கள் (%d நிமிடங்களிலிருந்து)."</string>
-    <string name="smart_gen_138" tools:ignore="PluralsCandidate">"60 நிமிடங்களுக்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள் (சூடாக ஒருபோதும் விடாதீர்கள்)"</string>
-    <string name="smart_gen_139" tools:ignore="PluralsCandidate">"காற்றுப்புகாத பாத்திரத்தில் 2 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
-    <string name="smart_gen_140" tools:ignore="PluralsCandidate">"சூடான உலர்ந்த இரும்புத் தவாவில் ஒவ்வொரு பக்கமும் 20 முதல் 30 வினாடிகள்"</string>
-    <string name="smart_gen_141" tools:ignore="PluralsCandidate">"மென்மையான மிளகு போன்ற வெப்பமுள்ள பொன்னிற மண் சுவை மசாலா."</string>
-    <string name="smart_gen_142" tools:ignore="PluralsCandidate">"%s (%s): இன்றிரவே தயாரிப்பைத் தொடங்கவும் (%d மணி நேரம் முன்கூட்டியே தேவை)."</string>
-    <string name="smart_gen_143" tools:ignore="PluralsCandidate">"கூடுதல் சாலட்டுடன் கொடுக்கவும் அல்லது தானியத்திற்குப் பதிலாக சிறுதானியம் பயன்படுத்தவும்"</string>
-    <string name="smart_gen_144" tools:ignore="PluralsCandidate">"அதிக எண்ணெய் அளவைச் சரிபார்க்கவும் (ஆழமாகப் பொரிப்பதாக இல்லாவிட்டால்): %s"</string>
-    <string name="smart_gen_145" tools:ignore="PluralsCandidate">"ரோல்டு ஓட்ஸ் (கரடுமுரடாக அரைத்தது) அல்லது உடைந்த தாலியா"</string>
-    <string name="smart_gen_146" tools:ignore="PluralsCandidate">"சரிசெய்யப்பட்ட பேக்கிங் வெப்பநிலை: %d C (%d C இலிருந்து)."</string>
-    <string name="smart_gen_147" tools:ignore="PluralsCandidate">"பக்கத்தில் கூடுதல் தயிர், பனீர் அல்லது வேகவைத்த முட்டை கொடுக்கவும்"</string>
-    <string name="smart_gen_148" tools:ignore="PluralsCandidate">"சோளம் அல்லது கம்பு மாவு"</string>
-    <string name="smart_gen_149" tools:ignore="PluralsCandidate">"200 C / 20m அடுப்பு -&gt; %1$d C / %2$dm ஏர் ஃப்ரையர்"</string>
-    <string name="smart_gen_150" tools:ignore="PluralsCandidate">"%d kcal, %dg புரதம், %dg நார்ச்சத்து (இலக்கு %s)"</string>
-    <string name="smart_gen_151" tools:ignore="PluralsCandidate">"பொருட்கள் பட்டியலில் %1$s எனக்குக் கிடைக்கவில்லை."</string>
-    <string name="smart_gen_152" tools:ignore="PluralsCandidate">"வெதுவெதுப்பாகும் வரை குளிரவைத்து 2 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
-    <string name="smart_gen_153" tools:ignore="PluralsCandidate">"தினை அல்லது குதிரைவாலி"</string>
-    <string name="smart_gen_154" tools:ignore="PluralsCandidate">"வறுத்த கடலை மாவு அல்லது நொறுக்கிய ஓட்ஸ்"</string>
-    <string name="smart_gen_155" tools:ignore="PluralsCandidate">"ஆழமற்ற பாத்திரத்தில் குளிரவைத்து 1 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
-    <string name="smart_gen_156" tools:ignore="PluralsCandidate">"வழக்கத்திற்கு மாறாக அதிக பேக்கிங் பவுடர் அளவு: %s"</string>
-    <string name="smart_gen_157" tools:ignore="PluralsCandidate">"ஸ்டீல் கட் ஓட்ஸ் அல்லது கையால் குத்திய பழுப்பு அரிசி"</string>
-    <string name="smart_gen_158" tools:ignore="PluralsCandidate">"இதுவரை திட்டமிடப்பட்ட புரத மூலங்கள் எதுவும் கண்டறியப்படவில்லை."</string>
-    <string name="smart_gen_159" tools:ignore="PluralsCandidate">"பேரிச்சை பசை, சுத்திகரிக்கப்படாத வெல்லம் அல்லது ஸ்டீவியா"</string>
-    <string name="smart_gen_160" tools:ignore="PluralsCandidate">"இப்போது எந்த கவுண்ட்டவுன் டைமரும் இயங்கவில்லை."</string>
-    <string name="smart_gen_161" tools:ignore="PluralsCandidate">"%1$d நிமிடம் மற்றும் %2$d வினாடி மீதமுள்ளது."</string>
-    <string name="smart_gen_162" tools:ignore="PluralsCandidate">"திட்டமிடப்பட்ட உணவுகளுக்கு சமையலறை சேமிப்பு போதுமானதாகத் தெரிகிறது."</string>
-    <string name="smart_gen_163" tools:ignore="PluralsCandidate">"பால் இனிப்புகளை 2 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
-    <string name="smart_gen_164" tools:ignore="PluralsCandidate,TypographyFractions">"1 கப் தூளுக்கு 3/4 கப் கடலை மாவு அல்லது ஓட்ஸ்"</string>
-    <string name="smart_gen_165" tools:ignore="PluralsCandidate">"T+%1$dm (%2$dm) [%3$s]\nபடி %4$d: %5$s"</string>
-    <string name="smart_gen_166" tools:ignore="PluralsCandidate">"குளிர்சாதன பெட்டி: %1$d நாட்கள் | உறைவிப்பான்: %2$d நாட்கள்"</string>
-    <string name="smart_gen_167" tools:ignore="PluralsCandidate">"நீர் அருந்தும் இலக்கு எட்டப்பட்டது (%d/%d கிளாஸ்)."</string>
-    <string name="smart_gen_168" tools:ignore="PluralsCandidate">"எதுவும் கண்டறியப்படவில்லை. எப்போது வேண்டுமானாலும் சமைக்கத் தயார்."</string>
-    <string name="smart_gen_169" tools:ignore="PluralsCandidate">"பொதுவான மாற்றத்தின் விளைவு குறிப்பு (தயிர்):"</string>
-    <string name="smart_gen_170" tools:ignore="PluralsCandidate">"தொடர்ச்சியான நாட்களில் நல்ல வகை உள்ளது."</string>
-    <string name="smart_gen_171" tools:ignore="PluralsCandidate">"படிகளில் குறிப்பிடப்பட்ட ஆனால் பட்டியலிடப்படாதவை: %1$s"</string>
-    <string name="smart_gen_172" tools:ignore="PluralsCandidate">"மேக்ரோக்களும் கலோரிகளும் ஒத்திசைவாகத் தெரிகின்றன."</string>
-    <string name="smart_gen_173" tools:ignore="PluralsCandidate">"வழக்கத்திற்கு மாறாக அதிக மஞ்சள் அளவு: %s"</string>
-    <string name="smart_gen_174" tools:ignore="PluralsCandidate">"கோதுமை மாவு + 25%% கேழ்வரகு அல்லது சோளம்"</string>
-    <string name="smart_gen_175" tools:ignore="PluralsCandidate">"பசலைக்கீரையுடன் ஒரு சிட்டிகை செலரி விதை"</string>
-    <string name="smart_gen_176" tools:ignore="PluralsCandidate">"திரவ மாற்றம்: %%+d%%% நீர் அல்லது ஸ்டாக்."</string>
-    <string name="smart_gen_177" tools:ignore="PluralsCandidate">"விளைபொருளின் மேற்பரப்பைத் தனிமைப்படுத்த முடியவில்லை."</string>
-    <string name="smart_gen_178" tools:ignore="PluralsCandidate">"மேற்பரப்பில் குறைந்தபட்ச பழுப்பு நிறம் கண்டறியப்பட்டது."</string>
-    <string name="smart_gen_179" tools:ignore="PluralsCandidate">"தினசரி மேக்ரோக்கள் சரியாக இலக்கில் உள்ளன."</string>
-    <string name="smart_gen_180" tools:ignore="PluralsCandidate">"கோகும் அல்லது எலுமிச்சைச் சாறுடன் வெல்லம்"</string>
-    <string name="smart_gen_181" tools:ignore="PluralsCandidate">"பட்டியலில் உள்ளது ஆனால் படிகளில் இல்லை: %s"</string>
-    <string name="smart_gen_182" tools:ignore="PluralsCandidate">"மிளகாய்/தாளிப்பு சேர்க்கும் முன் பங்கை எடுத்து வைக்கவும்"</string>
-    <string name="smart_gen_183" tools:ignore="PluralsCandidate">"வழக்கத்திற்கு மாறாக அதிக உப்பு அளவு: %s"</string>
-    <string name="smart_gen_184" tools:ignore="PluralsCandidate">"முந்தைய படிக்குத் திரும்புகிறது."</string>
-    <string name="smart_gen_185" tools:ignore="PluralsCandidate">"பட்டியலிடப்பட்ட ஆனால் படிகளில் பயன்படுத்தப்படாதவை: %1$s"</string>
-    <string name="smart_gen_186" tools:ignore="PluralsCandidate">"அனீஸ் விதை அல்லது நசுக்கிய கொத்தமல்லி"</string>
-    <string name="smart_gen_187" tools:ignore="PluralsCandidate">"வீட்டு மசாலா காரணி: %1$.2fx"</string>
-    <string name="smart_gen_188" tools:ignore="PluralsCandidate">"கூடுதல் பூண்டுப் பொடி (ஜைன உணவிற்கு அல்ல)"</string>
-    <string name="smart_gen_189" tools:ignore="PluralsCandidate">"ஆய்வு செய்ய எந்தப் படமும் இல்லை."</string>
-    <string name="smart_gen_190" tools:ignore="PluralsCandidate">"%d நிமிடங்கள் முன்னதாக %s க்கு நேரம் ஒதுக்குங்கள்."</string>
-    <string name="smart_gen_191" tools:ignore="PluralsCandidate">"எலுமிச்சைத் தோல் துருவலுடன் ஒரு சிட்டிகை துளசி"</string>
-    <string name="smart_gen_192" tools:ignore="PluralsCandidate">"கோதுமை மாவு (தட்டையான ரொட்டிகள்)"</string>
-    <string name="smart_gen_193" tools:ignore="PluralsCandidate">"பரிந்துரைக்கப்பட்ட கலோரிகள்: %1$d kcal"</string>
-    <string name="smart_gen_194" tools:ignore="PluralsCandidate">"6 மாதங்களுக்கு மேல் தொடப்படாதவை: %1$d"</string>
-    <string name="smart_gen_195" tools:ignore="PluralsCandidate">"%.1f மணி நேரம் முன்னதாக %s க்காகத் தொடங்குங்கள்."</string>
-    <string name="smart_gen_196" tools:ignore="PluralsCandidate">"அரிசி மாவுடன் பருப்பு மாவு"</string>
-    <string name="smart_gen_197" tools:ignore="PluralsCandidate">"அட்டைப் புகைப்படம் அல்லது ஊடக இணைப்பு இல்லை"</string>
-    <string name="smart_gen_198" tools:ignore="PluralsCandidate">"முதன்மை மீண்டும் வரும் பொருட்கள்: %1$s"</string>
-    <string name="smart_gen_199" tools:ignore="PluralsCandidate">"இன்னும் நெருங்கிய வகைகள் கிடைக்கவில்லை."</string>
-    <string name="smart_gen_200" tools:ignore="PluralsCandidate">"சேமிப்பில் வைக்கவும் (சிட்டிகை/மசாலா):"</string>
-    <string name="smart_gen_201" tools:ignore="PluralsCandidate">"%s — காரம் ~%d%%% (%.2fx): %s"</string>
-    <string name="smart_gen_202" tools:ignore="PluralsCandidate">"செயலில் (காத்திருப்பின் போது ஒன்றாக)"</string>
-    <string name="smart_gen_203" tools:ignore="PluralsCandidate">"45 முதல் 75 வினாடிகள் (குறைவு முதல் நடுத்தரம்)"</string>
-    <string name="smart_gen_204" tools:ignore="PluralsCandidate">"கேரவே அல்லது கொத்தமல்லிப் பொடி"</string>
-    <string name="smart_gen_205" tools:ignore="PluralsCandidate">"1 கப் சாதத்திற்கு 1 கப் சிறுதானியம்"</string>
-    <string name="smart_gen_206" tools:ignore="PluralsCandidate">"வெள்ளை சாதம் (கிச்சடி / தோசை)"</string>
-    <string name="smart_gen_207" tools:ignore="PluralsCandidate">"சாதத்தில் 50%% முதல் 100%% வரை மாற்றவும்"</string>
-    <string name="smart_gen_208" tools:ignore="PluralsCandidate">"வேகமான வார இரவு வெற்றி: %1$s"</string>
-    <string name="smart_gen_209" tools:ignore="PluralsCandidate">"திறக்க மேலும் உணவுகளைச் சமைக்கவும்"</string>
-    <string name="smart_gen_210" tools:ignore="PluralsCandidate">"உச்ச பருவ விளைபொருள்: %1$s"</string>
-    <string name="smart_gen_211" tools:ignore="PluralsCandidate">"ஒரு சிட்டிகை குங்குமப்பூ (நிறத்திற்கு மட்டும்)"</string>
-    <string name="smart_gen_212" tools:ignore="PluralsCandidate">"சோளம் அல்லது முழு கோதுமை மாவு"</string>
-    <string name="smart_gen_213" tools:ignore="PluralsCandidate">"ஊறவைத்த பொரி அல்லது ஓட்ஸ்"</string>
-    <string name="smart_gen_214" tools:ignore="PluralsCandidate">"தயாரிப்பு மற்றும் சமையல் நேரம் கொடுக்கப்படவில்லை"</string>
-    <string name="smart_gen_215" tools:ignore="PluralsCandidate">"தென்னிந்திய ஃபில்டர் காபி"</string>
-    <string name="smart_gen_216" tools:ignore="PluralsCandidate">"பொருள் சலிப்பு எச்சரிக்கைகள்:"</string>
-    <string name="smart_gen_217" tools:ignore="PluralsCandidate">"கணிக்கப்பட்ட விடுபட்ட அடிப்படைப் பொருட்கள்:"</string>
-    <string name="smart_gen_218" tools:ignore="PluralsCandidate">"சமையல் குறிப்புத் தரவு எதுவும் இல்லை."</string>
-    <string name="smart_gen_219" tools:ignore="PluralsCandidate">"இறுதியில் உப்பு/ஊறுகாய் சேர்க்க வேண்டாம்"</string>
-    <string name="smart_gen_220" tools:ignore="PluralsCandidate">"வெள்ளை ரொட்டி / ரொட்டித் தூள்"</string>
-    <string name="smart_gen_221" tools:ignore="PluralsCandidate">"தற்போதைய திட்டத்தில் எதுவும் இல்லை."</string>
-    <string name="smart_gen_222" tools:ignore="PluralsCandidate">"ஒரு சிட்டிகை ஜாதிக்காய் அல்லது பட்டை"</string>
-    <string name="smart_gen_223" tools:ignore="PluralsCandidate">"அடுத்த படிக்குச் செல்கிறது."</string>
-    <string name="smart_gen_224" tools:ignore="PluralsCandidate">"நொதித்தல் வழிகாட்டி: %1$s"</string>
-    <string name="smart_gen_225" tools:ignore="PluralsCandidate">"%1$s (500g மாவு மாதிரி)"</string>
-    <string name="smart_gen_226" tools:ignore="PluralsCandidate">"ரிப்பன் அல்லது டூத்பிக் சோதனை"</string>
-    <string name="smart_gen_227" tools:ignore="PluralsCandidate">"பச்சை பீன்ஸ் அல்லது சுரைக்காய் வகை (ஜூக்கினி)"</string>
-    <string name="smart_gen_228" tools:ignore="PluralsCandidate">"ஜூக்கினி அல்லது பீர்க்கங்காய்"</string>
-    <string name="smart_gen_229" tools:ignore="PluralsCandidate">"புளிக் கூழ் அல்லது மாங்காய்ப் பொடி (அம்சூர்)"</string>
-    <string name="smart_gen_230" tools:ignore="PluralsCandidate">"நசுக்கிய வறுத்த வேர்க்கடலை"</string>
-    <string name="smart_gen_231" tools:ignore="PluralsCandidate">"கேசியா பட்டை அல்லது ஆல்ஸ்பைஸ்"</string>
-    <string name="smart_gen_232" tools:ignore="PluralsCandidate">"%1$d வினாடி மீதமுள்ளது."</string>
-    <string name="smart_gen_233" tools:ignore="PluralsCandidate">"150 முதல் 210 வினாடிகள் (நடுத்தரம்)"</string>
-    <string name="smart_gen_234" tools:ignore="PluralsCandidate">"பரிமாறும் எண்ணிக்கை கொடுக்கப்படவில்லை"</string>
-    <string name="smart_gen_235" tools:ignore="PluralsCandidate">"புதினா கொத்தமல்லி சட்னி"</string>
-    <string name="smart_gen_236" tools:ignore="PluralsCandidate">"ஷிகஞ்சி (எலுமிச்சை நீர்)"</string>
-    <string name="smart_gen_237" tools:ignore="PluralsCandidate">"விரைவு சமநிலை சேர்க்கைகள்:"</string>
-    <string name="smart_gen_238" tools:ignore="PluralsCandidate">"அதிக சோடியம் அறிகுறிகள்: %1$s"</string>
-    <string name="smart_gen_239" tools:ignore="PluralsCandidate">"அரிசி மற்றும் தானிய விகிதங்கள்:"</string>
-    <string name="smart_gen_240" tools:ignore="PluralsCandidate">"90 முதல் 135 வினாடிகள் (நடுத்தரம்)"</string>
-    <string name="smart_gen_241" tools:ignore="PluralsCandidate">"ஜூக்கினி அல்லது காளான்"</string>
-    <string name="smart_gen_242" tools:ignore="PluralsCandidate">"வீட்டில் செய்த மாங்காய் ஊறுகாய்"</string>
-    <string name="smart_gen_243" tools:ignore="PluralsCandidate">"மைதா (சுத்திகரிக்கப்பட்ட மாவு)"</string>
-    <string name="smart_gen_244" tools:ignore="PluralsCandidate">"எண்ணெய்/நெய் நிலைகள்: %1$s"</string>
-    <string name="smart_gen_245" tools:ignore="PluralsCandidate">"தைம் அல்லது சீரகம்"</string>
-    <string name="smart_gen_246" tools:ignore="PluralsCandidate">"வறுத்த மசாலா அப்பளம்"</string>
-    <string name="smart_gen_247" tools:ignore="PluralsCandidate">"ஆவியில் வேகவைத்த பாஸ்மதி சாதம்"</string>
-    <string name="smart_gen_248" tools:ignore="PluralsCandidate">"படி %1$d விளக்கம்:"</string>
-    <string name="smart_gen_249" tools:ignore="PluralsCandidate">"%1$s (%2$d வகைகள்)"</string>
-    <string name="smart_gen_250" tools:ignore="PluralsCandidate">"ஆரோக்கியமானவை: %1$d / %2$d"</string>
-    <string name="smart_gen_251" tools:ignore="PluralsCandidate">"கரம் மசாலா (100g):"</string>
-    <string name="smart_gen_252" tools:ignore="PluralsCandidate">"செயலற்றது (கைகள் ஓய்வு)"</string>
-    <string name="smart_gen_253" tools:ignore="PluralsCandidate">"240 முதல் 300 வினாடிகள் (குறைவு)"</string>
-    <string name="smart_gen_254" tools:ignore="PluralsCandidate">"தினசரிக்கு நல்ல தேர்வு"</string>
-    <string name="smart_gen_255" tools:ignore="PluralsCandidate">"மேக்ரோ தகவல் எதுவும் வழங்கப்படவில்லை."</string>
-    <string name="smart_gen_256" tools:ignore="PluralsCandidate">"இனிப்பு பஞ்சாபி லஸ்ஸி"</string>
-    <string name="smart_gen_257" tools:ignore="PluralsCandidate">"சுத்திகரிக்கப்பட்ட வெள்ளை சர்க்கரை"</string>
-    <string name="smart_gen_258" tools:ignore="PluralsCandidate">"டைமரைத் தொடங்குகிறது."</string>
-    <string name="smart_gen_259" tools:ignore="PluralsCandidate">"%1$s %2$s க்குள் தேவை"</string>
-    <string name="smart_gen_260" tools:ignore="PluralsCandidate">"கெட்டிப்படுத்துவது / பிணைப்பது"</string>
-    <string name="smart_gen_261" tools:ignore="PluralsCandidate">"கோதுமை மாவு புல்கா"</string>
-    <string name="smart_gen_262" tools:ignore="PluralsCandidate">"டைமரை இடைநிறுத்துகிறது."</string>
-    <string name="smart_gen_263" tools:ignore="PluralsCandidate">"பகிரப்பட்ட தொகுதி தயாரிப்பு:"</string>
-    <string name="smart_gen_264" tools:ignore="PluralsCandidate">"%1$s (%2$d உணவுகள்)"</string>
-    <string name="smart_gen_265" tools:ignore="PluralsCandidate">"முதன்மை வகை: %1$s"</string>
-    <string name="smart_gen_266" tools:ignore="PluralsCandidate">"உதிர்ந்த தானியச் சோதனை"</string>
-    <string name="smart_gen_267" tools:ignore="PluralsCandidate">"பாதுகாப்பான புரதச் சோதனை"</string>
-    <string name="smart_gen_268" tools:ignore="PluralsCandidate">"நறுமணம் / சுவை"</string>
-    <string name="smart_gen_269" tools:ignore="PluralsCandidate">"சமீபத்தில் செய்யவில்லை"</string>
-    <string name="smart_gen_270" tools:ignore="PluralsCandidate">"சமையலறை சேமிப்பில் %d பொருத்தங்கள்"</string>
-    <string name="smart_gen_271" tools:ignore="PluralsCandidate">", கோடைக்கு ஏற்ப சரிசெய்யப்பட்டது"</string>
-    <string name="smart_gen_272" tools:ignore="PluralsCandidate">"கடக் மசாலா தேநீர்"</string>
-    <string name="smart_gen_273" tools:ignore="PluralsCandidate">"எந்தப் படியும் தேர்ந்தெடுக்கப்படவில்லை."</string>
-    <string name="smart_gen_274" tools:ignore="PluralsCandidate">"தயாரிப்பு தடைகள்:"</string>
-    <string name="smart_gen_275" tools:ignore="PluralsCandidate">"உபகரண வேகம்:"</string>
-    <string name="smart_gen_276" tools:ignore="PluralsCandidate">"சர்க்கரைப் பாகு நிலை"</string>
-    <string name="smart_gen_277" tools:ignore="PluralsCandidate">"மென்மையான நெகிழ்வான மாவு"</string>
-    <string name="smart_gen_278" tools:ignore="PluralsCandidate">"தாளிப்பு மற்றும் நறுமணப் பொருட்கள்"</string>
-    <string name="smart_gen_279" tools:ignore="PluralsCandidate">"அடர் பழுப்புச் சர்க்கரை"</string>
-    <string name="smart_gen_280" tools:ignore="PluralsCandidate">"ரவை"</string>
-    <string name="smart_gen_281" tools:ignore="PluralsCandidate">"உணவுக் குடும்பங்கள்:"</string>
-    <string name="smart_gen_282" tools:ignore="PluralsCandidate">"தேங்காய் சட்னி"</string>
-    <string name="smart_gen_283" tools:ignore="PluralsCandidate">"அளவைக் கண்காணிக்கவும்:"</string>
-    <string name="smart_gen_284" tools:ignore="PluralsCandidate">"ஸ்டெயின்லெஸ் ஸ்டீல்"</string>
-    <string name="smart_gen_285" tools:ignore="PluralsCandidate">"மதிப்பெண்: %1$d/100"</string>
-    <string name="smart_gen_286" tools:ignore="PluralsCandidate">"ஊறவைத்து ஓய்வு"</string>
-    <string name="smart_gen_287" tools:ignore="PluralsCandidate">"விட சற்று அதிகம்"</string>
-    <string name="smart_gen_288" tools:ignore="PluralsCandidate">"கொழுப்பு / செழுமை"</string>
-    <string name="smart_gen_289" tools:ignore="PluralsCandidate">"%dx %s (வால்ட்)"</string>
-    <string name="smart_gen_290" tools:ignore="PluralsCandidate">"வெள்ளரி ராய்த்தா"</string>
-    <string name="smart_gen_291" tools:ignore="PluralsCandidate">"அட்வாட்டர் சோதனை:"</string>
-    <string name="smart_gen_292" tools:ignore="PluralsCandidate">"வெந்த அறிகுறிகள்:"</string>
-    <string name="smart_gen_293" tools:ignore="PluralsCandidate">"குடும்பங்கள்: %1$s"</string>
-    <string name="smart_gen_294" tools:ignore="PluralsCandidate">"நாட்குறிப்பு குறிப்புகள்:"</string>
-    <string name="smart_gen_295" tools:ignore="PluralsCandidate">"1400 முதல் 1800 W"</string>
-    <string name="smart_gen_296" tools:ignore="PluralsCandidate">"முடித்துப் பரிமாறுதல்"</string>
-    <string name="smart_gen_297" tools:ignore="PluralsCandidate">"எடையில் 1:1"</string>
-    <string name="smart_gen_298" tools:ignore="PluralsCandidate">"குளிர்வித்தல்: %1$s"</string>
-    <string name="smart_gen_299" tools:ignore="PluralsCandidate">"பொன்னிற வெங்காயம்"</string>
-    <string name="smart_gen_300" tools:ignore="PluralsCandidate">"மலர்ந்த தாளிப்பு"</string>
-    <string name="smart_gen_301" tools:ignore="PluralsCandidate">"வறுத்த மாவு"</string>
-    <string name="smart_gen_302" tools:ignore="PluralsCandidate">"அல் டென்டே கடி"</string>
-    <string name="smart_gen_303" tools:ignore="PluralsCandidate">"பொன்னிற பனீர்"</string>
-    <string name="smart_gen_304" tools:ignore="PluralsCandidate">"எண்ணெய் பிரிகிறது"</string>
-    <string name="smart_gen_305" tools:ignore="PluralsCandidate">"800 முதல் 1100 W"</string>
-    <string name="smart_gen_306" tools:ignore="PluralsCandidate">"சமைத்து மெதுவாகக் கொதிக்கவைத்தல்"</string>
-    <string name="smart_gen_307" tools:ignore="PluralsCandidate">"கோழி/இறைச்சி"</string>
-    <string name="smart_gen_308" tools:ignore="PluralsCandidate">"பூந்தி ராய்த்தா"</string>
-    <string name="smart_gen_309" tools:ignore="PluralsCandidate">"மசாலா மோர்"</string>
-    <string name="smart_gen_310" tools:ignore="PluralsCandidate">"மீண்டும் சூடாக்கவும்: %1$s"</string>
-    <string name="smart_gen_311" tools:ignore="PluralsCandidate">"நான்ஸ்டிக் பான்"</string>
-    <string name="smart_gen_312" tools:ignore="PluralsCandidate">"அதிக புரதம்"</string>
-    <string name="smart_gen_313" tools:ignore="PluralsCandidate">"முட்டை முன்னமைவுகள்:"</string>
-    <string name="smart_gen_314" tools:ignore="PluralsCandidate">"300 முதல் 500 W"</string>
-    <string name="smart_gen_315" tools:ignore="PluralsCandidate">"400 முதல் 600 W"</string>
-    <string name="smart_gen_316" tools:ignore="PluralsCandidate">"600 முதல் 900 W"</string>
-    <string name="smart_gen_317" tools:ignore="PluralsCandidate">"புளிப்பு / அமிலத்தன்மை"</string>
-    <string name="smart_gen_318" tools:ignore="PluralsCandidate">"விரைவானது (%dm)"</string>
-    <string name="smart_gen_319" tools:ignore="PluralsCandidate">"கொட்டைகள்/விதைகள்"</string>
-    <string name="smart_gen_320" tools:ignore="PluralsCandidate">"சிறிய பொட்டலம்"</string>
-    <string name="smart_gen_321" tools:ignore="PluralsCandidate">"சுவை: %s"</string>
-    <string name="smart_gen_322" tools:ignore="PluralsCandidate">"சமையல் குறிப்பு #%d"</string>
-    <string name="smart_gen_323" tools:ignore="PluralsCandidate">"வெள்ளை சாதம்"</string>
-    <string name="smart_gen_324" tools:ignore="PluralsCandidate">"கப்பில் 1:1"</string>
-    <string name="smart_gen_325" tools:ignore="PluralsCandidate">"வெப்பம்: %1$s"</string>
-    <string name="smart_gen_326" tools:ignore="PluralsCandidate">"மண் ஹண்டி"</string>
-    <string name="smart_gen_327" tools:ignore="PluralsCandidate">"நடுத்தர குறைவு"</string>
-    <string name="smart_gen_328" tools:ignore="PluralsCandidate">"புதன்"</string>
-    <string name="smart_gen_329" tools:ignore="PluralsCandidate">"பெரிய பொட்டலம்"</string>
-    <string name="smart_gen_330" tools:ignore="PluralsCandidate">"இனிப்பூட்டி"</string>
-    <string name="smart_gen_331" tools:ignore="PluralsCandidate">"நடுத்தர GL"</string>
-    <string name="smart_gen_332" tools:ignore="PluralsCandidate">"குறிப்பு: %1$s"</string>
-    <string name="smart_gen_333" tools:ignore="PluralsCandidate">"வார்ப்பிரும்பு"</string>
-    <string name="smart_gen_334" tools:ignore="PluralsCandidate">"வியாழன்"</string>
-    <string name="smart_gen_335" tools:ignore="PluralsCandidate">"சனி"</string>
-    <string name="smart_gen_336" tools:ignore="PluralsCandidate">"அடுத்த நாள்"</string>
-    <string name="smart_gen_337" tools:ignore="PluralsCandidate">"%s (%dx)"</string>
-    <string name="smart_gen_338" tools:ignore="PluralsCandidate">"வரவிருக்கும்"</string>
-    <string name="smart_gen_339" tools:ignore="PluralsCandidate">"சமநிலை"</string>
-    <string name="smart_gen_340" tools:ignore="PluralsCandidate">"மாற்று: %s"</string>
-    <string name="smart_gen_341" tools:ignore="PluralsCandidate">"செவ்வாய்"</string>
-    <string name="smart_gen_342" tools:ignore="PluralsCandidate">"பருப்பு வகைகள்"</string>
-    <string name="smart_gen_343" tools:ignore="PluralsCandidate">"கடல் உணவு"</string>
-    <string name="smart_gen_344" tools:ignore="PluralsCandidate">"பொது"</string>
-    <string name="smart_gen_345" tools:ignore="PluralsCandidate">"தெரியாதது"</string>
-    <string name="smart_gen_346" tools:ignore="PluralsCandidate">"அதிக GL"</string>
-    <string name="smart_gen_347" tools:ignore="PluralsCandidate">"சட்னி"</string>
-    <string name="smart_gen_348" tools:ignore="PluralsCandidate">"பகுதி"</string>
-    <string name="smart_gen_349" tools:ignore="PluralsCandidate">"படி %d"</string>
-    <string name="smart_gen_350" tools:ignore="PluralsCandidate">"திங்கள்"</string>
-    <string name="smart_gen_351" tools:ignore="PluralsCandidate">"வெள்ளி"</string>
-    <string name="smart_gen_352" tools:ignore="PluralsCandidate">"ஞாயிறு"</string>
-    <string name="smart_gen_353" tools:ignore="PluralsCandidate">"இரவு உணவு"</string>
-    <string name="smart_gen_354" tools:ignore="PluralsCandidate">"குறைந்த GL"</string>
-    <string name="smart_gen_355" tools:ignore="PluralsCandidate">"உறுப்பினர்"</string>
-    <string name="smart_gen_356" tools:ignore="PluralsCandidate">"ஊறுகாய்"</string>
-    <string name="smart_gen_357" tools:ignore="PluralsCandidate">"முதியவர்கள்"</string>
-    <string name="smart_gen_358" tools:ignore="PluralsCandidate">"குறைக்கவும்"</string>
-    <string name="smart_gen_359" tools:ignore="PluralsCandidate">"செயலில்"</string>
-    <string name="smart_gen_360" tools:ignore="PluralsCandidate">"நடுத்தரம்"</string>
-    <string name="smart_gen_361" tools:ignore="PluralsCandidate">"மதிய உணவு"</string>
-    <string name="smart_gen_362" tools:ignore="PluralsCandidate">"பால் பொருட்கள்"</string>
-    <string name="smart_gen_363" tools:ignore="PluralsCandidate">"ராய்த்தா"</string>
-    <string name="smart_gen_364" tools:ignore="PluralsCandidate">"அப்பளம்"</string>
-    <string name="smart_gen_365" tools:ignore="PluralsCandidate">"ரொட்டி"</string>
-    <string name="smart_gen_366" tools:ignore="PluralsCandidate">"பானம்"</string>
-    <string name="smart_gen_367" tools:ignore="PluralsCandidate">"அதிகரிக்கவும்"</string>
-    <string name="smart_gen_368" tools:ignore="PluralsCandidate">"உள்ளே"</string>
-    <string name="smart_gen_369" tools:ignore="PluralsCandidate">"முட்டைகள்"</string>
-    <string name="smart_gen_370" tools:ignore="PluralsCandidate">"எதுவும் இல்லை"</string>
-    <string name="smart_gen_371" tools:ignore="PluralsCandidate">"சாதம்"</string>
-    <string name="smart_gen_372" tools:ignore="PluralsCandidate">"குழந்தைகள்"</string>
-    <string name="smart_gen_373" tools:ignore="PluralsCandidate">"அதிகம்"</string>
-    <string name="smart_gen_374" tools:ignore="PluralsCandidate">"தயாரிப்பு"</string>
-    <string name="smart_gen_375" tools:ignore="PluralsCandidate">"சோயா"</string>
-    <string name="smart_gen_376" tools:ignore="PluralsCandidate">"குறைவு"</string>
-    <string name="smart_gen_377" tools:ignore="PluralsCandidate">"அணைந்தது"</string>
+    <string formatted="false" name="smart_gen_001" tools:ignore="PluralsCandidate">"1 கிண்ணம் = %1$.0f ml\n1 கப் மாவு = %2$.0f g\n1 கப் அரிசி = %3$.0f g\n1 மேசைக்கரண்டி = %4$.0f ml\n1 தேக்கரண்டி = %5$.0f ml\n1 oz = %6$.1f g\n1 lb = %7$.2f kg\n180 C = %8$.0f F\n350 F = %9$.0f C"</string>
+    <string formatted="false" name="smart_gen_002" tools:ignore="PluralsCandidate">"பர்னர் சுமை %d பர்னர்களை மீறுகிறது (%d செயலில் உள்ள அடுப்பு உணவுகள்). மெதுவாக வேகும் கறி அல்லது சாதத்தை முதலில் தொடங்கி, விரைவான பக்க உணவுகளை முடிக்கும் போது மூடி வையுங்கள்."</string>
+    <string formatted="false" name="smart_gen_003" tools:ignore="PluralsCandidate">"ஓவன் வெப்பநிலை மோதல்: %s. குறைந்த வெப்பநிலை உணவை முதலில் பேக் செய்து, மூடி வைத்து, பின் மொறுமொறுப்புக்கு வெப்பத்தை உயர்த்துங்கள்."</string>
+    <string formatted="false" name="smart_gen_004" tools:ignore="PluralsCandidate">"முழுமையான அமினோ அமிலங்களுக்காக பருப்பு உணவுகளுடன் தானியங்கள் (சாதம், ரொட்டி அல்லது தினை) சேர்க்கப்படவில்லை."</string>
+    <string formatted="false" name="smart_gen_005" tools:ignore="PluralsCandidate">"பல்வகைமைக்காக பன்னீர், முளைகட்டிய பயறு, டோஃபு, முட்டை அல்லது மீன் போன்ற மற்றொரு புரத மூலத்தைச் சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_006" tools:ignore="PluralsCandidate">"ஒரு தானியம் சுண்ணாம்பு போன்ற வெள்ளை மையம் இல்லாமல் சுத்தமாக மசியும்; உதிர்க்கும் முன் 5 நிமிடங்கள் மூடி வையுங்கள்."</string>
+    <string formatted="false" name="smart_gen_007" tools:ignore="PluralsCandidate">"புரதக் குறைவு (~%d g): 2 வேகவைத்த முட்டைகள், 150 g தயிர், 50 g வறுத்த கொண்டைக்கடலை அல்லது 1 கிண்ணம் முளைகட்டிய பயறு சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_008" tools:ignore="PluralsCandidate">"ஆற்றல் குறைவு (~%d kcal): ஒரு கைப்பிடி பாதாம், வேர்க்கடலை வெண்ணெய் டோஸ்ட் அல்லது ஒரு கிளாஸ் லஸ்ஸி சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_009" tools:ignore="PluralsCandidate">"பாத்திர விளிம்புகளில் சிறிய மின்னும் எண்ணெய்த் துளிகள் தோன்றும், மசாலா ஒரே பளபளப்பான பசையாக நகரும்."</string>
+    <string formatted="false" name="smart_gen_010" tools:ignore="PluralsCandidate">"கொழுப்பு சேர்க்கும் பல நிலைகள் கண்டறியப்பட்டன; ~90 kcal சேமிக்க ஒரு நிலையில் உலர் வறுவல் அல்லது ஏர் ஃப்ரை செய்து பார்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_011" tools:ignore="PluralsCandidate">"புலாவ், எலுமிச்சை சாதம் மற்றும் தயிர் சாதத்திற்கு மென்மையாகப் பிரிந்த தானியங்களும் நிலையான ஆற்றலும்."</string>
+    <string formatted="false" name="smart_gen_012" tools:ignore="PluralsCandidate">"நீங்கள் சமீபத்தில் பெரும்பாலும் %s சமைத்துள்ளீர்கள். மாற்றத்திற்காக சூப், சாலட் அல்லது தென்னிந்திய உணவை முயற்சிக்கவும்."</string>
+    <string formatted="false" name="smart_gen_013" tools:ignore="PluralsCandidate">"குறைந்த GI, கொட்டை போன்ற நறுமணம் மற்றும் சற்று உறுதியான அமைப்பு; தட்டையான ரொட்டிகள் மற்றும் பான்கேக்குகளுக்கு சிறந்தது."</string>
+    <string formatted="false" name="smart_gen_014" tools:ignore="PluralsCandidate">"விதைகள் 5 முதல் 8 வினாடிகள் வேகமாக வெடித்து, கருகாமல் கொட்டை போன்ற மணத்தை வெளியிடும்."</string>
+    <string formatted="false" name="smart_gen_015" tools:ignore="PluralsCandidate">"விரலால் அழுத்துங்கள்: மாவில் மென்மையான குழி விழுந்து, ஒட்டாமல் சிறிது மீண்டும் எழும்."</string>
+    <string formatted="false" name="smart_gen_016" tools:ignore="PluralsCandidate">"இரு பக்கங்களிலும் லேசான தேன் பொன்னிற மேல்படலம்; துண்டுகள் மென்மையாக இருக்க உடனே வெப்பத்திலிருந்து எடுக்கவும்."</string>
+    <string formatted="false" name="smart_gen_017" tools:ignore="PluralsCandidate">"குறிப்பிட்ட கலோரிகள் ஒரு பரிமாறலுக்கு மிக அதிகமாகத் தெரிகின்றன (மொத்த அளவின் கூட்டுத்தொகை அல்லது தட்டச்சுப் பிழையாக இருக்கலாம்)."</string>
+    <string formatted="false" name="smart_gen_018" tools:ignore="PluralsCandidate">"நார்ச்சத்துக் குறைவு (~%d g): வெள்ளரி கேரட் சாலட், 1 கொய்யா அல்லது ஆப்பிள், அல்லது 1 மேசைக்கரண்டி ஆளிவிதை சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_019" tools:ignore="PluralsCandidate">"உப்புச் சுவையை அதிகரிக்கும் பொருட்களைப் பாதியாகக் குறைத்து, இறுதியில் எண்ணெய் சேர்க்கும் ஒரு நிலையைத் தவிர்க்கவும்; புத்துணர்ச்சிக்கு எலுமிச்சைச் சாறு சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_020" tools:ignore="PluralsCandidate">"மாவு சிறிது நேரம் ரிப்பன் போல மடியும்; பேக் செய்த கேக் அழுத்தினால் மீண்டும் எழும், டூத்பிக் சுத்தமாக வெளிவரும்."</string>
+    <string formatted="false" name="smart_gen_021" tools:ignore="PluralsCandidate">"மீன் ஒளிபுகாமல் எளிதாக அடுக்குகளாகப் பிரியும்; கோழியின் தடிமனான துண்டிலிருந்து தெளிவான சாறு வரும் (உள்ளே 74 C)."</string>
+    <string formatted="false" name="smart_gen_022" tools:ignore="PluralsCandidate">"ஒரு நிறம் ஆழ்ந்த பொன்னிறமாகி, வறுத்த மணம் வந்து, பாத்திரம் சற்று உலர்ந்ததாக இருக்கும்."</string>
+    <string formatted="false" name="smart_gen_023" tools:ignore="PluralsCandidate">"%s பெரிய பொட்டலம் ~%.0f நாட்கள் நீடிக்கும், ஆனால் அதன் அடுக்கு ஆயுள் %d நாட்கள் மட்டுமே. வீணாவதைத் தடுக்க சிறியதாக வாங்கவும்."</string>
+    <string formatted="false" name="smart_gen_024" tools:ignore="PluralsCandidate">"அதிக கரையக்கூடிய நார்ச்சத்தும் கிரீமியான சுவையும்; கிச்சடி மற்றும் இட்லி மாவில் எளிதாகக் கலக்கும்."</string>
+    <string formatted="false" name="smart_gen_025" tools:ignore="PluralsCandidate">"அதிக பழுப்பு நிறம் கண்டறியப்பட்டது. ஸ்மூத்தி, பேக்கிங் அல்லது சமைத்த உணவுகளில் விரைவில் பயன்படுத்துவது சிறந்தது."</string>
+    <string formatted="false" name="smart_gen_026" tools:ignore="PluralsCandidate">"கடுகு எண்ணெயை லேசான புகை வரும் வரை சூடாக்கி, தாளிக்கும் முன் 15 வினாடிகள் குளிரவையுங்கள்."</string>
+    <string formatted="false" name="smart_gen_027" tools:ignore="PluralsCandidate">"மண் சுவை, தாதுக்கள் மற்றும் நார்ச்சத்து நிறைந்தது, தூய்மையாகப் பயன்படுத்தினால் இயற்கையாகவே குளூட்டன் இல்லாதது."</string>
+    <string formatted="false" name="smart_gen_028" tools:ignore="PluralsCandidate">"பால் சார்ந்த உணவுகளில் வெல்லத்தைக் கரைக்கும் முன் அடுப்பை அணைக்கவும் அல்லது வெப்பத்தைக் குறைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_029" tools:ignore="PluralsCandidate">"கடந்த 30 நாட்களில் சமீபத்திய சமையல் பதிவுகள் இல்லை. இன்று இரவு சேமித்த விருப்பமான சமையல் குறிப்பை மீண்டும் சமைக்கவும்!"</string>
+    <string formatted="false" name="smart_gen_030" tools:ignore="PluralsCandidate">"பாத்திரம் சூடானதும் எண்ணெய் ஊற்றி, லேசான மின்னலுக்காகக் காத்திருந்து, முழு மசாலாக்களைச் சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_031" tools:ignore="PluralsCandidate">"கூர்மையான இனிப்பு உயர்வைத் தவிர்த்து கேரமல் ஆழத்தையும் சுவடு தாதுக்களையும் சேர்க்கிறது."</string>
+    <string formatted="false" name="smart_gen_032" tools:ignore="PluralsCandidate">"ஆழ்ந்த கேரமல் சுவை கிடைக்கும்; திரவ வெல்லம் பயன்படுத்தினால் சேர்க்கும் நீரைச் சற்று குறைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_033" tools:ignore="PluralsCandidate">"பாதியாக உடைக்கும்போது வெளியே மென்மையாகவும் நடுவில் மெல்லிய உறுதியான புள்ளியும் இருக்கும்."</string>
+    <string formatted="false" name="smart_gen_034" tools:ignore="PluralsCandidate">"குறைந்த குளுட்டன் காரணமாக பார்ச்மென்ட் இடையே மெதுவாக உருட்டவும் அல்லது சற்று தடிமனான வட்டங்கள் செய்யவும்."</string>
+    <string formatted="false" name="smart_gen_035" tools:ignore="PluralsCandidate">"அதிகம் வீணாகும் பொருட்களுக்கு சிறிய பொட்டலங்களை வாங்கி, வாரத்தின் நடுவில் முதலில் பயன்படுத்துங்கள் சமையல் குறிப்புகளைச் சமைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_036" tools:ignore="PluralsCandidate">"2 கப் தேநீர்: %1$d ml நீர், %2$d ml பால், %3$.0f தேக்கரண்டி தேயிலை, %4$.0f தேக்கரண்டி சர்க்கரை"</string>
+    <string formatted="false" name="smart_gen_037" tools:ignore="PluralsCandidate">"சர்க்கரை அல்லாத இனிப்பூட்டிகள் பேக் செய்த இனிப்புகளில் கேரமலாதலையும் பழுப்பு நிறத்தையும் குறைக்கும்."</string>
+    <string formatted="false" name="smart_gen_038" tools:ignore="PluralsCandidate">"அதிக புகைப் புள்ளி கொழுப்பு: கடும் புகையின்றி சூடான தாளிப்புக்கும் வறுப்பதற்கும் சிறந்தது."</string>
+    <string formatted="false" name="smart_gen_039" tools:ignore="PluralsCandidate">"லீடன்ஃப்ராஸ்ட் குறி: எண்ணெய் ஊற்றும் முன் ஒரு சிறிய நீர்த் துளி முத்து போல உருளும்."</string>
+    <string formatted="false" name="smart_gen_040" tools:ignore="PluralsCandidate">"தலைப்பு: %1$s\nபரிமாறல்கள்: %2$d\nசமையல் நிமிடம்: %3$d\n\nபொருட்கள்:\n%4$s\n\nபடிகள்:\n%5$s"</string>
+    <string formatted="false" name="smart_gen_041" tools:ignore="PluralsCandidate">"தயிர் சேர்க்கும் முன் வெப்பத்தைக் குறைத்து நன்றாகக் கலக்குங்கள், குழம்பு பிரியாமல் இருக்கும்."</string>
+    <string formatted="false" name="smart_gen_042" tools:ignore="PluralsCandidate">"நீர்த் துளிகள் வழுக்கி சுத்தமாக ஆவியாகும்; நிலையான சம வெப்பம் தக்கவைக்கப்படும்."</string>
+    <string formatted="false" name="smart_gen_043" tools:ignore="PluralsCandidate">"காலை உப்புமா, சில்லா மற்றும் இட்லிக்கு நிறைவான மெல்லும் தன்மையும் மிக அதிக நார்ச்சத்தும்."</string>
+    <string formatted="false" name="smart_gen_044" tools:ignore="PluralsCandidate">"சமையலறை சேமிப்பின் பயன்பாடு மிகச் சிறப்பாக உள்ளது. புதிய அத்தியாவசியப் பொருட்களைச் சரியான அளவிலான பொட்டலங்களில் வாங்கிக் கொண்டே இருங்கள்."</string>
+    <string formatted="false" name="smart_gen_045" tools:ignore="PluralsCandidate">"அடுத்த படி, மீண்டும் சொல், டைமர் நிலை என்று சொல்லவும், அல்லது ஒரு பொருளின் அளவைக் கேட்கவும்."</string>
+    <string formatted="false" name="smart_gen_046" tools:ignore="PluralsCandidate">"10 பெரியவர்களுக்கு விருந்து: %1$d ரொட்டிகள், %2$d கப் சாதம், %3$dg பனீர், %4$dg பருப்பு"</string>
+    <string formatted="false" name="smart_gen_047" tools:ignore="PluralsCandidate">"பிசையும்போது வெதுவெதுப்பான நீர் பயன்படுத்தி, மென்மையாகப் பிணைய மாவை 15 நிமிடங்கள் வையுங்கள்."</string>
+    <string formatted="false" name="smart_gen_048" tools:ignore="PluralsCandidate">"தனிப்பயனாக்கப்பட்ட சுவை மாற்ற நுண்ணறிவைப் பெற சில சேமித்த சமையல் குறிப்புகளைச் சமைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_049" tools:ignore="PluralsCandidate">"புதிய மூலிகைகளின் புளிப்பு நிறைவான அடைத்த ரொட்டிகள் மற்றும் மசாலா உள்ளடக்கங்களை சமநிலைப்படுத்துகிறது."</string>
+    <string formatted="false" name="smart_gen_050" tools:ignore="PluralsCandidate">"வறுத்த கடலை பூந்தி மசாலா சாத வகைகளுடன் இனிய மொறுமொறுப்பைத் தருகிறது."</string>
+    <string formatted="false" name="smart_gen_051" tools:ignore="PluralsCandidate">"கூடுதல் தாவர புரதம் மற்றும் குறைந்த ஸ்டார்ச் அடர்த்தியுடன் மொறுமொறுப்பான பொன்னிற மேல்படலம்."</string>
+    <string formatted="false" name="smart_gen_052" tools:ignore="PluralsCandidate">"டோஃபுவை வறுக்கும் அல்லது மெதுவாக வேகவைக்கும் முன் அதிக நீரை நீக்க 15 நிமிடங்கள் அழுத்தி வையுங்கள்."</string>
+    <string formatted="false" name="smart_gen_053" tools:ignore="PluralsCandidate">"தேங்காய்ப் பால் ஊற்றிய பின் கடும் கொதிப்பைத் தவிர்க்கவும், பிரிவதைத் தடுக்க."</string>
+    <string formatted="false" name="smart_gen_054" tools:ignore="PluralsCandidate">"மீன் குழம்பை அதிக வெப்பத்தில் கொதிக்க வைக்காதீர்கள், இல்லையெனில் துண்டுகள் உடைந்து உலர்ந்துவிடும்."</string>
+    <string formatted="false" name="smart_gen_055" tools:ignore="PluralsCandidate">"நடுத்தர புகைப் புள்ளி எண்ணெய்: பூண்டு அல்லது மசாலா சேர்க்கும் முன் வெப்பத்தைக் குறைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_056" tools:ignore="PluralsCandidate">"%s தொடர்ச்சியாக %s மற்றும் %s அன்று உள்ளது. பல்வகைமைக்காக ஒரு நாளை மாற்றுவதைப் பரிசீலிக்கவும்."</string>
+    <string formatted="false" name="smart_gen_057" tools:ignore="PluralsCandidate">"மென்மையான உலர் வறுத்த ரொட்டிகள் குழம்புகளையும் உலர் காய்கறிகளையும் எளிதாக எடுக்கின்றன."</string>
+    <string formatted="false" name="smart_gen_058" tools:ignore="PluralsCandidate">"மசாலா மோர் சுவையை புத்துணர்ச்சியாக்கி உணவுக்குப் பின் செரிமானத்திற்கு உதவுகிறது."</string>
+    <string formatted="false" name="smart_gen_059" tools:ignore="PluralsCandidate">"மொத்தம்: %1$d kcal | %2$.1fg P | %3$.1fg C | %4$.1fg F | %5$.1fg நார்ச்சத்து"</string>
+    <string formatted="false" name="smart_gen_060" tools:ignore="PluralsCandidate">"சமீபத்திய முக்கிய கருப்பொருள்: %s (%d முறை சமைத்தது). %d வகைகளில் நல்ல பன்முகத்தன்மை!"</string>
+    <string formatted="false" name="smart_gen_061" tools:ignore="PluralsCandidate">"இஞ்சி மற்றும் ஏலக்காய் தேநீர் காலை மற்றும் மாலையின் சிறந்த இணை."</string>
+    <string formatted="false" name="smart_gen_062" tools:ignore="PluralsCandidate">"வலுவான டிகாக்ஷன் காபி பாரம்பரிய தென்னிந்திய காலை உணவை நிறைவு செய்கிறது."</string>
+    <string formatted="false" name="smart_gen_063" tools:ignore="PluralsCandidate">"எதிர்கால இறக்குமதிகளில் மிளகாய் வரிகளைத் தானாகச் சரிசெய்ய கீழே விருப்பத்தை மாற்றவும்."</string>
+    <string formatted="false" name="smart_gen_064" tools:ignore="PluralsCandidate">"கிரீமி புளிப்பைக் காக்க அதிக வெப்பத்தில் 3 முதல் 5 நிமிடங்கள் குறைவாக மெதுவாகக் கொதிக்க வையுங்கள்."</string>
+    <string formatted="false" name="smart_gen_065" tools:ignore="PluralsCandidate">"விளிம்புகள் ஒளிபுகும் நிலையிலிருந்து அம்பர் நிறமாகச் சுருளும், இனிய மணம் வரும், கச்சா கடும் வாசனை இருக்காது."</string>
+    <string formatted="false" name="smart_gen_066" tools:ignore="PluralsCandidate">"வலுவான வெப்பம் விரைவான ஆவியாதல், மொறுமொறுப்பான விளிம்புகள் அல்லது கடும் கொதிப்பைத் தரும்."</string>
+    <string formatted="false" name="smart_gen_067" tools:ignore="PluralsCandidate">"மூடிய பாத்திரத்தில் 1 மேசைக்கரண்டி நீர் தெளித்து அல்லது மூடி நடுத்தரத்தில் மைக்ரோவேவ் செய்யவும்"</string>
+    <string formatted="false" name="smart_gen_068" tools:ignore="PluralsCandidate">"வயிறு நிறைவு நிலை %d/100 (%s). புரதம் %.0fg, நார்ச்சத்து %.0fg, நிகர கார்ப்ஸ் ~%.0fg."</string>
+    <string formatted="false" name="smart_gen_069" tools:ignore="PluralsCandidate">"இலேசான மொறுமொறுப்பு மென்மையான குழம்புகள் மற்றும் ஆறுதலான பருப்புகளுடன் நல்ல மாறுபாட்டைத் தருகிறது."</string>
+    <string formatted="false" name="smart_gen_070" tools:ignore="PluralsCandidate">"புளிப்பான ஊறுகாயின் ஒரு சிறிய கரண்டி எளிய அன்றாட ஆறுதல் உணவை உயர்த்துகிறது."</string>
+    <string formatted="false" name="smart_gen_071" tools:ignore="PluralsCandidate">"டிக்கிகளைப் பிணைக்க கூடுதல் திரவம் தேவையில்லை; உலர்ந்திருந்தால் 1 மேசைக்கரண்டி தயிர் சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_072" tools:ignore="PluralsCandidate">"பட்டியலிடப்பட்ட நேரம்: %1$d நிமிடம்\nஉங்கள் சரிசெய்யப்பட்ட மதிப்பீடு: %2$d நிமிடம் (%3$.2fx)"</string>
+    <string formatted="false" name="smart_gen_073" tools:ignore="PluralsCandidate">"டோஃபுவை இறுதி 4 நிமிடங்களில் சேர்க்கவும், துண்டுகள் மசாலாவை உறிஞ்சி உடையாமல் இருக்கும்."</string>
+    <string formatted="false" name="smart_gen_074" tools:ignore="PluralsCandidate">"தேங்காயின் மென்மையான கிரீம் தன்மை புளித்த மாவுப் பதார்த்தங்களை நிறைவு செய்கிறது."</string>
+    <string formatted="false" name="smart_gen_075" tools:ignore="PluralsCandidate">"குளிர்ந்த எலுமிச்சையும் கருப்பு உப்பும் மொறுமொறுப்பான மற்றும் காரமான சிற்றுண்டிகளின் கனத்தைக் குறைக்கின்றன."</string>
+    <string formatted="false" name="smart_gen_076" tools:ignore="PluralsCandidate">"மீண்டும் சூடாக்கிய பின் புதிய கொத்தமல்லி அல்லது எலுமிச்சைச் சாறு சேர்த்து முடிக்கவும்."</string>
+    <string formatted="false" name="smart_gen_077" tools:ignore="PluralsCandidate">"தயாரிப்பு, ஓய்வு அல்லது இறுதி நிலைக்கு செயலில் உள்ள பர்னர் வெப்பம் தேவையில்லை."</string>
+    <string formatted="false" name="smart_gen_078" tools:ignore="PluralsCandidate">"நீராவி உதிர்ந்த தானியங்களை மீட்கும்; ஒரு முறை மட்டும் நன்றாகச் சூடாகும் வரை மீண்டும் சூடாக்கவும்."</string>
+    <string formatted="false" name="smart_gen_079" tools:ignore="PluralsCandidate">"ரொட்டிகளை மூடாமல் மைக்ரோவேவ் செய்யாதீர்கள், இல்லையெனில் ஒரு நிமிடத்தில் மெல்லும் தன்மை கொண்டதாகிவிடும்."</string>
+    <string formatted="false" name="smart_gen_080" tools:ignore="PluralsCandidate">"வெற்றுப் பாத்திரத்தை அதிக வெப்பத்தில் ஒருபோதும் முன்சூடாக்காதீர்கள்; எண்ணெய் அல்லது பொருட்களை முன்னதாகச் சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_081" tools:ignore="PluralsCandidate">"%s சிறந்தது (100g க்கு %.1f%%% சேமிப்பு) மற்றும் ~%.0f நாட்களுக்குள் முடிந்துவிடும்."</string>
+    <string formatted="false" name="smart_gen_082" tools:ignore="PluralsCandidate">"%s இல் உள்ள மறைந்த உப்பைக் கவனிக்கவும்; முக்கிய குழம்பில் உப்பு சேர்க்கும் முன் சுவைத்துப் பார்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_083" tools:ignore="PluralsCandidate">"ஒரு கப்புக்கு 1 முதல் 2 மேசைக்கரண்டி கூடுதல் சூடான நீர் சேர்த்து மாவை 15 நிமிடம் வைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_084" tools:ignore="PluralsCandidate">"கட்டுப்படுத்தப்பட்ட ஆவியாதல் மற்றும் நிறத்திற்கான வழக்கமான பாதுகாப்பான சமையல் வெப்பம்."</string>
+    <string formatted="false" name="smart_gen_085" tools:ignore="PluralsCandidate">"பால் இனிப்புகளைக் குறைந்த வெப்பத்தில் மெதுவாகச் சூடாக்கவும்; உலர் இனிப்புகளை அறை வெப்பநிலையில் பரிமாறவும்"</string>
+    <string formatted="false" name="smart_gen_086" tools:ignore="PluralsCandidate">"%s ஐ இப்போதே சேர்க்கவும்: ~%d நாட்களில் தீர்ந்துவிடும் (அடுத்ததற்கு அடுத்த கொள்முதல் பயணத்திற்கு முன்)."</string>
+    <string formatted="false" name="smart_gen_087" tools:ignore="PluralsCandidate">"%s க்கு ~%d நாட்கள் மீதமுள்ளன; உங்கள் அடுத்த கொள்முதல் பயணம் வரை காத்திருக்கவும்."</string>
+    <string formatted="false" name="smart_gen_088" tools:ignore="PluralsCandidate">"சமநிலையான வெப்பம் எண்ணெயில் புகை எழாமல் நறுமணப் பொருட்களைச் சமமாக மலரச் செய்யும்."</string>
+    <string formatted="false" name="smart_gen_089" tools:ignore="PluralsCandidate">"1 கப் ஊறவைத்த சிறுதானியத்திற்கு 2 கப் நீர் பயன்படுத்தவும் (முதலில் 20 நிமிடம் ஊறவைக்கவும்)."</string>
+    <string formatted="false" name="smart_gen_090" tools:ignore="PluralsCandidate">"ஸ்டார்ச் பிணைப்பைச் செயல்படுத்த சூடான நீரில் பிசையவும்; மெதுவாக உருட்டவும்."</string>
+    <string formatted="false" name="smart_gen_091" tools:ignore="PluralsCandidate">"அடர்த்தியான குளிர்ந்த தயிர் வலுவான கரம் மசாலா மற்றும் மிளகாய் காரத்தை அமைதிப்படுத்துகிறது."</string>
+    <string formatted="false" name="smart_gen_092" tools:ignore="PluralsCandidate">"ஈரமான பேரிச்சை பசையைப் பயன்படுத்தும்போது ஒரு கப்புக்கு திரவத்தை 2 மேசைக்கரண்டி குறைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_093" tools:ignore="PluralsCandidate">"மென்மையான நிலையான வெப்பம் கருகுவதைத் தடுத்து சுவைகள் கலக்க விடும்."</string>
+    <string formatted="false" name="smart_gen_094" tools:ignore="PluralsCandidate">"வெப்ப அதிர்ச்சியால் விரிசலைத் தடுக்க எப்போதும் குறைந்த வெப்பத்தில் தொடங்கவும்."</string>
+    <string formatted="false" name="smart_gen_095" tools:ignore="PluralsCandidate">"குறிப்பிட்ட %d kcal, மேக்ரோ ஆற்றல் %d kcal இலிருந்து %.0f%%% வேறுபடுகிறது."</string>
+    <string formatted="false" name="smart_gen_096" tools:ignore="PluralsCandidate">"குளிர்ந்த தயிரும் மொறுமொறுப்பான வெள்ளரியும் சூடான மசாலாக்களை மென்மையாக்குகின்றன."</string>
+    <string formatted="false" name="smart_gen_097" tools:ignore="PluralsCandidate,TypographyFractions">"முதலில் 3 நிமிடம் உலர வறுத்து ஒரு கப்புக்கு 1/4 கப் கூடுதல் நீர் சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_098" tools:ignore="PluralsCandidate">"அடுத்த படி, மீண்டும் சொல், எவ்வளவு நேரம் மீதம், அல்லது எவ்வளவு உப்பு என்று கேட்டுப் பார்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_099" tools:ignore="PluralsCandidate">"பாயசம் இரவில் கெட்டியானால் சிறிது வெதுவெதுப்பான பால் கலக்கவும்."</string>
+    <string formatted="false" name="smart_gen_100" tools:ignore="PluralsCandidate">"இந்த சமையல் குறிப்பில் எண்ணெய் மற்றும் சோடியத்தின் சமநிலையான அறிகுறிகள் கண்டறியப்பட்டன."</string>
+    <string formatted="false" name="smart_gen_101" tools:ignore="PluralsCandidate">"இலகுவான நீர்ச்சத்துள்ள சுரைக்காய், இதமான பொரியல் மற்றும் கோஃப்தாவிற்கு ஏற்றது."</string>
+    <string formatted="false" name="smart_gen_102" tools:ignore="PluralsCandidate">"தென்னிந்திய மற்றும் குஜராத்தி தாளிப்பில் எலுமிச்சை போன்ற வறுத்த மணம்."</string>
+    <string formatted="false" name="smart_gen_103" tools:ignore="PluralsCandidate">"பிரகாசமான பச்சை நிறம் கண்டறியப்பட்டது. இன்னும் உறுதியாகவும் புதியதாகவும் இருக்கலாம்."</string>
+    <string formatted="false" name="smart_gen_104" tools:ignore="PluralsCandidate">"குழம்பு பளபளப்பாக இருக்க ஒரு கரண்டி வெதுவெதுப்பான நீர் அல்லது ஸ்டாக் சேர்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_105" tools:ignore="PluralsCandidate">"இரட்டிப்பு அளவு சமைத்து, பாதியை நாளைய மதிய உணவுப் பெட்டிக்காக வைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_106" tools:ignore="PluralsCandidate">"மென்மையான புகைச் சுவையுள்ள சதை, வறுப்பதற்கும் கெட்டியான குழம்புகளுக்கும் சிறந்தது."</string>
+    <string formatted="false" name="smart_gen_107" tools:ignore="PluralsCandidate">"வெப்பமான கசப்பு-இனிப்பு மூலிகை, ரொட்டிகள், பருப்புகள் மற்றும் கறிகளின் சுவையை உயர்த்தும்."</string>
+    <string formatted="false" name="smart_gen_108" tools:ignore="PluralsCandidate">"சட்னி, லட்டு மற்றும் கறிகளுக்கு வறுத்த கொட்டை போன்ற மொறுமொறுப்பு."</string>
+    <string formatted="false" name="smart_gen_109" tools:ignore="PluralsCandidate">"கால்சியம் நிறைந்த மண் சுவை சிறுதானியம், ரொட்டி மற்றும் கஞ்சிக்கு சிறந்தது."</string>
+    <string formatted="false" name="smart_gen_110" tools:ignore="PluralsCandidate">"மென்மையான மசாலாக்களும் கொட்டைகளும் மென்மையான வெப்பத்திற்கு மேல் விரைவாகக் கருகும்."</string>
+    <string formatted="false" name="smart_gen_111" tools:ignore="PluralsCandidate">"%s (%s): உறைந்த பொருட்களை இரவு முழுவதும் உருக குளிர்சாதனப் பெட்டியில் வைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_112" tools:ignore="PluralsCandidate">"மென்மையான புல் போன்ற சுவையுள்ள காய்கறி, உலர வதக்கினால் மொறுமொறுப்பாகும்."</string>
+    <string formatted="false" name="smart_gen_113" tools:ignore="PluralsCandidate">"தொடர்: %1$d நிமிடம் | இணை: %2$d நிமிடம் | சேமிப்பு: %3$d நிமிடம்"</string>
+    <string formatted="false" name="smart_gen_114" tools:ignore="PluralsCandidate">"முழுவதும் நீராவி எழும் வரை அடுப்பில் மெதுவாகக் கொதிக்க வையுங்கள் (74 C)"</string>
+    <string formatted="false" name="smart_gen_115" tools:ignore="PluralsCandidate">"சூடான எண்ணெய் அல்லது நெய்யில் வெளிப்படும் வெங்காயம்-பூண்டு போன்ற காரச் சுவை மணம்."</string>
+    <string formatted="false" name="smart_gen_116" tools:ignore="PluralsCandidate">"மாவுக் கலவை, கடி மற்றும் லட்டுவிற்கு கொட்டைச் சுவையுள்ள குளுட்டன் இல்லாத மாவு."</string>
+    <string formatted="false" name="smart_gen_117" tools:ignore="PluralsCandidate">"சாம்பார், ரசம் மற்றும் சாட்டின் ஆழமான இனிப்பு-புளிப்பு அடித்தளம்."</string>
+    <string formatted="false" name="smart_gen_118" tools:ignore="PluralsCandidate">"மொறுமொறுப்பான காரச் சிற்றுண்டிக்கு விரைவில் ஊறும் அரிசி அவல்."</string>
+    <string formatted="false" name="smart_gen_119" tools:ignore="PluralsCandidate">"மென்மையான நறுமண சாதம் வீட்டு முறை நிறைவான குழம்பை உறிஞ்சுகிறது."</string>
+    <string formatted="false" name="smart_gen_120" tools:ignore="PluralsCandidate">"பிரியாணி, ஊறுகாய் மற்றும் தேநீரில் அதிமதுரம் போன்ற இனிப்பு வெப்பம்."</string>
+    <string formatted="false" name="smart_gen_121" tools:ignore="PluralsCandidate">"குறைந்த வெப்பத்தில் மூடிய பாத்திரத்தில் 3 முதல் 4 நிமிடங்கள் மெதுவாகச் சூடாக்கவும்"</string>
+    <string formatted="false" name="smart_gen_122" tools:ignore="PluralsCandidate">"நீராவி வெளியேற 10 நிமிடங்கள் மூடாமல் குளிரவைத்து, பின் சுற்றவும்"</string>
+    <string formatted="false" name="smart_gen_123" tools:ignore="PluralsCandidate">"நடுத்தர குறைந்த வெப்பத்தில் மூடிய சாஸ்பேனில், இடையில் கிளறிக்கொண்டு"</string>
+    <string formatted="false" name="smart_gen_124" tools:ignore="PluralsCandidate">"தைம் போன்ற வலுவான மணம், பராத்தாக்கள் மற்றும் பக்கோடாக்களில் சிறந்தது."</string>
+    <string formatted="false" name="smart_gen_125" tools:ignore="PluralsCandidate">"புளிப்பைச் சமநிலைப்படுத்தும் கேரமல் போன்ற சுத்திகரிக்கப்படாத கரும்பு இனிப்பு."</string>
+    <string formatted="false" name="smart_gen_126" tools:ignore="PluralsCandidate">"நீரை 20%% அதிகரித்து 8 முதல் 10 நிமிடம் கூடுதலாக மெதுவாக வேகவைக்கவும்."</string>
+    <string formatted="false" name="smart_gen_127" tools:ignore="PluralsCandidate">"அன்றாட இந்தியத் தாளிப்பின் மண் போன்ற புகைச் சுவை அடித்தளம்."</string>
+    <string formatted="false" name="smart_gen_128" tools:ignore="PluralsCandidate">"தேநீர், பாயசம் மற்றும் பிரியாணிக்கு மலர் போன்ற இனிப்பு மணம்."</string>
+    <string formatted="false" name="smart_gen_129" tools:ignore="PluralsCandidate">"முழு மசாலா சாதம் மற்றும் கறிகளில் இனிப்பான மரம் போன்ற வெப்பம்."</string>
+    <string formatted="false" name="smart_gen_130" tools:ignore="PluralsCandidate">"இன்று மேலும் %d கிளாஸ் குடிக்க இலக்கு வைக்கவும் (%d/%d இலக்கு%s)."</string>
+    <string formatted="false" name="smart_gen_131" tools:ignore="PluralsCandidate">"நீண்ட சமையல் நேரம் (%d நிமிடம்): நிமிடங்களா மணிநேரமா எனச் சரிபார்க்கவும்."</string>
+    <string formatted="false" name="smart_gen_132" tools:ignore="PluralsCandidate">"மாவுடன் 50:50 இல் தொடங்கி, பயிற்சியுடன் 100%% வரை செல்லவும்"</string>
+    <string formatted="false" name="smart_gen_133" tools:ignore="PluralsCandidate,TypographyFractions">"1 கப் சர்க்கரைக்கு 3/4 கப் பேரிச்சை பசை அல்லது வெல்லம் பயன்படுத்தவும்"</string>
+    <string formatted="false" name="smart_gen_134" tools:ignore="PluralsCandidate">"மதிப்பெண்: %1$d/100\nபயன்படுத்தியவை: %2$d | வீண்/காலாவதி: %3$d"</string>
+    <string formatted="false" name="smart_gen_135" tools:ignore="PluralsCandidate">"மென்மையான மாணிக்க நிறத்துடன் கடலோரப் பழம் போன்ற புதிய புளிப்பு."</string>
+    <string formatted="false" name="smart_gen_136" tools:ignore="PluralsCandidate">"பழுத்ததாகத் தெரிகிறது, இன்று அல்லது நாளை சாப்பிடத் தயாராக உள்ளது."</string>
+    <string formatted="false" name="smart_gen_137" tools:ignore="PluralsCandidate">"சரிசெய்யப்பட்ட செயலில் சமையல் நேரம்: %d நிமிடங்கள் (%d நிமிடங்களிலிருந்து)."</string>
+    <string formatted="false" name="smart_gen_138" tools:ignore="PluralsCandidate">"60 நிமிடங்களுக்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள் (சூடாக ஒருபோதும் விடாதீர்கள்)"</string>
+    <string formatted="false" name="smart_gen_139" tools:ignore="PluralsCandidate">"காற்றுப்புகாத பாத்திரத்தில் 2 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
+    <string formatted="false" name="smart_gen_140" tools:ignore="PluralsCandidate">"சூடான உலர்ந்த இரும்புத் தவாவில் ஒவ்வொரு பக்கமும் 20 முதல் 30 வினாடிகள்"</string>
+    <string formatted="false" name="smart_gen_141" tools:ignore="PluralsCandidate">"மென்மையான மிளகு போன்ற வெப்பமுள்ள பொன்னிற மண் சுவை மசாலா."</string>
+    <string formatted="false" name="smart_gen_142" tools:ignore="PluralsCandidate">"%s (%s): இன்றிரவே தயாரிப்பைத் தொடங்கவும் (%d மணி நேரம் முன்கூட்டியே தேவை)."</string>
+    <string formatted="false" name="smart_gen_143" tools:ignore="PluralsCandidate">"கூடுதல் சாலட்டுடன் கொடுக்கவும் அல்லது தானியத்திற்குப் பதிலாக சிறுதானியம் பயன்படுத்தவும்"</string>
+    <string formatted="false" name="smart_gen_144" tools:ignore="PluralsCandidate">"அதிக எண்ணெய் அளவைச் சரிபார்க்கவும் (ஆழமாகப் பொரிப்பதாக இல்லாவிட்டால்): %s"</string>
+    <string formatted="false" name="smart_gen_145" tools:ignore="PluralsCandidate">"ரோல்டு ஓட்ஸ் (கரடுமுரடாக அரைத்தது) அல்லது உடைந்த தாலியா"</string>
+    <string formatted="false" name="smart_gen_146" tools:ignore="PluralsCandidate">"சரிசெய்யப்பட்ட பேக்கிங் வெப்பநிலை: %d C (%d C இலிருந்து)."</string>
+    <string formatted="false" name="smart_gen_147" tools:ignore="PluralsCandidate">"பக்கத்தில் கூடுதல் தயிர், பனீர் அல்லது வேகவைத்த முட்டை கொடுக்கவும்"</string>
+    <string formatted="false" name="smart_gen_148" tools:ignore="PluralsCandidate">"சோளம் அல்லது கம்பு மாவு"</string>
+    <string formatted="false" name="smart_gen_149" tools:ignore="PluralsCandidate">"200 C / 20m அடுப்பு -&gt; %1$d C / %2$dm ஏர் ஃப்ரையர்"</string>
+    <string formatted="false" name="smart_gen_150" tools:ignore="PluralsCandidate">"%d kcal, %dg புரதம், %dg நார்ச்சத்து (இலக்கு %s)"</string>
+    <string formatted="false" name="smart_gen_151" tools:ignore="PluralsCandidate">"பொருட்கள் பட்டியலில் %1$s எனக்குக் கிடைக்கவில்லை."</string>
+    <string formatted="false" name="smart_gen_152" tools:ignore="PluralsCandidate">"வெதுவெதுப்பாகும் வரை குளிரவைத்து 2 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
+    <string formatted="false" name="smart_gen_153" tools:ignore="PluralsCandidate">"தினை அல்லது குதிரைவாலி"</string>
+    <string formatted="false" name="smart_gen_154" tools:ignore="PluralsCandidate">"வறுத்த கடலை மாவு அல்லது நொறுக்கிய ஓட்ஸ்"</string>
+    <string formatted="false" name="smart_gen_155" tools:ignore="PluralsCandidate">"ஆழமற்ற பாத்திரத்தில் குளிரவைத்து 1 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
+    <string formatted="false" name="smart_gen_156" tools:ignore="PluralsCandidate">"வழக்கத்திற்கு மாறாக அதிக பேக்கிங் பவுடர் அளவு: %s"</string>
+    <string formatted="false" name="smart_gen_157" tools:ignore="PluralsCandidate">"ஸ்டீல் கட் ஓட்ஸ் அல்லது கையால் குத்திய பழுப்பு அரிசி"</string>
+    <string formatted="false" name="smart_gen_158" tools:ignore="PluralsCandidate">"இதுவரை திட்டமிடப்பட்ட புரத மூலங்கள் எதுவும் கண்டறியப்படவில்லை."</string>
+    <string formatted="false" name="smart_gen_159" tools:ignore="PluralsCandidate">"பேரிச்சை பசை, சுத்திகரிக்கப்படாத வெல்லம் அல்லது ஸ்டீவியா"</string>
+    <string formatted="false" name="smart_gen_160" tools:ignore="PluralsCandidate">"இப்போது எந்த கவுண்ட்டவுன் டைமரும் இயங்கவில்லை."</string>
+    <string formatted="false" name="smart_gen_161" tools:ignore="PluralsCandidate">"%1$d நிமிடம் மற்றும் %2$d வினாடி மீதமுள்ளது."</string>
+    <string formatted="false" name="smart_gen_162" tools:ignore="PluralsCandidate">"திட்டமிடப்பட்ட உணவுகளுக்கு சமையலறை சேமிப்பு போதுமானதாகத் தெரிகிறது."</string>
+    <string formatted="false" name="smart_gen_163" tools:ignore="PluralsCandidate">"பால் இனிப்புகளை 2 மணி நேரத்திற்குள் குளிர்சாதனப் பெட்டியில் வையுங்கள்"</string>
+    <string formatted="false" name="smart_gen_164" tools:ignore="PluralsCandidate,TypographyFractions">"1 கப் தூளுக்கு 3/4 கப் கடலை மாவு அல்லது ஓட்ஸ்"</string>
+    <string formatted="false" name="smart_gen_165" tools:ignore="PluralsCandidate">"T+%1$dm (%2$dm) [%3$s]\nபடி %4$d: %5$s"</string>
+    <string formatted="false" name="smart_gen_166" tools:ignore="PluralsCandidate">"குளிர்சாதன பெட்டி: %1$d நாட்கள் | உறைவிப்பான்: %2$d நாட்கள்"</string>
+    <string formatted="false" name="smart_gen_167" tools:ignore="PluralsCandidate">"நீர் அருந்தும் இலக்கு எட்டப்பட்டது (%d/%d கிளாஸ்)."</string>
+    <string formatted="false" name="smart_gen_168" tools:ignore="PluralsCandidate">"எதுவும் கண்டறியப்படவில்லை. எப்போது வேண்டுமானாலும் சமைக்கத் தயார்."</string>
+    <string formatted="false" name="smart_gen_169" tools:ignore="PluralsCandidate">"பொதுவான மாற்றத்தின் விளைவு குறிப்பு (தயிர்):"</string>
+    <string formatted="false" name="smart_gen_170" tools:ignore="PluralsCandidate">"தொடர்ச்சியான நாட்களில் நல்ல வகை உள்ளது."</string>
+    <string formatted="false" name="smart_gen_171" tools:ignore="PluralsCandidate">"படிகளில் குறிப்பிடப்பட்ட ஆனால் பட்டியலிடப்படாதவை: %1$s"</string>
+    <string formatted="false" name="smart_gen_172" tools:ignore="PluralsCandidate">"மேக்ரோக்களும் கலோரிகளும் ஒத்திசைவாகத் தெரிகின்றன."</string>
+    <string formatted="false" name="smart_gen_173" tools:ignore="PluralsCandidate">"வழக்கத்திற்கு மாறாக அதிக மஞ்சள் அளவு: %s"</string>
+    <string formatted="false" name="smart_gen_174" tools:ignore="PluralsCandidate">"கோதுமை மாவு + 25%% கேழ்வரகு அல்லது சோளம்"</string>
+    <string formatted="false" name="smart_gen_175" tools:ignore="PluralsCandidate">"பசலைக்கீரையுடன் ஒரு சிட்டிகை செலரி விதை"</string>
+    <string formatted="false" name="smart_gen_176" tools:ignore="PluralsCandidate">"திரவ மாற்றம்: %%+d%%% நீர் அல்லது ஸ்டாக்."</string>
+    <string formatted="false" name="smart_gen_177" tools:ignore="PluralsCandidate">"விளைபொருளின் மேற்பரப்பைத் தனிமைப்படுத்த முடியவில்லை."</string>
+    <string formatted="false" name="smart_gen_178" tools:ignore="PluralsCandidate">"மேற்பரப்பில் குறைந்தபட்ச பழுப்பு நிறம் கண்டறியப்பட்டது."</string>
+    <string formatted="false" name="smart_gen_179" tools:ignore="PluralsCandidate">"தினசரி மேக்ரோக்கள் சரியாக இலக்கில் உள்ளன."</string>
+    <string formatted="false" name="smart_gen_180" tools:ignore="PluralsCandidate">"கோகும் அல்லது எலுமிச்சைச் சாறுடன் வெல்லம்"</string>
+    <string formatted="false" name="smart_gen_181" tools:ignore="PluralsCandidate">"பட்டியலில் உள்ளது ஆனால் படிகளில் இல்லை: %s"</string>
+    <string formatted="false" name="smart_gen_182" tools:ignore="PluralsCandidate">"மிளகாய்/தாளிப்பு சேர்க்கும் முன் பங்கை எடுத்து வைக்கவும்"</string>
+    <string formatted="false" name="smart_gen_183" tools:ignore="PluralsCandidate">"வழக்கத்திற்கு மாறாக அதிக உப்பு அளவு: %s"</string>
+    <string formatted="false" name="smart_gen_184" tools:ignore="PluralsCandidate">"முந்தைய படிக்குத் திரும்புகிறது."</string>
+    <string formatted="false" name="smart_gen_185" tools:ignore="PluralsCandidate">"பட்டியலிடப்பட்ட ஆனால் படிகளில் பயன்படுத்தப்படாதவை: %1$s"</string>
+    <string formatted="false" name="smart_gen_186" tools:ignore="PluralsCandidate">"அனீஸ் விதை அல்லது நசுக்கிய கொத்தமல்லி"</string>
+    <string formatted="false" name="smart_gen_187" tools:ignore="PluralsCandidate">"வீட்டு மசாலா காரணி: %1$.2fx"</string>
+    <string formatted="false" name="smart_gen_188" tools:ignore="PluralsCandidate">"கூடுதல் பூண்டுப் பொடி (ஜைன உணவிற்கு அல்ல)"</string>
+    <string formatted="false" name="smart_gen_189" tools:ignore="PluralsCandidate">"ஆய்வு செய்ய எந்தப் படமும் இல்லை."</string>
+    <string formatted="false" name="smart_gen_190" tools:ignore="PluralsCandidate">"%d நிமிடங்கள் முன்னதாக %s க்கு நேரம் ஒதுக்குங்கள்."</string>
+    <string formatted="false" name="smart_gen_191" tools:ignore="PluralsCandidate">"எலுமிச்சைத் தோல் துருவலுடன் ஒரு சிட்டிகை துளசி"</string>
+    <string formatted="false" name="smart_gen_192" tools:ignore="PluralsCandidate">"கோதுமை மாவு (தட்டையான ரொட்டிகள்)"</string>
+    <string formatted="false" name="smart_gen_193" tools:ignore="PluralsCandidate">"பரிந்துரைக்கப்பட்ட கலோரிகள்: %1$d kcal"</string>
+    <string formatted="false" name="smart_gen_194" tools:ignore="PluralsCandidate">"6 மாதங்களுக்கு மேல் தொடப்படாதவை: %1$d"</string>
+    <string formatted="false" name="smart_gen_195" tools:ignore="PluralsCandidate">"%.1f மணி நேரம் முன்னதாக %s க்காகத் தொடங்குங்கள்."</string>
+    <string formatted="false" name="smart_gen_196" tools:ignore="PluralsCandidate">"அரிசி மாவுடன் பருப்பு மாவு"</string>
+    <string formatted="false" name="smart_gen_197" tools:ignore="PluralsCandidate">"அட்டைப் புகைப்படம் அல்லது ஊடக இணைப்பு இல்லை"</string>
+    <string formatted="false" name="smart_gen_198" tools:ignore="PluralsCandidate">"முதன்மை மீண்டும் வரும் பொருட்கள்: %1$s"</string>
+    <string formatted="false" name="smart_gen_199" tools:ignore="PluralsCandidate">"இன்னும் நெருங்கிய வகைகள் கிடைக்கவில்லை."</string>
+    <string formatted="false" name="smart_gen_200" tools:ignore="PluralsCandidate">"சேமிப்பில் வைக்கவும் (சிட்டிகை/மசாலா):"</string>
+    <string formatted="false" name="smart_gen_201" tools:ignore="PluralsCandidate">"%s — காரம் ~%d%%% (%.2fx): %s"</string>
+    <string formatted="false" name="smart_gen_202" tools:ignore="PluralsCandidate">"செயலில் (காத்திருப்பின் போது ஒன்றாக)"</string>
+    <string formatted="false" name="smart_gen_203" tools:ignore="PluralsCandidate">"45 முதல் 75 வினாடிகள் (குறைவு முதல் நடுத்தரம்)"</string>
+    <string formatted="false" name="smart_gen_204" tools:ignore="PluralsCandidate">"கேரவே அல்லது கொத்தமல்லிப் பொடி"</string>
+    <string formatted="false" name="smart_gen_205" tools:ignore="PluralsCandidate">"1 கப் சாதத்திற்கு 1 கப் சிறுதானியம்"</string>
+    <string formatted="false" name="smart_gen_206" tools:ignore="PluralsCandidate">"வெள்ளை சாதம் (கிச்சடி / தோசை)"</string>
+    <string formatted="false" name="smart_gen_207" tools:ignore="PluralsCandidate">"சாதத்தில் 50%% முதல் 100%% வரை மாற்றவும்"</string>
+    <string formatted="false" name="smart_gen_208" tools:ignore="PluralsCandidate">"வேகமான வார இரவு வெற்றி: %1$s"</string>
+    <string formatted="false" name="smart_gen_209" tools:ignore="PluralsCandidate">"திறக்க மேலும் உணவுகளைச் சமைக்கவும்"</string>
+    <string formatted="false" name="smart_gen_210" tools:ignore="PluralsCandidate">"உச்ச பருவ விளைபொருள்: %1$s"</string>
+    <string formatted="false" name="smart_gen_211" tools:ignore="PluralsCandidate">"ஒரு சிட்டிகை குங்குமப்பூ (நிறத்திற்கு மட்டும்)"</string>
+    <string formatted="false" name="smart_gen_212" tools:ignore="PluralsCandidate">"சோளம் அல்லது முழு கோதுமை மாவு"</string>
+    <string formatted="false" name="smart_gen_213" tools:ignore="PluralsCandidate">"ஊறவைத்த பொரி அல்லது ஓட்ஸ்"</string>
+    <string formatted="false" name="smart_gen_214" tools:ignore="PluralsCandidate">"தயாரிப்பு மற்றும் சமையல் நேரம் கொடுக்கப்படவில்லை"</string>
+    <string formatted="false" name="smart_gen_215" tools:ignore="PluralsCandidate">"தென்னிந்திய ஃபில்டர் காபி"</string>
+    <string formatted="false" name="smart_gen_216" tools:ignore="PluralsCandidate">"பொருள் சலிப்பு எச்சரிக்கைகள்:"</string>
+    <string formatted="false" name="smart_gen_217" tools:ignore="PluralsCandidate">"கணிக்கப்பட்ட விடுபட்ட அடிப்படைப் பொருட்கள்:"</string>
+    <string formatted="false" name="smart_gen_218" tools:ignore="PluralsCandidate">"சமையல் குறிப்புத் தரவு எதுவும் இல்லை."</string>
+    <string formatted="false" name="smart_gen_219" tools:ignore="PluralsCandidate">"இறுதியில் உப்பு/ஊறுகாய் சேர்க்க வேண்டாம்"</string>
+    <string formatted="false" name="smart_gen_220" tools:ignore="PluralsCandidate">"வெள்ளை ரொட்டி / ரொட்டித் தூள்"</string>
+    <string formatted="false" name="smart_gen_221" tools:ignore="PluralsCandidate">"தற்போதைய திட்டத்தில் எதுவும் இல்லை."</string>
+    <string formatted="false" name="smart_gen_222" tools:ignore="PluralsCandidate">"ஒரு சிட்டிகை ஜாதிக்காய் அல்லது பட்டை"</string>
+    <string formatted="false" name="smart_gen_223" tools:ignore="PluralsCandidate">"அடுத்த படிக்குச் செல்கிறது."</string>
+    <string formatted="false" name="smart_gen_224" tools:ignore="PluralsCandidate">"நொதித்தல் வழிகாட்டி: %1$s"</string>
+    <string formatted="false" name="smart_gen_225" tools:ignore="PluralsCandidate">"%1$s (500g மாவு மாதிரி)"</string>
+    <string formatted="false" name="smart_gen_226" tools:ignore="PluralsCandidate">"ரிப்பன் அல்லது டூத்பிக் சோதனை"</string>
+    <string formatted="false" name="smart_gen_227" tools:ignore="PluralsCandidate">"பச்சை பீன்ஸ் அல்லது சுரைக்காய் வகை (ஜூக்கினி)"</string>
+    <string formatted="false" name="smart_gen_228" tools:ignore="PluralsCandidate">"ஜூக்கினி அல்லது பீர்க்கங்காய்"</string>
+    <string formatted="false" name="smart_gen_229" tools:ignore="PluralsCandidate">"புளிக் கூழ் அல்லது மாங்காய்ப் பொடி (அம்சூர்)"</string>
+    <string formatted="false" name="smart_gen_230" tools:ignore="PluralsCandidate">"நசுக்கிய வறுத்த வேர்க்கடலை"</string>
+    <string formatted="false" name="smart_gen_231" tools:ignore="PluralsCandidate">"கேசியா பட்டை அல்லது ஆல்ஸ்பைஸ்"</string>
+    <string formatted="false" name="smart_gen_232" tools:ignore="PluralsCandidate">"%1$d வினாடி மீதமுள்ளது."</string>
+    <string formatted="false" name="smart_gen_233" tools:ignore="PluralsCandidate">"150 முதல் 210 வினாடிகள் (நடுத்தரம்)"</string>
+    <string formatted="false" name="smart_gen_234" tools:ignore="PluralsCandidate">"பரிமாறும் எண்ணிக்கை கொடுக்கப்படவில்லை"</string>
+    <string formatted="false" name="smart_gen_235" tools:ignore="PluralsCandidate">"புதினா கொத்தமல்லி சட்னி"</string>
+    <string formatted="false" name="smart_gen_236" tools:ignore="PluralsCandidate">"ஷிகஞ்சி (எலுமிச்சை நீர்)"</string>
+    <string formatted="false" name="smart_gen_237" tools:ignore="PluralsCandidate">"விரைவு சமநிலை சேர்க்கைகள்:"</string>
+    <string formatted="false" name="smart_gen_238" tools:ignore="PluralsCandidate">"அதிக சோடியம் அறிகுறிகள்: %1$s"</string>
+    <string formatted="false" name="smart_gen_239" tools:ignore="PluralsCandidate">"அரிசி மற்றும் தானிய விகிதங்கள்:"</string>
+    <string formatted="false" name="smart_gen_240" tools:ignore="PluralsCandidate">"90 முதல் 135 வினாடிகள் (நடுத்தரம்)"</string>
+    <string formatted="false" name="smart_gen_241" tools:ignore="PluralsCandidate">"ஜூக்கினி அல்லது காளான்"</string>
+    <string formatted="false" name="smart_gen_242" tools:ignore="PluralsCandidate">"வீட்டில் செய்த மாங்காய் ஊறுகாய்"</string>
+    <string formatted="false" name="smart_gen_243" tools:ignore="PluralsCandidate">"மைதா (சுத்திகரிக்கப்பட்ட மாவு)"</string>
+    <string formatted="false" name="smart_gen_244" tools:ignore="PluralsCandidate">"எண்ணெய்/நெய் நிலைகள்: %1$s"</string>
+    <string formatted="false" name="smart_gen_245" tools:ignore="PluralsCandidate">"தைம் அல்லது சீரகம்"</string>
+    <string formatted="false" name="smart_gen_246" tools:ignore="PluralsCandidate">"வறுத்த மசாலா அப்பளம்"</string>
+    <string formatted="false" name="smart_gen_247" tools:ignore="PluralsCandidate">"ஆவியில் வேகவைத்த பாஸ்மதி சாதம்"</string>
+    <string formatted="false" name="smart_gen_248" tools:ignore="PluralsCandidate">"படி %1$d விளக்கம்:"</string>
+    <string formatted="false" name="smart_gen_249" tools:ignore="PluralsCandidate">"%1$s (%2$d வகைகள்)"</string>
+    <string formatted="false" name="smart_gen_250" tools:ignore="PluralsCandidate">"ஆரோக்கியமானவை: %1$d / %2$d"</string>
+    <string formatted="false" name="smart_gen_251" tools:ignore="PluralsCandidate">"கரம் மசாலா (100g):"</string>
+    <string formatted="false" name="smart_gen_252" tools:ignore="PluralsCandidate">"செயலற்றது (கைகள் ஓய்வு)"</string>
+    <string formatted="false" name="smart_gen_253" tools:ignore="PluralsCandidate">"240 முதல் 300 வினாடிகள் (குறைவு)"</string>
+    <string formatted="false" name="smart_gen_254" tools:ignore="PluralsCandidate">"தினசரிக்கு நல்ல தேர்வு"</string>
+    <string formatted="false" name="smart_gen_255" tools:ignore="PluralsCandidate">"மேக்ரோ தகவல் எதுவும் வழங்கப்படவில்லை."</string>
+    <string formatted="false" name="smart_gen_256" tools:ignore="PluralsCandidate">"இனிப்பு பஞ்சாபி லஸ்ஸி"</string>
+    <string formatted="false" name="smart_gen_257" tools:ignore="PluralsCandidate">"சுத்திகரிக்கப்பட்ட வெள்ளை சர்க்கரை"</string>
+    <string formatted="false" name="smart_gen_258" tools:ignore="PluralsCandidate">"டைமரைத் தொடங்குகிறது."</string>
+    <string formatted="false" name="smart_gen_259" tools:ignore="PluralsCandidate">"%1$s %2$s க்குள் தேவை"</string>
+    <string formatted="false" name="smart_gen_260" tools:ignore="PluralsCandidate">"கெட்டிப்படுத்துவது / பிணைப்பது"</string>
+    <string formatted="false" name="smart_gen_261" tools:ignore="PluralsCandidate">"கோதுமை மாவு புல்கா"</string>
+    <string formatted="false" name="smart_gen_262" tools:ignore="PluralsCandidate">"டைமரை இடைநிறுத்துகிறது."</string>
+    <string formatted="false" name="smart_gen_263" tools:ignore="PluralsCandidate">"பகிரப்பட்ட தொகுதி தயாரிப்பு:"</string>
+    <string formatted="false" name="smart_gen_264" tools:ignore="PluralsCandidate">"%1$s (%2$d உணவுகள்)"</string>
+    <string formatted="false" name="smart_gen_265" tools:ignore="PluralsCandidate">"முதன்மை வகை: %1$s"</string>
+    <string formatted="false" name="smart_gen_266" tools:ignore="PluralsCandidate">"உதிர்ந்த தானியச் சோதனை"</string>
+    <string formatted="false" name="smart_gen_267" tools:ignore="PluralsCandidate">"பாதுகாப்பான புரதச் சோதனை"</string>
+    <string formatted="false" name="smart_gen_268" tools:ignore="PluralsCandidate">"நறுமணம் / சுவை"</string>
+    <string formatted="false" name="smart_gen_269" tools:ignore="PluralsCandidate">"சமீபத்தில் செய்யவில்லை"</string>
+    <string formatted="false" name="smart_gen_270" tools:ignore="PluralsCandidate">"சமையலறை சேமிப்பில் %d பொருத்தங்கள்"</string>
+    <string formatted="false" name="smart_gen_271" tools:ignore="PluralsCandidate">", கோடைக்கு ஏற்ப சரிசெய்யப்பட்டது"</string>
+    <string formatted="false" name="smart_gen_272" tools:ignore="PluralsCandidate">"கடக் மசாலா தேநீர்"</string>
+    <string formatted="false" name="smart_gen_273" tools:ignore="PluralsCandidate">"எந்தப் படியும் தேர்ந்தெடுக்கப்படவில்லை."</string>
+    <string formatted="false" name="smart_gen_274" tools:ignore="PluralsCandidate">"தயாரிப்பு தடைகள்:"</string>
+    <string formatted="false" name="smart_gen_275" tools:ignore="PluralsCandidate">"உபகரண வேகம்:"</string>
+    <string formatted="false" name="smart_gen_276" tools:ignore="PluralsCandidate">"சர்க்கரைப் பாகு நிலை"</string>
+    <string formatted="false" name="smart_gen_277" tools:ignore="PluralsCandidate">"மென்மையான நெகிழ்வான மாவு"</string>
+    <string formatted="false" name="smart_gen_278" tools:ignore="PluralsCandidate">"தாளிப்பு மற்றும் நறுமணப் பொருட்கள்"</string>
+    <string formatted="false" name="smart_gen_279" tools:ignore="PluralsCandidate">"அடர் பழுப்புச் சர்க்கரை"</string>
+    <string formatted="false" name="smart_gen_280" tools:ignore="PluralsCandidate">"ரவை"</string>
+    <string formatted="false" name="smart_gen_281" tools:ignore="PluralsCandidate">"உணவுக் குடும்பங்கள்:"</string>
+    <string formatted="false" name="smart_gen_282" tools:ignore="PluralsCandidate">"தேங்காய் சட்னி"</string>
+    <string formatted="false" name="smart_gen_283" tools:ignore="PluralsCandidate">"அளவைக் கண்காணிக்கவும்:"</string>
+    <string formatted="false" name="smart_gen_284" tools:ignore="PluralsCandidate">"ஸ்டெயின்லெஸ் ஸ்டீல்"</string>
+    <string formatted="false" name="smart_gen_285" tools:ignore="PluralsCandidate">"மதிப்பெண்: %1$d/100"</string>
+    <string formatted="false" name="smart_gen_286" tools:ignore="PluralsCandidate">"ஊறவைத்து ஓய்வு"</string>
+    <string formatted="false" name="smart_gen_287" tools:ignore="PluralsCandidate">"விட சற்று அதிகம்"</string>
+    <string formatted="false" name="smart_gen_288" tools:ignore="PluralsCandidate">"கொழுப்பு / செழுமை"</string>
+    <string formatted="false" name="smart_gen_289" tools:ignore="PluralsCandidate">"%dx %s (வால்ட்)"</string>
+    <string formatted="false" name="smart_gen_290" tools:ignore="PluralsCandidate">"வெள்ளரி ராய்த்தா"</string>
+    <string formatted="false" name="smart_gen_291" tools:ignore="PluralsCandidate">"அட்வாட்டர் சோதனை:"</string>
+    <string formatted="false" name="smart_gen_292" tools:ignore="PluralsCandidate">"வெந்த அறிகுறிகள்:"</string>
+    <string formatted="false" name="smart_gen_293" tools:ignore="PluralsCandidate">"குடும்பங்கள்: %1$s"</string>
+    <string formatted="false" name="smart_gen_294" tools:ignore="PluralsCandidate">"நாட்குறிப்பு குறிப்புகள்:"</string>
+    <string formatted="false" name="smart_gen_295" tools:ignore="PluralsCandidate">"1400 முதல் 1800 W"</string>
+    <string formatted="false" name="smart_gen_296" tools:ignore="PluralsCandidate">"முடித்துப் பரிமாறுதல்"</string>
+    <string formatted="false" name="smart_gen_297" tools:ignore="PluralsCandidate">"எடையில் 1:1"</string>
+    <string formatted="false" name="smart_gen_298" tools:ignore="PluralsCandidate">"குளிர்வித்தல்: %1$s"</string>
+    <string formatted="false" name="smart_gen_299" tools:ignore="PluralsCandidate">"பொன்னிற வெங்காயம்"</string>
+    <string formatted="false" name="smart_gen_300" tools:ignore="PluralsCandidate">"மலர்ந்த தாளிப்பு"</string>
+    <string formatted="false" name="smart_gen_301" tools:ignore="PluralsCandidate">"வறுத்த மாவு"</string>
+    <string formatted="false" name="smart_gen_302" tools:ignore="PluralsCandidate">"அல் டென்டே கடி"</string>
+    <string formatted="false" name="smart_gen_303" tools:ignore="PluralsCandidate">"பொன்னிற பனீர்"</string>
+    <string formatted="false" name="smart_gen_304" tools:ignore="PluralsCandidate">"எண்ணெய் பிரிகிறது"</string>
+    <string formatted="false" name="smart_gen_305" tools:ignore="PluralsCandidate">"800 முதல் 1100 W"</string>
+    <string formatted="false" name="smart_gen_306" tools:ignore="PluralsCandidate">"சமைத்து மெதுவாகக் கொதிக்கவைத்தல்"</string>
+    <string formatted="false" name="smart_gen_307" tools:ignore="PluralsCandidate">"கோழி/இறைச்சி"</string>
+    <string formatted="false" name="smart_gen_308" tools:ignore="PluralsCandidate">"பூந்தி ராய்த்தா"</string>
+    <string formatted="false" name="smart_gen_309" tools:ignore="PluralsCandidate">"மசாலா மோர்"</string>
+    <string formatted="false" name="smart_gen_310" tools:ignore="PluralsCandidate">"மீண்டும் சூடாக்கவும்: %1$s"</string>
+    <string formatted="false" name="smart_gen_311" tools:ignore="PluralsCandidate">"நான்ஸ்டிக் பான்"</string>
+    <string formatted="false" name="smart_gen_312" tools:ignore="PluralsCandidate">"அதிக புரதம்"</string>
+    <string formatted="false" name="smart_gen_313" tools:ignore="PluralsCandidate">"முட்டை முன்னமைவுகள்:"</string>
+    <string formatted="false" name="smart_gen_314" tools:ignore="PluralsCandidate">"300 முதல் 500 W"</string>
+    <string formatted="false" name="smart_gen_315" tools:ignore="PluralsCandidate">"400 முதல் 600 W"</string>
+    <string formatted="false" name="smart_gen_316" tools:ignore="PluralsCandidate">"600 முதல் 900 W"</string>
+    <string formatted="false" name="smart_gen_317" tools:ignore="PluralsCandidate">"புளிப்பு / அமிலத்தன்மை"</string>
+    <string formatted="false" name="smart_gen_318" tools:ignore="PluralsCandidate">"விரைவானது (%dm)"</string>
+    <string formatted="false" name="smart_gen_319" tools:ignore="PluralsCandidate">"கொட்டைகள்/விதைகள்"</string>
+    <string formatted="false" name="smart_gen_320" tools:ignore="PluralsCandidate">"சிறிய பொட்டலம்"</string>
+    <string formatted="false" name="smart_gen_321" tools:ignore="PluralsCandidate">"சுவை: %s"</string>
+    <string formatted="false" name="smart_gen_322" tools:ignore="PluralsCandidate">"சமையல் குறிப்பு #%d"</string>
+    <string formatted="false" name="smart_gen_323" tools:ignore="PluralsCandidate">"வெள்ளை சாதம்"</string>
+    <string formatted="false" name="smart_gen_324" tools:ignore="PluralsCandidate">"கப்பில் 1:1"</string>
+    <string formatted="false" name="smart_gen_325" tools:ignore="PluralsCandidate">"வெப்பம்: %1$s"</string>
+    <string formatted="false" name="smart_gen_326" tools:ignore="PluralsCandidate">"மண் ஹண்டி"</string>
+    <string formatted="false" name="smart_gen_327" tools:ignore="PluralsCandidate">"நடுத்தர குறைவு"</string>
+    <string formatted="false" name="smart_gen_328" tools:ignore="PluralsCandidate">"புதன்"</string>
+    <string formatted="false" name="smart_gen_329" tools:ignore="PluralsCandidate">"பெரிய பொட்டலம்"</string>
+    <string formatted="false" name="smart_gen_330" tools:ignore="PluralsCandidate">"இனிப்பூட்டி"</string>
+    <string formatted="false" name="smart_gen_331" tools:ignore="PluralsCandidate">"நடுத்தர GL"</string>
+    <string formatted="false" name="smart_gen_332" tools:ignore="PluralsCandidate">"குறிப்பு: %1$s"</string>
+    <string formatted="false" name="smart_gen_333" tools:ignore="PluralsCandidate">"வார்ப்பிரும்பு"</string>
+    <string formatted="false" name="smart_gen_334" tools:ignore="PluralsCandidate">"வியாழன்"</string>
+    <string formatted="false" name="smart_gen_335" tools:ignore="PluralsCandidate">"சனி"</string>
+    <string formatted="false" name="smart_gen_336" tools:ignore="PluralsCandidate">"அடுத்த நாள்"</string>
+    <string formatted="false" name="smart_gen_337" tools:ignore="PluralsCandidate">"%s (%dx)"</string>
+    <string formatted="false" name="smart_gen_338" tools:ignore="PluralsCandidate">"வரவிருக்கும்"</string>
+    <string formatted="false" name="smart_gen_339" tools:ignore="PluralsCandidate">"சமநிலை"</string>
+    <string formatted="false" name="smart_gen_340" tools:ignore="PluralsCandidate">"மாற்று: %s"</string>
+    <string formatted="false" name="smart_gen_341" tools:ignore="PluralsCandidate">"செவ்வாய்"</string>
+    <string formatted="false" name="smart_gen_342" tools:ignore="PluralsCandidate">"பருப்பு வகைகள்"</string>
+    <string formatted="false" name="smart_gen_343" tools:ignore="PluralsCandidate">"கடல் உணவு"</string>
+    <string formatted="false" name="smart_gen_344" tools:ignore="PluralsCandidate">"பொது"</string>
+    <string formatted="false" name="smart_gen_345" tools:ignore="PluralsCandidate">"தெரியாதது"</string>
+    <string formatted="false" name="smart_gen_346" tools:ignore="PluralsCandidate">"அதிக GL"</string>
+    <string formatted="false" name="smart_gen_347" tools:ignore="PluralsCandidate">"சட்னி"</string>
+    <string formatted="false" name="smart_gen_348" tools:ignore="PluralsCandidate">"பகுதி"</string>
+    <string formatted="false" name="smart_gen_349" tools:ignore="PluralsCandidate">"படி %d"</string>
+    <string formatted="false" name="smart_gen_350" tools:ignore="PluralsCandidate">"திங்கள்"</string>
+    <string formatted="false" name="smart_gen_351" tools:ignore="PluralsCandidate">"வெள்ளி"</string>
+    <string formatted="false" name="smart_gen_352" tools:ignore="PluralsCandidate">"ஞாயிறு"</string><string name="toast_recipe_duplicate_failed">Could not duplicate recipe</string>
+    <string name="desc_recipe_options">Options for %1$s</string>
+    <string formatted="false" name="smart_gen_353" tools:ignore="PluralsCandidate">"இரவு உணவு"</string>
+    <string formatted="false" name="smart_gen_354" tools:ignore="PluralsCandidate">"குறைந்த GL"</string>
+    <string formatted="false" name="smart_gen_355" tools:ignore="PluralsCandidate">"உறுப்பினர்"</string>
+    <string formatted="false" name="smart_gen_356" tools:ignore="PluralsCandidate">"ஊறுகாய்"</string>
+    <string formatted="false" name="smart_gen_357" tools:ignore="PluralsCandidate">"முதியவர்கள்"</string>
+    <string formatted="false" name="smart_gen_358" tools:ignore="PluralsCandidate">"குறைக்கவும்"</string>
+    <string formatted="false" name="smart_gen_359" tools:ignore="PluralsCandidate">"செயலில்"</string>
+    <string formatted="false" name="smart_gen_360" tools:ignore="PluralsCandidate">"நடுத்தரம்"</string>
+    <string formatted="false" name="smart_gen_361" tools:ignore="PluralsCandidate">"மதிய உணவு"</string>
+    <string formatted="false" name="smart_gen_362" tools:ignore="PluralsCandidate">"பால் பொருட்கள்"</string>
+    <string formatted="false" name="smart_gen_363" tools:ignore="PluralsCandidate">"ராய்த்தா"</string>
+    <string formatted="false" name="smart_gen_364" tools:ignore="PluralsCandidate">"அப்பளம்"</string>
+    <string formatted="false" name="smart_gen_365" tools:ignore="PluralsCandidate">"ரொட்டி"</string>
+    <string formatted="false" name="smart_gen_366" tools:ignore="PluralsCandidate">"பானம்"</string>
+    <string formatted="false" name="smart_gen_367" tools:ignore="PluralsCandidate">"அதிகரிக்கவும்"</string>
+    <string formatted="false" name="smart_gen_368" tools:ignore="PluralsCandidate">"உள்ளே"</string>
+    <string formatted="false" name="smart_gen_369" tools:ignore="PluralsCandidate">"முட்டைகள்"</string>
+    <string formatted="false" name="smart_gen_370" tools:ignore="PluralsCandidate">"எதுவும் இல்லை"</string>
+    <string formatted="false" name="smart_gen_371" tools:ignore="PluralsCandidate">"சாதம்"</string>
+    <string formatted="false" name="smart_gen_372" tools:ignore="PluralsCandidate">"குழந்தைகள்"</string>
+    <string formatted="false" name="smart_gen_373" tools:ignore="PluralsCandidate">"அதிகம்"</string>
+    <string formatted="false" name="smart_gen_374" tools:ignore="PluralsCandidate">"தயாரிப்பு"</string>
+    <string formatted="false" name="smart_gen_375" tools:ignore="PluralsCandidate">"சோயா"</string>
+    <string formatted="false" name="smart_gen_376" tools:ignore="PluralsCandidate">"குறைவு"</string>
+    <string formatted="false" name="smart_gen_377" tools:ignore="PluralsCandidate">"அணைந்தது"</string>
     <string name="import_tools_queue_status_waiting">இறக்குமதிக்காகக் காத்திருக்கிறது</string>
     <string name="import_tools_queue_status_retrying">மீண்டும் முயற்சிக்கிறது…</string>
     <string name="import_tools_queue_retry_busy">இந்த இணைப்பு ஏற்கனவே மீண்டும் முயற்சிக்கப்படுகிறது.</string>
+  
 </resources>
