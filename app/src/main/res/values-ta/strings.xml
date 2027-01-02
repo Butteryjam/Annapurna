@@ -1730,4 +1730,7 @@
     <string name="import_tools_queue_status_waiting">இறக்குமதிக்காகக் காத்திருக்கிறது</string>
     <string name="import_tools_queue_status_retrying">மீண்டும் முயற்சிக்கிறது…</string>
     <string name="import_tools_queue_retry_busy">இந்த இணைப்பு ஏற்கனவே மீண்டும் முயற்சிக்கப்படுகிறது.</string>
+    <string name="tts_step_completed">%2$d படிகளில் %1$d ஆம் படி முடிந்தது.</string>
+    <string name="tts_all_steps_completed">அனைத்து %1$d படிகளும் முடிந்தன. உணவை ரசித்து சாப்பிடுங்கள்!</string>
+    <string name="tts_timer_finished_prompt">சமையல் டைமர் முடிந்தது.</string>
 </resources>
