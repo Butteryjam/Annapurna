@@ -1310,7 +1310,7 @@
     <string name="action_export_recipes">Export recipes as Markdown</string>
     <string name="toast_recipes_exported">Recipes saved</string>
     
-    <string name="empty_label_title">No recipes here yet</string>
+    <string name="empty_label_title" tools:ignore="UnusedResources">No recipes here yet</string>
     
     <string name="label_last_updated">Last updated: %1$s</string>
 
@@ -1739,4 +1739,4 @@
     <string name="import_tools_queue_status_waiting">Waiting to import</string>
     <string name="import_tools_queue_status_retrying">Retrying…</string>
     <string name="import_tools_queue_retry_busy">This link is already being retried.</string>
-<string name="action_add_recipes">Add recipes</string>    <string name="empty_label_subtitle">No labels yet</string></resources>
+<string name="action_add_recipes" tools:ignore="UnusedResources">Add recipes</string>    <string name="empty_label_subtitle" tools:ignore="UnusedResources">No labels yet</string></resources>
