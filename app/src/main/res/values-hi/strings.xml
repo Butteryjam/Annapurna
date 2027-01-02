@@ -810,7 +810,6 @@
     <string name="import_tools_queue_copy_url">लिंक कॉपी करें</string>
     <string name="import_tools_queue_copied">लिंक कॉपी हो गया।</string>
     <string name="import_tools_queue_remove">हटाएं</string>
-    <string name="import_tools_queue_item_meta">प्रयास: %1$d | %2$s</string>
     <string name="import_tools_queue_status_failed">विफल (%1$d): %2$s</string>
     <string name="import_tools_history_search_title">आयात इतिहास खोजें</string>
     <string name="import_tools_history_search_hint">नाम या लिंक से खोजें (वैकल्पिक)</string>
@@ -1306,6 +1305,7 @@
     <string name="kitchen_tools_leftover_banana">पके केले</string>
     <string name="kitchen_tools_leftover_whey">खट्टा दूध / पानी</string>
     <string name="kitchen_tools_leftover_sabzi">बची सब्ज़ी</string>
+    <string name="label_last_updated">अंतिम अपडेट: %1$s</string>
 
     <string name="action_paste_recipe_text">रेसिपी का टेक्स्ट पेस्ट करें</string>
     <string name="paste_recipe_text_helper">पूरी रेसिपी का टेक्स्ट पेस्ट करें। इसका ऑफ़लाइन विश्लेषण होगा।</string>
@@ -1727,4 +1727,7 @@
     <string name="smart_gen_375" tools:ignore="PluralsCandidate">"सोया"</string>
     <string name="smart_gen_376" tools:ignore="PluralsCandidate">"धीमी"</string>
     <string name="smart_gen_377" tools:ignore="PluralsCandidate">"बंद"</string>
+    <string name="import_tools_queue_status_waiting">इम्पोर्ट होने की प्रतीक्षा में</string>
+    <string name="import_tools_queue_status_retrying">फिर से कोशिश हो रही है…</string>
+    <string name="import_tools_queue_retry_busy">इस लिंक पर पहले से दोबारा कोशिश हो रही है।</string>
 </resources>

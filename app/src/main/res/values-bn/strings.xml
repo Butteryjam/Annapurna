@@ -810,7 +810,6 @@
     <string name="import_tools_queue_copy_url">লিঙ্ক কপি করুন</string>
     <string name="import_tools_queue_copied">লিঙ্ক কপি হয়েছে।</string>
     <string name="import_tools_queue_remove">মুছুন</string>
-    <string name="import_tools_queue_item_meta">চেষ্টা: %1$d | %2$s</string>
     <string name="import_tools_queue_status_failed">ব্যর্থ (%1$d): %2$s</string>
     <string name="import_tools_history_search_title">আমদানি ইতিহাস খুঁজুন</string>
     <string name="import_tools_history_search_hint">নাম বা লিঙ্ক দিয়ে খুঁজুন (ঐচ্ছিক)</string>
@@ -1327,6 +1326,7 @@
     <string name="toast_paste_recipe_text_empty">আগে রেসিপির লেখা পেস্ট বা লিখুন।</string>
     <string name="toast_paste_review_leftovers">চালিয়ে যাওয়ার আগে চেনা যায়নি এমন লেখা সরান, মুছুন বা সম্পাদনা করুন।</string>
     <string name="action_clear_day">দিন খালি করুন</string>
+    <string name="label_last_updated">শেষ আপডেট: %1$s</string>
 
     <!-- Grocery merge, aisle order, nutrition targets, batch receipt, first launch samples -->
     <string name="grocery_tools_opt_aisle_order">দোকানের গলির ক্রম বদলান</string>
@@ -1729,4 +1729,7 @@
     <string name="smart_gen_375" tools:ignore="PluralsCandidate">"সয়া"</string>
     <string name="smart_gen_376" tools:ignore="PluralsCandidate">"কম"</string>
     <string name="smart_gen_377" tools:ignore="PluralsCandidate">"বন্ধ"</string>
+    <string name="import_tools_queue_status_waiting">ইমপোর্টের অপেক্ষায়</string>
+    <string name="import_tools_queue_status_retrying">আবার চেষ্টা করা হচ্ছে…</string>
+    <string name="import_tools_queue_retry_busy">এই লিঙ্কের জন্য আগেই আবার চেষ্টা চলছে।</string>
 </resources>

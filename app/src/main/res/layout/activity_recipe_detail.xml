@@ -330,6 +330,16 @@
                     android:textSize="13sp"
                     android:visibility="gone" />
 
+                <TextView
+                    android:id="@+id/txtDetailUpdated"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                    
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/groupDietaryBadges"
                     android:layout_width="match_parent"

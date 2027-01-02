@@ -42,6 +42,7 @@ public final class ImportToolsDialogHelper {
         void onApplyEstimatedMacros(String kcal, String protein, String carbs, String fats,
                                     String fiber, String sodium, String provenance);
         void onImportUrlRequested(String url);
+        default void onRetryQueuedRequested(String url) { onImportUrlRequested(url); }
         void onTranslateAgainRequested();
         void onAssistedHtmlExtracted(String html, String url);
         default void onOpenRecipeRequested(int recipeId) {}
@@ -268,15 +269,17 @@ public final class ImportToolsDialogHelper {
         for (int i = 0; i < items.size(); i++) {
             ImportQueueStore.QueuedItem item = items.get(i);
             String reason = item.lastFailureReason.isEmpty() ? "" : item.lastFailureReason;
-            if (item.retryCount >= ImportQueueStore.MAX_AUTO_RETRIES) {
-                labels[i] = item.url + "\n" + context.getString(
+            ImportQueueStore.State state = ImportQueueStore.stateOf(item);
+            String status;
+            if (state == ImportQueueStore.State.RETRYING) {
+                status = context.getString(R.string.import_tools_queue_status_retrying);
+            } else if (state == ImportQueueStore.State.FAILED) {
+                status = context.getString(
                         R.string.import_tools_queue_status_failed, item.retryCount, reason);
-            } else if (item.retryCount > 0 || !reason.isEmpty()) {
-                labels[i] = item.url + "\n" + context.getString(
-                        R.string.import_tools_queue_item_meta, item.retryCount, reason);
             } else {
-                labels[i] = item.url;
+                status = context.getString(R.string.import_tools_queue_status_waiting);
             }
+            labels[i] = item.url + "\n" + status;
         }
         boolean hasFailed = ImportQueueStore.failedCount(context) > 0;
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
@@ -324,9 +327,7 @@ public final class ImportToolsDialogHelper {
                 .setTitle(R.string.import_tools_queue_item_title)
                 .setItems(actions, (d, which) -> {
                     if (which == 0) {
-                        ImportQueueStore.resetRetry(context, item.url);
-                        ImportQueueStore.remove(context, item.url);
-                        callbacks.onImportUrlRequested(item.url);
+                        callbacks.onRetryQueuedRequested(item.url);
                     } else if (which == 1) {
                         ClipboardManager cm = (ClipboardManager)
                                 context.getSystemService(Context.CLIPBOARD_SERVICE);

@@ -1,44 +1,10 @@
-# F-Droid & IzzyOnDroid Inclusion Guide for Annapurna
+# F-Droid Inclusion Guide for Annapurna
 
-This document contains ready-to-use submission templates for adding Annapurna to the IzzyOnDroid repository and the official F-Droid main catalog.
-
----
-
-## 1. IzzyOnDroid Submission Template
-
-Create a new issue on the [IzzyOnDroid Submission Repository](https://codeberg.org/IzzyOnDroid/repodata/issues/new):
-
-### Issue Title
-```text
-[Inclusion Request] io.github.shashanks1011.annapurna
-```
-
-### Issue Description
-```text
-Application Name: Annapurna
-Application ID: io.github.shashanks1011.annapurna
-License: MIT
-Source Code: https://github.com/ShashankS1011/Annapurna
-Issue Tracker: https://github.com/ShashankS1011/Annapurna/issues
-Releases: https://github.com/ShashankS1011/Annapurna/releases
-
-Summary: Offline-first recipe vault, meal planner, and grocery assistant.
-
-Description:
-Annapurna is a 100% free, open-source, privacy-first Android recipe manager and kitchen assistant.
-Features:
-- Offline-first Room database (no account required).
-- Material 3 Spice Themes (Kesar, Tulsi, Mitti, Masala, Haldi).
-- Full Light & Dark Mode support.
-- 6 localized languages (English, Hindi, Marathi, Gujarati, Tamil, Bengali).
-- Hands-free cooking mode with wake lock and TTS.
-- Weekly meal planner and auto-grouped grocery shopping list.
-- ZIP/JSON full vault backup and restore.
-```
+This document contains ready-to-use submission template for adding Annapurna to the official F-Droid main catalog.
 
 ---
 
-## 2. F-Droid Official RFP Submission Template
+## 1. F-Droid Official RFP Submission Template
 
 Create a Request for Packaging on [F-Droid RFP GitLab](https://gitlab.com/fdroid/rfp/-/issues/new):
 

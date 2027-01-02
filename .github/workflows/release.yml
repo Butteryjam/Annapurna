@@ -173,7 +173,7 @@ jobs:
 
           Most people should download Annapurna.apk. It is the main build and includes every feature.
 
-          Annapurna-foss.apk is the free and open source build for IzzyOnDroid and F-Droid users. It leaves out Google ML Kit, so imported recipe metadata translation and receipt photo text recognition are not available in that build. Plain text bill import, the Hindi interface, sample recipes and read aloud still work.
+          Annapurna-foss.apk is the free and open source build for F-Droid and other FOSS users. It leaves out Google ML Kit, so imported recipe metadata translation and receipt photo text recognition are not available in that build. Plain text bill import, the Hindi interface, sample recipes and read aloud still work.
 
           Both builds use the same package name and signing key, so they cannot sit side by side on one phone. Installing one replaces the other.
           EOF
