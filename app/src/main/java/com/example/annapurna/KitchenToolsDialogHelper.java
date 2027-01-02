@@ -35,6 +35,8 @@ import java.util.Set;
  */
 public final class KitchenToolsDialogHelper {
 
+    private static final String TAG = "RecipeCardShare";
+
     private KitchenToolsDialogHelper() {
     }
 
@@ -236,7 +238,7 @@ public final class KitchenToolsDialogHelper {
                 }
                 card.recycle();
             } catch (Exception e) {
-                AppLog.warn("RecipeCardShare", "Failed rendering shareable recipe card PNG", e);
+                AppLog.warn(TAG, "Failed rendering shareable recipe card PNG", e);
             }
             final File savedFile = out;
             activity.runOnUiThread(() -> {

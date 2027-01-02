@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.TimeZone;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -173,5 +174,83 @@ public class PantryExpiryUtilTest {
         expected.add(Calendar.DAY_OF_YEAR, 1);
         assertEquals(expected.getTimeInMillis(),
                 PantryExpiryUtil.nextDailyCheckMillis(after.getTimeInMillis()));
+    }
+
+    private static long localMillis(int year, int month, int day, int hour, int minute) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.clear();
+        calendar.set(year, month, day, hour, minute);
+        return calendar.getTimeInMillis();
+    }
+
+    private static long localMidnight(int year, int month, int day) {
+        return localMillis(year, month, day, 0, 0);
+    }
+
+    @Test
+    public void presetsUseLocalMidnightLateInTheEvening() {
+        long now = localMillis(2027, Calendar.JANUARY, 5, 22, 0);
+        assertEquals(localMidnight(2027, Calendar.JANUARY, 8),
+                PantryExpiryUtil.getPresetExpiryMillis(now, "3_days"));
+        assertEquals(localMidnight(2027, Calendar.JANUARY, 12),
+                PantryExpiryUtil.getPresetExpiryMillis(now, "1_week"));
+        assertEquals(localMidnight(2027, Calendar.FEBRUARY, 5),
+                PantryExpiryUtil.getPresetExpiryMillis(now, "1_month"));
+    }
+
+    @Test
+    public void presetsCrossMonthAndYearEnd() {
+        long yearEnd = localMillis(2026, Calendar.DECEMBER, 30, 23, 59);
+        assertEquals(localMidnight(2027, Calendar.JANUARY, 2),
+                PantryExpiryUtil.getPresetExpiryMillis(yearEnd, "3_days"));
+        assertEquals(localMidnight(2027, Calendar.JANUARY, 6),
+                PantryExpiryUtil.getPresetExpiryMillis(yearEnd, "1_week"));
+        assertEquals(localMidnight(2027, Calendar.JANUARY, 30),
+                PantryExpiryUtil.getPresetExpiryMillis(yearEnd, "1_month"));
+
+        // February has no 31st, so one month later is its last day.
+        long monthEnd = localMillis(2027, Calendar.JANUARY, 31, 12, 0);
+        assertEquals(localMidnight(2027, Calendar.FEBRUARY, 28),
+                PantryExpiryUtil.getPresetExpiryMillis(monthEnd, "1_month"));
+    }
+
+    @Test
+    public void presetsUseLocalMidnightWhenClocksChange() {
+        TimeZone original = TimeZone.getDefault();
+        try {
+            TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"));
+
+            // Clocks go forward on 14 March 2027, so that day has 23 hours.
+            long spring = localMillis(2027, Calendar.MARCH, 12, 23, 30);
+            assertEquals(localMidnight(2027, Calendar.MARCH, 15),
+                    PantryExpiryUtil.getPresetExpiryMillis(spring, "3_days"));
+            assertEquals(localMidnight(2027, Calendar.MARCH, 19),
+                    PantryExpiryUtil.getPresetExpiryMillis(spring, "1_week"));
+            assertEquals(localMidnight(2027, Calendar.APRIL, 12),
+                    PantryExpiryUtil.getPresetExpiryMillis(spring, "1_month"));
+
+            // Clocks go back on 7 November 2027, so that day has 25 hours.
+            long autumn = localMillis(2027, Calendar.NOVEMBER, 5, 0, 30);
+            assertEquals(localMidnight(2027, Calendar.NOVEMBER, 8),
+                    PantryExpiryUtil.getPresetExpiryMillis(autumn, "3_days"));
+            assertEquals(localMidnight(2027, Calendar.NOVEMBER, 12),
+                    PantryExpiryUtil.getPresetExpiryMillis(autumn, "1_week"));
+            assertEquals(localMidnight(2027, Calendar.DECEMBER, 5),
+                    PantryExpiryUtil.getPresetExpiryMillis(autumn, "1_month"));
+        } finally {
+            TimeZone.setDefault(original);
+        }
+    }
+
+    @Test
+    public void presetItemIsReportedByTheMorningCheckThreeDaysBefore() {
+        long addedAt = localMillis(2027, Calendar.JANUARY, 5, 18, 0);
+        PantryItemEntity milk = item(1, "Milk",
+                PantryExpiryUtil.getPresetExpiryMillis(addedAt, "1_week"));
+
+        assertFalse(PantryExpiryUtil.isExpiringSoonOrExpired(
+                milk, localMillis(2027, Calendar.JANUARY, 8, 9, 0)));
+        assertTrue(PantryExpiryUtil.isExpiringSoonOrExpired(
+                milk, localMillis(2027, Calendar.JANUARY, 9, 9, 0)));
     }
 }

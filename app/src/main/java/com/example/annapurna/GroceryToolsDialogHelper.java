@@ -31,16 +31,23 @@ public final class GroceryToolsDialogHelper {
     }
 
     public static void showMenu(Context context, List<GroceryItemEntity> items) {
-        showMenu(context, items, null, null);
+        showMenu(context, items, null, null, null, null);
     }
 
     public static void showMenu(Context context, List<GroceryItemEntity> items, Runnable onScanBill) {
-        showMenu(context, items, onScanBill, null);
+        showMenu(context, items, onScanBill, null, null, null);
     }
 
     public static void showMenu(
             Context context, List<GroceryItemEntity> items,
             Runnable onScanBill, Runnable onAisleOrderChanged) {
+        showMenu(context, items, onScanBill, onAisleOrderChanged, null, null);
+    }
+
+    public static void showMenu(
+            Context context, List<GroceryItemEntity> items,
+            Runnable onScanBill, Runnable onAisleOrderChanged,
+            Runnable onClearPurchased, Runnable onClearExpiredPantry) {
         if (context == null) return;
         List<CharSequence> optionsList = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
@@ -59,12 +66,20 @@ public final class GroceryToolsDialogHelper {
             context.startActivity(Intent.createChooser(
                     share, context.getString(R.string.grocery_tools_opt_export_csv)));
         });
+        if (onClearPurchased != null) {
+            optionsList.add(context.getString(R.string.desc_clear_purchased));
+            actions.add(onClearPurchased);
+        }
+        if (onClearExpiredPantry != null) {
+            optionsList.add(context.getString(R.string.action_clear_expired_pantry));
+            actions.add(onClearExpiredPantry);
+        }
         optionsList.add(context.getString(R.string.smart_opt_nl_command));
         actions.add(() -> SmartIntelligenceDialogHelper.showNaturalCommandDialog(context));
         optionsList.add(context.getString(R.string.smart_lab_title));
         actions.add(() -> SmartLabDialogHelper.showGrocerySmartMenu(context));
         if (onScanBill != null) {
-            optionsList.add(context.getString(R.string.action_import_from_bill));
+            optionsList.add(context.getString(R.string.receipt_scan_btn_short));
             actions.add(onScanBill);
         }
         new MaterialAlertDialogBuilder(context)

@@ -25,6 +25,8 @@ import java.util.Map;
  */
 public final class HouseholdPlannerAndAutomationUtil {
 
+    private static final String TAG_PLANNER_RULES = "PlannerRules";
+    private static final String TAG_TIFFIN_CHECKLIST = "TiffinChecklist";
     private static final String PREFS_PLANNER_EXT = "household_planner_ext";
     private static final String KEY_RECURRING_RULES = "recurring_rules_v1";
     private static final String KEY_TIFFIN_CHECKLIST = "tiffin_checklist_v1";
@@ -123,7 +125,7 @@ public final class HouseholdPlannerAndAutomationUtil {
                     o.put("name", r.recipeName);
                     arr.put(o);
                 } catch (Exception e) {
-                    AppLog.warn("PlannerRules", "Failed serializing recurring rule", e);
+                    AppLog.warn(TAG_PLANNER_RULES, "Failed serializing recurring rule", e);
                 }
             }
         }
@@ -148,7 +150,7 @@ public final class HouseholdPlannerAndAutomationUtil {
                         o.optString("name", "")));
             }
         } catch (Exception e) {
-            AppLog.warn("PlannerRules", "Failed reading recurring rules", e);
+            AppLog.warn(TAG_PLANNER_RULES, "Failed reading recurring rules", e);
         }
         return out;
     }
@@ -191,7 +193,7 @@ public final class HouseholdPlannerAndAutomationUtil {
                     o.put("packed", item.packed);
                     arr.put(o);
                 } catch (Exception e) {
-                    AppLog.warn("TiffinChecklist", "Failed encoding tiffin item", e);
+                    AppLog.warn(TAG_TIFFIN_CHECKLIST, "Failed encoding tiffin item", e);
                 }
             }
         }
@@ -221,7 +223,7 @@ public final class HouseholdPlannerAndAutomationUtil {
                 }
             }
         } catch (Exception e) {
-            AppLog.warn("TiffinChecklist", "Failed decoding tiffin checklist", e);
+            AppLog.warn(TAG_TIFFIN_CHECKLIST, "Failed decoding tiffin checklist", e);
         }
         return out;
     }

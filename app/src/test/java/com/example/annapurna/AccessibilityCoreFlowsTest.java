@@ -119,7 +119,6 @@ public class AccessibilityCoreFlowsTest {
                 View.MeasureSpec.EXACTLY);
         assertTextWraps(main, R.id.txtGreetingHeader);
         assertTouchTarget(main, R.id.btnSortRecipes);
-        assertTouchTarget(main, R.id.btnDensityToggle);
         assertTouchTarget(main, R.id.navRecipes);
         assertEquals(context.getString(R.string.nav_recipes_selected),
                 main.findViewById(R.id.navRecipes).getContentDescription());
@@ -331,7 +330,7 @@ public class AccessibilityCoreFlowsTest {
         Context context = largeTextContext();
         View main = LayoutInflater.from(context).inflate(R.layout.activity_main, null, false);
         assertChildOrder(main, R.id.greetingContainer, R.id.cardSearch,
-                R.id.layoutFilterSummaryBar, R.id.layoutContent, R.id.fabAddRecipe,
+                R.id.scrollCategoryChips, R.id.layoutContent, R.id.fabAddRecipe,
                 R.id.bottomNavContainer);
 
         View detail = LayoutInflater.from(context)

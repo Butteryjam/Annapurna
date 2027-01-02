@@ -7,13 +7,15 @@ import android.app.Application;
 import android.content.Intent;
 import android.os.Looper;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.inputmethod.EditorInfo;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
 import org.junit.After;
@@ -26,10 +28,13 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowDialog;
 
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BooleanSupplier;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
@@ -71,6 +76,63 @@ public class MainActivityClearFiltersTest {
     }
 
     @Test
+    public void bulkSelection_canCancelThenAddAndClearsAfterSuccess() throws InterruptedException {
+        runOffMainThread(() -> {
+            db.recipeDao().insertRecipe(new RecipeEntity("Dal", "", "", ""));
+            db.recipeDao().insertRecipe(new RecipeEntity("Rice", "", "", ""));
+        });
+        try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
+            MainActivity activity = controller.setup().get();
+            RecyclerView list = activity.findViewById(R.id.rvRecipes);
+            RecipeAdapter adapter = (RecipeAdapter) list.getAdapter();
+            awaitCondition(() -> adapter.getItemCount() == 2, "Expected two recipes");
+            RecipeAdapter.RecipeViewHolder card = adapter.onCreateViewHolder(list, 0);
+            adapter.onBindViewHolder(card, 0);
+            assertTrue(card.itemView.createAccessibilityNodeInfo().getActionList().stream()
+                    .anyMatch(action -> action.getId() == AccessibilityNodeInfo.ACTION_LONG_CLICK
+                            && activity.getString(R.string.action_select_recipes).equals(action.getLabel())));
+            assertTrue(card.itemView.performAccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, null));
+            adapter.onBindViewHolder(card, 1);
+            assertTrue(card.itemView.performClick());
+            adapter.onBindViewHolder(card, 1);
+            assertTrue(card.itemView.isSelected());
+            assertTrue(((CheckBox) card.itemView.findViewById(R.id.checkRecipeSelected)).isChecked());
+
+            AlertDialog first = openCollectionDialog(activity);
+            first.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            adapter.onBindViewHolder(card, 0);
+            assertTrue(card.itemView.isSelected());
+            assertTrue(((CheckBox) card.itemView.findViewById(R.id.checkRecipeSelected)).isChecked());
+
+            AlertDialog picker = openCollectionDialog(activity);
+            EditText name = picker.findViewById(R.id.etCollectionName);
+            assertEquals(View.VISIBLE, name.getVisibility());
+            picker.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            assertTrue(picker.isShowing());
+            name.setText("Dinner");
+            picker.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            awaitCondition(() -> !picker.isShowing(), "Expected bulk add to complete");
+
+            adapter.onBindViewHolder(card, 0);
+            assertFalse(card.itemView.isSelected());
+            assertEquals(View.GONE, card.itemView.findViewById(R.id.checkRecipeSelected).getVisibility());
+            assertEquals(View.VISIBLE, card.itemView.findViewById(R.id.btnItemFavorite).getVisibility());
+            AtomicInteger count = new AtomicInteger();
+            runOffMainThread(() -> count.set(db.recipeLabelDao().getAllCrossRefsList().size()));
+            assertEquals(2, count.get());
+        }
+    }
+
+    private static AlertDialog openCollectionDialog(MainActivity activity) {
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        TextView action = activity.findViewById(R.id.actionAddToCollection);
+        assertEquals(activity.getString(R.string.action_add_to_collection), action.getText().toString());
+        assertTrue(action.performClick());
+        return (AlertDialog) ShadowDialog.getLatestDialog();
+    }
+
+    @Test
     public void searchIntentAppliesOnLaunchAndWhenActivityReceivesNewIntent()
             throws InterruptedException {
         runOffMainThread(() -> db.recipeDao().insertRecipe(
@@ -105,7 +167,7 @@ public class MainActivityClearFiltersTest {
             MainActivity activity = controller.setup().get();
             View emptyState = activity.findViewById(R.id.layoutEmptyState);
             View btnAdd = activity.findViewById(R.id.fabAddRecipe);
-            View btnClear = activity.findViewById(R.id.txtActiveFilterBadge);
+            View btnClear = activity.findViewById(R.id.btnClearFilters);
             TextView title = activity.findViewById(R.id.txtEmptyTitle);
 
             awaitCondition(
@@ -133,23 +195,20 @@ public class MainActivityClearFiltersTest {
             RecyclerView rvRecipes = activity.findViewById(R.id.rvRecipes);
             View emptyState = activity.findViewById(R.id.layoutEmptyState);
             View btnAdd = activity.findViewById(R.id.fabAddRecipe);
-            View btnClear = activity.findViewById(R.id.txtActiveFilterBadge);
+            View btnClear = activity.findViewById(R.id.btnClearFilters);
             EditText etSearch = activity.findViewById(R.id.etSearch);
             ChipGroup chipGroupCategories = activity.findViewById(R.id.chipGroupCategories);
-            ChipGroup chipGroupLabels = activity.findViewById(R.id.chipGroupLabels);
             TextView title = activity.findViewById(R.id.txtEmptyTitle);
 
             awaitCondition(
                     () -> rvRecipes.getAdapter() != null
-                            && rvRecipes.getAdapter().getItemCount() == 1
-                            && chipGroupLabels.getChildCount() == 2,
-                    "Expected recipe and label chips to load"
+                            && rvRecipes.getAdapter().getItemCount() == 1,
+                    "Expected recipe to load"
             );
 
-            // Apply search + category + label filters that match zero recipes.
+            // Apply search + category filters that match zero recipes.
             etSearch.setText("nonexistent");
             chipGroupCategories.check(R.id.chipBreakfast);
-            chipGroupLabels.getChildAt(1).performClick();
             Shadows.shadowOf(Looper.getMainLooper()).idle();
 
             assertEquals(View.GONE, rvRecipes.getVisibility());
@@ -157,16 +216,15 @@ public class MainActivityClearFiltersTest {
             assertEquals(View.VISIBLE, btnAdd.getVisibility());
             assertEquals(View.VISIBLE, btnClear.getVisibility());
             assertEquals(activity.getString(R.string.empty_filtered_title), title.getText().toString());
-            assertEquals(activity.getString(R.string.action_clear_filters),
-                    btnClear.getContentDescription());
+            assertEquals(activity.getString(R.string.action_reset),
+                    ((TextView) btnClear).getText().toString());
 
-            // One tap restores search, category, label filter, and full list.
+            // One tap restores search, category filter, and full list.
             btnClear.performClick();
             Shadows.shadowOf(Looper.getMainLooper()).idle();
 
             assertEquals("", etSearch.getText().toString());
             assertEquals(R.id.chipAll, chipGroupCategories.getCheckedChipId());
-            assertTrue(((Chip) chipGroupLabels.getChildAt(0)).isChecked());
             assertEquals(View.VISIBLE, rvRecipes.getVisibility());
             assertEquals(View.GONE, emptyState.getVisibility());
             assertEquals(1, rvRecipes.getAdapter().getItemCount());

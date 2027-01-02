@@ -19,6 +19,8 @@ import java.util.Locale;
  */
 public final class SharingCookbookAndVersioningUtil {
 
+    private static final String TAG_QR_RECIPE = "QrRecipe";
+    private static final String TAG_VERSION_STORE = "VersionStore";
     private static final String PREFS_VERSIONS = "recipe_version_history";
     private static final String PREFS_STORIES = "recipe_family_stories";
     private static final int MAX_VERSIONS_PER_RECIPE = 10;
@@ -57,7 +59,7 @@ public final class SharingCookbookAndVersioningUtil {
             obj.put("m", nonNull(recipe.getInstructions()));
             return obj.toString();
         } catch (Exception e) {
-            AppLog.warn("QrRecipe", "Failed encoding compact recipe payload", e);
+            AppLog.warn(TAG_QR_RECIPE, "Failed encoding compact recipe payload", e);
             return "";
         }
     }
@@ -76,7 +78,7 @@ public final class SharingCookbookAndVersioningUtil {
             recipe.setInstructions(obj.optString("m", ""));
             return recipe;
         } catch (Exception e) {
-            AppLog.warn("QrRecipe", "Failed decoding compact recipe payload", e);
+            AppLog.warn(TAG_QR_RECIPE, "Failed decoding compact recipe payload", e);
             return null;
         }
     }
@@ -141,7 +143,7 @@ public final class SharingCookbookAndVersioningUtil {
                 o.put("note", v.note);
                 arr.put(o);
             } catch (Exception e) {
-                AppLog.warn("VersionStore", "Failed encoding version", e);
+                AppLog.warn(TAG_VERSION_STORE, "Failed encoding version", e);
             }
         }
         context.getSharedPreferences(PREFS_VERSIONS, Context.MODE_PRIVATE)
@@ -166,7 +168,7 @@ public final class SharingCookbookAndVersioningUtil {
                         o.optString("note", "")));
             }
         } catch (Exception e) {
-            AppLog.warn("VersionStore", "Failed decoding version list", e);
+            AppLog.warn(TAG_VERSION_STORE, "Failed decoding version list", e);
         }
         return out;
     }

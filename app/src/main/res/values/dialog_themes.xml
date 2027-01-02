@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One look for every dialog, menu, bottom sheet and field in the app.
+  Colours come from the kitchen* theme attributes, so all spice themes
+  and dark mode are followed automatically; nothing is hard-coded here.
+-->
+<resources>
+
+    <style name="ShapeAppearance.Annapurna.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Annapurna.BottomSheet" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="TextAppearance.Annapurna.DialogTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?attr/kitchenTextMain</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <style name="TextAppearance.Annapurna.DialogBody" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/kitchenTextSecondary</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+
+    <style name="TextAppearance.Annapurna.DialogLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/kitchenTextMain</item>
+    </style>
+
+    <style name="TextAppearance.Annapurna.DialogListItem" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/kitchenTextMain</item>
+    </style>
+
+    <style name="Widget.Annapurna.DialogButton" parent="Widget.Material3.Button.TextButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Plain programmatic EditTexts get the same outlined field as layouts. -->
+    <style name="Widget.Annapurna.DialogInput" parent="@android:style/Widget.EditText">
+        <item name="android:background">@drawable/bg_dialog_input</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/kitchenTextMain</item>
+        <item name="android:textColorHint">?attr/kitchenTextSecondary</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.Annapurna.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">@color/dialog_input_stroke</item>
+        <item name="boxBackgroundColor">?attr/kitchenSurface</item>
+        <item name="hintTextColor">?attr/kitchenTextSecondary</item>
+        <item name="endIconTint">?attr/kitchenTextSecondary</item>
+        <item name="startIconTint">?attr/kitchenTextSecondary</item>
+    </style>
+
+    <style name="Widget.Annapurna.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/kitchenTextMain</item>
+        <item name="buttonTint">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.Annapurna.RadioButton" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/kitchenTextMain</item>
+        <item name="buttonTint">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.Annapurna.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+        <item name="android:textAppearance">@style/TextAppearance.Annapurna.DialogListItem</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
+        <item name="android:overlapAnchor">false</item>
+    </style>
+
+    <style name="Widget.Annapurna.ListPopupWindow" parent="Widget.AppCompat.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
+        <item name="android:overlapAnchor">false</item>
+    </style>
+
+    <style name="Widget.Annapurna.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearance">@style/ShapeAppearance.Annapurna.BottomSheet</item>
+        <item name="backgroundTint">?attr/kitchenSurface</item>
+        <item name="android:elevation">8dp</item>
+    </style>
+
+    <style name="ThemeOverlay.Annapurna.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">?attr/kitchenSurface</item>
+        <item name="colorSurfaceContainerHigh">?attr/kitchenSurface</item>
+        <item name="colorOnSurface">?attr/kitchenTextMain</item>
+        <item name="colorOnSurfaceVariant">?attr/kitchenTextSecondary</item>
+        <item name="colorOutline">?attr/kitchenOutline</item>
+        <item name="colorOutlineVariant">?attr/kitchenOutline</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Annapurna.Dialog</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Annapurna.DialogTitle</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Annapurna.DialogBody</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Annapurna.DialogListItem</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Annapurna.DialogLabel</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.Annapurna.DialogListItem</item>
+        <item name="materialButtonStyle">@style/Widget.Annapurna.DialogButton</item>
+        <item name="android:buttonStyle">@style/Widget.Annapurna.DialogButton</item>
+        <item name="android:editTextStyle">@style/Widget.Annapurna.DialogInput</item>
+        <item name="textInputStyle">@style/Widget.Annapurna.TextInputLayout</item>
+        <item name="checkboxStyle">@style/Widget.Annapurna.CheckBox</item>
+        <item name="radioButtonStyle">@style/Widget.Annapurna.RadioButton</item>
+        <item name="popupMenuStyle">@style/Widget.Annapurna.PopupMenu</item>
+        <item name="listPopupWindowStyle">@style/Widget.Annapurna.ListPopupWindow</item>
+    </style>
+
+    <style name="ThemeOverlay.Annapurna.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Annapurna.BottomSheet</item>
+        <item name="colorSurface">?attr/kitchenSurface</item>
+        <item name="colorSurfaceContainerLow">?attr/kitchenSurface</item>
+        <item name="colorOnSurface">?attr/kitchenTextMain</item>
+        <item name="colorOnSurfaceVariant">?attr/kitchenTextSecondary</item>
+        <item name="colorOutline">?attr/kitchenOutline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Annapurna.DialogTitle</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Annapurna.DialogBody</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Annapurna.DialogListItem</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Annapurna.DialogLabel</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.Annapurna.DialogListItem</item>
+        <item name="materialButtonStyle">@style/Widget.Annapurna.DialogButton</item>
+        <item name="android:buttonStyle">@style/Widget.Annapurna.DialogButton</item>
+        <item name="android:editTextStyle">@style/Widget.Annapurna.DialogInput</item>
+        <item name="textInputStyle">@style/Widget.Annapurna.TextInputLayout</item>
+        <item name="checkboxStyle">@style/Widget.Annapurna.CheckBox</item>
+        <item name="radioButtonStyle">@style/Widget.Annapurna.RadioButton</item>
+        <item name="popupMenuStyle">@style/Widget.Annapurna.PopupMenu</item>
+        <item name="listPopupWindowStyle">@style/Widget.Annapurna.ListPopupWindow</item>
+    </style>
+
+</resources>

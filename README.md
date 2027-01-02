@@ -25,10 +25,10 @@
 
 ## Download & Install
 
-[![Download Universal APK](https://img.shields.io/badge/Download_APK-v3.0.2-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) [![Obtainium 1-Tap](https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white)](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) [![F-Droid RFP](https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/fdroid/rfp/-/work_items/5117) [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Issue_%2343-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/IzzyOnDroid/applists/-/work_items/43)
+<a href="https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk"><img alt="Download Universal APK" width="23.8%" src="https://img.shields.io/badge/Download_APK-v3.1.1-2EA44F?style=for-the-badge&logo=android&logoColor=white"></a> <a href="obtainium://app?r=https://github.com/ShashankS1011/Annapurna"><img alt="Obtainium 1-Tap" width="22.5%" src="https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white"></a> <a href="https://gitlab.com/fdroid/rfp/-/work_items/5117"><img alt="F-Droid RFP" width="22%" src="https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white"></a> <a href="https://codeberg.org/IzzyOnDroid/repodata/issues/1306"><img alt="IzzyOnDroid" width="27.5%" src="https://img.shields.io/badge/IzzyOnDroid-Issue_%231306-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white"></a>
 
 ### How to Install on Android in 3 Easy Steps:
-1. **Tap Download**: Tap [Download Direct APK (v3.0.2)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) on your phone.
+1. **Tap Download**: Tap [Download Direct APK (v3.1.1)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) on your phone.
 2. **Open Downloaded File**: Tap **Open** in your browser's download notification when complete.
 3. **Allow & Install**: If Android prompts *"For your security, your phone is not allowed to install unknown apps"*, tap **Settings → Allow from this source**, then tap **Install**.
 
@@ -36,12 +36,12 @@
   <br />
   <a href="https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk"><img src="docs/download-qr.png" alt="Scan QR Code to Download Annapurna APK" width="220" style="border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.25);" /></a>
   <br />
-  <sub>Scan with your phone camera to download <strong>Annapurna v3.0.2 APK</strong> directly</sub>
+  <sub>Scan with your phone camera to download <strong>Annapurna v3.1.1 APK</strong> directly</sub>
 </div>
 
 <br />
 
-* **Direct Universal APK:** [Download Latest APK (v3.0.2)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) — this is the main build and includes every feature. | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **Direct Universal APK:** [Download Latest APK (v3.1.1)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) — this is the main build and includes every feature. | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
 * **Free and open source build:** [Annapurna-foss.apk](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-foss.apk) is for IzzyOnDroid and F-Droid users. It leaves out Google ML Kit, so imported recipe metadata translation and receipt photo text recognition are not available in that build. Plain text bill import, the Hindi interface, sample recipes and read aloud still work. Both builds use the same package name and signing key, so they cannot sit side by side on one phone. Installing one replaces the other.
 * **1-Tap Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap [Add to Obtainium](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) on your phone or paste `https://github.com/ShashankS1011/Annapurna` to receive automatic release updates directly.
 
@@ -128,6 +128,7 @@ graph TD
 ## Key Features
 
 ### 1. Recipe Vault, Search, Similarity & Safe Undo
+* **Bulk collections:** Long-press a recipe (or use TalkBack’s **Select recipes** action), tap more recipes, then choose [**Add to collection**](docs/screenshots/vault-selection.png). Pick an existing label or [create a new one](docs/screenshots/vault-collection.png). The [result](docs/screenshots/vault-result.png) shows how many recipes were added and how many were skipped as duplicates.
 * **Structured Family Vault:** Store ingredients, step-by-step instructions, prep/cook times, base servings, difficulty, chef credits, special occasions, secret family tips, and nutritional macros.
 * **Smart Search, Filters & Cosine Similarity:** Filter by category (`All`, `Favorites`, `Quick (<30m)`, `Breakfast`, `Main Course`, `Sweets`, `Snacks`, `Beverages`, `Side Dish`, `General`), custom labels (`Manage Labels`), diabetic-friendly ingredient rules, and TF-IDF ingredient cosine similarity recommendations (`RecipeFilterHelper.calculateSimilarRecipes`).
 * **Responsive Two-Pane Adaptive Layout:** Automatically switches to a side-by-side list-and-detail layout on tablets and large screens (`AdaptiveLayoutHelper`) while preserving compact navigation on phones.
@@ -145,13 +146,13 @@ graph TD
 ### 3. Hands-Free Cooking Assistant & Voice Command Parser
 * **Full-Screen Step-by-Step Cooking Mode:** Distraction-free step reader with Previous/Next step navigation, TextToSpeech (`Read Step`), wake-lock toggle, synced timer bar, step duration predictor (`RecipeDetailHelper.predictAdjustedCookTime`), and an **Ingredients** quick-view bottom sheet showing scaled & converted checklists.
 * **Hands-Free Speech Command Parser:** Voice recognition listener parsing commands ("next", "previous", "start", "pause", "reset") in English, Hindi, and Marathi (`CookingTimerController.parseVoiceCommand`).
-* **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending only missing ingredients to your grocery list.
-* **Markdown, Printable HTML & Recipe Bundle Export:** Share any scaled recipe as plain text, Markdown, or a standalone `.zip` recipe bundle (with local media), or export styled `.md` / `.html` files via Android Storage Access Framework.
+* **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly, or scale the whole recipe with one-tap portion chips (0.5x, 1x, 2x, 3x), and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending only missing ingredients to your grocery list.
+* **Picture, Markdown, Printable HTML & Recipe Bundle Export:** Share any scaled recipe as plain text, PNG pictures in your app theme (a long recipe becomes several numbered pictures), Markdown, or a standalone `.zip` recipe bundle (with local media), or export styled `.md` / `.html` files via Android Storage Access Framework.
 * **Background-Safe Countdown & Stopwatch Timers:** Built-in timer supporting `elapsedRealtime` accuracy, quick countdown presets (`5m`, `10m`, `15m`, or custom duration), foreground alarm chime, and `TimerAlertReceiver` completion notifications when backgrounded.
 
 ### 4. Weekly Meal Planner & Home Screen Widget
 * **7-Day Schedule:** Plan Breakfast, Lunch, Snacks, and Dinner for every day of the week with live daily calorie, protein, carb, and fat totals and macro calorie percentage distributions (`RecipeDetailHelper.calculateMacroPercentages`).
-* **Searchable Planner & Quick Controls:** Search recipes directly inside slot pickers, duplicate a full day's meals with **Copy Day**, swipe/clear planned slots with Undo Snackbar recovery, clear the entire week with confirmation and Undo, or share either a single day or the weekly plan.
+* **Searchable Planner & Quick Controls:** Search recipes directly inside slot pickers, duplicate a full day's meals with **Copy Day**, save a favorite week and reapply it with **Weekly Templates**, swipe/clear planned slots with Undo Snackbar recovery, clear the entire week with confirmation and Undo, or share either a single day or the weekly plan.
 * **Spice-Themed Actionable Widget:** AppWidget (`TodayMealWidgetProvider` & `GlanceWidgetHelper`) showing today's planned meals on the Android home screen, automatically styled to match your active Spice Theme and opening planned recipes directly on tap.
 
 ### 5. Smart Grocery List, Supermarket Aisle Route & Pantry Expiry Alerts

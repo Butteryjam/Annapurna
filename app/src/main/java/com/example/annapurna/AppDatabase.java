@@ -20,6 +20,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 )
 public abstract class AppDatabase extends RoomDatabase {
 
+    private static final String TAG = "AppDatabase";
+
     public abstract RecipeDao recipeDao();
     public abstract GroceryDao groceryDao();
     public abstract MealPlanDao mealPlanDao();
@@ -168,7 +170,7 @@ public abstract class AppDatabase extends RoomDatabase {
         try {
             getOpenHelper().getWritableDatabase().execSQL("PRAGMA wal_checkpoint(FULL);");
         } catch (Exception e) {
-            AppLog.warn("AppDatabase", "WAL checkpoint skipped", e);
+            AppLog.warn(TAG, "WAL checkpoint skipped", e);
         }
     }
 }

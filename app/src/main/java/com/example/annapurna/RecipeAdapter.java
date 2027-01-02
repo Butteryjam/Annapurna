@@ -8,12 +8,15 @@ import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,7 +25,11 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import android.annotation.SuppressLint;
 import android.view.GestureDetector;
@@ -38,11 +45,16 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
     public interface OnRecipeClickListener {
         void onRecipeClick(RecipeEntity recipe);
 
+        default void onRecipeLongClick(RecipeEntity recipe) {
+        }
+
         default void onFavoriteToggle(RecipeEntity recipe) {
         }
     }
 
     private final OnRecipeClickListener listener;
+    private static final Object SELECTION = new Object();
+    private Set<Integer> selectedIds = Collections.emptySet();
     private boolean compactMode = false;
     private static final RecyclerView.RecycledViewPool SHARED_VIEW_POOL = new RecyclerView.RecycledViewPool();
 
@@ -103,6 +115,30 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
     public void onBindViewHolder(@NonNull RecipeViewHolder holder, int position) {
         RecipeEntity recipe = getItem(position);
         holder.bind(recipe, listener, compactMode);
+        holder.bindSelection(!selectedIds.isEmpty(), selectedIds.contains(recipe.getId()));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull RecipeViewHolder holder, int position,
+                                 @NonNull List<Object> payloads) {
+        if (payloads.contains(SELECTION)) {
+            holder.bindSelection(!selectedIds.isEmpty(), selectedIds.contains(getItem(position).getId()));
+        } else {
+            onBindViewHolder(holder, position);
+        }
+    }
+
+    void setSelection(Set<Integer> ids) {
+        Set<Integer> previous = selectedIds;
+        selectedIds = new HashSet<>(ids);
+        if (previous.isEmpty() != ids.isEmpty()) {
+            notifyItemRangeChanged(0, getItemCount(), SELECTION);
+        } else {
+            for (int i = 0; i < getItemCount(); i++) {
+                int id = getItem(i).getId();
+                if (previous.contains(id) != ids.contains(id)) notifyItemChanged(i, SELECTION);
+            }
+        }
     }
 
     public static int countNonEmptyLines(String text) {
@@ -155,8 +191,10 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
         private final TextView txtIngredientsCount;
         private final TextView txtStepsCount;
         private final ImageButton btnFavorite;
+        private final CheckBox selectionCheck;
         private final ImageView imgVideoBadge;
 
+        private boolean trackingGesture;
         private RecipeEntity boundRecipe;
         private OnRecipeClickListener boundListener;
 
@@ -174,14 +212,30 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             chipGroupCounts = itemView.findViewById(R.id.chipGroupCounts);
             txtIngredientsCount = itemView.findViewById(R.id.txtItemIngredientsCount);
             txtStepsCount = itemView.findViewById(R.id.txtItemStepsCount);
+            selectionCheck = itemView.findViewById(R.id.checkRecipeSelected);
             btnFavorite = itemView.findViewById(R.id.btnItemFavorite);
             imgVideoBadge = itemView.findViewById(R.id.imgItemVideoBadge);
+
+            itemView.setOnLongClickListener(v -> {
+                if (boundListener == null || boundRecipe == null) return false;
+                boundListener.onRecipeLongClick(boundRecipe);
+                return true;
+            });
+            ViewCompat.replaceAccessibilityAction(itemView,
+                    AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK,
+                    itemView.getContext().getString(R.string.action_select_recipes),
+                    (view, args) -> view.performLongClick());
 
             GestureDetector gestureDetector = new GestureDetector(itemView.getContext(),
                     new GestureDetector.SimpleOnGestureListener() {
                         @Override
                         public boolean onDown(@NonNull MotionEvent e) {
                             return true;
+                        }
+
+                        @Override
+                        public void onLongPress(@NonNull MotionEvent e) {
+                            itemView.performLongClick();
                         }
 
                         @Override
@@ -202,7 +256,12 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                         }
                     });
             itemView.setOnTouchListener((v, event) -> {
+                // In selection mode use normal clicks, without the double-tap favorite delay.
                 int action = event.getActionMasked();
+                if (action == MotionEvent.ACTION_DOWN) {
+                    trackingGesture = selectionCheck.getVisibility() != View.VISIBLE;
+                }
+                if (!trackingGesture) return false;
                 if (action == MotionEvent.ACTION_DOWN) {
                     v.drawableHotspotChanged(event.getX(), event.getY());
                     v.setPressed(true);
@@ -212,6 +271,14 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                 gestureDetector.onTouchEvent(event);
                 return true;
             });
+        }
+
+        void bindSelection(boolean selecting, boolean selected) {
+            selectionCheck.setVisibility(selecting ? View.VISIBLE : View.GONE);
+            selectionCheck.setChecked(selected);
+            selectionCheck.jumpDrawablesToCurrentState();
+            btnFavorite.setVisibility(selecting ? View.GONE : View.VISIBLE);
+            itemView.setSelected(selected);
         }
 
         public void bind(RecipeEntity recipe, OnRecipeClickListener listener) {

@@ -58,6 +58,60 @@ public class CookingTimerControllerTest {
     }
 
     @Test
+    public void countdown_zeroDuration_isRejectedWithoutStarting() {
+        CookingTimerController.TimerState state = new CookingTimerController.TimerState();
+        state.startCountdown(0, 1_000L);
+        assertFalse(state.isRunning());
+        assertFalse(state.isCountdownMode());
+        assertEquals(0L, state.getCountdownRemainingSeconds());
+
+        // Nothing was scheduled, so later ticks stay no-ops instead of
+        // reporting an immediate finish.
+        assertFalse(state.tick(61_000L));
+        assertFalse(state.isRunning());
+        assertEquals(0L, state.getCountdownRemainingSeconds());
+    }
+
+    @Test
+    public void countdown_negativeDuration_isRejectedWithoutStarting() {
+        CookingTimerController.TimerState state = new CookingTimerController.TimerState();
+        state.startCountdown(-5, 1_000L);
+        assertFalse(state.isRunning());
+        assertFalse(state.isCountdownMode());
+        assertEquals(0L, state.getCountdownRemainingSeconds());
+        assertFalse(state.tick(61_000L));
+    }
+
+    @Test
+    public void countdown_invalidDuration_leavesRunningTimerUntouched() {
+        CookingTimerController.TimerState state = new CookingTimerController.TimerState();
+        state.startCountdown(2, 1_000L);
+        assertFalse(state.tick(31_000L));
+        assertEquals(90L, state.getCountdownRemainingSeconds());
+
+        state.startCountdown(0, 31_000L);
+        state.startCountdown(-1, 31_000L);
+        assertTrue(state.isRunning());
+        assertTrue(state.isCountdownMode());
+        assertEquals(90L, state.getCountdownRemainingSeconds());
+
+        // The original countdown still completes on its own schedule.
+        assertTrue(state.tick(121_000L));
+        assertFalse(state.isRunning());
+    }
+
+    @Test
+    public void countdown_positiveDuration_stillStartsAfterRejectedAttempts() {
+        CookingTimerController.TimerState state = new CookingTimerController.TimerState();
+        state.startCountdown(0, 1_000L);
+        state.startCountdown(-5, 1_000L);
+        state.startCountdown(1, 2_000L);
+        assertTrue(state.isRunning());
+        assertTrue(state.isCountdownMode());
+        assertEquals(60L, state.getCountdownRemainingSeconds());
+    }
+
+    @Test
     public void countdown_longPresetsStartAtExpectedDuration() {
         CookingTimerController.TimerState twenty = new CookingTimerController.TimerState();
         twenty.startCountdown(20, 1_000L);

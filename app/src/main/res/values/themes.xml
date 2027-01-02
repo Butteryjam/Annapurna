@@ -22,7 +22,7 @@
         <item name="colorOnSurface">@color/text_dark</item>
         <item name="colorOnSurfaceVariant">@color/text_muted_light</item>
         <item name="colorOutline">@color/divider</item>
-        <item name="colorOutlineVariant">@color/divider</item>
+        <item name="colorOutlineVariant">@color/divider</item>         <!-- Dialogs, menus, bottom sheets and fields share the app look -->         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Annapurna.Dialog</item>         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Annapurna.BottomSheet</item>         <item name="popupMenuStyle">@style/Widget.Annapurna.PopupMenu</item>         <item name="listPopupWindowStyle">@style/Widget.Annapurna.ListPopupWindow</item>         <item name="textInputStyle">@style/Widget.Annapurna.TextInputLayout</item>         <item name="android:editTextStyle">@style/Widget.Annapurna.DialogInput</item>
 
         <!-- Kitchen Attributes (Default Kesar Theme) -->
         <item name="kitchenPrimary">@color/kesar_theme_primary</item>

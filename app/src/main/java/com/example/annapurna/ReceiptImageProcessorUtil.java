@@ -30,6 +30,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class ReceiptImageProcessorUtil {
 
+    private static final String TAG = "ReceiptPdf";
+
     public enum ContrastPreset {
         LOW(1.15f),
         MEDIUM(1.55f),
@@ -329,7 +331,7 @@ public final class ReceiptImageProcessorUtil {
                 recycleAll(pages);
             }
         } catch (Exception e) {
-            AppLog.warn("ReceiptPdf", "Failed rendering PDF invoice pages", e);
+            AppLog.warn(TAG, "Failed rendering PDF invoice pages", e);
             recycleAll(pages);
         } finally {
             if (renderer != null) {

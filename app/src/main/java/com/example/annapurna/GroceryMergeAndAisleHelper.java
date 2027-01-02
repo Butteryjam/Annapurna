@@ -29,6 +29,7 @@ import java.util.regex.Pattern;
  */
 public final class GroceryMergeAndAisleHelper {
 
+    private static final String TAG = "AisleOrder";
     private static final String PREFS = "grocery_aisle_order";
     private static final String KEY_ORDER = "aisle_order_v1";
     private static final String AMOUNT = "(\\d+(?:\\s+\\d+/\\d+|/\\d+|\\.\\d+)?)";
@@ -450,7 +451,7 @@ public final class GroceryMergeAndAisleHelper {
                 if (!v.isEmpty()) stored.add(v);
             }
         } catch (Exception e) {
-            AppLog.warn("AisleOrder", "Corrupt aisle order JSON", e);
+            AppLog.warn(TAG, "Corrupt aisle order JSON", e);
         }
         return normalizeAisleOrder(stored);
     }

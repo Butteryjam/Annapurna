@@ -185,10 +185,10 @@ public final class PantryExpiryNotifier {
             int formatRes = PantryExpiryUtil.isExpired(item, nowMillis)
                     ? R.string.pantry_expiry_expired_format
                     : R.string.pantry_expiry_date_format;
-            lines.append(appContext.getString(R.string.bullet_item_format, name))
-                    .append(" — ")
-                    .append(appContext.getString(formatRes,
-                            dateFormat.format(new Date(item.getExpiryDateMillis()))));
+            lines.append(appContext.getString(R.string.pantry_expiry_line_format,
+                    appContext.getString(R.string.bullet_item_format, name),
+                    appContext.getString(formatRes,
+                            dateFormat.format(new Date(item.getExpiryDateMillis())))));
         }
 
         Intent openIntent = new Intent(appContext, GroceryListActivity.class);

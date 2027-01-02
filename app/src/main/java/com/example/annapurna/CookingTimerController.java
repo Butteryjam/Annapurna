@@ -67,6 +67,11 @@ public class CookingTimerController {
             lastTickElapsedMs = 0L;
         }
 
+        /**
+         * Starts a countdown of {@code minutes}. A zero or negative duration
+         * is rejected: the current state is left untouched instead of
+         * scheduling a timer that would finish immediately.
+         */
         public void startCountdown(int minutes, long nowElapsedMs) {
             if (minutes <= 0) return;
             finished = false;
@@ -443,6 +448,8 @@ public class CookingTimerController {
     }
 
     public void startCountdownMinutes(int minutes) {
+        // Reject zero/negative durations before touching the handler, the
+        // background alert, or the UI, so nothing is scheduled or announced.
         if (minutes <= 0) return;
         timerHandler.removeCallbacks(timerRunnable);
         long now = SystemClock.elapsedRealtime();

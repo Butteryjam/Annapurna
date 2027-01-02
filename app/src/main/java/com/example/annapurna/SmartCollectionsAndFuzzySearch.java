@@ -19,6 +19,7 @@ import java.util.Locale;
  */
 public final class SmartCollectionsAndFuzzySearch {
 
+    private static final String TAG = "SmartPresets";
     private static final String PREFS = "smart_filter_presets";
     private static final String KEY_PRESETS = "presets_v1";
     private static final int MAX_PRESETS = 12;
@@ -105,7 +106,7 @@ public final class SmartCollectionsAndFuzzySearch {
                         o.optInt("sortMode", RecipeFilterHelper.SORT_NEWEST)));
             }
         } catch (Exception e) {
-            AppLog.warn("SmartPresets", "Corrupt saved presets JSON", e);
+            AppLog.warn(TAG, "Corrupt saved presets JSON", e);
         }
         return out;
     }
@@ -128,7 +129,7 @@ public final class SmartCollectionsAndFuzzySearch {
                 o.put("sortMode", p.sortMode);
                 arr.put(o);
             } catch (Exception e) {
-                AppLog.warn("SmartPresets", "Failed encoding preset", e);
+                AppLog.warn(TAG, "Failed encoding preset", e);
             }
         }
         prefs(context).edit().putString(KEY_PRESETS, arr.toString()).apply();
