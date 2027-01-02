@@ -115,7 +115,6 @@ public class TtsLanguageHelperTest {
         assertEquals("Step 2 of 5 completed.",
                 TtsLanguageHelper.formatStepCompletionAnnouncement(
                         "Step %1$d of %2$d completed.", 2, 5));
-        // Hindi puts the total first; positional placeholders must reorder.
         assertEquals("कुल 5 चरणों में से चरण 2 पूरा हुआ।",
                 TtsLanguageHelper.formatStepCompletionAnnouncement(
                         "कुल %2$d चरणों में से चरण %1$d पूरा हुआ।", 2, 5));

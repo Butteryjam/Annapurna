@@ -179,6 +179,14 @@ public final class TtsLanguageHelper {
         return stepIndicator.trim() + ". " + body;
     }
 
+    /** Spoken announcement for completing a cooking step. */
+    public static String formatStepCompletionAnnouncement(int stepNumber, int totalSteps, Locale locale) {
+        if (locale != null && "hi".equals(locale.getLanguage())) {
+            return "कदम " + stepNumber + " पूर्ण हुआ।";
+        }
+        return "Step " + stepNumber + " completed.";
+    }
+
     /**
      * Spoken announcement for completing a cooking step, from a localised
      * string-resource template (e.g. R.string.tts_step_completed). Positional
