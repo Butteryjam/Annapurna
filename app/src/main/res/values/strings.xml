@@ -1355,383 +1355,383 @@
     <string name="receipt_batch_failed_format" tools:ignore="PluralsCandidate">%1$d photos could not be read</string>
     <string name="dialog_first_launch_samples_title">Start with starter recipes?</string>
     <string name="dialog_first_launch_samples_message">Your recipe list is empty. You can add 58 everyday Indian starter recipes with photos, or add them later from Settings.</string>
-    <string name="smart_gen_001" tools:ignore="PluralsCandidate">"1 katori = %1$.0f ml\n1 cup atta = %2$.0f g\n1 cup rice = %3$.0f g\n1 tbsp = %4$.0f ml\n1 tsp = %5$.0f ml\n1 oz = %6$.1f g\n1 lb = %7$.2f kg\n180 C = %8$.0f F\n350 F = %9$.0f C"</string>
-    <string name="smart_gen_002" tools:ignore="PluralsCandidate">"Burner load exceeds %d burners (%d active stovetop dishes). Start slow simmering curries or rice first and keep them covered while finishing quick sides."</string>
-    <string name="smart_gen_003" tools:ignore="PluralsCandidate">"Oven temperature conflict: %s. Bake the lower temperature item first, rest covered, then raise heat for crisping."</string>
-    <string name="smart_gen_004" tools:ignore="PluralsCandidate">"Legume dishes planned without pairing grains (rice, roti, or millet) for complete amino acids."</string>
-    <string name="smart_gen_005" tools:ignore="PluralsCandidate">"Rotate in one more protein source such as paneer, sprouts, tofu, eggs, or fish for variety."</string>
-    <string name="smart_gen_006" tools:ignore="PluralsCandidate">"One grain mashes cleanly with no chalky white core; rest covered 5 minutes before fluffing."</string>
-    <string name="smart_gen_007" tools:ignore="PluralsCandidate">"Protein gap (~%d g): add 2 boiled eggs, 150 g curd, 50 g roasted chana, or 1 bowl sprouts."</string>
-    <string name="smart_gen_008" tools:ignore="PluralsCandidate">"Energy gap (~%d kcal): add a handful of almonds, peanut butter toast, or a glass of lassi."</string>
-    <string name="smart_gen_009" tools:ignore="PluralsCandidate">"Tiny glistening oil droplets appear along pan edges and masala moves as one glossy paste."</string>
-    <string name="smart_gen_010" tools:ignore="PluralsCandidate">"Multiple fat stages detected; try dry roasting or air frying one stage to save ~90 kcal."</string>
-    <string name="smart_gen_011" tools:ignore="PluralsCandidate">"Fluffy grain separation for pulao, lemon rice, and curd rice with steady energy release."</string>
-    <string name="smart_gen_012" tools:ignore="PluralsCandidate">"You have cooked mostly %s lately. Try a soup, salad, or South Indian dish for contrast."</string>
-    <string name="smart_gen_013" tools:ignore="PluralsCandidate">"Lower GI with nutty aroma and slightly firmer crumb; great for flatbreads and pancakes."</string>
-    <string name="smart_gen_014" tools:ignore="PluralsCandidate">"Seeds pop briskly for 5 to 8 seconds and release a nutty aroma without darkening black."</string>
-    <string name="smart_gen_015" tools:ignore="PluralsCandidate">"Press with a fingertip: dough dimples softly and bounces partway back without sticking."</string>
-    <string name="smart_gen_016" tools:ignore="PluralsCandidate">"Light honey gold crust on two sides; pull off heat promptly so cubes stay pillowy soft."</string>
-    <string name="smart_gen_017" tools:ignore="PluralsCandidate">"Stated calories look far too high for a single serving (possible batch total or typo)."</string>
-    <string name="smart_gen_018" tools:ignore="PluralsCandidate">"Fiber gap (~%d g): add a cucumber carrot salad, 1 guava or apple, or 1 tbsp flaxseeds."</string>
-    <string name="smart_gen_019" tools:ignore="PluralsCandidate">"Halve salty boosters and skip one finishing oil stage; add lemon juice for brightness."</string>
-    <string name="smart_gen_020" tools:ignore="PluralsCandidate">"Batter folds briefly like a ribbon; baked cake springs back and toothpick exits clean."</string>
-    <string name="smart_gen_021" tools:ignore="PluralsCandidate">"Fish flakes easily opaque; chicken runs clear at the thickest piece (74 C internal)."</string>
-    <string name="smart_gen_022" tools:ignore="PluralsCandidate">"Turns one shade warmer gold with a toasted aroma and leaves the pan slightly drier."</string>
-    <string name="smart_gen_023" tools:ignore="PluralsCandidate">"%s bulk pack lasts ~%.0f days vs %d day shelf life. Buy smaller to prevent waste."</string>
-    <string name="smart_gen_024" tools:ignore="PluralsCandidate">"Higher soluble fiber and creamy bite; blends smoothly in khichdi and idli batter."</string>
-    <string name="smart_gen_025" tools:ignore="PluralsCandidate">"High browning detected. Great to use soon in smoothies, baking, or cooked dishes."</string>
-    <string name="smart_gen_026" tools:ignore="PluralsCandidate">"Heat mustard oil until faint wisp appears, then cool 15 seconds before tempering."</string>
-    <string name="smart_gen_027" tools:ignore="PluralsCandidate">"Earthy flavor, rich in minerals and fiber, naturally gluten free when used pure."</string>
-    <string name="smart_gen_028" tools:ignore="PluralsCandidate">"Switch off flame or lower heat before dissolving jaggery in milk based dishes."</string>
-    <string name="smart_gen_029" tools:ignore="PluralsCandidate">"No recent cooking logs in the past 30 days. Revisit a saved favorite tonight!"</string>
-    <string name="smart_gen_030" tools:ignore="PluralsCandidate">"Add oil once the pan is warm, wait for gentle shimmer, then add whole spices."</string>
-    <string name="smart_gen_031" tools:ignore="PluralsCandidate">"Adds caramel depth and trace minerals while avoiding sharp sweetness spikes."</string>
-    <string name="smart_gen_032" tools:ignore="PluralsCandidate">"Adds deeper caramel notes; cut added water slightly if using liquid jaggery."</string>
-    <string name="smart_gen_033" tools:ignore="PluralsCandidate">"Tender outside with a thin firm pinpoint at the center when snapped in half."</string>
-    <string name="smart_gen_034" tools:ignore="PluralsCandidate">"Lower gluten means roll gently between parchment or slightly thicker discs."</string>
-    <string name="smart_gen_035" tools:ignore="PluralsCandidate">"Try smaller packs for top wasted items and cook Use First recipes midweek."</string>
-    <string name="smart_gen_036" tools:ignore="PluralsCandidate">"2 cups chai: %1$d ml water, %2$d ml milk, %3$.0f tsp tea, %4$.0f tsp sugar"</string>
-    <string name="smart_gen_037" tools:ignore="PluralsCandidate">"Non sugar sweeteners reduce caramelization and browning in baked desserts."</string>
-    <string name="smart_gen_038" tools:ignore="PluralsCandidate">"High smoke point fat: great for hot tadka and searing without acrid smoke."</string>
-    <string name="smart_gen_039" tools:ignore="PluralsCandidate">"Leidenfrost cue: one tiny water drop rolls like a pearl before adding oil."</string>
-    <string name="smart_gen_040" tools:ignore="PluralsCandidate">"Title: %1$s\nServings: %2$d\nCook min: %3$d\n\nIngredients:\n%4$s\n\nSteps:\n%5$s"</string>
-    <string name="smart_gen_041" tools:ignore="PluralsCandidate">"Lower heat before adding curd and whisk smoothly so gravy does not split."</string>
-    <string name="smart_gen_042" tools:ignore="PluralsCandidate">"Water droplets skitter and evaporate cleanly; steady even heat retention."</string>
-    <string name="smart_gen_043" tools:ignore="PluralsCandidate">"Heartier chew and much higher fiber for morning upma, chilla, and idli."</string>
-    <string name="smart_gen_044" tools:ignore="PluralsCandidate">"Great pantry turnover. Keep buying fresh staples in right sized packs."</string>
-    <string name="smart_gen_045" tools:ignore="PluralsCandidate">"Say next step, repeat, timer status, or ask how much of an ingredient."</string>
-    <string name="smart_gen_046" tools:ignore="PluralsCandidate">"Hosting 10 adults: %1$d rotis, %2$d cups rice, %3$dg paneer, %4$dg dal"</string>
-    <string name="smart_gen_047" tools:ignore="PluralsCandidate">"Use warm water when kneading and rest dough 15 min for softer binding."</string>
-    <string name="smart_gen_048" tools:ignore="PluralsCandidate">"Cook a few saved recipes to unlock personalized taste drift insights."</string>
-    <string name="smart_gen_049" tools:ignore="PluralsCandidate">"Bright herb acidity balances rich stuffed breads and spiced fillings."</string>
-    <string name="smart_gen_050" tools:ignore="PluralsCandidate">"Roasted gram pearls add pleasant crunch alongside spiced rice dishes."</string>
-    <string name="smart_gen_051" tools:ignore="PluralsCandidate">"Crisp golden crust with extra plant protein and lower starch density."</string>
-    <string name="smart_gen_052" tools:ignore="PluralsCandidate">"Press tofu 15 min to remove excess water before searing or simmering."</string>
-    <string name="smart_gen_053" tools:ignore="PluralsCandidate">"Avoid rolling boils after pouring coconut milk to prevent separation."</string>
-    <string name="smart_gen_054" tools:ignore="PluralsCandidate">"Avoid boiling fish curry on high or fillets flake apart and turn dry."</string>
-    <string name="smart_gen_055" tools:ignore="PluralsCandidate">"Moderate smoke point oil: lower flame before adding garlic or spices."</string>
-    <string name="smart_gen_056" tools:ignore="PluralsCandidate">"Back to back %s on %s and %s. Consider swapping one day for variety."</string>
-    <string name="smart_gen_057" tools:ignore="PluralsCandidate">"Soft dry roasted rotis scoop up gravies and dry sabzis effortlessly."</string>
-    <string name="smart_gen_058" tools:ignore="PluralsCandidate">"Spiced buttermilk refreshes the palate and aids post meal digestion."</string>
-    <string name="smart_gen_059" tools:ignore="PluralsCandidate">"Total: %1$d kcal | %2$.1fg P | %3$.1fg C | %4$.1fg F | %5$.1fg Fiber"</string>
-    <string name="smart_gen_060" tools:ignore="PluralsCandidate">"Top recent theme: %s (%d cooks). Nice variety across %d categories!"</string>
-    <string name="smart_gen_061" tools:ignore="PluralsCandidate">"Ginger and cardamom tea is the classic morning and evening pairing."</string>
-    <string name="smart_gen_062" tools:ignore="PluralsCandidate">"Strong decoction coffee completes a classic South Indian breakfast."</string>
-    <string name="smart_gen_063" tools:ignore="PluralsCandidate">"Adjust preference below to auto tune chili lines on future imports."</string>
-    <string name="smart_gen_064" tools:ignore="PluralsCandidate">"Simmer gently 3 to 5 min less at high heat to preserve creamy tang."</string>
-    <string name="smart_gen_065" tools:ignore="PluralsCandidate">"Edges curl translucent to amber, sweet aroma, zero sharp raw smell."</string>
-    <string name="smart_gen_066" tools:ignore="PluralsCandidate">"Strong heat drives rapid evaporation, crisp edges, or rolling boil."</string>
-    <string name="smart_gen_067" tools:ignore="PluralsCandidate">"Covered pan with 1 tbsp water splash or covered microwave on medium"</string>
-    <string name="smart_gen_068" tools:ignore="PluralsCandidate">"Satiety %d/100 (%s). Protein %.0fg, fiber %.0fg, net carbs ~%.0fg."</string>
-    <string name="smart_gen_069" tools:ignore="PluralsCandidate">"Light crispy crunch contrasts soft curries and comforting lentils."</string>
-    <string name="smart_gen_070" tools:ignore="PluralsCandidate">"A tiny spoonful of tangy achar lifts simple everyday comfort food."</string>
-    <string name="smart_gen_071" tools:ignore="PluralsCandidate">"No extra liquid needed for binding tikkis; add 1 tbsp curd if dry."</string>
-    <string name="smart_gen_072" tools:ignore="PluralsCandidate">"Listed time: %1$d min\nYour calibrated estimate: %2$d min (%3$.2fx)"</string>
-    <string name="smart_gen_073" tools:ignore="PluralsCandidate">"Add tofu in the final 4 min so cubes soak spice without crumbling."</string>
-    <string name="smart_gen_074" tools:ignore="PluralsCandidate">"Mild coconut creaminess rounds out tangy fermented batter dishes."</string>
-    <string name="smart_gen_075" tools:ignore="PluralsCandidate">"Chilled lime and black salt cut through crispy and savory snacks."</string>
-    <string name="smart_gen_076" tools:ignore="PluralsCandidate">"Finish with fresh coriander or a squeeze of lime after reheating."</string>
-    <string name="smart_gen_077" tools:ignore="PluralsCandidate">"Prep, resting, or finishing step requires no active burner heat."</string>
-    <string name="smart_gen_078" tools:ignore="PluralsCandidate">"Steam restores fluffy grains; reheat until piping hot once only."</string>
-    <string name="smart_gen_079" tools:ignore="PluralsCandidate">"Avoid microwaving rotis bare or they turn chewy within a minute."</string>
-    <string name="smart_gen_080" tools:ignore="PluralsCandidate">"Never preheat empty on high flame; add oil or ingredients early."</string>
-    <string name="smart_gen_081" tools:ignore="PluralsCandidate">"%s wins (saves %.1f%%% per 100g) and finishes within ~%.0f days."</string>
-    <string name="smart_gen_082" tools:ignore="PluralsCandidate">"Watch hidden salt from %s; taste before salting the main gravy."</string>
-    <string name="smart_gen_083" tools:ignore="PluralsCandidate">"Add 1 to 2 tbsp extra warm water per cup and rest dough 15 min."</string>
-    <string name="smart_gen_084" tools:ignore="PluralsCandidate">"Default safe cooking heat for controlled evaporation and color."</string>
-    <string name="smart_gen_085" tools:ignore="PluralsCandidate">"Warm milk desserts slowly on low; serve dry sweets at room temp"</string>
-    <string name="smart_gen_086" tools:ignore="PluralsCandidate">"Add %s now: runs out in ~%d days (before the trip after next)."</string>
-    <string name="smart_gen_087" tools:ignore="PluralsCandidate">"%s has ~%d days left; wait until your following shopping trip."</string>
-    <string name="smart_gen_088" tools:ignore="PluralsCandidate">"Balanced heat blooms aromatics evenly without smoking the oil."</string>
-    <string name="smart_gen_089" tools:ignore="PluralsCandidate">"Use 2 cups water per 1 cup soaked millet (soak 20 min first)."</string>
-    <string name="smart_gen_090" tools:ignore="PluralsCandidate">"Knead with hot water to activate starch binding; roll gently."</string>
-    <string name="smart_gen_091" tools:ignore="PluralsCandidate">"Thick chilled yogurt calms bold garam masala and chili heat."</string>
-    <string name="smart_gen_092" tools:ignore="PluralsCandidate">"Reduce liquid by 2 tbsp per cup when using moist date paste."</string>
-    <string name="smart_gen_093" tools:ignore="PluralsCandidate">"Gentle steady heat prevents scorching and lets flavors meld."</string>
-    <string name="smart_gen_094" tools:ignore="PluralsCandidate">"Always start on low flame to prevent thermal shock cracking."</string>
-    <string name="smart_gen_095" tools:ignore="PluralsCandidate">"Stated %d kcal differs from macro energy %d kcal by %.0f%%%."</string>
-    <string name="smart_gen_096" tools:ignore="PluralsCandidate">"Cool yogurt and crisp cucumber soften warm spices cleanly."</string>
-    <string name="smart_gen_097" tools:ignore="PluralsCandidate,TypographyFractions">"Dry roast 3 min first and add 1/4 cup extra water per cup."</string>
-    <string name="smart_gen_098" tools:ignore="PluralsCandidate">"Try asking next step, repeat, time left, or how much salt."</string>
-    <string name="smart_gen_099" tools:ignore="PluralsCandidate">"Stir in a splash of warm milk if kheer thickens overnight."</string>
-    <string name="smart_gen_100" tools:ignore="PluralsCandidate">"Balanced oil and sodium cues detected across this recipe."</string>
-    <string name="smart_gen_101" tools:ignore="PluralsCandidate">"Light watery gourd ideal for comforting sabzis and kofta."</string>
-    <string name="smart_gen_102" tools:ignore="PluralsCandidate">"Citrusy toasted aroma in South Indian and Gujarati tadka."</string>
-    <string name="smart_gen_103" tools:ignore="PluralsCandidate">"Vibrant green tone detected. Likely still firm and fresh."</string>
-    <string name="smart_gen_104" tools:ignore="PluralsCandidate">"Add a spoon of warm water or stock so gravy stays glossy."</string>
-    <string name="smart_gen_105" tools:ignore="PluralsCandidate">"Double the batch and pack half for tomorrow's lunch box."</string>
-    <string name="smart_gen_106" tools:ignore="PluralsCandidate">"Tender smoky flesh great for roasting and thick gravies."</string>
-    <string name="smart_gen_107" tools:ignore="PluralsCandidate">"Warm bittersweet herb lifting breads, dals, and curries."</string>
-    <string name="smart_gen_108" tools:ignore="PluralsCandidate">"Nutty toasted crunch for chutneys, laddoos, and curries."</string>
-    <string name="smart_gen_109" tools:ignore="PluralsCandidate">"Calcium rich earthy millet great for rotis and porridge."</string>
-    <string name="smart_gen_110" tools:ignore="PluralsCandidate">"Delicate spices and nuts burn rapidly above gentle heat."</string>
-    <string name="smart_gen_111" tools:ignore="PluralsCandidate">"%s (%s): move frozen items to fridge to thaw overnight."</string>
-    <string name="smart_gen_112" tools:ignore="PluralsCandidate">"Mild grassy vegetable that turns crisp when seared dry."</string>
-    <string name="smart_gen_113" tools:ignore="PluralsCandidate">"Serial: %1$d min | Parallel: %2$d min | Saved: %3$d min"</string>
-    <string name="smart_gen_114" tools:ignore="PluralsCandidate">"Simmer gently on stove until steaming throughout (74 C)"</string>
-    <string name="smart_gen_115" tools:ignore="PluralsCandidate">"Savory onion garlic aroma unlocked in hot oil or ghee."</string>
-    <string name="smart_gen_116" tools:ignore="PluralsCandidate">"Nutty gluten free flour for batters, kadhi, and ladoo."</string>
-    <string name="smart_gen_117" tools:ignore="PluralsCandidate">"Deep sweet tart backbone for sambar, rasam, and chaat."</string>
-    <string name="smart_gen_118" tools:ignore="PluralsCandidate">"Quick soaking rice flakes for crisp savory breakfasts."</string>
-    <string name="smart_gen_119" tools:ignore="PluralsCandidate">"Fluffy aromatic rice soaks up rich home style gravies."</string>
-    <string name="smart_gen_120" tools:ignore="PluralsCandidate">"Sweet licorice warmth in biryanis, pickles, and chai."</string>
-    <string name="smart_gen_121" tools:ignore="PluralsCandidate">"Gentle covered skillet on low heat for 3 to 4 minutes"</string>
-    <string name="smart_gen_122" tools:ignore="PluralsCandidate">"Cool uncovered 10 minutes so steam escapes, then wrap"</string>
-    <string name="smart_gen_123" tools:ignore="PluralsCandidate">"Covered saucepan on medium low heat, stirring halfway"</string>
-    <string name="smart_gen_124" tools:ignore="PluralsCandidate">"Bold thyme like aroma great in parathas and pakoras."</string>
-    <string name="smart_gen_125" tools:ignore="PluralsCandidate">"Caramelized unrefined cane sweetness balancing tang."</string>
-    <string name="smart_gen_126" tools:ignore="PluralsCandidate">"Increase water by 20%% and simmer 8 to 10 min longer."</string>
-    <string name="smart_gen_127" tools:ignore="PluralsCandidate">"Earthy smoky backbone of everyday Indian tempering."</string>
-    <string name="smart_gen_128" tools:ignore="PluralsCandidate">"Floral sweet perfume for chai, kheer, and biryanis."</string>
-    <string name="smart_gen_129" tools:ignore="PluralsCandidate">"Sweet woody warmth in whole spice rice and curries."</string>
-    <string name="smart_gen_130" tools:ignore="PluralsCandidate">"Aim for %d more glass(es) today (%d/%d target%s)."</string>
-    <string name="smart_gen_131" tools:ignore="PluralsCandidate">"Long cook time (%d min): verify minutes vs hours."</string>
-    <string name="smart_gen_132" tools:ignore="PluralsCandidate">"Start 50:50 with atta, move to 100%% with practice"</string>
-    <string name="smart_gen_133" tools:ignore="PluralsCandidate,TypographyFractions">"Use 3/4 cup date paste or jaggery per 1 cup sugar"</string>
-    <string name="smart_gen_134" tools:ignore="PluralsCandidate">"Score: %1$d/100\nUsed: %2$d | Wasted/Expired: %3$d"</string>
-    <string name="smart_gen_135" tools:ignore="PluralsCandidate">"Bright coastal fruity tang with soft ruby color."</string>
-    <string name="smart_gen_136" tools:ignore="PluralsCandidate">"Looks ripe and ready to enjoy today or tomorrow."</string>
-    <string name="smart_gen_137" tools:ignore="PluralsCandidate">"Adjusted active cook time: %d min (from %d min)."</string>
-    <string name="smart_gen_138" tools:ignore="PluralsCandidate">"Refrigerate within 60 minutes (never leave warm)"</string>
-    <string name="smart_gen_139" tools:ignore="PluralsCandidate">"Refrigerate within 2 hours in airtight container"</string>
-    <string name="smart_gen_140" tools:ignore="PluralsCandidate">"Hot dry cast iron tawa 20 to 30 seconds per side"</string>
-    <string name="smart_gen_141" tools:ignore="PluralsCandidate">"Golden earthy spice with subtle peppery warmth."</string>
-    <string name="smart_gen_142" tools:ignore="PluralsCandidate">"%s (%s): start prep tonight (%d hr lead time)."</string>
-    <string name="smart_gen_143" tools:ignore="PluralsCandidate">"pair with extra salad or swap grain for millet"</string>
-    <string name="smart_gen_144" tools:ignore="PluralsCandidate">"High oil volume check (unless deep frying): %s"</string>
-    <string name="smart_gen_145" tools:ignore="PluralsCandidate">"Rolled Oats (coarsely pulsed) or Broken Daliya"</string>
-    <string name="smart_gen_146" tools:ignore="PluralsCandidate">"Adjusted baking temperature: %d C (from %d C)."</string>
-    <string name="smart_gen_147" tools:ignore="PluralsCandidate">"add extra curd, paneer, or boiled egg on side"</string>
-    <string name="smart_gen_148" tools:ignore="PluralsCandidate">"Jowar (Sorghum) or Bajra (Pearl Millet) Flour"</string>
-    <string name="smart_gen_149" tools:ignore="PluralsCandidate">"200 C / 20m oven -&gt; %1$d C / %2$dm air fryer"</string>
-    <string name="smart_gen_150" tools:ignore="PluralsCandidate">"%d kcal, %dg protein, %dg fiber (%s target)"</string>
-    <string name="smart_gen_151" tools:ignore="PluralsCandidate">"I did not find %1$s in the ingredient list."</string>
-    <string name="smart_gen_152" tools:ignore="PluralsCandidate">"Cool to warm and refrigerate within 2 hours"</string>
-    <string name="smart_gen_153" tools:ignore="PluralsCandidate">"Foxtail Millet (Kangni) or Barnyard Millet"</string>
-    <string name="smart_gen_154" tools:ignore="PluralsCandidate">"Roasted Besan (Gram Flour) or Crushed Oats"</string>
-    <string name="smart_gen_155" tools:ignore="PluralsCandidate">"Cool shallow and refrigerate within 1 hour"</string>
-    <string name="smart_gen_156" tools:ignore="PluralsCandidate">"Unusually high baking powder quantity: %s"</string>
-    <string name="smart_gen_157" tools:ignore="PluralsCandidate">"Steel Cut Oats or Hand Pounded Brown Rice"</string>
-    <string name="smart_gen_158" tools:ignore="PluralsCandidate">"No planned protein sources detected yet."</string>
-    <string name="smart_gen_159" tools:ignore="PluralsCandidate">"Date Paste, Unrefined Jaggery, or Stevia"</string>
-    <string name="smart_gen_160" tools:ignore="PluralsCandidate">"No countdown timer is running right now."</string>
-    <string name="smart_gen_161" tools:ignore="PluralsCandidate">"%1$d minutes and %2$d seconds remaining."</string>
-    <string name="smart_gen_162" tools:ignore="PluralsCandidate">"Pantry looks covered for planned meals."</string>
-    <string name="smart_gen_163" tools:ignore="PluralsCandidate">"Refrigerate dairy sweets within 2 hours"</string>
-    <string name="smart_gen_164" tools:ignore="PluralsCandidate,TypographyFractions">"3/4 cup besan or oats per 1 cup crumbs"</string>
-    <string name="smart_gen_165" tools:ignore="PluralsCandidate">"T+%1$dm (%2$dm) [%3$s]\nStep %4$d: %5$s"</string>
-    <string name="smart_gen_166" tools:ignore="PluralsCandidate">"Fridge: %1$d days | Freezer: %2$d days"</string>
-    <string name="smart_gen_167" tools:ignore="PluralsCandidate">"Hydration target met (%d/%d glasses)."</string>
-    <string name="smart_gen_168" tools:ignore="PluralsCandidate">"None detected. Ready to cook anytime."</string>
-    <string name="smart_gen_169" tools:ignore="PluralsCandidate">"Common swap ripple tip (curd/yogurt):"</string>
-    <string name="smart_gen_170" tools:ignore="PluralsCandidate">"Good variety across consecutive days."</string>
-    <string name="smart_gen_171" tools:ignore="PluralsCandidate">"Mentioned in steps but unlisted: %1$s"</string>
-    <string name="smart_gen_172" tools:ignore="PluralsCandidate">"Macros and calories look consistent."</string>
-    <string name="smart_gen_173" tools:ignore="PluralsCandidate">"Unusually high turmeric quantity: %s"</string>
-    <string name="smart_gen_174" tools:ignore="PluralsCandidate">"Whole Wheat Atta + 25%% Ragi or Jowar"</string>
-    <string name="smart_gen_175" tools:ignore="PluralsCandidate">"Spinach plus a pinch of celery seed"</string>
-    <string name="smart_gen_176" tools:ignore="PluralsCandidate">"Liquid tweak: %%+d%%% water or stock."</string>
-    <string name="smart_gen_177" tools:ignore="PluralsCandidate">"Could not isolate produce surface."</string>
-    <string name="smart_gen_178" tools:ignore="PluralsCandidate">"Minimal surface browning detected."</string>
-    <string name="smart_gen_179" tools:ignore="PluralsCandidate">"Daily macros are right on target."</string>
-    <string name="smart_gen_180" tools:ignore="PluralsCandidate">"Kokum or lemon juice plus jaggery"</string>
-    <string name="smart_gen_181" tools:ignore="PluralsCandidate">"Listed but missing from steps: %s"</string>
-    <string name="smart_gen_182" tools:ignore="PluralsCandidate">"scoop portion before chili/tadka"</string>
-    <string name="smart_gen_183" tools:ignore="PluralsCandidate">"Unusually high salt quantity: %s"</string>
-    <string name="smart_gen_184" tools:ignore="PluralsCandidate">"Going back to the previous step."</string>
-    <string name="smart_gen_185" tools:ignore="PluralsCandidate">"Listed but unused in steps: %1$s"</string>
-    <string name="smart_gen_186" tools:ignore="PluralsCandidate">"Anise seed or crushed coriander"</string>
-    <string name="smart_gen_187" tools:ignore="PluralsCandidate">"Household spice factor: %1$.2fx"</string>
-    <string name="smart_gen_188" tools:ignore="PluralsCandidate">"Extra garlic powder (non Jain)"</string>
-    <string name="smart_gen_189" tools:ignore="PluralsCandidate">"No image available to inspect."</string>
-    <string name="smart_gen_190" tools:ignore="PluralsCandidate">"Allow %d min lead time for %s."</string>
-    <string name="smart_gen_191" tools:ignore="PluralsCandidate">"Lime zest plus pinch of basil"</string>
-    <string name="smart_gen_192" tools:ignore="PluralsCandidate">"Whole Wheat Atta (Flatbreads)"</string>
-    <string name="smart_gen_193" tools:ignore="PluralsCandidate">"Suggested calories: %1$d kcal"</string>
-    <string name="smart_gen_194" tools:ignore="PluralsCandidate">"Untouched over 6 months: %1$d"</string>
-    <string name="smart_gen_195" tools:ignore="PluralsCandidate">"Start %.1f hr earlier for %s."</string>
-    <string name="smart_gen_196" tools:ignore="PluralsCandidate">"Rice flour plus lentil flour"</string>
-    <string name="smart_gen_197" tools:ignore="PluralsCandidate">"No cover photo or media link"</string>
-    <string name="smart_gen_198" tools:ignore="PluralsCandidate">"Top repeat ingredients: %1$s"</string>
-    <string name="smart_gen_199" tools:ignore="PluralsCandidate">"No close variants found yet."</string>
-    <string name="smart_gen_200" tools:ignore="PluralsCandidate">"Leave stocked (pinch/spice):"</string>
-    <string name="smart_gen_201" tools:ignore="PluralsCandidate">"%s heat by ~%d%%% (%.2fx): %s"</string>
-    <string name="smart_gen_202" tools:ignore="PluralsCandidate">"Active (overlap during wait)"</string>
-    <string name="smart_gen_203" tools:ignore="PluralsCandidate">"45 to 75 sec (low to medium)"</string>
-    <string name="smart_gen_204" tools:ignore="PluralsCandidate">"Caraway or coriander powder"</string>
-    <string name="smart_gen_205" tools:ignore="PluralsCandidate">"1 cup millet per 1 cup rice"</string>
-    <string name="smart_gen_206" tools:ignore="PluralsCandidate">"White Rice (Khichdi / Dosa)"</string>
-    <string name="smart_gen_207" tools:ignore="PluralsCandidate">"Replace 50%% to 100%% of rice"</string>
-    <string name="smart_gen_208" tools:ignore="PluralsCandidate">"Fastest weeknight win: %1$s"</string>
-    <string name="smart_gen_209" tools:ignore="PluralsCandidate">"Cook more recipes to unlock"</string>
-    <string name="smart_gen_210" tools:ignore="PluralsCandidate">"Peak seasonal produce: %1$s"</string>
-    <string name="smart_gen_211" tools:ignore="PluralsCandidate">"Saffron pinch (color only)"</string>
-    <string name="smart_gen_212" tools:ignore="PluralsCandidate">"Jowar or whole wheat flour"</string>
-    <string name="smart_gen_213" tools:ignore="PluralsCandidate">"Soaked puffed rice or oats"</string>
-    <string name="smart_gen_214" tools:ignore="PluralsCandidate">"Missing prep and cook time"</string>
-    <string name="smart_gen_215" tools:ignore="PluralsCandidate">"South Indian Filter Coffee"</string>
-    <string name="smart_gen_216" tools:ignore="PluralsCandidate">"Ingredient fatigue alerts:"</string>
-    <string name="smart_gen_217" tools:ignore="PluralsCandidate">"Predicted missing staples:"</string>
-    <string name="smart_gen_218" tools:ignore="PluralsCandidate">"No recipe data available."</string>
-    <string name="smart_gen_219" tools:ignore="PluralsCandidate">"skip finishing salt/achar"</string>
-    <string name="smart_gen_220" tools:ignore="PluralsCandidate">"White Bread / Breadcrumbs"</string>
-    <string name="smart_gen_221" tools:ignore="PluralsCandidate">"None across current plan."</string>
-    <string name="smart_gen_222" tools:ignore="PluralsCandidate">"Nutmeg pinch or cinnamon"</string>
-    <string name="smart_gen_223" tools:ignore="PluralsCandidate">"Moving to the next step."</string>
-    <string name="smart_gen_224" tools:ignore="PluralsCandidate">"Fermentation guide: %1$s"</string>
-    <string name="smart_gen_225" tools:ignore="PluralsCandidate">"%1$s (500g flour sample)"</string>
-    <string name="smart_gen_226" tools:ignore="PluralsCandidate">"Ribbon or toothpick test"</string>
-    <string name="smart_gen_227" tools:ignore="PluralsCandidate">"Green beans or zucchini"</string>
-    <string name="smart_gen_228" tools:ignore="PluralsCandidate">"Zucchini or ridge gourd"</string>
-    <string name="smart_gen_229" tools:ignore="PluralsCandidate">"Tamarind pulp or amchur"</string>
-    <string name="smart_gen_230" tools:ignore="PluralsCandidate">"Crushed roasted peanuts"</string>
-    <string name="smart_gen_231" tools:ignore="PluralsCandidate">"Cassia bark or allspice"</string>
-    <string name="smart_gen_232" tools:ignore="PluralsCandidate">"%1$d seconds remaining."</string>
-    <string name="smart_gen_233" tools:ignore="PluralsCandidate">"150 to 210 sec (medium)"</string>
-    <string name="smart_gen_234" tools:ignore="PluralsCandidate">"Missing servings count"</string>
-    <string name="smart_gen_235" tools:ignore="PluralsCandidate">"Mint Coriander Chutney"</string>
-    <string name="smart_gen_236" tools:ignore="PluralsCandidate">"Shikanji (Nimbu Paani)"</string>
-    <string name="smart_gen_237" tools:ignore="PluralsCandidate">"Quick balance add ons:"</string>
-    <string name="smart_gen_238" tools:ignore="PluralsCandidate">"High sodium cues: %1$s"</string>
-    <string name="smart_gen_239" tools:ignore="PluralsCandidate">"Rice and grain ratios:"</string>
-    <string name="smart_gen_240" tools:ignore="PluralsCandidate">"90 to 135 sec (medium)"</string>
-    <string name="smart_gen_241" tools:ignore="PluralsCandidate">"Zucchini or mushrooms"</string>
-    <string name="smart_gen_242" tools:ignore="PluralsCandidate">"Homemade Mango Pickle"</string>
-    <string name="smart_gen_243" tools:ignore="PluralsCandidate">"Maida (Refined Flour)"</string>
-    <string name="smart_gen_244" tools:ignore="PluralsCandidate">"Oil/ghee stages: %1$s"</string>
-    <string name="smart_gen_245" tools:ignore="PluralsCandidate">"Thyme or cumin seeds"</string>
-    <string name="smart_gen_246" tools:ignore="PluralsCandidate">"Roasted Papad Masala"</string>
-    <string name="smart_gen_247" tools:ignore="PluralsCandidate">"Steamed Basmati Rice"</string>
-    <string name="smart_gen_248" tools:ignore="PluralsCandidate">"Step %1$d breakdown:"</string>
-    <string name="smart_gen_249" tools:ignore="PluralsCandidate">"%1$s (%2$d variants)"</string>
-    <string name="smart_gen_250" tools:ignore="PluralsCandidate">"Healthy: %1$d / %2$d"</string>
-    <string name="smart_gen_251" tools:ignore="PluralsCandidate">"Garam Masala (100g):"</string>
-    <string name="smart_gen_252" tools:ignore="PluralsCandidate">"Passive (hands free)"</string>
-    <string name="smart_gen_253" tools:ignore="PluralsCandidate">"240 to 300 sec (low)"</string>
-    <string name="smart_gen_254" tools:ignore="PluralsCandidate">"Good everyday match"</string>
-    <string name="smart_gen_255" tools:ignore="PluralsCandidate">"No macros provided."</string>
-    <string name="smart_gen_256" tools:ignore="PluralsCandidate">"Sweet Punjabi Lassi"</string>
-    <string name="smart_gen_257" tools:ignore="PluralsCandidate">"Refined White Sugar"</string>
-    <string name="smart_gen_258" tools:ignore="PluralsCandidate">"Starting the timer."</string>
-    <string name="smart_gen_259" tools:ignore="PluralsCandidate">"%1$s needed by %2$s"</string>
-    <string name="smart_gen_260" tools:ignore="PluralsCandidate">"Thickener / Binder"</string>
-    <string name="smart_gen_261" tools:ignore="PluralsCandidate">"Whole Wheat Phulka"</string>
-    <string name="smart_gen_262" tools:ignore="PluralsCandidate">"Pausing the timer."</string>
-    <string name="smart_gen_263" tools:ignore="PluralsCandidate">"Shared batch prep:"</string>
-    <string name="smart_gen_264" tools:ignore="PluralsCandidate">"%1$s (%2$d dishes)"</string>
-    <string name="smart_gen_265" tools:ignore="PluralsCandidate">"Top category: %1$s"</string>
-    <string name="smart_gen_266" tools:ignore="PluralsCandidate">"Fluffy grain check"</string>
-    <string name="smart_gen_267" tools:ignore="PluralsCandidate">"Safe protein check"</string>
-    <string name="smart_gen_268" tools:ignore="PluralsCandidate">"Aromatic / Flavor"</string>
-    <string name="smart_gen_269" tools:ignore="PluralsCandidate">"Not made recently"</string>
-    <string name="smart_gen_270" tools:ignore="PluralsCandidate">"%d pantry matches"</string>
-    <string name="smart_gen_271" tools:ignore="PluralsCandidate">", summer adjusted"</string>
-    <string name="smart_gen_272" tools:ignore="PluralsCandidate">"Kadak Masala Chai"</string>
-    <string name="smart_gen_273" tools:ignore="PluralsCandidate">"No step selected."</string>
-    <string name="smart_gen_274" tools:ignore="PluralsCandidate">"Prep bottlenecks:"</string>
-    <string name="smart_gen_275" tools:ignore="PluralsCandidate">"Equipment pacing:"</string>
-    <string name="smart_gen_276" tools:ignore="PluralsCandidate">"Sugar syrup stage"</string>
-    <string name="smart_gen_277" tools:ignore="PluralsCandidate">"Soft supple dough"</string>
-    <string name="smart_gen_278" tools:ignore="PluralsCandidate">"Tadka &amp; Aromatics"</string>
-    <string name="smart_gen_279" tools:ignore="PluralsCandidate">"Dark brown sugar"</string>
-    <string name="smart_gen_280" tools:ignore="PluralsCandidate">"Sooji (Semolina)"</string>
-    <string name="smart_gen_281" tools:ignore="PluralsCandidate">"Recipe families:"</string>
-    <string name="smart_gen_282" tools:ignore="PluralsCandidate">"Coconut Chutney"</string>
-    <string name="smart_gen_283" tools:ignore="PluralsCandidate">"Track quantity:"</string>
-    <string name="smart_gen_284" tools:ignore="PluralsCandidate">"Stainless Steel"</string>
-    <string name="smart_gen_285" tools:ignore="PluralsCandidate">"Score: %1$d/100"</string>
-    <string name="smart_gen_286" tools:ignore="PluralsCandidate">"Marinate &amp; Rest"</string>
-    <string name="smart_gen_287" tools:ignore="PluralsCandidate">"slightly above"</string>
-    <string name="smart_gen_288" tools:ignore="PluralsCandidate">"Fat / Richness"</string>
-    <string name="smart_gen_289" tools:ignore="PluralsCandidate">"%dx %s (vault)"</string>
-    <string name="smart_gen_290" tools:ignore="PluralsCandidate">"Cucumber Raita"</string>
-    <string name="smart_gen_291" tools:ignore="PluralsCandidate">"Atwater check:"</string>
-    <string name="smart_gen_292" tools:ignore="PluralsCandidate">"Doneness cues:"</string>
-    <string name="smart_gen_293" tools:ignore="PluralsCandidate">"Families: %1$s"</string>
-    <string name="smart_gen_294" tools:ignore="PluralsCandidate">"Journal notes:"</string>
-    <string name="smart_gen_295" tools:ignore="PluralsCandidate">"1400 to 1800 W"</string>
-    <string name="smart_gen_296" tools:ignore="PluralsCandidate">"Finish &amp; Serve"</string>
-    <string name="smart_gen_297" tools:ignore="PluralsCandidate">"1:1 by weight"</string>
-    <string name="smart_gen_298" tools:ignore="PluralsCandidate">"Cooling: %1$s"</string>
-    <string name="smart_gen_299" tools:ignore="PluralsCandidate">"Golden onions"</string>
-    <string name="smart_gen_300" tools:ignore="PluralsCandidate">"Bloomed tadka"</string>
-    <string name="smart_gen_301" tools:ignore="PluralsCandidate">"Roasted flour"</string>
-    <string name="smart_gen_302" tools:ignore="PluralsCandidate">"Al dente bite"</string>
-    <string name="smart_gen_303" tools:ignore="PluralsCandidate">"Golden paneer"</string>
-    <string name="smart_gen_304" tools:ignore="PluralsCandidate">"Oil separates"</string>
-    <string name="smart_gen_305" tools:ignore="PluralsCandidate">"800 to 1100 W"</string>
-    <string name="smart_gen_306" tools:ignore="PluralsCandidate">"Cook &amp; Simmer"</string>
-    <string name="smart_gen_307" tools:ignore="PluralsCandidate">"Poultry/Meat"</string>
-    <string name="smart_gen_308" tools:ignore="PluralsCandidate">"Boondi Raita"</string>
-    <string name="smart_gen_309" tools:ignore="PluralsCandidate">"Masala Chaas"</string>
-    <string name="smart_gen_310" tools:ignore="PluralsCandidate">"Reheat: %1$s"</string>
-    <string name="smart_gen_311" tools:ignore="PluralsCandidate">"Nonstick Pan"</string>
-    <string name="smart_gen_312" tools:ignore="PluralsCandidate">"High protein"</string>
-    <string name="smart_gen_313" tools:ignore="PluralsCandidate">"Egg presets:"</string>
-    <string name="smart_gen_314" tools:ignore="PluralsCandidate">"300 to 500 W"</string>
-    <string name="smart_gen_315" tools:ignore="PluralsCandidate">"400 to 600 W"</string>
-    <string name="smart_gen_316" tools:ignore="PluralsCandidate">"600 to 900 W"</string>
-    <string name="smart_gen_317" tools:ignore="PluralsCandidate">"Acid / Tang"</string>
-    <string name="smart_gen_318" tools:ignore="PluralsCandidate">"Quick (%dm)"</string>
-    <string name="smart_gen_319" tools:ignore="PluralsCandidate">"Nuts/Seeds"</string>
-    <string name="smart_gen_320" tools:ignore="PluralsCandidate">"Small pack"</string>
-    <string name="smart_gen_321" tools:ignore="PluralsCandidate">"Flavor: %s"</string>
-    <string name="smart_gen_322" tools:ignore="PluralsCandidate">"Recipe #%d"</string>
-    <string name="smart_gen_323" tools:ignore="PluralsCandidate">"White Rice"</string>
-    <string name="smart_gen_324" tools:ignore="PluralsCandidate">"1:1 by cup"</string>
-    <string name="smart_gen_325" tools:ignore="PluralsCandidate">"Heat: %1$s"</string>
-    <string name="smart_gen_326" tools:ignore="PluralsCandidate">"Clay Handi"</string>
-    <string name="smart_gen_327" tools:ignore="PluralsCandidate">"Medium Low"</string>
-    <string name="smart_gen_328" tools:ignore="PluralsCandidate">"Wednesday"</string>
-    <string name="smart_gen_329" tools:ignore="PluralsCandidate">"Bulk pack"</string>
-    <string name="smart_gen_330" tools:ignore="PluralsCandidate">"Sweetener"</string>
-    <string name="smart_gen_331" tools:ignore="PluralsCandidate">"Medium GL"</string>
-    <string name="smart_gen_332" tools:ignore="PluralsCandidate">"Tip: %1$s"</string>
-    <string name="smart_gen_333" tools:ignore="PluralsCandidate">"Cast Iron"</string>
-    <string name="smart_gen_334" tools:ignore="PluralsCandidate">"Thursday"</string>
-    <string name="smart_gen_335" tools:ignore="PluralsCandidate">"Saturday"</string>
-    <string name="smart_gen_336" tools:ignore="PluralsCandidate">"Next Day"</string>
-    <string name="smart_gen_337" tools:ignore="PluralsCandidate">"%s (%dx)"</string>
-    <string name="smart_gen_338" tools:ignore="PluralsCandidate">"Upcoming"</string>
-    <string name="smart_gen_339" tools:ignore="PluralsCandidate">"Balanced"</string>
-    <string name="smart_gen_340" tools:ignore="PluralsCandidate">"Swap: %s"</string>
-    <string name="smart_gen_341" tools:ignore="PluralsCandidate">"Tuesday"</string>
-    <string name="smart_gen_342" tools:ignore="PluralsCandidate">"Legumes"</string>
-    <string name="smart_gen_343" tools:ignore="PluralsCandidate">"Seafood"</string>
-    <string name="smart_gen_344" tools:ignore="PluralsCandidate">"General"</string>
-    <string name="smart_gen_345" tools:ignore="PluralsCandidate">"Unknown"</string>
-    <string name="smart_gen_346" tools:ignore="PluralsCandidate">"High GL"</string>
-    <string name="smart_gen_347" tools:ignore="PluralsCandidate">"Chutney"</string>
-    <string name="smart_gen_348" tools:ignore="PluralsCandidate">"Section"</string>
-    <string name="smart_gen_349" tools:ignore="PluralsCandidate">"Step %d"</string>
-    <string name="smart_gen_350" tools:ignore="PluralsCandidate">"Monday"</string>
-    <string name="smart_gen_351" tools:ignore="PluralsCandidate">"Friday"</string>
-    <string name="smart_gen_352" tools:ignore="PluralsCandidate">"Sunday"</string>
-    <string name="smart_gen_353" tools:ignore="PluralsCandidate">"Dinner"</string>
-    <string name="smart_gen_354" tools:ignore="PluralsCandidate">"Low GL"</string>
-    <string name="smart_gen_355" tools:ignore="PluralsCandidate">"Member"</string>
-    <string name="smart_gen_356" tools:ignore="PluralsCandidate">"Pickle"</string>
-    <string name="smart_gen_357" tools:ignore="PluralsCandidate">"Elders"</string>
-    <string name="smart_gen_358" tools:ignore="PluralsCandidate">"Reduce"</string>
-    <string name="smart_gen_359" tools:ignore="PluralsCandidate">"Active"</string>
-    <string name="smart_gen_360" tools:ignore="PluralsCandidate">"Medium"</string>
-    <string name="smart_gen_361" tools:ignore="PluralsCandidate">"Lunch"</string>
-    <string name="smart_gen_362" tools:ignore="PluralsCandidate">"Dairy"</string>
-    <string name="smart_gen_363" tools:ignore="PluralsCandidate">"Raita"</string>
-    <string name="smart_gen_364" tools:ignore="PluralsCandidate">"Papad"</string>
-    <string name="smart_gen_365" tools:ignore="PluralsCandidate">"Bread"</string>
-    <string name="smart_gen_366" tools:ignore="PluralsCandidate">"Drink"</string>
-    <string name="smart_gen_367" tools:ignore="PluralsCandidate">"Boost"</string>
-    <string name="smart_gen_368" tools:ignore="PluralsCandidate">"fits"</string>
-    <string name="smart_gen_369" tools:ignore="PluralsCandidate">"Eggs"</string>
-    <string name="smart_gen_370" tools:ignore="PluralsCandidate">"None"</string>
-    <string name="smart_gen_371" tools:ignore="PluralsCandidate">"Rice"</string>
-    <string name="smart_gen_372" tools:ignore="PluralsCandidate">"Kids"</string>
-    <string name="smart_gen_373" tools:ignore="PluralsCandidate">"High"</string>
-    <string name="smart_gen_374" tools:ignore="PluralsCandidate">"Prep"</string>
-    <string name="smart_gen_375" tools:ignore="PluralsCandidate">"Soy"</string>
-    <string name="smart_gen_376" tools:ignore="PluralsCandidate">"Low"</string>
-    <string name="smart_gen_377" tools:ignore="PluralsCandidate">"Off"</string>
+    <string formatted="false" name="smart_gen_001" tools:ignore="PluralsCandidate">"1 katori = %1$.0f ml\n1 cup atta = %2$.0f g\n1 cup rice = %3$.0f g\n1 tbsp = %4$.0f ml\n1 tsp = %5$.0f ml\n1 oz = %6$.1f g\n1 lb = %7$.2f kg\n180 C = %8$.0f F\n350 F = %9$.0f C"</string>
+    <string formatted="false" name="smart_gen_002" tools:ignore="PluralsCandidate">"Burner load exceeds %d burners (%d active stovetop dishes). Start slow simmering curries or rice first and keep them covered while finishing quick sides."</string>
+    <string formatted="false" name="smart_gen_003" tools:ignore="PluralsCandidate">"Oven temperature conflict: %s. Bake the lower temperature item first, rest covered, then raise heat for crisping."</string>
+    <string formatted="false" name="smart_gen_004" tools:ignore="PluralsCandidate">"Legume dishes planned without pairing grains (rice, roti, or millet) for complete amino acids."</string>
+    <string formatted="false" name="smart_gen_005" tools:ignore="PluralsCandidate">"Rotate in one more protein source such as paneer, sprouts, tofu, eggs, or fish for variety."</string>
+    <string formatted="false" name="smart_gen_006" tools:ignore="PluralsCandidate">"One grain mashes cleanly with no chalky white core; rest covered 5 minutes before fluffing."</string>
+    <string formatted="false" name="smart_gen_007" tools:ignore="PluralsCandidate">"Protein gap (~%d g): add 2 boiled eggs, 150 g curd, 50 g roasted chana, or 1 bowl sprouts."</string>
+    <string formatted="false" name="smart_gen_008" tools:ignore="PluralsCandidate">"Energy gap (~%d kcal): add a handful of almonds, peanut butter toast, or a glass of lassi."</string>
+    <string formatted="false" name="smart_gen_009" tools:ignore="PluralsCandidate">"Tiny glistening oil droplets appear along pan edges and masala moves as one glossy paste."</string>
+    <string formatted="false" name="smart_gen_010" tools:ignore="PluralsCandidate">"Multiple fat stages detected; try dry roasting or air frying one stage to save ~90 kcal."</string>
+    <string formatted="false" name="smart_gen_011" tools:ignore="PluralsCandidate">"Fluffy grain separation for pulao, lemon rice, and curd rice with steady energy release."</string>
+    <string formatted="false" name="smart_gen_012" tools:ignore="PluralsCandidate">"You have cooked mostly %s lately. Try a soup, salad, or South Indian dish for contrast."</string>
+    <string formatted="false" name="smart_gen_013" tools:ignore="PluralsCandidate">"Lower GI with nutty aroma and slightly firmer crumb; great for flatbreads and pancakes."</string>
+    <string formatted="false" name="smart_gen_014" tools:ignore="PluralsCandidate">"Seeds pop briskly for 5 to 8 seconds and release a nutty aroma without darkening black."</string>
+    <string formatted="false" name="smart_gen_015" tools:ignore="PluralsCandidate">"Press with a fingertip: dough dimples softly and bounces partway back without sticking."</string>
+    <string formatted="false" name="smart_gen_016" tools:ignore="PluralsCandidate">"Light honey gold crust on two sides; pull off heat promptly so cubes stay pillowy soft."</string>
+    <string formatted="false" name="smart_gen_017" tools:ignore="PluralsCandidate">"Stated calories look far too high for a single serving (possible batch total or typo)."</string>
+    <string formatted="false" name="smart_gen_018" tools:ignore="PluralsCandidate">"Fiber gap (~%d g): add a cucumber carrot salad, 1 guava or apple, or 1 tbsp flaxseeds."</string>
+    <string formatted="false" name="smart_gen_019" tools:ignore="PluralsCandidate">"Halve salty boosters and skip one finishing oil stage; add lemon juice for brightness."</string>
+    <string formatted="false" name="smart_gen_020" tools:ignore="PluralsCandidate">"Batter folds briefly like a ribbon; baked cake springs back and toothpick exits clean."</string>
+    <string formatted="false" name="smart_gen_021" tools:ignore="PluralsCandidate">"Fish flakes easily opaque; chicken runs clear at the thickest piece (74 C internal)."</string>
+    <string formatted="false" name="smart_gen_022" tools:ignore="PluralsCandidate">"Turns one shade warmer gold with a toasted aroma and leaves the pan slightly drier."</string>
+    <string formatted="false" name="smart_gen_023" tools:ignore="PluralsCandidate">"%s bulk pack lasts ~%.0f days vs %d day shelf life. Buy smaller to prevent waste."</string>
+    <string formatted="false" name="smart_gen_024" tools:ignore="PluralsCandidate">"Higher soluble fiber and creamy bite; blends smoothly in khichdi and idli batter."</string>
+    <string formatted="false" name="smart_gen_025" tools:ignore="PluralsCandidate">"High browning detected. Great to use soon in smoothies, baking, or cooked dishes."</string>
+    <string formatted="false" name="smart_gen_026" tools:ignore="PluralsCandidate">"Heat mustard oil until faint wisp appears, then cool 15 seconds before tempering."</string>
+    <string formatted="false" name="smart_gen_027" tools:ignore="PluralsCandidate">"Earthy flavor, rich in minerals and fiber, naturally gluten free when used pure."</string>
+    <string formatted="false" name="smart_gen_028" tools:ignore="PluralsCandidate">"Switch off flame or lower heat before dissolving jaggery in milk based dishes."</string>
+    <string formatted="false" name="smart_gen_029" tools:ignore="PluralsCandidate">"No recent cooking logs in the past 30 days. Revisit a saved favorite tonight!"</string>
+    <string formatted="false" name="smart_gen_030" tools:ignore="PluralsCandidate">"Add oil once the pan is warm, wait for gentle shimmer, then add whole spices."</string>
+    <string formatted="false" name="smart_gen_031" tools:ignore="PluralsCandidate">"Adds caramel depth and trace minerals while avoiding sharp sweetness spikes."</string>
+    <string formatted="false" name="smart_gen_032" tools:ignore="PluralsCandidate">"Adds deeper caramel notes; cut added water slightly if using liquid jaggery."</string>
+    <string formatted="false" name="smart_gen_033" tools:ignore="PluralsCandidate">"Tender outside with a thin firm pinpoint at the center when snapped in half."</string>
+    <string formatted="false" name="smart_gen_034" tools:ignore="PluralsCandidate">"Lower gluten means roll gently between parchment or slightly thicker discs."</string>
+    <string formatted="false" name="smart_gen_035" tools:ignore="PluralsCandidate">"Try smaller packs for top wasted items and cook Use First recipes midweek."</string>
+    <string formatted="false" name="smart_gen_036" tools:ignore="PluralsCandidate">"2 cups chai: %1$d ml water, %2$d ml milk, %3$.0f tsp tea, %4$.0f tsp sugar"</string>
+    <string formatted="false" name="smart_gen_037" tools:ignore="PluralsCandidate">"Non sugar sweeteners reduce caramelization and browning in baked desserts."</string>
+    <string formatted="false" name="smart_gen_038" tools:ignore="PluralsCandidate">"High smoke point fat: great for hot tadka and searing without acrid smoke."</string>
+    <string formatted="false" name="smart_gen_039" tools:ignore="PluralsCandidate">"Leidenfrost cue: one tiny water drop rolls like a pearl before adding oil."</string>
+    <string formatted="false" name="smart_gen_040" tools:ignore="PluralsCandidate">"Title: %1$s\nServings: %2$d\nCook min: %3$d\n\nIngredients:\n%4$s\n\nSteps:\n%5$s"</string>
+    <string formatted="false" name="smart_gen_041" tools:ignore="PluralsCandidate">"Lower heat before adding curd and whisk smoothly so gravy does not split."</string>
+    <string formatted="false" name="smart_gen_042" tools:ignore="PluralsCandidate">"Water droplets skitter and evaporate cleanly; steady even heat retention."</string>
+    <string formatted="false" name="smart_gen_043" tools:ignore="PluralsCandidate">"Heartier chew and much higher fiber for morning upma, chilla, and idli."</string>
+    <string formatted="false" name="smart_gen_044" tools:ignore="PluralsCandidate">"Great pantry turnover. Keep buying fresh staples in right sized packs."</string>
+    <string formatted="false" name="smart_gen_045" tools:ignore="PluralsCandidate">"Say next step, repeat, timer status, or ask how much of an ingredient."</string>
+    <string formatted="false" name="smart_gen_046" tools:ignore="PluralsCandidate">"Hosting 10 adults: %1$d rotis, %2$d cups rice, %3$dg paneer, %4$dg dal"</string>
+    <string formatted="false" name="smart_gen_047" tools:ignore="PluralsCandidate">"Use warm water when kneading and rest dough 15 min for softer binding."</string>
+    <string formatted="false" name="smart_gen_048" tools:ignore="PluralsCandidate">"Cook a few saved recipes to unlock personalized taste drift insights."</string>
+    <string formatted="false" name="smart_gen_049" tools:ignore="PluralsCandidate">"Bright herb acidity balances rich stuffed breads and spiced fillings."</string>
+    <string formatted="false" name="smart_gen_050" tools:ignore="PluralsCandidate">"Roasted gram pearls add pleasant crunch alongside spiced rice dishes."</string>
+    <string formatted="false" name="smart_gen_051" tools:ignore="PluralsCandidate">"Crisp golden crust with extra plant protein and lower starch density."</string>
+    <string formatted="false" name="smart_gen_052" tools:ignore="PluralsCandidate">"Press tofu 15 min to remove excess water before searing or simmering."</string>
+    <string formatted="false" name="smart_gen_053" tools:ignore="PluralsCandidate">"Avoid rolling boils after pouring coconut milk to prevent separation."</string>
+    <string formatted="false" name="smart_gen_054" tools:ignore="PluralsCandidate">"Avoid boiling fish curry on high or fillets flake apart and turn dry."</string>
+    <string formatted="false" name="smart_gen_055" tools:ignore="PluralsCandidate">"Moderate smoke point oil: lower flame before adding garlic or spices."</string>
+    <string formatted="false" name="smart_gen_056" tools:ignore="PluralsCandidate">"Back to back %s on %s and %s. Consider swapping one day for variety."</string>
+    <string formatted="false" name="smart_gen_057" tools:ignore="PluralsCandidate">"Soft dry roasted rotis scoop up gravies and dry sabzis effortlessly."</string>
+    <string formatted="false" name="smart_gen_058" tools:ignore="PluralsCandidate">"Spiced buttermilk refreshes the palate and aids post meal digestion."</string>
+    <string formatted="false" name="smart_gen_059" tools:ignore="PluralsCandidate">"Total: %1$d kcal | %2$.1fg P | %3$.1fg C | %4$.1fg F | %5$.1fg Fiber"</string>
+    <string formatted="false" name="smart_gen_060" tools:ignore="PluralsCandidate">"Top recent theme: %s (%d cooks). Nice variety across %d categories!"</string>
+    <string formatted="false" name="smart_gen_061" tools:ignore="PluralsCandidate">"Ginger and cardamom tea is the classic morning and evening pairing."</string>
+    <string formatted="false" name="smart_gen_062" tools:ignore="PluralsCandidate">"Strong decoction coffee completes a classic South Indian breakfast."</string>
+    <string formatted="false" name="smart_gen_063" tools:ignore="PluralsCandidate">"Adjust preference below to auto tune chili lines on future imports."</string>
+    <string formatted="false" name="smart_gen_064" tools:ignore="PluralsCandidate">"Simmer gently 3 to 5 min less at high heat to preserve creamy tang."</string>
+    <string formatted="false" name="smart_gen_065" tools:ignore="PluralsCandidate">"Edges curl translucent to amber, sweet aroma, zero sharp raw smell."</string>
+    <string formatted="false" name="smart_gen_066" tools:ignore="PluralsCandidate">"Strong heat drives rapid evaporation, crisp edges, or rolling boil."</string>
+    <string formatted="false" name="smart_gen_067" tools:ignore="PluralsCandidate">"Covered pan with 1 tbsp water splash or covered microwave on medium"</string>
+    <string formatted="false" name="smart_gen_068" tools:ignore="PluralsCandidate">"Satiety %d/100 (%s). Protein %.0fg, fiber %.0fg, net carbs ~%.0fg."</string>
+    <string formatted="false" name="smart_gen_069" tools:ignore="PluralsCandidate">"Light crispy crunch contrasts soft curries and comforting lentils."</string>
+    <string formatted="false" name="smart_gen_070" tools:ignore="PluralsCandidate">"A tiny spoonful of tangy achar lifts simple everyday comfort food."</string>
+    <string formatted="false" name="smart_gen_071" tools:ignore="PluralsCandidate">"No extra liquid needed for binding tikkis; add 1 tbsp curd if dry."</string>
+    <string formatted="false" name="smart_gen_072" tools:ignore="PluralsCandidate">"Listed time: %1$d min\nYour calibrated estimate: %2$d min (%3$.2fx)"</string>
+    <string formatted="false" name="smart_gen_073" tools:ignore="PluralsCandidate">"Add tofu in the final 4 min so cubes soak spice without crumbling."</string>
+    <string formatted="false" name="smart_gen_074" tools:ignore="PluralsCandidate">"Mild coconut creaminess rounds out tangy fermented batter dishes."</string>
+    <string formatted="false" name="smart_gen_075" tools:ignore="PluralsCandidate">"Chilled lime and black salt cut through crispy and savory snacks."</string>
+    <string formatted="false" name="smart_gen_076" tools:ignore="PluralsCandidate">"Finish with fresh coriander or a squeeze of lime after reheating."</string>
+    <string formatted="false" name="smart_gen_077" tools:ignore="PluralsCandidate">"Prep, resting, or finishing step requires no active burner heat."</string>
+    <string formatted="false" name="smart_gen_078" tools:ignore="PluralsCandidate">"Steam restores fluffy grains; reheat until piping hot once only."</string>
+    <string formatted="false" name="smart_gen_079" tools:ignore="PluralsCandidate">"Avoid microwaving rotis bare or they turn chewy within a minute."</string>
+    <string formatted="false" name="smart_gen_080" tools:ignore="PluralsCandidate">"Never preheat empty on high flame; add oil or ingredients early."</string>
+    <string formatted="false" name="smart_gen_081" tools:ignore="PluralsCandidate">"%s wins (saves %.1f%%% per 100g) and finishes within ~%.0f days."</string>
+    <string formatted="false" name="smart_gen_082" tools:ignore="PluralsCandidate">"Watch hidden salt from %s; taste before salting the main gravy."</string>
+    <string formatted="false" name="smart_gen_083" tools:ignore="PluralsCandidate">"Add 1 to 2 tbsp extra warm water per cup and rest dough 15 min."</string>
+    <string formatted="false" name="smart_gen_084" tools:ignore="PluralsCandidate">"Default safe cooking heat for controlled evaporation and color."</string>
+    <string formatted="false" name="smart_gen_085" tools:ignore="PluralsCandidate">"Warm milk desserts slowly on low; serve dry sweets at room temp"</string>
+    <string formatted="false" name="smart_gen_086" tools:ignore="PluralsCandidate">"Add %s now: runs out in ~%d days (before the trip after next)."</string>
+    <string formatted="false" name="smart_gen_087" tools:ignore="PluralsCandidate">"%s has ~%d days left; wait until your following shopping trip."</string>
+    <string formatted="false" name="smart_gen_088" tools:ignore="PluralsCandidate">"Balanced heat blooms aromatics evenly without smoking the oil."</string>
+    <string formatted="false" name="smart_gen_089" tools:ignore="PluralsCandidate">"Use 2 cups water per 1 cup soaked millet (soak 20 min first)."</string>
+    <string formatted="false" name="smart_gen_090" tools:ignore="PluralsCandidate">"Knead with hot water to activate starch binding; roll gently."</string>
+    <string formatted="false" name="smart_gen_091" tools:ignore="PluralsCandidate">"Thick chilled yogurt calms bold garam masala and chili heat."</string>
+    <string formatted="false" name="smart_gen_092" tools:ignore="PluralsCandidate">"Reduce liquid by 2 tbsp per cup when using moist date paste."</string>
+    <string formatted="false" name="smart_gen_093" tools:ignore="PluralsCandidate">"Gentle steady heat prevents scorching and lets flavors meld."</string>
+    <string formatted="false" name="smart_gen_094" tools:ignore="PluralsCandidate">"Always start on low flame to prevent thermal shock cracking."</string>
+    <string formatted="false" name="smart_gen_095" tools:ignore="PluralsCandidate">"Stated %d kcal differs from macro energy %d kcal by %.0f%%%."</string>
+    <string formatted="false" name="smart_gen_096" tools:ignore="PluralsCandidate">"Cool yogurt and crisp cucumber soften warm spices cleanly."</string>
+    <string formatted="false" name="smart_gen_097" tools:ignore="PluralsCandidate,TypographyFractions">"Dry roast 3 min first and add 1/4 cup extra water per cup."</string>
+    <string formatted="false" name="smart_gen_098" tools:ignore="PluralsCandidate">"Try asking next step, repeat, time left, or how much salt."</string>
+    <string formatted="false" name="smart_gen_099" tools:ignore="PluralsCandidate">"Stir in a splash of warm milk if kheer thickens overnight."</string>
+    <string formatted="false" name="smart_gen_100" tools:ignore="PluralsCandidate">"Balanced oil and sodium cues detected across this recipe."</string>
+    <string formatted="false" name="smart_gen_101" tools:ignore="PluralsCandidate">"Light watery gourd ideal for comforting sabzis and kofta."</string>
+    <string formatted="false" name="smart_gen_102" tools:ignore="PluralsCandidate">"Citrusy toasted aroma in South Indian and Gujarati tadka."</string>
+    <string formatted="false" name="smart_gen_103" tools:ignore="PluralsCandidate">"Vibrant green tone detected. Likely still firm and fresh."</string>
+    <string formatted="false" name="smart_gen_104" tools:ignore="PluralsCandidate">"Add a spoon of warm water or stock so gravy stays glossy."</string>
+    <string formatted="false" name="smart_gen_105" tools:ignore="PluralsCandidate">"Double the batch and pack half for tomorrow's lunch box."</string>
+    <string formatted="false" name="smart_gen_106" tools:ignore="PluralsCandidate">"Tender smoky flesh great for roasting and thick gravies."</string>
+    <string formatted="false" name="smart_gen_107" tools:ignore="PluralsCandidate">"Warm bittersweet herb lifting breads, dals, and curries."</string>
+    <string formatted="false" name="smart_gen_108" tools:ignore="PluralsCandidate">"Nutty toasted crunch for chutneys, laddoos, and curries."</string>
+    <string formatted="false" name="smart_gen_109" tools:ignore="PluralsCandidate">"Calcium rich earthy millet great for rotis and porridge."</string>
+    <string formatted="false" name="smart_gen_110" tools:ignore="PluralsCandidate">"Delicate spices and nuts burn rapidly above gentle heat."</string>
+    <string formatted="false" name="smart_gen_111" tools:ignore="PluralsCandidate">"%s (%s): move frozen items to fridge to thaw overnight."</string>
+    <string formatted="false" name="smart_gen_112" tools:ignore="PluralsCandidate">"Mild grassy vegetable that turns crisp when seared dry."</string>
+    <string formatted="false" name="smart_gen_113" tools:ignore="PluralsCandidate">"Serial: %1$d min | Parallel: %2$d min | Saved: %3$d min"</string>
+    <string formatted="false" name="smart_gen_114" tools:ignore="PluralsCandidate">"Simmer gently on stove until steaming throughout (74 C)"</string>
+    <string formatted="false" name="smart_gen_115" tools:ignore="PluralsCandidate">"Savory onion garlic aroma unlocked in hot oil or ghee."</string>
+    <string formatted="false" name="smart_gen_116" tools:ignore="PluralsCandidate">"Nutty gluten free flour for batters, kadhi, and ladoo."</string>
+    <string formatted="false" name="smart_gen_117" tools:ignore="PluralsCandidate">"Deep sweet tart backbone for sambar, rasam, and chaat."</string>
+    <string formatted="false" name="smart_gen_118" tools:ignore="PluralsCandidate">"Quick soaking rice flakes for crisp savory breakfasts."</string>
+    <string formatted="false" name="smart_gen_119" tools:ignore="PluralsCandidate">"Fluffy aromatic rice soaks up rich home style gravies."</string>
+    <string formatted="false" name="smart_gen_120" tools:ignore="PluralsCandidate">"Sweet licorice warmth in biryanis, pickles, and chai."</string>
+    <string formatted="false" name="smart_gen_121" tools:ignore="PluralsCandidate">"Gentle covered skillet on low heat for 3 to 4 minutes"</string>
+    <string formatted="false" name="smart_gen_122" tools:ignore="PluralsCandidate">"Cool uncovered 10 minutes so steam escapes, then wrap"</string>
+    <string formatted="false" name="smart_gen_123" tools:ignore="PluralsCandidate">"Covered saucepan on medium low heat, stirring halfway"</string>
+    <string formatted="false" name="smart_gen_124" tools:ignore="PluralsCandidate">"Bold thyme like aroma great in parathas and pakoras."</string>
+    <string formatted="false" name="smart_gen_125" tools:ignore="PluralsCandidate">"Caramelized unrefined cane sweetness balancing tang."</string>
+    <string formatted="false" name="smart_gen_126" tools:ignore="PluralsCandidate">"Increase water by 20%% and simmer 8 to 10 min longer."</string>
+    <string formatted="false" name="smart_gen_127" tools:ignore="PluralsCandidate">"Earthy smoky backbone of everyday Indian tempering."</string>
+    <string formatted="false" name="smart_gen_128" tools:ignore="PluralsCandidate">"Floral sweet perfume for chai, kheer, and biryanis."</string>
+    <string formatted="false" name="smart_gen_129" tools:ignore="PluralsCandidate">"Sweet woody warmth in whole spice rice and curries."</string>
+    <string formatted="false" name="smart_gen_130" tools:ignore="PluralsCandidate">"Aim for %d more glass(es) today (%d/%d target%s)."</string>
+    <string formatted="false" name="smart_gen_131" tools:ignore="PluralsCandidate">"Long cook time (%d min): verify minutes vs hours."</string>
+    <string formatted="false" name="smart_gen_132" tools:ignore="PluralsCandidate">"Start 50:50 with atta, move to 100%% with practice"</string>
+    <string formatted="false" name="smart_gen_133" tools:ignore="PluralsCandidate,TypographyFractions">"Use 3/4 cup date paste or jaggery per 1 cup sugar"</string>
+    <string formatted="false" name="smart_gen_134" tools:ignore="PluralsCandidate">"Score: %1$d/100\nUsed: %2$d | Wasted/Expired: %3$d"</string>
+    <string formatted="false" name="smart_gen_135" tools:ignore="PluralsCandidate">"Bright coastal fruity tang with soft ruby color."</string>
+    <string formatted="false" name="smart_gen_136" tools:ignore="PluralsCandidate">"Looks ripe and ready to enjoy today or tomorrow."</string>
+    <string formatted="false" name="smart_gen_137" tools:ignore="PluralsCandidate">"Adjusted active cook time: %d min (from %d min)."</string>
+    <string formatted="false" name="smart_gen_138" tools:ignore="PluralsCandidate">"Refrigerate within 60 minutes (never leave warm)"</string>
+    <string formatted="false" name="smart_gen_139" tools:ignore="PluralsCandidate">"Refrigerate within 2 hours in airtight container"</string>
+    <string formatted="false" name="smart_gen_140" tools:ignore="PluralsCandidate">"Hot dry cast iron tawa 20 to 30 seconds per side"</string>
+    <string formatted="false" name="smart_gen_141" tools:ignore="PluralsCandidate">"Golden earthy spice with subtle peppery warmth."</string>
+    <string formatted="false" name="smart_gen_142" tools:ignore="PluralsCandidate">"%s (%s): start prep tonight (%d hr lead time)."</string>
+    <string formatted="false" name="smart_gen_143" tools:ignore="PluralsCandidate">"pair with extra salad or swap grain for millet"</string>
+    <string formatted="false" name="smart_gen_144" tools:ignore="PluralsCandidate">"High oil volume check (unless deep frying): %s"</string>
+    <string formatted="false" name="smart_gen_145" tools:ignore="PluralsCandidate">"Rolled Oats (coarsely pulsed) or Broken Daliya"</string>
+    <string formatted="false" name="smart_gen_146" tools:ignore="PluralsCandidate">"Adjusted baking temperature: %d C (from %d C)."</string>
+    <string formatted="false" name="smart_gen_147" tools:ignore="PluralsCandidate">"add extra curd, paneer, or boiled egg on side"</string>
+    <string formatted="false" name="smart_gen_148" tools:ignore="PluralsCandidate">"Jowar (Sorghum) or Bajra (Pearl Millet) Flour"</string>
+    <string formatted="false" name="smart_gen_149" tools:ignore="PluralsCandidate">"200 C / 20m oven -&gt; %1$d C / %2$dm air fryer"</string>
+    <string formatted="false" name="smart_gen_150" tools:ignore="PluralsCandidate">"%d kcal, %dg protein, %dg fiber (%s target)"</string>
+    <string formatted="false" name="smart_gen_151" tools:ignore="PluralsCandidate">"I did not find %1$s in the ingredient list."</string>
+    <string formatted="false" name="smart_gen_152" tools:ignore="PluralsCandidate">"Cool to warm and refrigerate within 2 hours"</string>
+    <string formatted="false" name="smart_gen_153" tools:ignore="PluralsCandidate">"Foxtail Millet (Kangni) or Barnyard Millet"</string>
+    <string formatted="false" name="smart_gen_154" tools:ignore="PluralsCandidate">"Roasted Besan (Gram Flour) or Crushed Oats"</string>
+    <string formatted="false" name="smart_gen_155" tools:ignore="PluralsCandidate">"Cool shallow and refrigerate within 1 hour"</string>
+    <string formatted="false" name="smart_gen_156" tools:ignore="PluralsCandidate">"Unusually high baking powder quantity: %s"</string>
+    <string formatted="false" name="smart_gen_157" tools:ignore="PluralsCandidate">"Steel Cut Oats or Hand Pounded Brown Rice"</string>
+    <string formatted="false" name="smart_gen_158" tools:ignore="PluralsCandidate">"No planned protein sources detected yet."</string>
+    <string formatted="false" name="smart_gen_159" tools:ignore="PluralsCandidate">"Date Paste, Unrefined Jaggery, or Stevia"</string>
+    <string formatted="false" name="smart_gen_160" tools:ignore="PluralsCandidate">"No countdown timer is running right now."</string>
+    <string formatted="false" name="smart_gen_161" tools:ignore="PluralsCandidate">"%1$d minutes and %2$d seconds remaining."</string>
+    <string formatted="false" name="smart_gen_162" tools:ignore="PluralsCandidate">"Pantry looks covered for planned meals."</string>
+    <string formatted="false" name="smart_gen_163" tools:ignore="PluralsCandidate">"Refrigerate dairy sweets within 2 hours"</string>
+    <string formatted="false" name="smart_gen_164" tools:ignore="PluralsCandidate,TypographyFractions">"3/4 cup besan or oats per 1 cup crumbs"</string>
+    <string formatted="false" name="smart_gen_165" tools:ignore="PluralsCandidate">"T+%1$dm (%2$dm) [%3$s]\nStep %4$d: %5$s"</string>
+    <string formatted="false" name="smart_gen_166" tools:ignore="PluralsCandidate">"Fridge: %1$d days | Freezer: %2$d days"</string>
+    <string formatted="false" name="smart_gen_167" tools:ignore="PluralsCandidate">"Hydration target met (%d/%d glasses)."</string>
+    <string formatted="false" name="smart_gen_168" tools:ignore="PluralsCandidate">"None detected. Ready to cook anytime."</string>
+    <string formatted="false" name="smart_gen_169" tools:ignore="PluralsCandidate">"Common swap ripple tip (curd/yogurt):"</string>
+    <string formatted="false" name="smart_gen_170" tools:ignore="PluralsCandidate">"Good variety across consecutive days."</string>
+    <string formatted="false" name="smart_gen_171" tools:ignore="PluralsCandidate">"Mentioned in steps but unlisted: %1$s"</string>
+    <string formatted="false" name="smart_gen_172" tools:ignore="PluralsCandidate">"Macros and calories look consistent."</string>
+    <string formatted="false" name="smart_gen_173" tools:ignore="PluralsCandidate">"Unusually high turmeric quantity: %s"</string>
+    <string formatted="false" name="smart_gen_174" tools:ignore="PluralsCandidate">"Whole Wheat Atta + 25%% Ragi or Jowar"</string>
+    <string formatted="false" name="smart_gen_175" tools:ignore="PluralsCandidate">"Spinach plus a pinch of celery seed"</string>
+    <string formatted="false" name="smart_gen_176" tools:ignore="PluralsCandidate">"Liquid tweak: %%+d%%% water or stock."</string>
+    <string formatted="false" name="smart_gen_177" tools:ignore="PluralsCandidate">"Could not isolate produce surface."</string>
+    <string formatted="false" name="smart_gen_178" tools:ignore="PluralsCandidate">"Minimal surface browning detected."</string>
+    <string formatted="false" name="smart_gen_179" tools:ignore="PluralsCandidate">"Daily macros are right on target."</string>
+    <string formatted="false" name="smart_gen_180" tools:ignore="PluralsCandidate">"Kokum or lemon juice plus jaggery"</string>
+    <string formatted="false" name="smart_gen_181" tools:ignore="PluralsCandidate">"Listed but missing from steps: %s"</string>
+    <string formatted="false" name="smart_gen_182" tools:ignore="PluralsCandidate">"scoop portion before chili/tadka"</string>
+    <string formatted="false" name="smart_gen_183" tools:ignore="PluralsCandidate">"Unusually high salt quantity: %s"</string>
+    <string formatted="false" name="smart_gen_184" tools:ignore="PluralsCandidate">"Going back to the previous step."</string>
+    <string formatted="false" name="smart_gen_185" tools:ignore="PluralsCandidate">"Listed but unused in steps: %1$s"</string>
+    <string formatted="false" name="smart_gen_186" tools:ignore="PluralsCandidate">"Anise seed or crushed coriander"</string>
+    <string formatted="false" name="smart_gen_187" tools:ignore="PluralsCandidate">"Household spice factor: %1$.2fx"</string>
+    <string formatted="false" name="smart_gen_188" tools:ignore="PluralsCandidate">"Extra garlic powder (non Jain)"</string>
+    <string formatted="false" name="smart_gen_189" tools:ignore="PluralsCandidate">"No image available to inspect."</string>
+    <string formatted="false" name="smart_gen_190" tools:ignore="PluralsCandidate">"Allow %d min lead time for %s."</string>
+    <string formatted="false" name="smart_gen_191" tools:ignore="PluralsCandidate">"Lime zest plus pinch of basil"</string>
+    <string formatted="false" name="smart_gen_192" tools:ignore="PluralsCandidate">"Whole Wheat Atta (Flatbreads)"</string>
+    <string formatted="false" name="smart_gen_193" tools:ignore="PluralsCandidate">"Suggested calories: %1$d kcal"</string>
+    <string formatted="false" name="smart_gen_194" tools:ignore="PluralsCandidate">"Untouched over 6 months: %1$d"</string>
+    <string formatted="false" name="smart_gen_195" tools:ignore="PluralsCandidate">"Start %.1f hr earlier for %s."</string>
+    <string formatted="false" name="smart_gen_196" tools:ignore="PluralsCandidate">"Rice flour plus lentil flour"</string>
+    <string formatted="false" name="smart_gen_197" tools:ignore="PluralsCandidate">"No cover photo or media link"</string>
+    <string formatted="false" name="smart_gen_198" tools:ignore="PluralsCandidate">"Top repeat ingredients: %1$s"</string>
+    <string formatted="false" name="smart_gen_199" tools:ignore="PluralsCandidate">"No close variants found yet."</string>
+    <string formatted="false" name="smart_gen_200" tools:ignore="PluralsCandidate">"Leave stocked (pinch/spice):"</string>
+    <string formatted="false" name="smart_gen_201" tools:ignore="PluralsCandidate">"%s heat by ~%d%%% (%.2fx): %s"</string>
+    <string formatted="false" name="smart_gen_202" tools:ignore="PluralsCandidate">"Active (overlap during wait)"</string>
+    <string formatted="false" name="smart_gen_203" tools:ignore="PluralsCandidate">"45 to 75 sec (low to medium)"</string>
+    <string formatted="false" name="smart_gen_204" tools:ignore="PluralsCandidate">"Caraway or coriander powder"</string>
+    <string formatted="false" name="smart_gen_205" tools:ignore="PluralsCandidate">"1 cup millet per 1 cup rice"</string>
+    <string formatted="false" name="smart_gen_206" tools:ignore="PluralsCandidate">"White Rice (Khichdi / Dosa)"</string>
+    <string formatted="false" name="smart_gen_207" tools:ignore="PluralsCandidate">"Replace 50%% to 100%% of rice"</string>
+    <string formatted="false" name="smart_gen_208" tools:ignore="PluralsCandidate">"Fastest weeknight win: %1$s"</string>
+    <string formatted="false" name="smart_gen_209" tools:ignore="PluralsCandidate">"Cook more recipes to unlock"</string>
+    <string formatted="false" name="smart_gen_210" tools:ignore="PluralsCandidate">"Peak seasonal produce: %1$s"</string>
+    <string formatted="false" name="smart_gen_211" tools:ignore="PluralsCandidate">"Saffron pinch (color only)"</string>
+    <string formatted="false" name="smart_gen_212" tools:ignore="PluralsCandidate">"Jowar or whole wheat flour"</string>
+    <string formatted="false" name="smart_gen_213" tools:ignore="PluralsCandidate">"Soaked puffed rice or oats"</string>
+    <string formatted="false" name="smart_gen_214" tools:ignore="PluralsCandidate">"Missing prep and cook time"</string>
+    <string formatted="false" name="smart_gen_215" tools:ignore="PluralsCandidate">"South Indian Filter Coffee"</string>
+    <string formatted="false" name="smart_gen_216" tools:ignore="PluralsCandidate">"Ingredient fatigue alerts:"</string>
+    <string formatted="false" name="smart_gen_217" tools:ignore="PluralsCandidate">"Predicted missing staples:"</string>
+    <string formatted="false" name="smart_gen_218" tools:ignore="PluralsCandidate">"No recipe data available."</string>
+    <string formatted="false" name="smart_gen_219" tools:ignore="PluralsCandidate">"skip finishing salt/achar"</string>
+    <string formatted="false" name="smart_gen_220" tools:ignore="PluralsCandidate">"White Bread / Breadcrumbs"</string>
+    <string formatted="false" name="smart_gen_221" tools:ignore="PluralsCandidate">"None across current plan."</string>
+    <string formatted="false" name="smart_gen_222" tools:ignore="PluralsCandidate">"Nutmeg pinch or cinnamon"</string>
+    <string formatted="false" name="smart_gen_223" tools:ignore="PluralsCandidate">"Moving to the next step."</string>
+    <string formatted="false" name="smart_gen_224" tools:ignore="PluralsCandidate">"Fermentation guide: %1$s"</string>
+    <string formatted="false" name="smart_gen_225" tools:ignore="PluralsCandidate">"%1$s (500g flour sample)"</string>
+    <string formatted="false" name="smart_gen_226" tools:ignore="PluralsCandidate">"Ribbon or toothpick test"</string>
+    <string formatted="false" name="smart_gen_227" tools:ignore="PluralsCandidate">"Green beans or zucchini"</string>
+    <string formatted="false" name="smart_gen_228" tools:ignore="PluralsCandidate">"Zucchini or ridge gourd"</string>
+    <string formatted="false" name="smart_gen_229" tools:ignore="PluralsCandidate">"Tamarind pulp or amchur"</string>
+    <string formatted="false" name="smart_gen_230" tools:ignore="PluralsCandidate">"Crushed roasted peanuts"</string>
+    <string formatted="false" name="smart_gen_231" tools:ignore="PluralsCandidate">"Cassia bark or allspice"</string>
+    <string formatted="false" name="smart_gen_232" tools:ignore="PluralsCandidate">"%1$d seconds remaining."</string>
+    <string formatted="false" name="smart_gen_233" tools:ignore="PluralsCandidate">"150 to 210 sec (medium)"</string>
+    <string formatted="false" name="smart_gen_234" tools:ignore="PluralsCandidate">"Missing servings count"</string>
+    <string formatted="false" name="smart_gen_235" tools:ignore="PluralsCandidate">"Mint Coriander Chutney"</string>
+    <string formatted="false" name="smart_gen_236" tools:ignore="PluralsCandidate">"Shikanji (Nimbu Paani)"</string>
+    <string formatted="false" name="smart_gen_237" tools:ignore="PluralsCandidate">"Quick balance add ons:"</string>
+    <string formatted="false" name="smart_gen_238" tools:ignore="PluralsCandidate">"High sodium cues: %1$s"</string>
+    <string formatted="false" name="smart_gen_239" tools:ignore="PluralsCandidate">"Rice and grain ratios:"</string>
+    <string formatted="false" name="smart_gen_240" tools:ignore="PluralsCandidate">"90 to 135 sec (medium)"</string>
+    <string formatted="false" name="smart_gen_241" tools:ignore="PluralsCandidate">"Zucchini or mushrooms"</string>
+    <string formatted="false" name="smart_gen_242" tools:ignore="PluralsCandidate">"Homemade Mango Pickle"</string>
+    <string formatted="false" name="smart_gen_243" tools:ignore="PluralsCandidate">"Maida (Refined Flour)"</string>
+    <string formatted="false" name="smart_gen_244" tools:ignore="PluralsCandidate">"Oil/ghee stages: %1$s"</string>
+    <string formatted="false" name="smart_gen_245" tools:ignore="PluralsCandidate">"Thyme or cumin seeds"</string>
+    <string formatted="false" name="smart_gen_246" tools:ignore="PluralsCandidate">"Roasted Papad Masala"</string>
+    <string formatted="false" name="smart_gen_247" tools:ignore="PluralsCandidate">"Steamed Basmati Rice"</string>
+    <string formatted="false" name="smart_gen_248" tools:ignore="PluralsCandidate">"Step %1$d breakdown:"</string>
+    <string formatted="false" name="smart_gen_249" tools:ignore="PluralsCandidate">"%1$s (%2$d variants)"</string>
+    <string formatted="false" name="smart_gen_250" tools:ignore="PluralsCandidate">"Healthy: %1$d / %2$d"</string>
+    <string formatted="false" name="smart_gen_251" tools:ignore="PluralsCandidate">"Garam Masala (100g):"</string>
+    <string formatted="false" name="smart_gen_252" tools:ignore="PluralsCandidate">"Passive (hands free)"</string>
+    <string formatted="false" name="smart_gen_253" tools:ignore="PluralsCandidate">"240 to 300 sec (low)"</string>
+    <string formatted="false" name="smart_gen_254" tools:ignore="PluralsCandidate">"Good everyday match"</string>
+    <string formatted="false" name="smart_gen_255" tools:ignore="PluralsCandidate">"No macros provided."</string>
+    <string formatted="false" name="smart_gen_256" tools:ignore="PluralsCandidate">"Sweet Punjabi Lassi"</string>
+    <string formatted="false" name="smart_gen_257" tools:ignore="PluralsCandidate">"Refined White Sugar"</string>
+    <string formatted="false" name="smart_gen_258" tools:ignore="PluralsCandidate">"Starting the timer."</string>
+    <string formatted="false" name="smart_gen_259" tools:ignore="PluralsCandidate">"%1$s needed by %2$s"</string>
+    <string formatted="false" name="smart_gen_260" tools:ignore="PluralsCandidate">"Thickener / Binder"</string>
+    <string formatted="false" name="smart_gen_261" tools:ignore="PluralsCandidate">"Whole Wheat Phulka"</string>
+    <string formatted="false" name="smart_gen_262" tools:ignore="PluralsCandidate">"Pausing the timer."</string>
+    <string formatted="false" name="smart_gen_263" tools:ignore="PluralsCandidate">"Shared batch prep:"</string>
+    <string formatted="false" name="smart_gen_264" tools:ignore="PluralsCandidate">"%1$s (%2$d dishes)"</string>
+    <string formatted="false" name="smart_gen_265" tools:ignore="PluralsCandidate">"Top category: %1$s"</string>
+    <string formatted="false" name="smart_gen_266" tools:ignore="PluralsCandidate">"Fluffy grain check"</string>
+    <string formatted="false" name="smart_gen_267" tools:ignore="PluralsCandidate">"Safe protein check"</string>
+    <string formatted="false" name="smart_gen_268" tools:ignore="PluralsCandidate">"Aromatic / Flavor"</string>
+    <string formatted="false" name="smart_gen_269" tools:ignore="PluralsCandidate">"Not made recently"</string>
+    <string formatted="false" name="smart_gen_270" tools:ignore="PluralsCandidate">"%d pantry matches"</string>
+    <string formatted="false" name="smart_gen_271" tools:ignore="PluralsCandidate">", summer adjusted"</string>
+    <string formatted="false" name="smart_gen_272" tools:ignore="PluralsCandidate">"Kadak Masala Chai"</string>
+    <string formatted="false" name="smart_gen_273" tools:ignore="PluralsCandidate">"No step selected."</string>
+    <string formatted="false" name="smart_gen_274" tools:ignore="PluralsCandidate">"Prep bottlenecks:"</string>
+    <string formatted="false" name="smart_gen_275" tools:ignore="PluralsCandidate">"Equipment pacing:"</string>
+    <string formatted="false" name="smart_gen_276" tools:ignore="PluralsCandidate">"Sugar syrup stage"</string>
+    <string formatted="false" name="smart_gen_277" tools:ignore="PluralsCandidate">"Soft supple dough"</string>
+    <string formatted="false" name="smart_gen_278" tools:ignore="PluralsCandidate">"Tadka &amp; Aromatics"</string>
+    <string formatted="false" name="smart_gen_279" tools:ignore="PluralsCandidate">"Dark brown sugar"</string>
+    <string formatted="false" name="smart_gen_280" tools:ignore="PluralsCandidate">"Sooji (Semolina)"</string>
+    <string formatted="false" name="smart_gen_281" tools:ignore="PluralsCandidate">"Recipe families:"</string>
+    <string formatted="false" name="smart_gen_282" tools:ignore="PluralsCandidate">"Coconut Chutney"</string>
+    <string formatted="false" name="smart_gen_283" tools:ignore="PluralsCandidate">"Track quantity:"</string>
+    <string formatted="false" name="smart_gen_284" tools:ignore="PluralsCandidate">"Stainless Steel"</string>
+    <string formatted="false" name="smart_gen_285" tools:ignore="PluralsCandidate">"Score: %1$d/100"</string>
+    <string formatted="false" name="smart_gen_286" tools:ignore="PluralsCandidate">"Marinate &amp; Rest"</string>
+    <string formatted="false" name="smart_gen_287" tools:ignore="PluralsCandidate">"slightly above"</string>
+    <string formatted="false" name="smart_gen_288" tools:ignore="PluralsCandidate">"Fat / Richness"</string>
+    <string formatted="false" name="smart_gen_289" tools:ignore="PluralsCandidate">"%dx %s (vault)"</string>
+    <string formatted="false" name="smart_gen_290" tools:ignore="PluralsCandidate">"Cucumber Raita"</string>
+    <string formatted="false" name="smart_gen_291" tools:ignore="PluralsCandidate">"Atwater check:"</string>
+    <string formatted="false" name="smart_gen_292" tools:ignore="PluralsCandidate">"Doneness cues:"</string>
+    <string formatted="false" name="smart_gen_293" tools:ignore="PluralsCandidate">"Families: %1$s"</string>
+    <string formatted="false" name="smart_gen_294" tools:ignore="PluralsCandidate">"Journal notes:"</string>
+    <string formatted="false" name="smart_gen_295" tools:ignore="PluralsCandidate">"1400 to 1800 W"</string>
+    <string formatted="false" name="smart_gen_296" tools:ignore="PluralsCandidate">"Finish &amp; Serve"</string>
+    <string formatted="false" name="smart_gen_297" tools:ignore="PluralsCandidate">"1:1 by weight"</string>
+    <string formatted="false" name="smart_gen_298" tools:ignore="PluralsCandidate">"Cooling: %1$s"</string>
+    <string formatted="false" name="smart_gen_299" tools:ignore="PluralsCandidate">"Golden onions"</string>
+    <string formatted="false" name="smart_gen_300" tools:ignore="PluralsCandidate">"Bloomed tadka"</string>
+    <string formatted="false" name="smart_gen_301" tools:ignore="PluralsCandidate">"Roasted flour"</string>
+    <string formatted="false" name="smart_gen_302" tools:ignore="PluralsCandidate">"Al dente bite"</string>
+    <string formatted="false" name="smart_gen_303" tools:ignore="PluralsCandidate">"Golden paneer"</string>
+    <string formatted="false" name="smart_gen_304" tools:ignore="PluralsCandidate">"Oil separates"</string>
+    <string formatted="false" name="smart_gen_305" tools:ignore="PluralsCandidate">"800 to 1100 W"</string>
+    <string formatted="false" name="smart_gen_306" tools:ignore="PluralsCandidate">"Cook &amp; Simmer"</string>
+    <string formatted="false" name="smart_gen_307" tools:ignore="PluralsCandidate">"Poultry/Meat"</string>
+    <string formatted="false" name="smart_gen_308" tools:ignore="PluralsCandidate">"Boondi Raita"</string>
+    <string formatted="false" name="smart_gen_309" tools:ignore="PluralsCandidate">"Masala Chaas"</string>
+    <string formatted="false" name="smart_gen_310" tools:ignore="PluralsCandidate">"Reheat: %1$s"</string>
+    <string formatted="false" name="smart_gen_311" tools:ignore="PluralsCandidate">"Nonstick Pan"</string>
+    <string formatted="false" name="smart_gen_312" tools:ignore="PluralsCandidate">"High protein"</string>
+    <string formatted="false" name="smart_gen_313" tools:ignore="PluralsCandidate">"Egg presets:"</string>
+    <string formatted="false" name="smart_gen_314" tools:ignore="PluralsCandidate">"300 to 500 W"</string>
+    <string formatted="false" name="smart_gen_315" tools:ignore="PluralsCandidate">"400 to 600 W"</string>
+    <string formatted="false" name="smart_gen_316" tools:ignore="PluralsCandidate">"600 to 900 W"</string>
+    <string formatted="false" name="smart_gen_317" tools:ignore="PluralsCandidate">"Acid / Tang"</string>
+    <string formatted="false" name="smart_gen_318" tools:ignore="PluralsCandidate">"Quick (%dm)"</string>
+    <string formatted="false" name="smart_gen_319" tools:ignore="PluralsCandidate">"Nuts/Seeds"</string>
+    <string formatted="false" name="smart_gen_320" tools:ignore="PluralsCandidate">"Small pack"</string>
+    <string formatted="false" name="smart_gen_321" tools:ignore="PluralsCandidate">"Flavor: %s"</string>
+    <string formatted="false" name="smart_gen_322" tools:ignore="PluralsCandidate">"Recipe #%d"</string>
+    <string formatted="false" name="smart_gen_323" tools:ignore="PluralsCandidate">"White Rice"</string>
+    <string formatted="false" name="smart_gen_324" tools:ignore="PluralsCandidate">"1:1 by cup"</string>
+    <string formatted="false" name="smart_gen_325" tools:ignore="PluralsCandidate">"Heat: %1$s"</string>
+    <string formatted="false" name="smart_gen_326" tools:ignore="PluralsCandidate">"Clay Handi"</string>
+    <string formatted="false" name="smart_gen_327" tools:ignore="PluralsCandidate">"Medium Low"</string>
+    <string formatted="false" name="smart_gen_328" tools:ignore="PluralsCandidate">"Wednesday"</string>
+    <string formatted="false" name="smart_gen_329" tools:ignore="PluralsCandidate">"Bulk pack"</string>
+    <string formatted="false" name="smart_gen_330" tools:ignore="PluralsCandidate">"Sweetener"</string>
+    <string formatted="false" name="smart_gen_331" tools:ignore="PluralsCandidate">"Medium GL"</string>
+    <string formatted="false" name="smart_gen_332" tools:ignore="PluralsCandidate">"Tip: %1$s"</string>
+    <string formatted="false" name="smart_gen_333" tools:ignore="PluralsCandidate">"Cast Iron"</string>
+    <string formatted="false" name="smart_gen_334" tools:ignore="PluralsCandidate">"Thursday"</string>
+    <string formatted="false" name="smart_gen_335" tools:ignore="PluralsCandidate">"Saturday"</string>
+    <string formatted="false" name="smart_gen_336" tools:ignore="PluralsCandidate">"Next Day"</string>
+    <string formatted="false" name="smart_gen_337" tools:ignore="PluralsCandidate">"%s (%dx)"</string>
+    <string formatted="false" name="smart_gen_338" tools:ignore="PluralsCandidate">"Upcoming"</string>
+    <string formatted="false" name="smart_gen_339" tools:ignore="PluralsCandidate">"Balanced"</string>
+    <string formatted="false" name="smart_gen_340" tools:ignore="PluralsCandidate">"Swap: %s"</string>
+    <string formatted="false" name="smart_gen_341" tools:ignore="PluralsCandidate">"Tuesday"</string>
+    <string formatted="false" name="smart_gen_342" tools:ignore="PluralsCandidate">"Legumes"</string>
+    <string formatted="false" name="smart_gen_343" tools:ignore="PluralsCandidate">"Seafood"</string>
+    <string formatted="false" name="smart_gen_344" tools:ignore="PluralsCandidate">"General"</string>
+    <string formatted="false" name="smart_gen_345" tools:ignore="PluralsCandidate">"Unknown"</string>
+    <string formatted="false" name="smart_gen_346" tools:ignore="PluralsCandidate">"High GL"</string>
+    <string formatted="false" name="smart_gen_347" tools:ignore="PluralsCandidate">"Chutney"</string>
+    <string formatted="false" name="smart_gen_348" tools:ignore="PluralsCandidate">"Section"</string>
+    <string formatted="false" name="smart_gen_349" tools:ignore="PluralsCandidate">"Step %d"</string>
+    <string formatted="false" name="smart_gen_350" tools:ignore="PluralsCandidate">"Monday"</string>
+    <string formatted="false" name="smart_gen_351" tools:ignore="PluralsCandidate">"Friday"</string>
+    <string formatted="false" name="smart_gen_352" tools:ignore="PluralsCandidate">"Sunday"</string>
+    <string formatted="false" name="smart_gen_353" tools:ignore="PluralsCandidate">"Dinner"</string>
+    <string formatted="false" name="smart_gen_354" tools:ignore="PluralsCandidate">"Low GL"</string>
+    <string formatted="false" name="smart_gen_355" tools:ignore="PluralsCandidate">"Member"</string>
+    <string formatted="false" name="smart_gen_356" tools:ignore="PluralsCandidate">"Pickle"</string>
+    <string formatted="false" name="smart_gen_357" tools:ignore="PluralsCandidate">"Elders"</string>
+    <string formatted="false" name="smart_gen_358" tools:ignore="PluralsCandidate">"Reduce"</string>
+    <string formatted="false" name="smart_gen_359" tools:ignore="PluralsCandidate">"Active"</string>
+    <string formatted="false" name="smart_gen_360" tools:ignore="PluralsCandidate">"Medium"</string>
+    <string formatted="false" name="smart_gen_361" tools:ignore="PluralsCandidate">"Lunch"</string>
+    <string formatted="false" name="smart_gen_362" tools:ignore="PluralsCandidate">"Dairy"</string>
+    <string formatted="false" name="smart_gen_363" tools:ignore="PluralsCandidate">"Raita"</string>
+    <string formatted="false" name="smart_gen_364" tools:ignore="PluralsCandidate">"Papad"</string>
+    <string formatted="false" name="smart_gen_365" tools:ignore="PluralsCandidate">"Bread"</string>
+    <string formatted="false" name="smart_gen_366" tools:ignore="PluralsCandidate">"Drink"</string>
+    <string formatted="false" name="smart_gen_367" tools:ignore="PluralsCandidate">"Boost"</string>
+    <string formatted="false" name="smart_gen_368" tools:ignore="PluralsCandidate">"fits"</string>
+    <string formatted="false" name="smart_gen_369" tools:ignore="PluralsCandidate">"Eggs"</string>
+    <string formatted="false" name="smart_gen_370" tools:ignore="PluralsCandidate">"None"</string>
+    <string formatted="false" name="smart_gen_371" tools:ignore="PluralsCandidate">"Rice"</string>
+    <string formatted="false" name="smart_gen_372" tools:ignore="PluralsCandidate">"Kids"</string>
+    <string formatted="false" name="smart_gen_373" tools:ignore="PluralsCandidate">"High"</string>
+    <string formatted="false" name="smart_gen_374" tools:ignore="PluralsCandidate">"Prep"</string>
+    <string formatted="false" name="smart_gen_375" tools:ignore="PluralsCandidate">"Soy"</string>
+    <string formatted="false" name="smart_gen_376" tools:ignore="PluralsCandidate">"Low"</string>
+    <string formatted="false" name="smart_gen_377" tools:ignore="PluralsCandidate">"Off"</string>
     <string name="import_tools_queue_status_waiting">Waiting to import</string>
     <string name="import_tools_queue_status_retrying">Retrying…</string>
     <string name="import_tools_queue_retry_busy">This link is already being retried.</string>

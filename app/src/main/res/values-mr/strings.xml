@@ -1348,383 +1348,383 @@
     <string name="receipt_batch_failed_format" tools:ignore="PluralsCandidate">%1$d फोटो वाचता आले नाहीत</string>
     <string name="dialog_first_launch_samples_title">स्टार्टर रेसिपींनी सुरुवात करायची?</string>
     <string name="dialog_first_launch_samples_message">तुमची रेसिपी यादी रिकामी आहे. हवे असल्यास फोटोंसह 58 रोजच्या भारतीय स्टार्टर रेसिपी जोडू शकता. नंतर सेटिंग्जमधूनही जोडता येतील.</string>
-    <string name="smart_gen_001" tools:ignore="PluralsCandidate">"1 वाटी = %1$.0f ml\n1 कप पीठ = %2$.0f g\n1 कप तांदूळ = %3$.0f g\n1 मोठा चमचा = %4$.0f ml\n1 छोटा चमचा = %5$.0f ml\n1 oz = %6$.1f g\n1 lb = %7$.2f kg\n180 C = %8$.0f F\n350 F = %9$.0f C"</string>
-    <string name="smart_gen_002" tools:ignore="PluralsCandidate">"बर्नरचा भार %d बर्नरपेक्षा जास्त आहे (%d सक्रिय शेगडीवरील पदार्थ). हळू शिजणाऱ्या करी किंवा भात आधी सुरू करा आणि झटपट बाजूचे पदार्थ करताना ते झाकून ठेवा."</string>
-    <string name="smart_gen_003" tools:ignore="PluralsCandidate">"ओव्हन तापमानात विरोध: %s. कमी तापमानाचा पदार्थ आधी बेक करा, झाकून ठेवा, मग कुरकुरीतपणासाठी उष्णता वाढवा."</string>
-    <string name="smart_gen_004" tools:ignore="PluralsCandidate">"संपूर्ण अमिनो आम्लांसाठी कडधान्यांच्या पदार्थांसोबत धान्ये (तांदूळ, पोळी किंवा बाजरी) नियोजित केलेली नाहीत."</string>
-    <string name="smart_gen_005" tools:ignore="PluralsCandidate">"विविधतेसाठी पनीर, मोड आलेली कडधान्ये, टोफू, अंडी किंवा मासे यांसारखा आणखी एक प्रथिनांचा स्रोत समाविष्ट करा."</string>
-    <string name="smart_gen_006" tools:ignore="PluralsCandidate">"एक दाणा खडूसारखा पांढरा गाभा न राहता स्वच्छ मॅश होतो; फुलवण्यापूर्वी 5 मिनिटे झाकून ठेवा."</string>
-    <string name="smart_gen_007" tools:ignore="PluralsCandidate">"प्रथिनांची कमतरता (~%d g): 2 उकडलेली अंडी, 150 g दही, 50 g भाजलेले हरभरे किंवा 1 वाटी मोड आलेली कडधान्ये घ्या."</string>
-    <string name="smart_gen_008" tools:ignore="PluralsCandidate">"ऊर्जेची कमतरता (~%d kcal): एक मूठ बदाम, पीनट बटर टोस्ट किंवा एक ग्लास लस्सी घ्या."</string>
-    <string name="smart_gen_009" tools:ignore="PluralsCandidate">"कढईच्या कडांवर तेलाचे लहान चमकणारे थेंब दिसतात आणि मसाला एका चमकदार पेस्टसारखा हलतो."</string>
-    <string name="smart_gen_010" tools:ignore="PluralsCandidate">"चरबी घालण्याचे अनेक टप्पे आढळले; ~90 kcal वाचवण्यासाठी एका टप्प्यात कोरडे भाजणे किंवा एअर फ्राय करणे करून पहा."</string>
-    <string name="smart_gen_011" tools:ignore="PluralsCandidate">"पुलाव, लिंबू भात आणि दही भातासाठी फुललेले वेगळे दाणे आणि स्थिर ऊर्जा."</string>
-    <string name="smart_gen_012" tools:ignore="PluralsCandidate">"तुम्ही अलीकडे मुख्यतः %s बनवले आहे. बदल म्हणून सूप, सॅलड किंवा दक्षिण भारतीय पदार्थ करून पहा."</string>
-    <string name="smart_gen_013" tools:ignore="PluralsCandidate">"कमी GI, शेंगदाण्यासारखा सुगंध आणि थोडी घट्ट रचना; पोळ्या आणि पॅनकेकसाठी उत्तम."</string>
-    <string name="smart_gen_014" tools:ignore="PluralsCandidate">"बिया 5 ते 8 सेकंद जोरात तडतडतात आणि काळ्या न होता काजूसारखा सुगंध देतात."</string>
-    <string name="smart_gen_015" tools:ignore="PluralsCandidate">"बोटाने दाबा: पिठात मऊ खळगा पडतो आणि चिकटल्याशिवाय काही प्रमाणात परत वर येतो."</string>
-    <string name="smart_gen_016" tools:ignore="PluralsCandidate">"दोन्ही बाजूंना हलका मधासारखा सोनेरी थर; तुकडे मऊ राहावेत म्हणून लगेच आचेवरून काढा."</string>
-    <string name="smart_gen_017" tools:ignore="PluralsCandidate">"नमूद केलेल्या कॅलरीज एका सर्व्हिंगसाठी खूप जास्त वाटतात (कदाचित संपूर्ण बॅचची बेरीज किंवा टायपिंगची चूक)."</string>
-    <string name="smart_gen_018" tools:ignore="PluralsCandidate">"फायबरची कमतरता (~%d g): काकडी गाजर सॅलड, 1 पेरू किंवा सफरचंद, किंवा 1 मोठा चमचा जवस घ्या."</string>
-    <string name="smart_gen_019" tools:ignore="PluralsCandidate">"खारट चव वाढवणारे घटक निम्मे करा आणि शेवटी तेल घालण्याचा एक टप्पा वगळा; ताजेपणासाठी लिंबाचा रस घाला."</string>
-    <string name="smart_gen_020" tools:ignore="PluralsCandidate">"पीठ थोडा वेळ रिबनसारखे वळते; बेक केलेला केक दाबल्यावर परत वर येतो आणि टूथपिक स्वच्छ बाहेर येते."</string>
-    <string name="smart_gen_021" tools:ignore="PluralsCandidate">"मासा अपारदर्शक होऊन सहज थरांत तुटतो; कोंबडीच्या सर्वात जाड तुकड्यातून स्वच्छ रस येतो (आत 74 C)."</string>
-    <string name="smart_gen_022" tools:ignore="PluralsCandidate">"एक छटा गडद सोनेरी होते, भाजलेला सुगंध येतो आणि कढई थोडी कोरडी वाटते."</string>
-    <string name="smart_gen_023" tools:ignore="PluralsCandidate">"%s चा मोठा पॅक ~%.0f दिवस पुरतो, तर त्याची शेल्फ लाइफ %d दिवस आहे. वाया जाणे टाळण्यासाठी लहान पॅक घ्या."</string>
-    <string name="smart_gen_024" tools:ignore="PluralsCandidate">"अधिक विरघळणारे फायबर आणि मलईदार चव; खिचडी आणि इडलीच्या पिठात सहज मिसळते."</string>
-    <string name="smart_gen_025" tools:ignore="PluralsCandidate">"जास्त तपकिरीपणा आढळला. स्मूदी, बेकिंग किंवा शिजवलेल्या पदार्थांत लवकर वापरणे उत्तम."</string>
-    <string name="smart_gen_026" tools:ignore="PluralsCandidate">"मोहरीचे तेल हलका धूर येईपर्यंत गरम करा, मग फोडणीपूर्वी 15 सेकंद थंड करा."</string>
-    <string name="smart_gen_027" tools:ignore="PluralsCandidate">"मातीचा स्वाद, खनिजे आणि फायबरने समृद्ध, शुद्ध वापरल्यास नैसर्गिकरित्या ग्लूटेन मुक्त."</string>
-    <string name="smart_gen_028" tools:ignore="PluralsCandidate">"दुधावर आधारित पदार्थांत गूळ विरघळवण्यापूर्वी आच बंद करा किंवा कमी करा."</string>
-    <string name="smart_gen_029" tools:ignore="PluralsCandidate">"गेल्या 30 दिवसांत स्वयंपाकाच्या अलीकडील नोंदी नाहीत. आज रात्री जतन केलेली आवडती रेसिपी पुन्हा बनवा!"</string>
-    <string name="smart_gen_030" tools:ignore="PluralsCandidate">"कढई गरम झाल्यावर तेल घाला, हलक्या चमकाची वाट पहा, मग अख्खे मसाले घाला."</string>
-    <string name="smart_gen_031" tools:ignore="PluralsCandidate">"तीव्र गोडवा वाढ टाळत कॅरॅमेलची खोली आणि सूक्ष्म खनिजे जोडते."</string>
-    <string name="smart_gen_032" tools:ignore="PluralsCandidate">"खोल कॅरामेल चव येते; द्रव गूळ वापरल्यास घालायचे पाणी थोडे कमी करा."</string>
-    <string name="smart_gen_033" tools:ignore="PluralsCandidate">"अर्धे तोडल्यावर बाहेर मऊ आणि मध्यभागी पातळ घट्ट बिंदू राहतो."</string>
-    <string name="smart_gen_034" tools:ignore="PluralsCandidate">"कमी ग्लुटेनमुळे पार्चमेंटमध्ये हळू लाटा किंवा थोड्या जाड पोळ्या करा."</string>
-    <string name="smart_gen_035" tools:ignore="PluralsCandidate">"सर्वाधिक वाया जाणाऱ्या वस्तूंसाठी लहान पॅक घ्या आणि आठवड्याच्या मध्यात आधी वापरा अशा रेसिपी बनवा."</string>
-    <string name="smart_gen_036" tools:ignore="PluralsCandidate">"2 कप चहा: %1$d ml पाणी, %2$d ml दूध, %3$.0f छोटा चमचा चहा, %4$.0f छोटा चमचा साखर"</string>
-    <string name="smart_gen_037" tools:ignore="PluralsCandidate">"साखर नसलेले गोडवा देणारे पदार्थ बेक केलेल्या गोड पदार्थांत कॅरामेल होणे आणि तपकिरीपणा कमी करतात."</string>
-    <string name="smart_gen_038" tools:ignore="PluralsCandidate">"उच्च धूर बिंदू असलेली चरबी: तीव्र धुराशिवाय गरम फोडणी आणि भाजण्यासाठी उत्तम."</string>
-    <string name="smart_gen_039" tools:ignore="PluralsCandidate">"लीडेनफ्रॉस्ट खूण: तेल घालण्यापूर्वी पाण्याचा एक लहान थेंब मोत्यासारखा घरंगळतो."</string>
-    <string name="smart_gen_040" tools:ignore="PluralsCandidate">"शीर्षक: %1$s\nवाढणी: %2$d\nशिजवण्याची मिनिटे: %3$d\n\nघटक:\n%4$s\n\nपायऱ्या:\n%5$s"</string>
-    <string name="smart_gen_041" tools:ignore="PluralsCandidate">"दही घालण्यापूर्वी आच कमी करा आणि नीट फेटा जेणेकरून ग्रेव्ही फाटणार नाही."</string>
-    <string name="smart_gen_042" tools:ignore="PluralsCandidate">"पाण्याचे थेंब घसरतात आणि स्वच्छ बाष्पीभवन होतात; स्थिर समान आच टिकते."</string>
-    <string name="smart_gen_043" tools:ignore="PluralsCandidate">"सकाळच्या उपमा, चिला आणि इडलीसाठी भरपूर चव आणि खूप जास्त फायबर."</string>
-    <string name="smart_gen_044" tools:ignore="PluralsCandidate">"पँट्रीचा वापर उत्तम आहे. ताज्या आवश्यक वस्तू योग्य आकाराच्या पॅकमध्ये घेत राहा."</string>
-    <string name="smart_gen_045" tools:ignore="PluralsCandidate">"पुढील पायरी, पुन्हा सांगा, टायमर स्थिती म्हणा, किंवा एखाद्या घटकाचे प्रमाण विचारा."</string>
-    <string name="smart_gen_046" tools:ignore="PluralsCandidate">"10 प्रौढांचे आतिथ्य: %1$d पोळ्या, %2$d कप भात, %3$dg पनीर, %4$dg डाळ"</string>
-    <string name="smart_gen_047" tools:ignore="PluralsCandidate">"मळताना कोमट पाणी वापरा आणि मऊ बांधणीसाठी पीठ 15 मिनिटे ठेवा."</string>
-    <string name="smart_gen_048" tools:ignore="PluralsCandidate">"वैयक्तिकृत चव बदलाची माहिती मिळवण्यासाठी काही जतन केलेल्या रेसिपी बनवा."</string>
-    <string name="smart_gen_049" tools:ignore="PluralsCandidate">"ताज्या वनस्पतींचा आंबटपणा भरपूर भरलेल्या पोळ्या आणि मसालेदार सारण यांचा समतोल साधतो."</string>
-    <string name="smart_gen_050" tools:ignore="PluralsCandidate">"भाजलेल्या हरभऱ्याची बुंदी मसालेदार भाताच्या पदार्थांसोबत छान कुरकुरीतपणा देते."</string>
-    <string name="smart_gen_051" tools:ignore="PluralsCandidate">"अतिरिक्त वनस्पती प्रथिने आणि कमी स्टार्च घनतेसह कुरकुरीत सोनेरी कवच."</string>
-    <string name="smart_gen_052" tools:ignore="PluralsCandidate">"टोफू भाजण्यापूर्वी किंवा मंद आचेवर शिजवण्यापूर्वी जास्तीचे पाणी काढण्यासाठी 15 मिनिटे दाबून ठेवा."</string>
-    <string name="smart_gen_053" tools:ignore="PluralsCandidate">"नारळाचे दूध घातल्यानंतर जोरदार उकळी येऊ देऊ नका जेणेकरून ते वेगळे होणार नाही."</string>
-    <string name="smart_gen_054" tools:ignore="PluralsCandidate">"माशाची करी जोरदार आचेवर उकळू नका, नाहीतर तुकडे तुटून कोरडे होतील."</string>
-    <string name="smart_gen_055" tools:ignore="PluralsCandidate">"मध्यम धूर बिंदू असलेले तेल: लसूण किंवा मसाले घालण्यापूर्वी आच कमी करा."</string>
-    <string name="smart_gen_056" tools:ignore="PluralsCandidate">"%s सलग %s आणि %s रोजी आहे. विविधतेसाठी एक दिवस बदलण्याचा विचार करा."</string>
-    <string name="smart_gen_057" tools:ignore="PluralsCandidate">"मऊ कोरड्या भाजलेल्या पोळ्या रस्सा आणि कोरड्या भाज्या सहज उचलतात."</string>
-    <string name="smart_gen_058" tools:ignore="PluralsCandidate">"मसालेदार ताक चवीला ताजेतवाने करते आणि जेवणानंतर पचनास मदत करते."</string>
-    <string name="smart_gen_059" tools:ignore="PluralsCandidate">"एकूण: %1$d kcal | %2$.1fg P | %3$.1fg C | %4$.1fg F | %5$.1fg फायबर"</string>
-    <string name="smart_gen_060" tools:ignore="PluralsCandidate">"अलीकडील मुख्य विषय: %s (%d वेळा बनवले). %d श्रेणींमध्ये छान विविधता आहे!"</string>
-    <string name="smart_gen_061" tools:ignore="PluralsCandidate">"आले आणि वेलचीचा चहा सकाळ आणि संध्याकाळची पारंपरिक जोडी आहे."</string>
-    <string name="smart_gen_062" tools:ignore="PluralsCandidate">"तीव्र काढ्याची कॉफी पारंपरिक दक्षिण भारतीय नाश्ता पूर्ण करते."</string>
-    <string name="smart_gen_063" tools:ignore="PluralsCandidate">"भविष्यातील आयातींमध्ये मिरचीच्या ओळी आपोआप समायोजित करण्यासाठी खाली पसंती बदला."</string>
-    <string name="smart_gen_064" tools:ignore="PluralsCandidate">"क्रीमी आंबटपणा टिकवण्यासाठी मोठ्या आचेवर 3 ते 5 मिनिटे कमी मंद आचेवर शिजवा."</string>
-    <string name="smart_gen_065" tools:ignore="PluralsCandidate">"कडा पारदर्शक ते अंबर रंगाच्या वळतात, गोड सुगंध येतो, कच्चा तीव्र वास अजिबात राहत नाही."</string>
-    <string name="smart_gen_066" tools:ignore="PluralsCandidate">"जोरदार आच जलद बाष्पीभवन, कुरकुरीत कडा किंवा जोरदार उकळी आणते."</string>
-    <string name="smart_gen_067" tools:ignore="PluralsCandidate">"झाकलेल्या कढईत 1 मोठा चमचा पाणी शिंपडून किंवा झाकून मध्यमवर मायक्रोवेव्ह करा"</string>
-    <string name="smart_gen_068" tools:ignore="PluralsCandidate">"पोट भरण्याची पातळी %d/100 (%s). प्रथिने %.0fg, फायबर %.0fg, निव्वळ कर्बोदके ~%.0fg."</string>
-    <string name="smart_gen_069" tools:ignore="PluralsCandidate">"हलका कुरकुरीतपणा मऊ भाज्या आणि आरामदायक डाळी यांच्याशी छान विरोधाभास निर्माण करतो."</string>
-    <string name="smart_gen_070" tools:ignore="PluralsCandidate">"आंबट लोणच्याचा एक छोटा चमचा साध्या रोजच्या आरामदायक जेवणाला उठाव देतो."</string>
-    <string name="smart_gen_071" tools:ignore="PluralsCandidate">"टिक्की बांधण्यासाठी अतिरिक्त द्रव नको; कोरडे असल्यास 1 मोठा चमचा दही घाला."</string>
-    <string name="smart_gen_072" tools:ignore="PluralsCandidate">"नोंदवलेला वेळ: %1$d मिनिटे\nतुमचा समायोजित अंदाज: %2$d मिनिटे (%3$.2fx)"</string>
-    <string name="smart_gen_073" tools:ignore="PluralsCandidate">"टोफू शेवटच्या 4 मिनिटांत घाला जेणेकरून तुकडे मसाला शोषतील आणि तुटणार नाहीत."</string>
-    <string name="smart_gen_074" tools:ignore="PluralsCandidate">"नारळाचा सौम्य मलईदारपणा आंबट आंबवलेल्या पिठाच्या पदार्थांना पूर्णत्व देतो."</string>
-    <string name="smart_gen_075" tools:ignore="PluralsCandidate">"थंड लिंबू आणि काळे मीठ कुरकुरीत आणि खारट स्नॅक्सचा जडपणा कमी करतात."</string>
-    <string name="smart_gen_076" tools:ignore="PluralsCandidate">"पुन्हा गरम केल्यानंतर ताजी कोथिंबीर किंवा लिंबाचा रस घालून पूर्ण करा."</string>
-    <string name="smart_gen_077" tools:ignore="PluralsCandidate">"तयारी, ठेवणे किंवा शेवटच्या टप्प्यात बर्नरची सक्रिय आच लागत नाही."</string>
-    <string name="smart_gen_078" tools:ignore="PluralsCandidate">"वाफ फुललेले दाणे परत आणते; फक्त एकदाच खूप गरम होईपर्यंत पुन्हा गरम करा."</string>
-    <string name="smart_gen_079" tools:ignore="PluralsCandidate">"पोळ्या न झाकता मायक्रोवेव्ह करू नका, नाहीतर एका मिनिटात चिवट होतील."</string>
-    <string name="smart_gen_080" tools:ignore="PluralsCandidate">"रिकामी कढई जोरदार आचेवर कधीही आधी गरम करू नका; तेल किंवा साहित्य लवकर घाला."</string>
-    <string name="smart_gen_081" tools:ignore="PluralsCandidate">"%s फायदेशीर आहे (दर 100g मागे %.1f%%% बचत) आणि ~%.0f दिवसांत संपतो."</string>
-    <string name="smart_gen_082" tools:ignore="PluralsCandidate">"%s मधील लपलेल्या मिठाकडे लक्ष द्या; मुख्य रश्शात मीठ घालण्यापूर्वी चव घ्या."</string>
-    <string name="smart_gen_083" tools:ignore="PluralsCandidate">"प्रति कप 1 ते 2 मोठे चमचे अतिरिक्त कोमट पाणी घाला आणि पीठ 15 मिनिटे ठेवा."</string>
-    <string name="smart_gen_084" tools:ignore="PluralsCandidate">"नियंत्रित बाष्पीभवन आणि रंगासाठी सामान्य सुरक्षित शिजवण्याची आच."</string>
-    <string name="smart_gen_085" tools:ignore="PluralsCandidate">"दुधाचे गोड पदार्थ मंद आचेवर हळू गरम करा; कोरड्या मिठाया खोलीच्या तापमानावर वाढा"</string>
-    <string name="smart_gen_086" tools:ignore="PluralsCandidate">"%s आता घ्या: ~%d दिवसांत संपेल (पुढच्या नंतरच्या खरेदीआधी)."</string>
-    <string name="smart_gen_087" tools:ignore="PluralsCandidate">"%s साठी ~%d दिवस उरले आहेत; तुमच्या पुढच्या खरेदीपर्यंत थांबा."</string>
-    <string name="smart_gen_088" tools:ignore="PluralsCandidate">"संतुलित आच तेलातून धूर न उठवता सुगंधी मसाले समानपणे फुलवते."</string>
-    <string name="smart_gen_089" tools:ignore="PluralsCandidate">"1 कप भिजवलेल्या भरडधान्यासाठी 2 कप पाणी वापरा (आधी 20 मिनिटे भिजवा)."</string>
-    <string name="smart_gen_090" tools:ignore="PluralsCandidate">"स्टार्च बंधन सक्रिय करण्यासाठी गरम पाण्याने मळा; हलक्या हाताने लाटा."</string>
-    <string name="smart_gen_091" tools:ignore="PluralsCandidate">"घट्ट थंड दही तीव्र गरम मसाला आणि मिरचीचा तिखटपणा शांत करते."</string>
-    <string name="smart_gen_092" tools:ignore="PluralsCandidate">"ओलसर खजूर पेस्ट वापरताना प्रति कप द्रव 2 मोठे चमचे कमी करा."</string>
-    <string name="smart_gen_093" tools:ignore="PluralsCandidate">"हलकी स्थिर आच जळण्यापासून वाचवते आणि चव मिसळू देते."</string>
-    <string name="smart_gen_094" tools:ignore="PluralsCandidate">"उष्णता धक्क्याने तडा जाऊ नये म्हणून नेहमी मंद आचेपासून सुरुवात करा."</string>
-    <string name="smart_gen_095" tools:ignore="PluralsCandidate">"नमूद केलेल्या %d kcal, मॅक्रो ऊर्जेच्या %d kcal पेक्षा %.0f%%% वेगळ्या आहेत."</string>
-    <string name="smart_gen_096" tools:ignore="PluralsCandidate">"थंड दही आणि कुरकुरीत काकडी उष्ण मसाल्यांचा तिखटपणा सौम्य करतात."</string>
-    <string name="smart_gen_097" tools:ignore="PluralsCandidate,TypographyFractions">"आधी 3 मिनिटे कोरडे भाजा आणि प्रति कप 1/4 कप अतिरिक्त पाणी घाला."</string>
-    <string name="smart_gen_098" tools:ignore="PluralsCandidate">"पुढील पायरी, पुन्हा सांगा, किती वेळ शिल्लक आहे, किंवा किती मीठ असे विचारून पहा."</string>
-    <string name="smart_gen_099" tools:ignore="PluralsCandidate">"खीर रात्रभरात घट्ट झाली तर थोडे कोमट दूध मिसळा."</string>
-    <string name="smart_gen_100" tools:ignore="PluralsCandidate">"या रेसिपीमध्ये तेल आणि सोडियमचे संतुलित संकेत आढळले."</string>
-    <string name="smart_gen_101" tools:ignore="PluralsCandidate">"हलका पाणीदर भोपळा, हलक्या भाज्या आणि कोफ्त्यासाठी योग्य."</string>
-    <string name="smart_gen_102" tools:ignore="PluralsCandidate">"दक्षिण भारतीय आणि गुजराती फोडणीत लिंबूवर्गीय भाजलेला सुगंध."</string>
-    <string name="smart_gen_103" tools:ignore="PluralsCandidate">"तेजस्वी हिरवा रंग आढळला. बहुधा अजूनही घट्ट आणि ताजे आहे."</string>
-    <string name="smart_gen_104" tools:ignore="PluralsCandidate">"ग्रेव्ही चमकदार राहावी म्हणून एक चमचा कोमट पाणी किंवा स्टॉक घाला."</string>
-    <string name="smart_gen_105" tools:ignore="PluralsCandidate">"दुप्पट प्रमाणात बनवा आणि अर्धे उद्याच्या डब्यासाठी ठेवा."</string>
-    <string name="smart_gen_106" tools:ignore="PluralsCandidate">"मऊ धुरकट चवीचा गर, भाजण्यासाठी आणि घट्ट रश्शासाठी उत्तम."</string>
-    <string name="smart_gen_107" tools:ignore="PluralsCandidate">"उबदार कडवट-गोड वनस्पती, भाकरी-रोट्या, डाळी आणि करीची चव वाढवते."</string>
-    <string name="smart_gen_108" tools:ignore="PluralsCandidate">"चटणी, लाडू आणि करीसाठी भाजलेल्या काजू-बदामासारखा कुरकुरीतपणा."</string>
-    <string name="smart_gen_109" tools:ignore="PluralsCandidate">"कॅल्शियमने समृद्ध मातकट भरडधान्य, भाकरी आणि लापशीसाठी उत्तम."</string>
-    <string name="smart_gen_110" tools:ignore="PluralsCandidate">"नाजूक मसाले आणि काजू हलक्या आचेपेक्षा जास्तवर लवकर जळतात."</string>
-    <string name="smart_gen_111" tools:ignore="PluralsCandidate">"%s (%s): गोठलेल्या वस्तू रात्रभर वितळण्यासाठी फ्रिजमध्ये ठेवा."</string>
-    <string name="smart_gen_112" tools:ignore="PluralsCandidate">"सौम्य गवतासारखी चव असलेली भाजी, कोरडी परतल्यावर कुरकुरीत होते."</string>
-    <string name="smart_gen_113" tools:ignore="PluralsCandidate">"क्रमाने: %1$d मिनिटे | समांतर: %2$d मिनिटे | वाचले: %3$d मिनिटे"</string>
-    <string name="smart_gen_114" tools:ignore="PluralsCandidate">"पूर्णपणे वाफ येईपर्यंत शेगडीवर मंद आचेवर शिजवा (74 C)"</string>
-    <string name="smart_gen_115" tools:ignore="PluralsCandidate">"गरम तेलात किंवा तुपात खुलणारा कांदा-लसूणसारखा खमंग सुगंध."</string>
-    <string name="smart_gen_116" tools:ignore="PluralsCandidate">"पीठ, कढी आणि लाडूसाठी काजू-बदामासारखी चव असलेले ग्लुटेनमुक्त पीठ."</string>
-    <string name="smart_gen_117" tools:ignore="PluralsCandidate">"सांबार, रसम आणि चाटचा खोल गोड-आंबट पाया."</string>
-    <string name="smart_gen_118" tools:ignore="PluralsCandidate">"कुरकुरीत खमंग न्याहारीसाठी लवकर भिजणारे तांदळाचे चपटे दाणे."</string>
-    <string name="smart_gen_119" tools:ignore="PluralsCandidate">"फुललेला सुगंधी भात घरगुती पद्धतीच्या भरपूर रश्शाला शोषून घेतो."</string>
-    <string name="smart_gen_120" tools:ignore="PluralsCandidate">"बिर्याणी, लोणचे आणि चहामध्ये ज्येष्ठमधासारखी गोड उबदार चव."</string>
-    <string name="smart_gen_121" tools:ignore="PluralsCandidate">"मंद आचेवर झाकलेल्या कढईत 3 ते 4 मिनिटे हलके गरम करा"</string>
-    <string name="smart_gen_122" tools:ignore="PluralsCandidate">"वाफ जावी म्हणून 10 मिनिटे न झाकता थंड करा, मग गुंडाळा"</string>
-    <string name="smart_gen_123" tools:ignore="PluralsCandidate">"मध्यम मंद आचेवर झाकलेल्या सॉसपॅनमध्ये, मध्येच ढवळत"</string>
-    <string name="smart_gen_124" tools:ignore="PluralsCandidate">"थाइमसारखा तीव्र सुगंध, पराठे आणि भजींमध्ये उत्तम."</string>
-    <string name="smart_gen_125" tools:ignore="PluralsCandidate">"आंबटपणा संतुलित करणारी कॅरॅमलसारखी अपरिष्कृत उसाची गोडी."</string>
-    <string name="smart_gen_126" tools:ignore="PluralsCandidate">"पाणी 20%% वाढवा आणि 8 ते 10 मिनिटे अधिक मंद आचेवर शिजवा."</string>
-    <string name="smart_gen_127" tools:ignore="PluralsCandidate">"रोजच्या भारतीय फोडणीचा मातकट धुरकट पाया."</string>
-    <string name="smart_gen_128" tools:ignore="PluralsCandidate">"चहा, खीर आणि बिर्याणीसाठी फुलांसारखा गोड सुगंध."</string>
-    <string name="smart_gen_129" tools:ignore="PluralsCandidate">"अखंड मसाल्याच्या भातात आणि करीमध्ये गोड लाकडासारखी उबदार चव."</string>
-    <string name="smart_gen_130" tools:ignore="PluralsCandidate">"आज आणखी %d ग्लास पिण्याचे लक्ष्य ठेवा (%d/%d लक्ष्य%s)."</string>
-    <string name="smart_gen_131" tools:ignore="PluralsCandidate">"जास्त शिजवण्याचा वेळ (%d मिनिटे): मिनिटे आणि तास तपासा."</string>
-    <string name="smart_gen_132" tools:ignore="PluralsCandidate">"पिठासोबत 50:50 ने सुरुवात करा, सरावाने 100%% पर्यंत जा"</string>
-    <string name="smart_gen_133" tools:ignore="PluralsCandidate,TypographyFractions">"1 कप साखरेसाठी 3/4 कप खजूर पेस्ट किंवा गूळ वापरा"</string>
-    <string name="smart_gen_134" tools:ignore="PluralsCandidate">"गुण: %1$d/100\nवापरले: %2$d | वाया/कालबाह्य: %3$d"</string>
-    <string name="smart_gen_135" tools:ignore="PluralsCandidate">"मऊ माणिक रंगासह किनारी फळांसारखी ताजी आंबट चव."</string>
-    <string name="smart_gen_136" tools:ignore="PluralsCandidate">"पिकलेले दिसते आणि आज किंवा उद्या खाण्यासाठी तयार आहे."</string>
-    <string name="smart_gen_137" tools:ignore="PluralsCandidate">"समायोजित सक्रिय शिजवण्याचा वेळ: %d मिनिटे (%d मिनिटांपासून)."</string>
-    <string name="smart_gen_138" tools:ignore="PluralsCandidate">"60 मिनिटांच्या आत फ्रिजमध्ये ठेवा (गरम कधीही ठेवू नका)"</string>
-    <string name="smart_gen_139" tools:ignore="PluralsCandidate">"हवाबंद डब्यात 2 तासांच्या आत फ्रिजमध्ये ठेवा"</string>
-    <string name="smart_gen_140" tools:ignore="PluralsCandidate">"गरम कोरड्या लोखंडी तव्यावर प्रत्येक बाजूला 20 ते 30 सेकंद"</string>
-    <string name="smart_gen_141" tools:ignore="PluralsCandidate">"सूक्ष्म मिरीसारखी उबदार चव असलेला सोनेरी मातकट मसाला."</string>
-    <string name="smart_gen_142" tools:ignore="PluralsCandidate">"%s (%s): आज रात्री तयारी सुरू करा (%d तास आधी सुरुवात आवश्यक)."</string>
-    <string name="smart_gen_143" tools:ignore="PluralsCandidate">"जादा सॅलडसोबत द्या किंवा धान्याऐवजी बाजरी/ज्वारीसारखे भरडधान्य वापरा"</string>
-    <string name="smart_gen_144" tools:ignore="PluralsCandidate">"तेलाचे जास्त प्रमाण तपासा (खोल तळणे नसल्यास): %s"</string>
-    <string name="smart_gen_145" tools:ignore="PluralsCandidate">"रोल्ड ओट्स (जाडसर वाटलेले) किंवा तुटलेला दलिया"</string>
-    <string name="smart_gen_146" tools:ignore="PluralsCandidate">"समायोजित बेकिंग तापमान: %d C (%d C पासून)."</string>
-    <string name="smart_gen_147" tools:ignore="PluralsCandidate">"सोबत जादा दही, पनीर किंवा उकडलेले अंडे द्या"</string>
-    <string name="smart_gen_148" tools:ignore="PluralsCandidate">"ज्वारी किंवा बाजरीचे पीठ"</string>
-    <string name="smart_gen_149" tools:ignore="PluralsCandidate">"200 C / 20m ओव्हन -&gt; %1$d C / %2$dm एअर फ्रायर"</string>
-    <string name="smart_gen_150" tools:ignore="PluralsCandidate">"%d kcal, %dg प्रथिने, %dg फायबर (लक्ष्य %s)"</string>
-    <string name="smart_gen_151" tools:ignore="PluralsCandidate">"मला घटकांच्या यादीत %1$s सापडले नाही."</string>
-    <string name="smart_gen_152" tools:ignore="PluralsCandidate">"कोमट होईपर्यंत थंड करा आणि 2 तासांच्या आत फ्रिजमध्ये ठेवा"</string>
-    <string name="smart_gen_153" tools:ignore="PluralsCandidate">"कांगणी किंवा वरई"</string>
-    <string name="smart_gen_154" tools:ignore="PluralsCandidate">"भाजलेले बेसन किंवा ठेचलेले ओट्स"</string>
-    <string name="smart_gen_155" tools:ignore="PluralsCandidate">"उथळ भांड्यात थंड करा आणि 1 तासाच्या आत फ्रिजमध्ये ठेवा"</string>
-    <string name="smart_gen_156" tools:ignore="PluralsCandidate">"असामान्यपणे जास्त बेकिंग पावडरचे प्रमाण: %s"</string>
-    <string name="smart_gen_157" tools:ignore="PluralsCandidate">"स्टील कट ओट्स किंवा हाताने कुटलेला तपकिरी भात"</string>
-    <string name="smart_gen_158" tools:ignore="PluralsCandidate">"अद्याप नियोजित प्रथिनांचे कोणतेही स्रोत आढळले नाहीत."</string>
-    <string name="smart_gen_159" tools:ignore="PluralsCandidate">"खजुराची पेस्ट, अशुद्ध गूळ किंवा स्टेव्हिया"</string>
-    <string name="smart_gen_160" tools:ignore="PluralsCandidate">"सध्या कोणताही काउंटडाउन टायमर चालू नाही."</string>
-    <string name="smart_gen_161" tools:ignore="PluralsCandidate">"%1$d मिनिटे आणि %2$d सेकंद शिल्लक आहेत."</string>
-    <string name="smart_gen_162" tools:ignore="PluralsCandidate">"नियोजित जेवणांसाठी पॅन्ट्री पुरेशी दिसते."</string>
-    <string name="smart_gen_163" tools:ignore="PluralsCandidate">"दुधाच्या मिठाया 2 तासांच्या आत फ्रिजमध्ये ठेवा"</string>
-    <string name="smart_gen_164" tools:ignore="PluralsCandidate,TypographyFractions">"1 कप क्रम्ब्ससाठी 3/4 कप बेसन किंवा ओट्स"</string>
-    <string name="smart_gen_165" tools:ignore="PluralsCandidate">"T+%1$dm (%2$dm) [%3$s]\nपायरी %4$d: %5$s"</string>
-    <string name="smart_gen_166" tools:ignore="PluralsCandidate">"फ्रिज: %1$d दिवस | फ्रीझर: %2$d दिवस"</string>
-    <string name="smart_gen_167" tools:ignore="PluralsCandidate">"पाणी पिण्याचे लक्ष्य पूर्ण झाले (%d/%d ग्लास)."</string>
-    <string name="smart_gen_168" tools:ignore="PluralsCandidate">"काहीही आढळले नाही. कधीही शिजवण्यासाठी तयार."</string>
-    <string name="smart_gen_169" tools:ignore="PluralsCandidate">"सामान्य बदलाचा परिणाम टीप (दही):"</string>
-    <string name="smart_gen_170" tools:ignore="PluralsCandidate">"सलग दिवसांमध्ये चांगली विविधता आहे."</string>
-    <string name="smart_gen_171" tools:ignore="PluralsCandidate">"पायऱ्यांत उल्लेखलेले पण न नोंदवलेले: %1$s"</string>
-    <string name="smart_gen_172" tools:ignore="PluralsCandidate">"मॅक्रो आणि कॅलरीज सुसंगत वाटतात."</string>
-    <string name="smart_gen_173" tools:ignore="PluralsCandidate">"असामान्यपणे जास्त हळदीचे प्रमाण: %s"</string>
-    <string name="smart_gen_174" tools:ignore="PluralsCandidate">"गव्हाचे पीठ + 25%% नाचणी किंवा ज्वारी"</string>
-    <string name="smart_gen_175" tools:ignore="PluralsCandidate">"पालक आणि चिमूटभर सेलरी बिया"</string>
-    <string name="smart_gen_176" tools:ignore="PluralsCandidate">"द्रवात बदल: %%+d%%% पाणी किंवा स्टॉक."</string>
-    <string name="smart_gen_177" tools:ignore="PluralsCandidate">"उत्पादनाची पृष्ठभाग वेगळी करता आली नाही."</string>
-    <string name="smart_gen_178" tools:ignore="PluralsCandidate">"पृष्ठभागावर किमान तपकिरीपणा आढळला."</string>
-    <string name="smart_gen_179" tools:ignore="PluralsCandidate">"रोजचे मॅक्रो अगदी लक्ष्यावर आहेत."</string>
-    <string name="smart_gen_180" tools:ignore="PluralsCandidate">"कोकम किंवा लिंबाचा रस आणि गूळ"</string>
-    <string name="smart_gen_181" tools:ignore="PluralsCandidate">"यादीत आहे पण पायऱ्यांमध्ये नाही: %s"</string>
-    <string name="smart_gen_182" tools:ignore="PluralsCandidate">"मिरची/फोडणी घालण्यापूर्वी वाटा काढून घ्या"</string>
-    <string name="smart_gen_183" tools:ignore="PluralsCandidate">"असामान्यपणे जास्त मिठाचे प्रमाण: %s"</string>
-    <string name="smart_gen_184" tools:ignore="PluralsCandidate">"मागील पायरीकडे परत जात आहे."</string>
-    <string name="smart_gen_185" tools:ignore="PluralsCandidate">"नोंदवलेले पण पायऱ्यांत न वापरलेले: %1$s"</string>
-    <string name="smart_gen_186" tools:ignore="PluralsCandidate">"अनीस बिया किंवा ठेचलेले धणे"</string>
-    <string name="smart_gen_187" tools:ignore="PluralsCandidate">"घरगुती मसाला गुणक: %1$.2fx"</string>
-    <string name="smart_gen_188" tools:ignore="PluralsCandidate">"जादा लसूण पावडर (जैन जेवणासाठी नाही)"</string>
-    <string name="smart_gen_189" tools:ignore="PluralsCandidate">"तपासण्यासाठी कोणतीही प्रतिमा उपलब्ध नाही."</string>
-    <string name="smart_gen_190" tools:ignore="PluralsCandidate">"%d मिनिटे आधीपासून %s साठी वेळ ठेवा."</string>
-    <string name="smart_gen_191" tools:ignore="PluralsCandidate">"लिंबाच्या सालीचा किस आणि चिमूटभर तुळस"</string>
-    <string name="smart_gen_192" tools:ignore="PluralsCandidate">"गव्हाचे पीठ (पोळ्या)"</string>
-    <string name="smart_gen_193" tools:ignore="PluralsCandidate">"सुचवलेल्या कॅलरीज: %1$d kcal"</string>
-    <string name="smart_gen_194" tools:ignore="PluralsCandidate">"6 महिन्यांपेक्षा जास्त काळ न वापरलेले: %1$d"</string>
-    <string name="smart_gen_195" tools:ignore="PluralsCandidate">"%.1f तास आधी %s साठी सुरुवात करा."</string>
-    <string name="smart_gen_196" tools:ignore="PluralsCandidate">"तांदळाचे पीठ आणि डाळीचे पीठ"</string>
-    <string name="smart_gen_197" tools:ignore="PluralsCandidate">"कव्हर फोटो किंवा मीडिया लिंक नाही"</string>
-    <string name="smart_gen_198" tools:ignore="PluralsCandidate">"शीर्ष पुन्हा येणारे घटक: %1$s"</string>
-    <string name="smart_gen_199" tools:ignore="PluralsCandidate">"अजून जवळचे प्रकार सापडले नाहीत."</string>
-    <string name="smart_gen_200" tools:ignore="PluralsCandidate">"साठ्यात ठेवा (चिमूट/मसाला):"</string>
-    <string name="smart_gen_201" tools:ignore="PluralsCandidate">"%s — तिखटपणा ~%d%%% (%.2fx): %s"</string>
-    <string name="smart_gen_202" tools:ignore="PluralsCandidate">"सक्रिय (प्रतीक्षेदरम्यान सोबत)"</string>
-    <string name="smart_gen_203" tools:ignore="PluralsCandidate">"45 ते 75 सेकंद (मंद ते मध्यम)"</string>
-    <string name="smart_gen_204" tools:ignore="PluralsCandidate">"शहाजिरे (कॅरावे) किंवा धणे पूड"</string>
-    <string name="smart_gen_205" tools:ignore="PluralsCandidate">"1 कप भातासाठी 1 कप भरडधान्य"</string>
-    <string name="smart_gen_206" tools:ignore="PluralsCandidate">"पांढरा भात (खिचडी / डोसा)"</string>
-    <string name="smart_gen_207" tools:ignore="PluralsCandidate">"भाताच्या 50%% ते 100%% बदला"</string>
-    <string name="smart_gen_208" tools:ignore="PluralsCandidate">"सर्वात जलद आठवड्याच्या रात्रीचे यश: %1$s"</string>
-    <string name="smart_gen_209" tools:ignore="PluralsCandidate">"अनलॉक करण्यासाठी अधिक पदार्थ शिजवा"</string>
-    <string name="smart_gen_210" tools:ignore="PluralsCandidate">"हंगामातील शिखर उत्पादन: %1$s"</string>
-    <string name="smart_gen_211" tools:ignore="PluralsCandidate">"चिमूटभर केशर (फक्त रंगासाठी)"</string>
-    <string name="smart_gen_212" tools:ignore="PluralsCandidate">"ज्वारी किंवा संपूर्ण गव्हाचे पीठ"</string>
-    <string name="smart_gen_213" tools:ignore="PluralsCandidate">"भिजवलेले चुरमुरे किंवा ओट्स"</string>
-    <string name="smart_gen_214" tools:ignore="PluralsCandidate">"तयारी आणि शिजवण्याचा वेळ दिलेला नाही"</string>
-    <string name="smart_gen_215" tools:ignore="PluralsCandidate">"दक्षिण भारतीय फिल्टर कॉफी"</string>
-    <string name="smart_gen_216" tools:ignore="PluralsCandidate">"घटक कंटाळा इशारे:"</string>
-    <string name="smart_gen_217" tools:ignore="PluralsCandidate">"अंदाजित गहाळ मुख्य घटक:"</string>
-    <string name="smart_gen_218" tools:ignore="PluralsCandidate">"रेसिपीचा डेटा उपलब्ध नाही."</string>
-    <string name="smart_gen_219" tools:ignore="PluralsCandidate">"शेवटी मीठ/लोणचे घालू नका"</string>
-    <string name="smart_gen_220" tools:ignore="PluralsCandidate">"पांढरा ब्रेड / ब्रेडक्रम्ब्स"</string>
-    <string name="smart_gen_221" tools:ignore="PluralsCandidate">"सध्याच्या योजनेत काहीही नाही."</string>
-    <string name="smart_gen_222" tools:ignore="PluralsCandidate">"चिमूटभर जायफळ किंवा दालचिनी"</string>
-    <string name="smart_gen_223" tools:ignore="PluralsCandidate">"पुढील पायरीकडे जात आहे."</string>
-    <string name="smart_gen_224" tools:ignore="PluralsCandidate">"आंबवण्याचे मार्गदर्शन: %1$s"</string>
-    <string name="smart_gen_225" tools:ignore="PluralsCandidate">"%1$s (500g पीठ नमुना)"</string>
-    <string name="smart_gen_226" tools:ignore="PluralsCandidate">"रिबन किंवा टूथपिक चाचणी"</string>
-    <string name="smart_gen_227" tools:ignore="PluralsCandidate">"हिरव्या शेंगा किंवा झुकिनी"</string>
-    <string name="smart_gen_228" tools:ignore="PluralsCandidate">"झुकिनी किंवा दोडका"</string>
-    <string name="smart_gen_229" tools:ignore="PluralsCandidate">"चिंचेचा गर किंवा आमचूर"</string>
-    <string name="smart_gen_230" tools:ignore="PluralsCandidate">"ठेचलेले भाजलेले शेंगदाणे"</string>
-    <string name="smart_gen_231" tools:ignore="PluralsCandidate">"कॅसियाची साल किंवा ऑलस्पाइस"</string>
-    <string name="smart_gen_232" tools:ignore="PluralsCandidate">"%1$d सेकंद शिल्लक आहेत."</string>
-    <string name="smart_gen_233" tools:ignore="PluralsCandidate">"150 ते 210 सेकंद (मध्यम)"</string>
-    <string name="smart_gen_234" tools:ignore="PluralsCandidate">"वाढण्यांची संख्या दिलेली नाही"</string>
-    <string name="smart_gen_235" tools:ignore="PluralsCandidate">"पुदिना कोथिंबीर चटणी"</string>
-    <string name="smart_gen_236" tools:ignore="PluralsCandidate">"शिकंजी (लिंबू पाणी)"</string>
-    <string name="smart_gen_237" tools:ignore="PluralsCandidate">"झटपट संतुलन भर:"</string>
-    <string name="smart_gen_238" tools:ignore="PluralsCandidate">"जास्त सोडियम संकेत: %1$s"</string>
-    <string name="smart_gen_239" tools:ignore="PluralsCandidate">"तांदूळ आणि धान्य प्रमाणे:"</string>
-    <string name="smart_gen_240" tools:ignore="PluralsCandidate">"90 ते 135 सेकंद (मध्यम)"</string>
-    <string name="smart_gen_241" tools:ignore="PluralsCandidate">"झुकिनी किंवा मशरूम"</string>
-    <string name="smart_gen_242" tools:ignore="PluralsCandidate">"घरगुती आंब्याचे लोणचे"</string>
-    <string name="smart_gen_243" tools:ignore="PluralsCandidate">"मैदा (शुद्ध पीठ)"</string>
-    <string name="smart_gen_244" tools:ignore="PluralsCandidate">"तेल/तुपाचे टप्पे: %1$s"</string>
-    <string name="smart_gen_245" tools:ignore="PluralsCandidate">"थाइम किंवा जिरे"</string>
-    <string name="smart_gen_246" tools:ignore="PluralsCandidate">"भाजलेला मसाला पापड"</string>
-    <string name="smart_gen_247" tools:ignore="PluralsCandidate">"वाफवलेला बासमती भात"</string>
-    <string name="smart_gen_248" tools:ignore="PluralsCandidate">"पायरी %1$d चे तपशील:"</string>
-    <string name="smart_gen_249" tools:ignore="PluralsCandidate">"%1$s (%2$d प्रकार)"</string>
-    <string name="smart_gen_250" tools:ignore="PluralsCandidate">"निरोगी: %1$d / %2$d"</string>
-    <string name="smart_gen_251" tools:ignore="PluralsCandidate">"गरम मसाला (100g):"</string>
-    <string name="smart_gen_252" tools:ignore="PluralsCandidate">"निष्क्रिय (हात मोकळे)"</string>
-    <string name="smart_gen_253" tools:ignore="PluralsCandidate">"240 ते 300 सेकंद (मंद)"</string>
-    <string name="smart_gen_254" tools:ignore="PluralsCandidate">"रोजच्यासाठी चांगला पर्याय"</string>
-    <string name="smart_gen_255" tools:ignore="PluralsCandidate">"मॅक्रो माहिती दिलेली नाही."</string>
-    <string name="smart_gen_256" tools:ignore="PluralsCandidate">"गोड पंजाबी लस्सी"</string>
-    <string name="smart_gen_257" tools:ignore="PluralsCandidate">"शुद्ध पांढरी साखर"</string>
-    <string name="smart_gen_258" tools:ignore="PluralsCandidate">"टायमर सुरू करत आहे."</string>
-    <string name="smart_gen_259" tools:ignore="PluralsCandidate">"%1$s %2$s पर्यंत हवे"</string>
-    <string name="smart_gen_260" tools:ignore="PluralsCandidate">"घट्ट करणारे / बांधणारे"</string>
-    <string name="smart_gen_261" tools:ignore="PluralsCandidate">"गव्हाच्या पिठाचा फुलका"</string>
-    <string name="smart_gen_262" tools:ignore="PluralsCandidate">"टायमर थांबवत आहे."</string>
-    <string name="smart_gen_263" tools:ignore="PluralsCandidate">"सामायिक बॅच तयारी:"</string>
-    <string name="smart_gen_264" tools:ignore="PluralsCandidate">"%1$s (%2$d पदार्थ)"</string>
-    <string name="smart_gen_265" tools:ignore="PluralsCandidate">"शीर्ष श्रेणी: %1$s"</string>
-    <string name="smart_gen_266" tools:ignore="PluralsCandidate">"फुललेल्या दाण्याची तपासणी"</string>
-    <string name="smart_gen_267" tools:ignore="PluralsCandidate">"सुरक्षित प्रथिने तपासणी"</string>
-    <string name="smart_gen_268" tools:ignore="PluralsCandidate">"सुगंध / चव"</string>
-    <string name="smart_gen_269" tools:ignore="PluralsCandidate">"अलीकडे बनवलेले नाही"</string>
-    <string name="smart_gen_270" tools:ignore="PluralsCandidate">"पँट्रीशी %d जुळणी"</string>
-    <string name="smart_gen_271" tools:ignore="PluralsCandidate">", उन्हाळ्यानुसार समायोजित"</string>
-    <string name="smart_gen_272" tools:ignore="PluralsCandidate">"कडक मसाला चहा"</string>
-    <string name="smart_gen_273" tools:ignore="PluralsCandidate">"कोणतीही पायरी निवडलेली नाही."</string>
-    <string name="smart_gen_274" tools:ignore="PluralsCandidate">"तयारीतील अडथळे:"</string>
-    <string name="smart_gen_275" tools:ignore="PluralsCandidate">"उपकरण गती:"</string>
-    <string name="smart_gen_276" tools:ignore="PluralsCandidate">"साखर पाकाचा टप्पा"</string>
-    <string name="smart_gen_277" tools:ignore="PluralsCandidate">"मऊ लवचिक पीठ"</string>
-    <string name="smart_gen_278" tools:ignore="PluralsCandidate">"फोडणी आणि सुगंधी मसाले"</string>
-    <string name="smart_gen_279" tools:ignore="PluralsCandidate">"गडद तपकिरी साखर"</string>
-    <string name="smart_gen_280" tools:ignore="PluralsCandidate">"रवा"</string>
-    <string name="smart_gen_281" tools:ignore="PluralsCandidate">"पदार्थ कुटुंबे:"</string>
-    <string name="smart_gen_282" tools:ignore="PluralsCandidate">"नारळ चटणी"</string>
-    <string name="smart_gen_283" tools:ignore="PluralsCandidate">"प्रमाण ट्रॅक करा:"</string>
-    <string name="smart_gen_284" tools:ignore="PluralsCandidate">"स्टेनलेस स्टील"</string>
-    <string name="smart_gen_285" tools:ignore="PluralsCandidate">"गुण: %1$d/100"</string>
-    <string name="smart_gen_286" tools:ignore="PluralsCandidate">"मॅरिनेट आणि विश्रांती"</string>
-    <string name="smart_gen_287" tools:ignore="PluralsCandidate">"पेक्षा थोडे जास्त"</string>
-    <string name="smart_gen_288" tools:ignore="PluralsCandidate">"चरबी / समृद्धता"</string>
-    <string name="smart_gen_289" tools:ignore="PluralsCandidate">"%dx %s (व्हॉल्ट)"</string>
-    <string name="smart_gen_290" tools:ignore="PluralsCandidate">"काकडी रायता"</string>
-    <string name="smart_gen_291" tools:ignore="PluralsCandidate">"अॅटवॉटर तपासणी:"</string>
-    <string name="smart_gen_292" tools:ignore="PluralsCandidate">"शिजल्याचे संकेत:"</string>
-    <string name="smart_gen_293" tools:ignore="PluralsCandidate">"कुटुंबे: %1$s"</string>
-    <string name="smart_gen_294" tools:ignore="PluralsCandidate">"जर्नल नोंदी:"</string>
-    <string name="smart_gen_295" tools:ignore="PluralsCandidate">"1400 ते 1800 W"</string>
-    <string name="smart_gen_296" tools:ignore="PluralsCandidate">"शेवट आणि वाढणे"</string>
-    <string name="smart_gen_297" tools:ignore="PluralsCandidate">"वजनाने 1:1"</string>
-    <string name="smart_gen_298" tools:ignore="PluralsCandidate">"थंड करणे: %1$s"</string>
-    <string name="smart_gen_299" tools:ignore="PluralsCandidate">"सोनेरी कांदा"</string>
-    <string name="smart_gen_300" tools:ignore="PluralsCandidate">"फुललेला तडका"</string>
-    <string name="smart_gen_301" tools:ignore="PluralsCandidate">"भाजलेले पीठ"</string>
-    <string name="smart_gen_302" tools:ignore="PluralsCandidate">"अल डेंटे घास"</string>
-    <string name="smart_gen_303" tools:ignore="PluralsCandidate">"सोनेरी पनीर"</string>
-    <string name="smart_gen_304" tools:ignore="PluralsCandidate">"तेल वेगळे होते"</string>
-    <string name="smart_gen_305" tools:ignore="PluralsCandidate">"800 ते 1100 W"</string>
-    <string name="smart_gen_306" tools:ignore="PluralsCandidate">"शिजवणे आणि मंद आच"</string>
-    <string name="smart_gen_307" tools:ignore="PluralsCandidate">"कोंबडी/मांस"</string>
-    <string name="smart_gen_308" tools:ignore="PluralsCandidate">"बुंदी रायता"</string>
-    <string name="smart_gen_309" tools:ignore="PluralsCandidate">"मसाला ताक"</string>
-    <string name="smart_gen_310" tools:ignore="PluralsCandidate">"पुन्हा गरम करा: %1$s"</string>
-    <string name="smart_gen_311" tools:ignore="PluralsCandidate">"नॉनस्टिक पॅन"</string>
-    <string name="smart_gen_312" tools:ignore="PluralsCandidate">"जास्त प्रथिने"</string>
-    <string name="smart_gen_313" tools:ignore="PluralsCandidate">"अंडे प्रीसेट:"</string>
-    <string name="smart_gen_314" tools:ignore="PluralsCandidate">"300 ते 500 W"</string>
-    <string name="smart_gen_315" tools:ignore="PluralsCandidate">"400 ते 600 W"</string>
-    <string name="smart_gen_316" tools:ignore="PluralsCandidate">"600 ते 900 W"</string>
-    <string name="smart_gen_317" tools:ignore="PluralsCandidate">"आंबटपणा / आम्लता"</string>
-    <string name="smart_gen_318" tools:ignore="PluralsCandidate">"झटपट (%dm)"</string>
-    <string name="smart_gen_319" tools:ignore="PluralsCandidate">"सुकामेवा/बिया"</string>
-    <string name="smart_gen_320" tools:ignore="PluralsCandidate">"लहान पॅक"</string>
-    <string name="smart_gen_321" tools:ignore="PluralsCandidate">"चव: %s"</string>
-    <string name="smart_gen_322" tools:ignore="PluralsCandidate">"रेसिपी #%d"</string>
-    <string name="smart_gen_323" tools:ignore="PluralsCandidate">"पांढरा भात"</string>
-    <string name="smart_gen_324" tools:ignore="PluralsCandidate">"कपाने 1:1"</string>
-    <string name="smart_gen_325" tools:ignore="PluralsCandidate">"आच: %1$s"</string>
-    <string name="smart_gen_326" tools:ignore="PluralsCandidate">"मातीची हंडी"</string>
-    <string name="smart_gen_327" tools:ignore="PluralsCandidate">"मध्यम मंद"</string>
-    <string name="smart_gen_328" tools:ignore="PluralsCandidate">"बुधवार"</string>
-    <string name="smart_gen_329" tools:ignore="PluralsCandidate">"मोठा पॅक"</string>
-    <string name="smart_gen_330" tools:ignore="PluralsCandidate">"गोडवा देणारे"</string>
-    <string name="smart_gen_331" tools:ignore="PluralsCandidate">"मध्यम GL"</string>
-    <string name="smart_gen_332" tools:ignore="PluralsCandidate">"टीप: %1$s"</string>
-    <string name="smart_gen_333" tools:ignore="PluralsCandidate">"कास्ट आयर्न"</string>
-    <string name="smart_gen_334" tools:ignore="PluralsCandidate">"गुरुवार"</string>
-    <string name="smart_gen_335" tools:ignore="PluralsCandidate">"शनिवार"</string>
-    <string name="smart_gen_336" tools:ignore="PluralsCandidate">"पुढचा दिवस"</string>
-    <string name="smart_gen_337" tools:ignore="PluralsCandidate">"%s (%dx)"</string>
-    <string name="smart_gen_338" tools:ignore="PluralsCandidate">"आगामी"</string>
-    <string name="smart_gen_339" tools:ignore="PluralsCandidate">"संतुलित"</string>
-    <string name="smart_gen_340" tools:ignore="PluralsCandidate">"पर्याय: %s"</string>
-    <string name="smart_gen_341" tools:ignore="PluralsCandidate">"मंगळवार"</string>
-    <string name="smart_gen_342" tools:ignore="PluralsCandidate">"कडधान्ये"</string>
-    <string name="smart_gen_343" tools:ignore="PluralsCandidate">"समुद्री अन्न"</string>
-    <string name="smart_gen_344" tools:ignore="PluralsCandidate">"सामान्य"</string>
-    <string name="smart_gen_345" tools:ignore="PluralsCandidate">"अज्ञात"</string>
-    <string name="smart_gen_346" tools:ignore="PluralsCandidate">"जास्त GL"</string>
-    <string name="smart_gen_347" tools:ignore="PluralsCandidate">"चटणी"</string>
-    <string name="smart_gen_348" tools:ignore="PluralsCandidate">"विभाग"</string>
-    <string name="smart_gen_349" tools:ignore="PluralsCandidate">"टप्पा %d"</string>
-    <string name="smart_gen_350" tools:ignore="PluralsCandidate">"सोमवार"</string>
-    <string name="smart_gen_351" tools:ignore="PluralsCandidate">"शुक्रवार"</string>
-    <string name="smart_gen_352" tools:ignore="PluralsCandidate">"रविवार"</string>
-    <string name="smart_gen_353" tools:ignore="PluralsCandidate">"रात्रीचे जेवण"</string>
-    <string name="smart_gen_354" tools:ignore="PluralsCandidate">"कमी GL"</string>
-    <string name="smart_gen_355" tools:ignore="PluralsCandidate">"सदस्य"</string>
-    <string name="smart_gen_356" tools:ignore="PluralsCandidate">"लोणचे"</string>
-    <string name="smart_gen_357" tools:ignore="PluralsCandidate">"ज्येष्ठ"</string>
-    <string name="smart_gen_358" tools:ignore="PluralsCandidate">"कमी करा"</string>
-    <string name="smart_gen_359" tools:ignore="PluralsCandidate">"सक्रिय"</string>
-    <string name="smart_gen_360" tools:ignore="PluralsCandidate">"मध्यम"</string>
-    <string name="smart_gen_361" tools:ignore="PluralsCandidate">"दुपारचे जेवण"</string>
-    <string name="smart_gen_362" tools:ignore="PluralsCandidate">"दुग्धजन्य पदार्थ"</string>
-    <string name="smart_gen_363" tools:ignore="PluralsCandidate">"रायता"</string>
-    <string name="smart_gen_364" tools:ignore="PluralsCandidate">"पापड"</string>
-    <string name="smart_gen_365" tools:ignore="PluralsCandidate">"पोळी"</string>
-    <string name="smart_gen_366" tools:ignore="PluralsCandidate">"पेय"</string>
-    <string name="smart_gen_367" tools:ignore="PluralsCandidate">"वाढवा"</string>
-    <string name="smart_gen_368" tools:ignore="PluralsCandidate">"च्या आत"</string>
-    <string name="smart_gen_369" tools:ignore="PluralsCandidate">"अंडी"</string>
-    <string name="smart_gen_370" tools:ignore="PluralsCandidate">"काहीही नाही"</string>
-    <string name="smart_gen_371" tools:ignore="PluralsCandidate">"भात"</string>
-    <string name="smart_gen_372" tools:ignore="PluralsCandidate">"मुले"</string>
-    <string name="smart_gen_373" tools:ignore="PluralsCandidate">"जोरदार"</string>
-    <string name="smart_gen_374" tools:ignore="PluralsCandidate">"तयारी"</string>
-    <string name="smart_gen_375" tools:ignore="PluralsCandidate">"सोया"</string>
-    <string name="smart_gen_376" tools:ignore="PluralsCandidate">"मंद"</string>
-    <string name="smart_gen_377" tools:ignore="PluralsCandidate">"बंद"</string>
+    <string formatted="false" name="smart_gen_001" tools:ignore="PluralsCandidate">"1 वाटी = %1$.0f ml\n1 कप पीठ = %2$.0f g\n1 कप तांदूळ = %3$.0f g\n1 मोठा चमचा = %4$.0f ml\n1 छोटा चमचा = %5$.0f ml\n1 oz = %6$.1f g\n1 lb = %7$.2f kg\n180 C = %8$.0f F\n350 F = %9$.0f C"</string>
+    <string formatted="false" name="smart_gen_002" tools:ignore="PluralsCandidate">"बर्नरचा भार %d बर्नरपेक्षा जास्त आहे (%d सक्रिय शेगडीवरील पदार्थ). हळू शिजणाऱ्या करी किंवा भात आधी सुरू करा आणि झटपट बाजूचे पदार्थ करताना ते झाकून ठेवा."</string>
+    <string formatted="false" name="smart_gen_003" tools:ignore="PluralsCandidate">"ओव्हन तापमानात विरोध: %s. कमी तापमानाचा पदार्थ आधी बेक करा, झाकून ठेवा, मग कुरकुरीतपणासाठी उष्णता वाढवा."</string>
+    <string formatted="false" name="smart_gen_004" tools:ignore="PluralsCandidate">"संपूर्ण अमिनो आम्लांसाठी कडधान्यांच्या पदार्थांसोबत धान्ये (तांदूळ, पोळी किंवा बाजरी) नियोजित केलेली नाहीत."</string>
+    <string formatted="false" name="smart_gen_005" tools:ignore="PluralsCandidate">"विविधतेसाठी पनीर, मोड आलेली कडधान्ये, टोफू, अंडी किंवा मासे यांसारखा आणखी एक प्रथिनांचा स्रोत समाविष्ट करा."</string>
+    <string formatted="false" name="smart_gen_006" tools:ignore="PluralsCandidate">"एक दाणा खडूसारखा पांढरा गाभा न राहता स्वच्छ मॅश होतो; फुलवण्यापूर्वी 5 मिनिटे झाकून ठेवा."</string>
+    <string formatted="false" name="smart_gen_007" tools:ignore="PluralsCandidate">"प्रथिनांची कमतरता (~%d g): 2 उकडलेली अंडी, 150 g दही, 50 g भाजलेले हरभरे किंवा 1 वाटी मोड आलेली कडधान्ये घ्या."</string>
+    <string formatted="false" name="smart_gen_008" tools:ignore="PluralsCandidate">"ऊर्जेची कमतरता (~%d kcal): एक मूठ बदाम, पीनट बटर टोस्ट किंवा एक ग्लास लस्सी घ्या."</string>
+    <string formatted="false" name="smart_gen_009" tools:ignore="PluralsCandidate">"कढईच्या कडांवर तेलाचे लहान चमकणारे थेंब दिसतात आणि मसाला एका चमकदार पेस्टसारखा हलतो."</string>
+    <string formatted="false" name="smart_gen_010" tools:ignore="PluralsCandidate">"चरबी घालण्याचे अनेक टप्पे आढळले; ~90 kcal वाचवण्यासाठी एका टप्प्यात कोरडे भाजणे किंवा एअर फ्राय करणे करून पहा."</string>
+    <string formatted="false" name="smart_gen_011" tools:ignore="PluralsCandidate">"पुलाव, लिंबू भात आणि दही भातासाठी फुललेले वेगळे दाणे आणि स्थिर ऊर्जा."</string>
+    <string formatted="false" name="smart_gen_012" tools:ignore="PluralsCandidate">"तुम्ही अलीकडे मुख्यतः %s बनवले आहे. बदल म्हणून सूप, सॅलड किंवा दक्षिण भारतीय पदार्थ करून पहा."</string>
+    <string formatted="false" name="smart_gen_013" tools:ignore="PluralsCandidate">"कमी GI, शेंगदाण्यासारखा सुगंध आणि थोडी घट्ट रचना; पोळ्या आणि पॅनकेकसाठी उत्तम."</string>
+    <string formatted="false" name="smart_gen_014" tools:ignore="PluralsCandidate">"बिया 5 ते 8 सेकंद जोरात तडतडतात आणि काळ्या न होता काजूसारखा सुगंध देतात."</string>
+    <string formatted="false" name="smart_gen_015" tools:ignore="PluralsCandidate">"बोटाने दाबा: पिठात मऊ खळगा पडतो आणि चिकटल्याशिवाय काही प्रमाणात परत वर येतो."</string>
+    <string formatted="false" name="smart_gen_016" tools:ignore="PluralsCandidate">"दोन्ही बाजूंना हलका मधासारखा सोनेरी थर; तुकडे मऊ राहावेत म्हणून लगेच आचेवरून काढा."</string>
+    <string formatted="false" name="smart_gen_017" tools:ignore="PluralsCandidate">"नमूद केलेल्या कॅलरीज एका सर्व्हिंगसाठी खूप जास्त वाटतात (कदाचित संपूर्ण बॅचची बेरीज किंवा टायपिंगची चूक)."</string>
+    <string formatted="false" name="smart_gen_018" tools:ignore="PluralsCandidate">"फायबरची कमतरता (~%d g): काकडी गाजर सॅलड, 1 पेरू किंवा सफरचंद, किंवा 1 मोठा चमचा जवस घ्या."</string>
+    <string formatted="false" name="smart_gen_019" tools:ignore="PluralsCandidate">"खारट चव वाढवणारे घटक निम्मे करा आणि शेवटी तेल घालण्याचा एक टप्पा वगळा; ताजेपणासाठी लिंबाचा रस घाला."</string>
+    <string formatted="false" name="smart_gen_020" tools:ignore="PluralsCandidate">"पीठ थोडा वेळ रिबनसारखे वळते; बेक केलेला केक दाबल्यावर परत वर येतो आणि टूथपिक स्वच्छ बाहेर येते."</string>
+    <string formatted="false" name="smart_gen_021" tools:ignore="PluralsCandidate">"मासा अपारदर्शक होऊन सहज थरांत तुटतो; कोंबडीच्या सर्वात जाड तुकड्यातून स्वच्छ रस येतो (आत 74 C)."</string>
+    <string formatted="false" name="smart_gen_022" tools:ignore="PluralsCandidate">"एक छटा गडद सोनेरी होते, भाजलेला सुगंध येतो आणि कढई थोडी कोरडी वाटते."</string>
+    <string formatted="false" name="smart_gen_023" tools:ignore="PluralsCandidate">"%s चा मोठा पॅक ~%.0f दिवस पुरतो, तर त्याची शेल्फ लाइफ %d दिवस आहे. वाया जाणे टाळण्यासाठी लहान पॅक घ्या."</string>
+    <string formatted="false" name="smart_gen_024" tools:ignore="PluralsCandidate">"अधिक विरघळणारे फायबर आणि मलईदार चव; खिचडी आणि इडलीच्या पिठात सहज मिसळते."</string>
+    <string formatted="false" name="smart_gen_025" tools:ignore="PluralsCandidate">"जास्त तपकिरीपणा आढळला. स्मूदी, बेकिंग किंवा शिजवलेल्या पदार्थांत लवकर वापरणे उत्तम."</string>
+    <string formatted="false" name="smart_gen_026" tools:ignore="PluralsCandidate">"मोहरीचे तेल हलका धूर येईपर्यंत गरम करा, मग फोडणीपूर्वी 15 सेकंद थंड करा."</string>
+    <string formatted="false" name="smart_gen_027" tools:ignore="PluralsCandidate">"मातीचा स्वाद, खनिजे आणि फायबरने समृद्ध, शुद्ध वापरल्यास नैसर्गिकरित्या ग्लूटेन मुक्त."</string>
+    <string formatted="false" name="smart_gen_028" tools:ignore="PluralsCandidate">"दुधावर आधारित पदार्थांत गूळ विरघळवण्यापूर्वी आच बंद करा किंवा कमी करा."</string>
+    <string formatted="false" name="smart_gen_029" tools:ignore="PluralsCandidate">"गेल्या 30 दिवसांत स्वयंपाकाच्या अलीकडील नोंदी नाहीत. आज रात्री जतन केलेली आवडती रेसिपी पुन्हा बनवा!"</string>
+    <string formatted="false" name="smart_gen_030" tools:ignore="PluralsCandidate">"कढई गरम झाल्यावर तेल घाला, हलक्या चमकाची वाट पहा, मग अख्खे मसाले घाला."</string>
+    <string formatted="false" name="smart_gen_031" tools:ignore="PluralsCandidate">"तीव्र गोडवा वाढ टाळत कॅरॅमेलची खोली आणि सूक्ष्म खनिजे जोडते."</string>
+    <string formatted="false" name="smart_gen_032" tools:ignore="PluralsCandidate">"खोल कॅरामेल चव येते; द्रव गूळ वापरल्यास घालायचे पाणी थोडे कमी करा."</string>
+    <string formatted="false" name="smart_gen_033" tools:ignore="PluralsCandidate">"अर्धे तोडल्यावर बाहेर मऊ आणि मध्यभागी पातळ घट्ट बिंदू राहतो."</string>
+    <string formatted="false" name="smart_gen_034" tools:ignore="PluralsCandidate">"कमी ग्लुटेनमुळे पार्चमेंटमध्ये हळू लाटा किंवा थोड्या जाड पोळ्या करा."</string>
+    <string formatted="false" name="smart_gen_035" tools:ignore="PluralsCandidate">"सर्वाधिक वाया जाणाऱ्या वस्तूंसाठी लहान पॅक घ्या आणि आठवड्याच्या मध्यात आधी वापरा अशा रेसिपी बनवा."</string>
+    <string formatted="false" name="smart_gen_036" tools:ignore="PluralsCandidate">"2 कप चहा: %1$d ml पाणी, %2$d ml दूध, %3$.0f छोटा चमचा चहा, %4$.0f छोटा चमचा साखर"</string>
+    <string formatted="false" name="smart_gen_037" tools:ignore="PluralsCandidate">"साखर नसलेले गोडवा देणारे पदार्थ बेक केलेल्या गोड पदार्थांत कॅरामेल होणे आणि तपकिरीपणा कमी करतात."</string>
+    <string formatted="false" name="smart_gen_038" tools:ignore="PluralsCandidate">"उच्च धूर बिंदू असलेली चरबी: तीव्र धुराशिवाय गरम फोडणी आणि भाजण्यासाठी उत्तम."</string>
+    <string formatted="false" name="smart_gen_039" tools:ignore="PluralsCandidate">"लीडेनफ्रॉस्ट खूण: तेल घालण्यापूर्वी पाण्याचा एक लहान थेंब मोत्यासारखा घरंगळतो."</string>
+    <string formatted="false" name="smart_gen_040" tools:ignore="PluralsCandidate">"शीर्षक: %1$s\nवाढणी: %2$d\nशिजवण्याची मिनिटे: %3$d\n\nघटक:\n%4$s\n\nपायऱ्या:\n%5$s"</string>
+    <string formatted="false" name="smart_gen_041" tools:ignore="PluralsCandidate">"दही घालण्यापूर्वी आच कमी करा आणि नीट फेटा जेणेकरून ग्रेव्ही फाटणार नाही."</string>
+    <string formatted="false" name="smart_gen_042" tools:ignore="PluralsCandidate">"पाण्याचे थेंब घसरतात आणि स्वच्छ बाष्पीभवन होतात; स्थिर समान आच टिकते."</string>
+    <string formatted="false" name="smart_gen_043" tools:ignore="PluralsCandidate">"सकाळच्या उपमा, चिला आणि इडलीसाठी भरपूर चव आणि खूप जास्त फायबर."</string>
+    <string formatted="false" name="smart_gen_044" tools:ignore="PluralsCandidate">"पँट्रीचा वापर उत्तम आहे. ताज्या आवश्यक वस्तू योग्य आकाराच्या पॅकमध्ये घेत राहा."</string>
+    <string formatted="false" name="smart_gen_045" tools:ignore="PluralsCandidate">"पुढील पायरी, पुन्हा सांगा, टायमर स्थिती म्हणा, किंवा एखाद्या घटकाचे प्रमाण विचारा."</string>
+    <string formatted="false" name="smart_gen_046" tools:ignore="PluralsCandidate">"10 प्रौढांचे आतिथ्य: %1$d पोळ्या, %2$d कप भात, %3$dg पनीर, %4$dg डाळ"</string>
+    <string formatted="false" name="smart_gen_047" tools:ignore="PluralsCandidate">"मळताना कोमट पाणी वापरा आणि मऊ बांधणीसाठी पीठ 15 मिनिटे ठेवा."</string>
+    <string formatted="false" name="smart_gen_048" tools:ignore="PluralsCandidate">"वैयक्तिकृत चव बदलाची माहिती मिळवण्यासाठी काही जतन केलेल्या रेसिपी बनवा."</string>
+    <string formatted="false" name="smart_gen_049" tools:ignore="PluralsCandidate">"ताज्या वनस्पतींचा आंबटपणा भरपूर भरलेल्या पोळ्या आणि मसालेदार सारण यांचा समतोल साधतो."</string>
+    <string formatted="false" name="smart_gen_050" tools:ignore="PluralsCandidate">"भाजलेल्या हरभऱ्याची बुंदी मसालेदार भाताच्या पदार्थांसोबत छान कुरकुरीतपणा देते."</string>
+    <string formatted="false" name="smart_gen_051" tools:ignore="PluralsCandidate">"अतिरिक्त वनस्पती प्रथिने आणि कमी स्टार्च घनतेसह कुरकुरीत सोनेरी कवच."</string>
+    <string formatted="false" name="smart_gen_052" tools:ignore="PluralsCandidate">"टोफू भाजण्यापूर्वी किंवा मंद आचेवर शिजवण्यापूर्वी जास्तीचे पाणी काढण्यासाठी 15 मिनिटे दाबून ठेवा."</string>
+    <string formatted="false" name="smart_gen_053" tools:ignore="PluralsCandidate">"नारळाचे दूध घातल्यानंतर जोरदार उकळी येऊ देऊ नका जेणेकरून ते वेगळे होणार नाही."</string>
+    <string formatted="false" name="smart_gen_054" tools:ignore="PluralsCandidate">"माशाची करी जोरदार आचेवर उकळू नका, नाहीतर तुकडे तुटून कोरडे होतील."</string>
+    <string formatted="false" name="smart_gen_055" tools:ignore="PluralsCandidate">"मध्यम धूर बिंदू असलेले तेल: लसूण किंवा मसाले घालण्यापूर्वी आच कमी करा."</string>
+    <string formatted="false" name="smart_gen_056" tools:ignore="PluralsCandidate">"%s सलग %s आणि %s रोजी आहे. विविधतेसाठी एक दिवस बदलण्याचा विचार करा."</string>
+    <string formatted="false" name="smart_gen_057" tools:ignore="PluralsCandidate">"मऊ कोरड्या भाजलेल्या पोळ्या रस्सा आणि कोरड्या भाज्या सहज उचलतात."</string>
+    <string formatted="false" name="smart_gen_058" tools:ignore="PluralsCandidate">"मसालेदार ताक चवीला ताजेतवाने करते आणि जेवणानंतर पचनास मदत करते."</string>
+    <string formatted="false" name="smart_gen_059" tools:ignore="PluralsCandidate">"एकूण: %1$d kcal | %2$.1fg P | %3$.1fg C | %4$.1fg F | %5$.1fg फायबर"</string>
+    <string formatted="false" name="smart_gen_060" tools:ignore="PluralsCandidate">"अलीकडील मुख्य विषय: %s (%d वेळा बनवले). %d श्रेणींमध्ये छान विविधता आहे!"</string>
+    <string formatted="false" name="smart_gen_061" tools:ignore="PluralsCandidate">"आले आणि वेलचीचा चहा सकाळ आणि संध्याकाळची पारंपरिक जोडी आहे."</string>
+    <string formatted="false" name="smart_gen_062" tools:ignore="PluralsCandidate">"तीव्र काढ्याची कॉफी पारंपरिक दक्षिण भारतीय नाश्ता पूर्ण करते."</string>
+    <string formatted="false" name="smart_gen_063" tools:ignore="PluralsCandidate">"भविष्यातील आयातींमध्ये मिरचीच्या ओळी आपोआप समायोजित करण्यासाठी खाली पसंती बदला."</string>
+    <string formatted="false" name="smart_gen_064" tools:ignore="PluralsCandidate">"क्रीमी आंबटपणा टिकवण्यासाठी मोठ्या आचेवर 3 ते 5 मिनिटे कमी मंद आचेवर शिजवा."</string>
+    <string formatted="false" name="smart_gen_065" tools:ignore="PluralsCandidate">"कडा पारदर्शक ते अंबर रंगाच्या वळतात, गोड सुगंध येतो, कच्चा तीव्र वास अजिबात राहत नाही."</string>
+    <string formatted="false" name="smart_gen_066" tools:ignore="PluralsCandidate">"जोरदार आच जलद बाष्पीभवन, कुरकुरीत कडा किंवा जोरदार उकळी आणते."</string>
+    <string formatted="false" name="smart_gen_067" tools:ignore="PluralsCandidate">"झाकलेल्या कढईत 1 मोठा चमचा पाणी शिंपडून किंवा झाकून मध्यमवर मायक्रोवेव्ह करा"</string>
+    <string formatted="false" name="smart_gen_068" tools:ignore="PluralsCandidate">"पोट भरण्याची पातळी %d/100 (%s). प्रथिने %.0fg, फायबर %.0fg, निव्वळ कर्बोदके ~%.0fg."</string>
+    <string formatted="false" name="smart_gen_069" tools:ignore="PluralsCandidate">"हलका कुरकुरीतपणा मऊ भाज्या आणि आरामदायक डाळी यांच्याशी छान विरोधाभास निर्माण करतो."</string>
+    <string formatted="false" name="smart_gen_070" tools:ignore="PluralsCandidate">"आंबट लोणच्याचा एक छोटा चमचा साध्या रोजच्या आरामदायक जेवणाला उठाव देतो."</string>
+    <string formatted="false" name="smart_gen_071" tools:ignore="PluralsCandidate">"टिक्की बांधण्यासाठी अतिरिक्त द्रव नको; कोरडे असल्यास 1 मोठा चमचा दही घाला."</string>
+    <string formatted="false" name="smart_gen_072" tools:ignore="PluralsCandidate">"नोंदवलेला वेळ: %1$d मिनिटे\nतुमचा समायोजित अंदाज: %2$d मिनिटे (%3$.2fx)"</string>
+    <string formatted="false" name="smart_gen_073" tools:ignore="PluralsCandidate">"टोफू शेवटच्या 4 मिनिटांत घाला जेणेकरून तुकडे मसाला शोषतील आणि तुटणार नाहीत."</string>
+    <string formatted="false" name="smart_gen_074" tools:ignore="PluralsCandidate">"नारळाचा सौम्य मलईदारपणा आंबट आंबवलेल्या पिठाच्या पदार्थांना पूर्णत्व देतो."</string>
+    <string formatted="false" name="smart_gen_075" tools:ignore="PluralsCandidate">"थंड लिंबू आणि काळे मीठ कुरकुरीत आणि खारट स्नॅक्सचा जडपणा कमी करतात."</string>
+    <string formatted="false" name="smart_gen_076" tools:ignore="PluralsCandidate">"पुन्हा गरम केल्यानंतर ताजी कोथिंबीर किंवा लिंबाचा रस घालून पूर्ण करा."</string>
+    <string formatted="false" name="smart_gen_077" tools:ignore="PluralsCandidate">"तयारी, ठेवणे किंवा शेवटच्या टप्प्यात बर्नरची सक्रिय आच लागत नाही."</string>
+    <string formatted="false" name="smart_gen_078" tools:ignore="PluralsCandidate">"वाफ फुललेले दाणे परत आणते; फक्त एकदाच खूप गरम होईपर्यंत पुन्हा गरम करा."</string>
+    <string formatted="false" name="smart_gen_079" tools:ignore="PluralsCandidate">"पोळ्या न झाकता मायक्रोवेव्ह करू नका, नाहीतर एका मिनिटात चिवट होतील."</string>
+    <string formatted="false" name="smart_gen_080" tools:ignore="PluralsCandidate">"रिकामी कढई जोरदार आचेवर कधीही आधी गरम करू नका; तेल किंवा साहित्य लवकर घाला."</string>
+    <string formatted="false" name="smart_gen_081" tools:ignore="PluralsCandidate">"%s फायदेशीर आहे (दर 100g मागे %.1f%%% बचत) आणि ~%.0f दिवसांत संपतो."</string>
+    <string formatted="false" name="smart_gen_082" tools:ignore="PluralsCandidate">"%s मधील लपलेल्या मिठाकडे लक्ष द्या; मुख्य रश्शात मीठ घालण्यापूर्वी चव घ्या."</string>
+    <string formatted="false" name="smart_gen_083" tools:ignore="PluralsCandidate">"प्रति कप 1 ते 2 मोठे चमचे अतिरिक्त कोमट पाणी घाला आणि पीठ 15 मिनिटे ठेवा."</string>
+    <string formatted="false" name="smart_gen_084" tools:ignore="PluralsCandidate">"नियंत्रित बाष्पीभवन आणि रंगासाठी सामान्य सुरक्षित शिजवण्याची आच."</string>
+    <string formatted="false" name="smart_gen_085" tools:ignore="PluralsCandidate">"दुधाचे गोड पदार्थ मंद आचेवर हळू गरम करा; कोरड्या मिठाया खोलीच्या तापमानावर वाढा"</string>
+    <string formatted="false" name="smart_gen_086" tools:ignore="PluralsCandidate">"%s आता घ्या: ~%d दिवसांत संपेल (पुढच्या नंतरच्या खरेदीआधी)."</string>
+    <string formatted="false" name="smart_gen_087" tools:ignore="PluralsCandidate">"%s साठी ~%d दिवस उरले आहेत; तुमच्या पुढच्या खरेदीपर्यंत थांबा."</string>
+    <string formatted="false" name="smart_gen_088" tools:ignore="PluralsCandidate">"संतुलित आच तेलातून धूर न उठवता सुगंधी मसाले समानपणे फुलवते."</string>
+    <string formatted="false" name="smart_gen_089" tools:ignore="PluralsCandidate">"1 कप भिजवलेल्या भरडधान्यासाठी 2 कप पाणी वापरा (आधी 20 मिनिटे भिजवा)."</string>
+    <string formatted="false" name="smart_gen_090" tools:ignore="PluralsCandidate">"स्टार्च बंधन सक्रिय करण्यासाठी गरम पाण्याने मळा; हलक्या हाताने लाटा."</string>
+    <string formatted="false" name="smart_gen_091" tools:ignore="PluralsCandidate">"घट्ट थंड दही तीव्र गरम मसाला आणि मिरचीचा तिखटपणा शांत करते."</string>
+    <string formatted="false" name="smart_gen_092" tools:ignore="PluralsCandidate">"ओलसर खजूर पेस्ट वापरताना प्रति कप द्रव 2 मोठे चमचे कमी करा."</string>
+    <string formatted="false" name="smart_gen_093" tools:ignore="PluralsCandidate">"हलकी स्थिर आच जळण्यापासून वाचवते आणि चव मिसळू देते."</string>
+    <string formatted="false" name="smart_gen_094" tools:ignore="PluralsCandidate">"उष्णता धक्क्याने तडा जाऊ नये म्हणून नेहमी मंद आचेपासून सुरुवात करा."</string>
+    <string formatted="false" name="smart_gen_095" tools:ignore="PluralsCandidate">"नमूद केलेल्या %d kcal, मॅक्रो ऊर्जेच्या %d kcal पेक्षा %.0f%%% वेगळ्या आहेत."</string>
+    <string formatted="false" name="smart_gen_096" tools:ignore="PluralsCandidate">"थंड दही आणि कुरकुरीत काकडी उष्ण मसाल्यांचा तिखटपणा सौम्य करतात."</string>
+    <string formatted="false" name="smart_gen_097" tools:ignore="PluralsCandidate,TypographyFractions">"आधी 3 मिनिटे कोरडे भाजा आणि प्रति कप 1/4 कप अतिरिक्त पाणी घाला."</string>
+    <string formatted="false" name="smart_gen_098" tools:ignore="PluralsCandidate">"पुढील पायरी, पुन्हा सांगा, किती वेळ शिल्लक आहे, किंवा किती मीठ असे विचारून पहा."</string>
+    <string formatted="false" name="smart_gen_099" tools:ignore="PluralsCandidate">"खीर रात्रभरात घट्ट झाली तर थोडे कोमट दूध मिसळा."</string>
+    <string formatted="false" name="smart_gen_100" tools:ignore="PluralsCandidate">"या रेसिपीमध्ये तेल आणि सोडियमचे संतुलित संकेत आढळले."</string>
+    <string formatted="false" name="smart_gen_101" tools:ignore="PluralsCandidate">"हलका पाणीदर भोपळा, हलक्या भाज्या आणि कोफ्त्यासाठी योग्य."</string>
+    <string formatted="false" name="smart_gen_102" tools:ignore="PluralsCandidate">"दक्षिण भारतीय आणि गुजराती फोडणीत लिंबूवर्गीय भाजलेला सुगंध."</string>
+    <string formatted="false" name="smart_gen_103" tools:ignore="PluralsCandidate">"तेजस्वी हिरवा रंग आढळला. बहुधा अजूनही घट्ट आणि ताजे आहे."</string>
+    <string formatted="false" name="smart_gen_104" tools:ignore="PluralsCandidate">"ग्रेव्ही चमकदार राहावी म्हणून एक चमचा कोमट पाणी किंवा स्टॉक घाला."</string>
+    <string formatted="false" name="smart_gen_105" tools:ignore="PluralsCandidate">"दुप्पट प्रमाणात बनवा आणि अर्धे उद्याच्या डब्यासाठी ठेवा."</string>
+    <string formatted="false" name="smart_gen_106" tools:ignore="PluralsCandidate">"मऊ धुरकट चवीचा गर, भाजण्यासाठी आणि घट्ट रश्शासाठी उत्तम."</string>
+    <string formatted="false" name="smart_gen_107" tools:ignore="PluralsCandidate">"उबदार कडवट-गोड वनस्पती, भाकरी-रोट्या, डाळी आणि करीची चव वाढवते."</string>
+    <string formatted="false" name="smart_gen_108" tools:ignore="PluralsCandidate">"चटणी, लाडू आणि करीसाठी भाजलेल्या काजू-बदामासारखा कुरकुरीतपणा."</string>
+    <string formatted="false" name="smart_gen_109" tools:ignore="PluralsCandidate">"कॅल्शियमने समृद्ध मातकट भरडधान्य, भाकरी आणि लापशीसाठी उत्तम."</string>
+    <string formatted="false" name="smart_gen_110" tools:ignore="PluralsCandidate">"नाजूक मसाले आणि काजू हलक्या आचेपेक्षा जास्तवर लवकर जळतात."</string>
+    <string formatted="false" name="smart_gen_111" tools:ignore="PluralsCandidate">"%s (%s): गोठलेल्या वस्तू रात्रभर वितळण्यासाठी फ्रिजमध्ये ठेवा."</string>
+    <string formatted="false" name="smart_gen_112" tools:ignore="PluralsCandidate">"सौम्य गवतासारखी चव असलेली भाजी, कोरडी परतल्यावर कुरकुरीत होते."</string>
+    <string formatted="false" name="smart_gen_113" tools:ignore="PluralsCandidate">"क्रमाने: %1$d मिनिटे | समांतर: %2$d मिनिटे | वाचले: %3$d मिनिटे"</string>
+    <string formatted="false" name="smart_gen_114" tools:ignore="PluralsCandidate">"पूर्णपणे वाफ येईपर्यंत शेगडीवर मंद आचेवर शिजवा (74 C)"</string>
+    <string formatted="false" name="smart_gen_115" tools:ignore="PluralsCandidate">"गरम तेलात किंवा तुपात खुलणारा कांदा-लसूणसारखा खमंग सुगंध."</string>
+    <string formatted="false" name="smart_gen_116" tools:ignore="PluralsCandidate">"पीठ, कढी आणि लाडूसाठी काजू-बदामासारखी चव असलेले ग्लुटेनमुक्त पीठ."</string>
+    <string formatted="false" name="smart_gen_117" tools:ignore="PluralsCandidate">"सांबार, रसम आणि चाटचा खोल गोड-आंबट पाया."</string>
+    <string formatted="false" name="smart_gen_118" tools:ignore="PluralsCandidate">"कुरकुरीत खमंग न्याहारीसाठी लवकर भिजणारे तांदळाचे चपटे दाणे."</string>
+    <string formatted="false" name="smart_gen_119" tools:ignore="PluralsCandidate">"फुललेला सुगंधी भात घरगुती पद्धतीच्या भरपूर रश्शाला शोषून घेतो."</string>
+    <string formatted="false" name="smart_gen_120" tools:ignore="PluralsCandidate">"बिर्याणी, लोणचे आणि चहामध्ये ज्येष्ठमधासारखी गोड उबदार चव."</string>
+    <string formatted="false" name="smart_gen_121" tools:ignore="PluralsCandidate">"मंद आचेवर झाकलेल्या कढईत 3 ते 4 मिनिटे हलके गरम करा"</string>
+    <string formatted="false" name="smart_gen_122" tools:ignore="PluralsCandidate">"वाफ जावी म्हणून 10 मिनिटे न झाकता थंड करा, मग गुंडाळा"</string>
+    <string formatted="false" name="smart_gen_123" tools:ignore="PluralsCandidate">"मध्यम मंद आचेवर झाकलेल्या सॉसपॅनमध्ये, मध्येच ढवळत"</string>
+    <string formatted="false" name="smart_gen_124" tools:ignore="PluralsCandidate">"थाइमसारखा तीव्र सुगंध, पराठे आणि भजींमध्ये उत्तम."</string>
+    <string formatted="false" name="smart_gen_125" tools:ignore="PluralsCandidate">"आंबटपणा संतुलित करणारी कॅरॅमलसारखी अपरिष्कृत उसाची गोडी."</string>
+    <string formatted="false" name="smart_gen_126" tools:ignore="PluralsCandidate">"पाणी 20%% वाढवा आणि 8 ते 10 मिनिटे अधिक मंद आचेवर शिजवा."</string>
+    <string formatted="false" name="smart_gen_127" tools:ignore="PluralsCandidate">"रोजच्या भारतीय फोडणीचा मातकट धुरकट पाया."</string>
+    <string formatted="false" name="smart_gen_128" tools:ignore="PluralsCandidate">"चहा, खीर आणि बिर्याणीसाठी फुलांसारखा गोड सुगंध."</string>
+    <string formatted="false" name="smart_gen_129" tools:ignore="PluralsCandidate">"अखंड मसाल्याच्या भातात आणि करीमध्ये गोड लाकडासारखी उबदार चव."</string>
+    <string formatted="false" name="smart_gen_130" tools:ignore="PluralsCandidate">"आज आणखी %d ग्लास पिण्याचे लक्ष्य ठेवा (%d/%d लक्ष्य%s)."</string>
+    <string formatted="false" name="smart_gen_131" tools:ignore="PluralsCandidate">"जास्त शिजवण्याचा वेळ (%d मिनिटे): मिनिटे आणि तास तपासा."</string>
+    <string formatted="false" name="smart_gen_132" tools:ignore="PluralsCandidate">"पिठासोबत 50:50 ने सुरुवात करा, सरावाने 100%% पर्यंत जा"</string>
+    <string formatted="false" name="smart_gen_133" tools:ignore="PluralsCandidate,TypographyFractions">"1 कप साखरेसाठी 3/4 कप खजूर पेस्ट किंवा गूळ वापरा"</string>
+    <string formatted="false" name="smart_gen_134" tools:ignore="PluralsCandidate">"गुण: %1$d/100\nवापरले: %2$d | वाया/कालबाह्य: %3$d"</string>
+    <string formatted="false" name="smart_gen_135" tools:ignore="PluralsCandidate">"मऊ माणिक रंगासह किनारी फळांसारखी ताजी आंबट चव."</string>
+    <string formatted="false" name="smart_gen_136" tools:ignore="PluralsCandidate">"पिकलेले दिसते आणि आज किंवा उद्या खाण्यासाठी तयार आहे."</string>
+    <string formatted="false" name="smart_gen_137" tools:ignore="PluralsCandidate">"समायोजित सक्रिय शिजवण्याचा वेळ: %d मिनिटे (%d मिनिटांपासून)."</string>
+    <string formatted="false" name="smart_gen_138" tools:ignore="PluralsCandidate">"60 मिनिटांच्या आत फ्रिजमध्ये ठेवा (गरम कधीही ठेवू नका)"</string>
+    <string formatted="false" name="smart_gen_139" tools:ignore="PluralsCandidate">"हवाबंद डब्यात 2 तासांच्या आत फ्रिजमध्ये ठेवा"</string>
+    <string formatted="false" name="smart_gen_140" tools:ignore="PluralsCandidate">"गरम कोरड्या लोखंडी तव्यावर प्रत्येक बाजूला 20 ते 30 सेकंद"</string>
+    <string formatted="false" name="smart_gen_141" tools:ignore="PluralsCandidate">"सूक्ष्म मिरीसारखी उबदार चव असलेला सोनेरी मातकट मसाला."</string>
+    <string formatted="false" name="smart_gen_142" tools:ignore="PluralsCandidate">"%s (%s): आज रात्री तयारी सुरू करा (%d तास आधी सुरुवात आवश्यक)."</string>
+    <string formatted="false" name="smart_gen_143" tools:ignore="PluralsCandidate">"जादा सॅलडसोबत द्या किंवा धान्याऐवजी बाजरी/ज्वारीसारखे भरडधान्य वापरा"</string>
+    <string formatted="false" name="smart_gen_144" tools:ignore="PluralsCandidate">"तेलाचे जास्त प्रमाण तपासा (खोल तळणे नसल्यास): %s"</string>
+    <string formatted="false" name="smart_gen_145" tools:ignore="PluralsCandidate">"रोल्ड ओट्स (जाडसर वाटलेले) किंवा तुटलेला दलिया"</string>
+    <string formatted="false" name="smart_gen_146" tools:ignore="PluralsCandidate">"समायोजित बेकिंग तापमान: %d C (%d C पासून)."</string>
+    <string formatted="false" name="smart_gen_147" tools:ignore="PluralsCandidate">"सोबत जादा दही, पनीर किंवा उकडलेले अंडे द्या"</string>
+    <string formatted="false" name="smart_gen_148" tools:ignore="PluralsCandidate">"ज्वारी किंवा बाजरीचे पीठ"</string>
+    <string formatted="false" name="smart_gen_149" tools:ignore="PluralsCandidate">"200 C / 20m ओव्हन -&gt; %1$d C / %2$dm एअर फ्रायर"</string>
+    <string formatted="false" name="smart_gen_150" tools:ignore="PluralsCandidate">"%d kcal, %dg प्रथिने, %dg फायबर (लक्ष्य %s)"</string>
+    <string formatted="false" name="smart_gen_151" tools:ignore="PluralsCandidate">"मला घटकांच्या यादीत %1$s सापडले नाही."</string>
+    <string formatted="false" name="smart_gen_152" tools:ignore="PluralsCandidate">"कोमट होईपर्यंत थंड करा आणि 2 तासांच्या आत फ्रिजमध्ये ठेवा"</string>
+    <string formatted="false" name="smart_gen_153" tools:ignore="PluralsCandidate">"कांगणी किंवा वरई"</string>
+    <string formatted="false" name="smart_gen_154" tools:ignore="PluralsCandidate">"भाजलेले बेसन किंवा ठेचलेले ओट्स"</string>
+    <string formatted="false" name="smart_gen_155" tools:ignore="PluralsCandidate">"उथळ भांड्यात थंड करा आणि 1 तासाच्या आत फ्रिजमध्ये ठेवा"</string>
+    <string formatted="false" name="smart_gen_156" tools:ignore="PluralsCandidate">"असामान्यपणे जास्त बेकिंग पावडरचे प्रमाण: %s"</string>
+    <string formatted="false" name="smart_gen_157" tools:ignore="PluralsCandidate">"स्टील कट ओट्स किंवा हाताने कुटलेला तपकिरी भात"</string>
+    <string formatted="false" name="smart_gen_158" tools:ignore="PluralsCandidate">"अद्याप नियोजित प्रथिनांचे कोणतेही स्रोत आढळले नाहीत."</string>
+    <string formatted="false" name="smart_gen_159" tools:ignore="PluralsCandidate">"खजुराची पेस्ट, अशुद्ध गूळ किंवा स्टेव्हिया"</string>
+    <string formatted="false" name="smart_gen_160" tools:ignore="PluralsCandidate">"सध्या कोणताही काउंटडाउन टायमर चालू नाही."</string>
+    <string formatted="false" name="smart_gen_161" tools:ignore="PluralsCandidate">"%1$d मिनिटे आणि %2$d सेकंद शिल्लक आहेत."</string>
+    <string formatted="false" name="smart_gen_162" tools:ignore="PluralsCandidate">"नियोजित जेवणांसाठी पॅन्ट्री पुरेशी दिसते."</string>
+    <string formatted="false" name="smart_gen_163" tools:ignore="PluralsCandidate">"दुधाच्या मिठाया 2 तासांच्या आत फ्रिजमध्ये ठेवा"</string>
+    <string formatted="false" name="smart_gen_164" tools:ignore="PluralsCandidate,TypographyFractions">"1 कप क्रम्ब्ससाठी 3/4 कप बेसन किंवा ओट्स"</string>
+    <string formatted="false" name="smart_gen_165" tools:ignore="PluralsCandidate">"T+%1$dm (%2$dm) [%3$s]\nपायरी %4$d: %5$s"</string>
+    <string formatted="false" name="smart_gen_166" tools:ignore="PluralsCandidate">"फ्रिज: %1$d दिवस | फ्रीझर: %2$d दिवस"</string>
+    <string formatted="false" name="smart_gen_167" tools:ignore="PluralsCandidate">"पाणी पिण्याचे लक्ष्य पूर्ण झाले (%d/%d ग्लास)."</string>
+    <string formatted="false" name="smart_gen_168" tools:ignore="PluralsCandidate">"काहीही आढळले नाही. कधीही शिजवण्यासाठी तयार."</string>
+    <string formatted="false" name="smart_gen_169" tools:ignore="PluralsCandidate">"सामान्य बदलाचा परिणाम टीप (दही):"</string>
+    <string formatted="false" name="smart_gen_170" tools:ignore="PluralsCandidate">"सलग दिवसांमध्ये चांगली विविधता आहे."</string>
+    <string formatted="false" name="smart_gen_171" tools:ignore="PluralsCandidate">"पायऱ्यांत उल्लेखलेले पण न नोंदवलेले: %1$s"</string>
+    <string formatted="false" name="smart_gen_172" tools:ignore="PluralsCandidate">"मॅक्रो आणि कॅलरीज सुसंगत वाटतात."</string>
+    <string formatted="false" name="smart_gen_173" tools:ignore="PluralsCandidate">"असामान्यपणे जास्त हळदीचे प्रमाण: %s"</string>
+    <string formatted="false" name="smart_gen_174" tools:ignore="PluralsCandidate">"गव्हाचे पीठ + 25%% नाचणी किंवा ज्वारी"</string>
+    <string formatted="false" name="smart_gen_175" tools:ignore="PluralsCandidate">"पालक आणि चिमूटभर सेलरी बिया"</string>
+    <string formatted="false" name="smart_gen_176" tools:ignore="PluralsCandidate">"द्रवात बदल: %%+d%%% पाणी किंवा स्टॉक."</string>
+    <string formatted="false" name="smart_gen_177" tools:ignore="PluralsCandidate">"उत्पादनाची पृष्ठभाग वेगळी करता आली नाही."</string>
+    <string formatted="false" name="smart_gen_178" tools:ignore="PluralsCandidate">"पृष्ठभागावर किमान तपकिरीपणा आढळला."</string>
+    <string formatted="false" name="smart_gen_179" tools:ignore="PluralsCandidate">"रोजचे मॅक्रो अगदी लक्ष्यावर आहेत."</string>
+    <string formatted="false" name="smart_gen_180" tools:ignore="PluralsCandidate">"कोकम किंवा लिंबाचा रस आणि गूळ"</string>
+    <string formatted="false" name="smart_gen_181" tools:ignore="PluralsCandidate">"यादीत आहे पण पायऱ्यांमध्ये नाही: %s"</string>
+    <string formatted="false" name="smart_gen_182" tools:ignore="PluralsCandidate">"मिरची/फोडणी घालण्यापूर्वी वाटा काढून घ्या"</string>
+    <string formatted="false" name="smart_gen_183" tools:ignore="PluralsCandidate">"असामान्यपणे जास्त मिठाचे प्रमाण: %s"</string>
+    <string formatted="false" name="smart_gen_184" tools:ignore="PluralsCandidate">"मागील पायरीकडे परत जात आहे."</string>
+    <string formatted="false" name="smart_gen_185" tools:ignore="PluralsCandidate">"नोंदवलेले पण पायऱ्यांत न वापरलेले: %1$s"</string>
+    <string formatted="false" name="smart_gen_186" tools:ignore="PluralsCandidate">"अनीस बिया किंवा ठेचलेले धणे"</string>
+    <string formatted="false" name="smart_gen_187" tools:ignore="PluralsCandidate">"घरगुती मसाला गुणक: %1$.2fx"</string>
+    <string formatted="false" name="smart_gen_188" tools:ignore="PluralsCandidate">"जादा लसूण पावडर (जैन जेवणासाठी नाही)"</string>
+    <string formatted="false" name="smart_gen_189" tools:ignore="PluralsCandidate">"तपासण्यासाठी कोणतीही प्रतिमा उपलब्ध नाही."</string>
+    <string formatted="false" name="smart_gen_190" tools:ignore="PluralsCandidate">"%d मिनिटे आधीपासून %s साठी वेळ ठेवा."</string>
+    <string formatted="false" name="smart_gen_191" tools:ignore="PluralsCandidate">"लिंबाच्या सालीचा किस आणि चिमूटभर तुळस"</string>
+    <string formatted="false" name="smart_gen_192" tools:ignore="PluralsCandidate">"गव्हाचे पीठ (पोळ्या)"</string>
+    <string formatted="false" name="smart_gen_193" tools:ignore="PluralsCandidate">"सुचवलेल्या कॅलरीज: %1$d kcal"</string>
+    <string formatted="false" name="smart_gen_194" tools:ignore="PluralsCandidate">"6 महिन्यांपेक्षा जास्त काळ न वापरलेले: %1$d"</string>
+    <string formatted="false" name="smart_gen_195" tools:ignore="PluralsCandidate">"%.1f तास आधी %s साठी सुरुवात करा."</string>
+    <string formatted="false" name="smart_gen_196" tools:ignore="PluralsCandidate">"तांदळाचे पीठ आणि डाळीचे पीठ"</string>
+    <string formatted="false" name="smart_gen_197" tools:ignore="PluralsCandidate">"कव्हर फोटो किंवा मीडिया लिंक नाही"</string>
+    <string formatted="false" name="smart_gen_198" tools:ignore="PluralsCandidate">"शीर्ष पुन्हा येणारे घटक: %1$s"</string>
+    <string formatted="false" name="smart_gen_199" tools:ignore="PluralsCandidate">"अजून जवळचे प्रकार सापडले नाहीत."</string>
+    <string formatted="false" name="smart_gen_200" tools:ignore="PluralsCandidate">"साठ्यात ठेवा (चिमूट/मसाला):"</string>
+    <string formatted="false" name="smart_gen_201" tools:ignore="PluralsCandidate">"%s — तिखटपणा ~%d%%% (%.2fx): %s"</string>
+    <string formatted="false" name="smart_gen_202" tools:ignore="PluralsCandidate">"सक्रिय (प्रतीक्षेदरम्यान सोबत)"</string>
+    <string formatted="false" name="smart_gen_203" tools:ignore="PluralsCandidate">"45 ते 75 सेकंद (मंद ते मध्यम)"</string>
+    <string formatted="false" name="smart_gen_204" tools:ignore="PluralsCandidate">"शहाजिरे (कॅरावे) किंवा धणे पूड"</string>
+    <string formatted="false" name="smart_gen_205" tools:ignore="PluralsCandidate">"1 कप भातासाठी 1 कप भरडधान्य"</string>
+    <string formatted="false" name="smart_gen_206" tools:ignore="PluralsCandidate">"पांढरा भात (खिचडी / डोसा)"</string>
+    <string formatted="false" name="smart_gen_207" tools:ignore="PluralsCandidate">"भाताच्या 50%% ते 100%% बदला"</string>
+    <string formatted="false" name="smart_gen_208" tools:ignore="PluralsCandidate">"सर्वात जलद आठवड्याच्या रात्रीचे यश: %1$s"</string>
+    <string formatted="false" name="smart_gen_209" tools:ignore="PluralsCandidate">"अनलॉक करण्यासाठी अधिक पदार्थ शिजवा"</string>
+    <string formatted="false" name="smart_gen_210" tools:ignore="PluralsCandidate">"हंगामातील शिखर उत्पादन: %1$s"</string>
+    <string formatted="false" name="smart_gen_211" tools:ignore="PluralsCandidate">"चिमूटभर केशर (फक्त रंगासाठी)"</string>
+    <string formatted="false" name="smart_gen_212" tools:ignore="PluralsCandidate">"ज्वारी किंवा संपूर्ण गव्हाचे पीठ"</string>
+    <string formatted="false" name="smart_gen_213" tools:ignore="PluralsCandidate">"भिजवलेले चुरमुरे किंवा ओट्स"</string>
+    <string formatted="false" name="smart_gen_214" tools:ignore="PluralsCandidate">"तयारी आणि शिजवण्याचा वेळ दिलेला नाही"</string>
+    <string formatted="false" name="smart_gen_215" tools:ignore="PluralsCandidate">"दक्षिण भारतीय फिल्टर कॉफी"</string>
+    <string formatted="false" name="smart_gen_216" tools:ignore="PluralsCandidate">"घटक कंटाळा इशारे:"</string>
+    <string formatted="false" name="smart_gen_217" tools:ignore="PluralsCandidate">"अंदाजित गहाळ मुख्य घटक:"</string>
+    <string formatted="false" name="smart_gen_218" tools:ignore="PluralsCandidate">"रेसिपीचा डेटा उपलब्ध नाही."</string>
+    <string formatted="false" name="smart_gen_219" tools:ignore="PluralsCandidate">"शेवटी मीठ/लोणचे घालू नका"</string>
+    <string formatted="false" name="smart_gen_220" tools:ignore="PluralsCandidate">"पांढरा ब्रेड / ब्रेडक्रम्ब्स"</string>
+    <string formatted="false" name="smart_gen_221" tools:ignore="PluralsCandidate">"सध्याच्या योजनेत काहीही नाही."</string>
+    <string formatted="false" name="smart_gen_222" tools:ignore="PluralsCandidate">"चिमूटभर जायफळ किंवा दालचिनी"</string>
+    <string formatted="false" name="smart_gen_223" tools:ignore="PluralsCandidate">"पुढील पायरीकडे जात आहे."</string>
+    <string formatted="false" name="smart_gen_224" tools:ignore="PluralsCandidate">"आंबवण्याचे मार्गदर्शन: %1$s"</string>
+    <string formatted="false" name="smart_gen_225" tools:ignore="PluralsCandidate">"%1$s (500g पीठ नमुना)"</string>
+    <string formatted="false" name="smart_gen_226" tools:ignore="PluralsCandidate">"रिबन किंवा टूथपिक चाचणी"</string>
+    <string formatted="false" name="smart_gen_227" tools:ignore="PluralsCandidate">"हिरव्या शेंगा किंवा झुकिनी"</string>
+    <string formatted="false" name="smart_gen_228" tools:ignore="PluralsCandidate">"झुकिनी किंवा दोडका"</string>
+    <string formatted="false" name="smart_gen_229" tools:ignore="PluralsCandidate">"चिंचेचा गर किंवा आमचूर"</string>
+    <string formatted="false" name="smart_gen_230" tools:ignore="PluralsCandidate">"ठेचलेले भाजलेले शेंगदाणे"</string>
+    <string formatted="false" name="smart_gen_231" tools:ignore="PluralsCandidate">"कॅसियाची साल किंवा ऑलस्पाइस"</string>
+    <string formatted="false" name="smart_gen_232" tools:ignore="PluralsCandidate">"%1$d सेकंद शिल्लक आहेत."</string>
+    <string formatted="false" name="smart_gen_233" tools:ignore="PluralsCandidate">"150 ते 210 सेकंद (मध्यम)"</string>
+    <string formatted="false" name="smart_gen_234" tools:ignore="PluralsCandidate">"वाढण्यांची संख्या दिलेली नाही"</string>
+    <string formatted="false" name="smart_gen_235" tools:ignore="PluralsCandidate">"पुदिना कोथिंबीर चटणी"</string>
+    <string formatted="false" name="smart_gen_236" tools:ignore="PluralsCandidate">"शिकंजी (लिंबू पाणी)"</string>
+    <string formatted="false" name="smart_gen_237" tools:ignore="PluralsCandidate">"झटपट संतुलन भर:"</string>
+    <string formatted="false" name="smart_gen_238" tools:ignore="PluralsCandidate">"जास्त सोडियम संकेत: %1$s"</string>
+    <string formatted="false" name="smart_gen_239" tools:ignore="PluralsCandidate">"तांदूळ आणि धान्य प्रमाणे:"</string>
+    <string formatted="false" name="smart_gen_240" tools:ignore="PluralsCandidate">"90 ते 135 सेकंद (मध्यम)"</string>
+    <string formatted="false" name="smart_gen_241" tools:ignore="PluralsCandidate">"झुकिनी किंवा मशरूम"</string>
+    <string formatted="false" name="smart_gen_242" tools:ignore="PluralsCandidate">"घरगुती आंब्याचे लोणचे"</string>
+    <string formatted="false" name="smart_gen_243" tools:ignore="PluralsCandidate">"मैदा (शुद्ध पीठ)"</string>
+    <string formatted="false" name="smart_gen_244" tools:ignore="PluralsCandidate">"तेल/तुपाचे टप्पे: %1$s"</string>
+    <string formatted="false" name="smart_gen_245" tools:ignore="PluralsCandidate">"थाइम किंवा जिरे"</string>
+    <string formatted="false" name="smart_gen_246" tools:ignore="PluralsCandidate">"भाजलेला मसाला पापड"</string>
+    <string formatted="false" name="smart_gen_247" tools:ignore="PluralsCandidate">"वाफवलेला बासमती भात"</string>
+    <string formatted="false" name="smart_gen_248" tools:ignore="PluralsCandidate">"पायरी %1$d चे तपशील:"</string>
+    <string formatted="false" name="smart_gen_249" tools:ignore="PluralsCandidate">"%1$s (%2$d प्रकार)"</string>
+    <string formatted="false" name="smart_gen_250" tools:ignore="PluralsCandidate">"निरोगी: %1$d / %2$d"</string>
+    <string formatted="false" name="smart_gen_251" tools:ignore="PluralsCandidate">"गरम मसाला (100g):"</string>
+    <string formatted="false" name="smart_gen_252" tools:ignore="PluralsCandidate">"निष्क्रिय (हात मोकळे)"</string>
+    <string formatted="false" name="smart_gen_253" tools:ignore="PluralsCandidate">"240 ते 300 सेकंद (मंद)"</string>
+    <string formatted="false" name="smart_gen_254" tools:ignore="PluralsCandidate">"रोजच्यासाठी चांगला पर्याय"</string>
+    <string formatted="false" name="smart_gen_255" tools:ignore="PluralsCandidate">"मॅक्रो माहिती दिलेली नाही."</string>
+    <string formatted="false" name="smart_gen_256" tools:ignore="PluralsCandidate">"गोड पंजाबी लस्सी"</string>
+    <string formatted="false" name="smart_gen_257" tools:ignore="PluralsCandidate">"शुद्ध पांढरी साखर"</string>
+    <string formatted="false" name="smart_gen_258" tools:ignore="PluralsCandidate">"टायमर सुरू करत आहे."</string>
+    <string formatted="false" name="smart_gen_259" tools:ignore="PluralsCandidate">"%1$s %2$s पर्यंत हवे"</string>
+    <string formatted="false" name="smart_gen_260" tools:ignore="PluralsCandidate">"घट्ट करणारे / बांधणारे"</string>
+    <string formatted="false" name="smart_gen_261" tools:ignore="PluralsCandidate">"गव्हाच्या पिठाचा फुलका"</string>
+    <string formatted="false" name="smart_gen_262" tools:ignore="PluralsCandidate">"टायमर थांबवत आहे."</string>
+    <string formatted="false" name="smart_gen_263" tools:ignore="PluralsCandidate">"सामायिक बॅच तयारी:"</string>
+    <string formatted="false" name="smart_gen_264" tools:ignore="PluralsCandidate">"%1$s (%2$d पदार्थ)"</string>
+    <string formatted="false" name="smart_gen_265" tools:ignore="PluralsCandidate">"शीर्ष श्रेणी: %1$s"</string>
+    <string formatted="false" name="smart_gen_266" tools:ignore="PluralsCandidate">"फुललेल्या दाण्याची तपासणी"</string>
+    <string formatted="false" name="smart_gen_267" tools:ignore="PluralsCandidate">"सुरक्षित प्रथिने तपासणी"</string>
+    <string formatted="false" name="smart_gen_268" tools:ignore="PluralsCandidate">"सुगंध / चव"</string>
+    <string formatted="false" name="smart_gen_269" tools:ignore="PluralsCandidate">"अलीकडे बनवलेले नाही"</string>
+    <string formatted="false" name="smart_gen_270" tools:ignore="PluralsCandidate">"पँट्रीशी %d जुळणी"</string>
+    <string formatted="false" name="smart_gen_271" tools:ignore="PluralsCandidate">", उन्हाळ्यानुसार समायोजित"</string>
+    <string formatted="false" name="smart_gen_272" tools:ignore="PluralsCandidate">"कडक मसाला चहा"</string>
+    <string formatted="false" name="smart_gen_273" tools:ignore="PluralsCandidate">"कोणतीही पायरी निवडलेली नाही."</string>
+    <string formatted="false" name="smart_gen_274" tools:ignore="PluralsCandidate">"तयारीतील अडथळे:"</string>
+    <string formatted="false" name="smart_gen_275" tools:ignore="PluralsCandidate">"उपकरण गती:"</string>
+    <string formatted="false" name="smart_gen_276" tools:ignore="PluralsCandidate">"साखर पाकाचा टप्पा"</string>
+    <string formatted="false" name="smart_gen_277" tools:ignore="PluralsCandidate">"मऊ लवचिक पीठ"</string>
+    <string formatted="false" name="smart_gen_278" tools:ignore="PluralsCandidate">"फोडणी आणि सुगंधी मसाले"</string>
+    <string formatted="false" name="smart_gen_279" tools:ignore="PluralsCandidate">"गडद तपकिरी साखर"</string>
+    <string formatted="false" name="smart_gen_280" tools:ignore="PluralsCandidate">"रवा"</string>
+    <string formatted="false" name="smart_gen_281" tools:ignore="PluralsCandidate">"पदार्थ कुटुंबे:"</string>
+    <string formatted="false" name="smart_gen_282" tools:ignore="PluralsCandidate">"नारळ चटणी"</string>
+    <string formatted="false" name="smart_gen_283" tools:ignore="PluralsCandidate">"प्रमाण ट्रॅक करा:"</string>
+    <string formatted="false" name="smart_gen_284" tools:ignore="PluralsCandidate">"स्टेनलेस स्टील"</string>
+    <string formatted="false" name="smart_gen_285" tools:ignore="PluralsCandidate">"गुण: %1$d/100"</string>
+    <string formatted="false" name="smart_gen_286" tools:ignore="PluralsCandidate">"मॅरिनेट आणि विश्रांती"</string>
+    <string formatted="false" name="smart_gen_287" tools:ignore="PluralsCandidate">"पेक्षा थोडे जास्त"</string>
+    <string formatted="false" name="smart_gen_288" tools:ignore="PluralsCandidate">"चरबी / समृद्धता"</string>
+    <string formatted="false" name="smart_gen_289" tools:ignore="PluralsCandidate">"%dx %s (व्हॉल्ट)"</string>
+    <string formatted="false" name="smart_gen_290" tools:ignore="PluralsCandidate">"काकडी रायता"</string>
+    <string formatted="false" name="smart_gen_291" tools:ignore="PluralsCandidate">"अॅटवॉटर तपासणी:"</string>
+    <string formatted="false" name="smart_gen_292" tools:ignore="PluralsCandidate">"शिजल्याचे संकेत:"</string>
+    <string formatted="false" name="smart_gen_293" tools:ignore="PluralsCandidate">"कुटुंबे: %1$s"</string>
+    <string formatted="false" name="smart_gen_294" tools:ignore="PluralsCandidate">"जर्नल नोंदी:"</string>
+    <string formatted="false" name="smart_gen_295" tools:ignore="PluralsCandidate">"1400 ते 1800 W"</string>
+    <string formatted="false" name="smart_gen_296" tools:ignore="PluralsCandidate">"शेवट आणि वाढणे"</string>
+    <string formatted="false" name="smart_gen_297" tools:ignore="PluralsCandidate">"वजनाने 1:1"</string>
+    <string formatted="false" name="smart_gen_298" tools:ignore="PluralsCandidate">"थंड करणे: %1$s"</string>
+    <string formatted="false" name="smart_gen_299" tools:ignore="PluralsCandidate">"सोनेरी कांदा"</string>
+    <string formatted="false" name="smart_gen_300" tools:ignore="PluralsCandidate">"फुललेला तडका"</string>
+    <string formatted="false" name="smart_gen_301" tools:ignore="PluralsCandidate">"भाजलेले पीठ"</string>
+    <string formatted="false" name="smart_gen_302" tools:ignore="PluralsCandidate">"अल डेंटे घास"</string>
+    <string formatted="false" name="smart_gen_303" tools:ignore="PluralsCandidate">"सोनेरी पनीर"</string>
+    <string formatted="false" name="smart_gen_304" tools:ignore="PluralsCandidate">"तेल वेगळे होते"</string>
+    <string formatted="false" name="smart_gen_305" tools:ignore="PluralsCandidate">"800 ते 1100 W"</string>
+    <string formatted="false" name="smart_gen_306" tools:ignore="PluralsCandidate">"शिजवणे आणि मंद आच"</string>
+    <string formatted="false" name="smart_gen_307" tools:ignore="PluralsCandidate">"कोंबडी/मांस"</string>
+    <string formatted="false" name="smart_gen_308" tools:ignore="PluralsCandidate">"बुंदी रायता"</string>
+    <string formatted="false" name="smart_gen_309" tools:ignore="PluralsCandidate">"मसाला ताक"</string>
+    <string formatted="false" name="smart_gen_310" tools:ignore="PluralsCandidate">"पुन्हा गरम करा: %1$s"</string>
+    <string formatted="false" name="smart_gen_311" tools:ignore="PluralsCandidate">"नॉनस्टिक पॅन"</string>
+    <string formatted="false" name="smart_gen_312" tools:ignore="PluralsCandidate">"जास्त प्रथिने"</string>
+    <string formatted="false" name="smart_gen_313" tools:ignore="PluralsCandidate">"अंडे प्रीसेट:"</string>
+    <string formatted="false" name="smart_gen_314" tools:ignore="PluralsCandidate">"300 ते 500 W"</string>
+    <string formatted="false" name="smart_gen_315" tools:ignore="PluralsCandidate">"400 ते 600 W"</string>
+    <string formatted="false" name="smart_gen_316" tools:ignore="PluralsCandidate">"600 ते 900 W"</string>
+    <string formatted="false" name="smart_gen_317" tools:ignore="PluralsCandidate">"आंबटपणा / आम्लता"</string>
+    <string formatted="false" name="smart_gen_318" tools:ignore="PluralsCandidate">"झटपट (%dm)"</string>
+    <string formatted="false" name="smart_gen_319" tools:ignore="PluralsCandidate">"सुकामेवा/बिया"</string>
+    <string formatted="false" name="smart_gen_320" tools:ignore="PluralsCandidate">"लहान पॅक"</string>
+    <string formatted="false" name="smart_gen_321" tools:ignore="PluralsCandidate">"चव: %s"</string>
+    <string formatted="false" name="smart_gen_322" tools:ignore="PluralsCandidate">"रेसिपी #%d"</string>
+    <string formatted="false" name="smart_gen_323" tools:ignore="PluralsCandidate">"पांढरा भात"</string>
+    <string formatted="false" name="smart_gen_324" tools:ignore="PluralsCandidate">"कपाने 1:1"</string>
+    <string formatted="false" name="smart_gen_325" tools:ignore="PluralsCandidate">"आच: %1$s"</string>
+    <string formatted="false" name="smart_gen_326" tools:ignore="PluralsCandidate">"मातीची हंडी"</string>
+    <string formatted="false" name="smart_gen_327" tools:ignore="PluralsCandidate">"मध्यम मंद"</string>
+    <string formatted="false" name="smart_gen_328" tools:ignore="PluralsCandidate">"बुधवार"</string>
+    <string formatted="false" name="smart_gen_329" tools:ignore="PluralsCandidate">"मोठा पॅक"</string>
+    <string formatted="false" name="smart_gen_330" tools:ignore="PluralsCandidate">"गोडवा देणारे"</string>
+    <string formatted="false" name="smart_gen_331" tools:ignore="PluralsCandidate">"मध्यम GL"</string>
+    <string formatted="false" name="smart_gen_332" tools:ignore="PluralsCandidate">"टीप: %1$s"</string>
+    <string formatted="false" name="smart_gen_333" tools:ignore="PluralsCandidate">"कास्ट आयर्न"</string>
+    <string formatted="false" name="smart_gen_334" tools:ignore="PluralsCandidate">"गुरुवार"</string>
+    <string formatted="false" name="smart_gen_335" tools:ignore="PluralsCandidate">"शनिवार"</string>
+    <string formatted="false" name="smart_gen_336" tools:ignore="PluralsCandidate">"पुढचा दिवस"</string>
+    <string formatted="false" name="smart_gen_337" tools:ignore="PluralsCandidate">"%s (%dx)"</string>
+    <string formatted="false" name="smart_gen_338" tools:ignore="PluralsCandidate">"आगामी"</string>
+    <string formatted="false" name="smart_gen_339" tools:ignore="PluralsCandidate">"संतुलित"</string>
+    <string formatted="false" name="smart_gen_340" tools:ignore="PluralsCandidate">"पर्याय: %s"</string>
+    <string formatted="false" name="smart_gen_341" tools:ignore="PluralsCandidate">"मंगळवार"</string>
+    <string formatted="false" name="smart_gen_342" tools:ignore="PluralsCandidate">"कडधान्ये"</string>
+    <string formatted="false" name="smart_gen_343" tools:ignore="PluralsCandidate">"समुद्री अन्न"</string>
+    <string formatted="false" name="smart_gen_344" tools:ignore="PluralsCandidate">"सामान्य"</string>
+    <string formatted="false" name="smart_gen_345" tools:ignore="PluralsCandidate">"अज्ञात"</string>
+    <string formatted="false" name="smart_gen_346" tools:ignore="PluralsCandidate">"जास्त GL"</string>
+    <string formatted="false" name="smart_gen_347" tools:ignore="PluralsCandidate">"चटणी"</string>
+    <string formatted="false" name="smart_gen_348" tools:ignore="PluralsCandidate">"विभाग"</string>
+    <string formatted="false" name="smart_gen_349" tools:ignore="PluralsCandidate">"टप्पा %d"</string>
+    <string formatted="false" name="smart_gen_350" tools:ignore="PluralsCandidate">"सोमवार"</string>
+    <string formatted="false" name="smart_gen_351" tools:ignore="PluralsCandidate">"शुक्रवार"</string>
+    <string formatted="false" name="smart_gen_352" tools:ignore="PluralsCandidate">"रविवार"</string>
+    <string formatted="false" name="smart_gen_353" tools:ignore="PluralsCandidate">"रात्रीचे जेवण"</string>
+    <string formatted="false" name="smart_gen_354" tools:ignore="PluralsCandidate">"कमी GL"</string>
+    <string formatted="false" name="smart_gen_355" tools:ignore="PluralsCandidate">"सदस्य"</string>
+    <string formatted="false" name="smart_gen_356" tools:ignore="PluralsCandidate">"लोणचे"</string>
+    <string formatted="false" name="smart_gen_357" tools:ignore="PluralsCandidate">"ज्येष्ठ"</string>
+    <string formatted="false" name="smart_gen_358" tools:ignore="PluralsCandidate">"कमी करा"</string>
+    <string formatted="false" name="smart_gen_359" tools:ignore="PluralsCandidate">"सक्रिय"</string>
+    <string formatted="false" name="smart_gen_360" tools:ignore="PluralsCandidate">"मध्यम"</string>
+    <string formatted="false" name="smart_gen_361" tools:ignore="PluralsCandidate">"दुपारचे जेवण"</string>
+    <string formatted="false" name="smart_gen_362" tools:ignore="PluralsCandidate">"दुग्धजन्य पदार्थ"</string>
+    <string formatted="false" name="smart_gen_363" tools:ignore="PluralsCandidate">"रायता"</string>
+    <string formatted="false" name="smart_gen_364" tools:ignore="PluralsCandidate">"पापड"</string>
+    <string formatted="false" name="smart_gen_365" tools:ignore="PluralsCandidate">"पोळी"</string>
+    <string formatted="false" name="smart_gen_366" tools:ignore="PluralsCandidate">"पेय"</string>
+    <string formatted="false" name="smart_gen_367" tools:ignore="PluralsCandidate">"वाढवा"</string>
+    <string formatted="false" name="smart_gen_368" tools:ignore="PluralsCandidate">"च्या आत"</string>
+    <string formatted="false" name="smart_gen_369" tools:ignore="PluralsCandidate">"अंडी"</string>
+    <string formatted="false" name="smart_gen_370" tools:ignore="PluralsCandidate">"काहीही नाही"</string>
+    <string formatted="false" name="smart_gen_371" tools:ignore="PluralsCandidate">"भात"</string>
+    <string formatted="false" name="smart_gen_372" tools:ignore="PluralsCandidate">"मुले"</string>
+    <string formatted="false" name="smart_gen_373" tools:ignore="PluralsCandidate">"जोरदार"</string>
+    <string formatted="false" name="smart_gen_374" tools:ignore="PluralsCandidate">"तयारी"</string>
+    <string formatted="false" name="smart_gen_375" tools:ignore="PluralsCandidate">"सोया"</string>
+    <string formatted="false" name="smart_gen_376" tools:ignore="PluralsCandidate">"मंद"</string>
+    <string formatted="false" name="smart_gen_377" tools:ignore="PluralsCandidate">"बंद"</string>
     <string name="import_tools_queue_status_waiting">इम्पोर्टच्या प्रतीक्षेत</string>
     <string name="import_tools_queue_status_retrying">पुन्हा प्रयत्न सुरू आहे…</string>
     <string name="import_tools_queue_retry_busy">या लिंकसाठी आधीच पुन्हा प्रयत्न सुरू आहे.</string>
