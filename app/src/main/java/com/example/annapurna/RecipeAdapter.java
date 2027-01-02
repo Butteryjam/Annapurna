@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 
 import java.util.Collections;
@@ -370,7 +371,8 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                     if (imgItemPlaceholder != null) imgItemPlaceholder.setVisibility(View.GONE);
                     imgItemThumbnail.setVisibility(View.VISIBLE);
                     Glide.with(ctx).load(SampleRecipeImages.resolveGlideModel(thumbUrl))
-                            .override(320, 320)
+                            .override(RecipeImageCachePolicy.THUMBNAIL_SIZE_PX, RecipeImageCachePolicy.THUMBNAIL_SIZE_PX)
+                            .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                             .centerCrop()
                             .transition(DrawableTransitionOptions.withCrossFade(180))
                             .placeholder(RecipeImagePlaceholder.create(imgItemThumbnail))
@@ -380,7 +382,8 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                     if (imgItemPlaceholder != null) imgItemPlaceholder.setVisibility(View.GONE);
                     imgItemThumbnail.setVisibility(View.VISIBLE);
                     Glide.with(ctx).load(Uri.parse(videoPath))
-                            .override(320, 320)
+                            .override(RecipeImageCachePolicy.THUMBNAIL_SIZE_PX, RecipeImageCachePolicy.THUMBNAIL_SIZE_PX)
+                            .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                             .centerCrop()
                             .transition(DrawableTransitionOptions.withCrossFade(180))
                             .placeholder(RecipeImagePlaceholder.create(imgItemThumbnail))
