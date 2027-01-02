@@ -508,6 +508,25 @@
     <string name="timer_notification_body">%1$s சமையல் டைமர் முடிந்தது.</string>
     <string name="action_start_step_timer">%1$dநி டைமரைத் தொடங்கு</string>
     <string name="dialog_select_grocery_ingredients_title">சேர்க்க வேண்டிய பொருட்களைத் தேர்ந்தெடுக்கவும்</string>
+    
+    
+    <string name="label_ingredient_maybe_in_pantry_format">%1$s (பேன்ட்ரியில் இருக்கலாம்: %2$s)</string>
+    
+    <string name="label_ingredient_on_grocery_merge_format">%1$s (பட்டியலில் → %2$s)</string>
+    <plurals name="label_ingredient_merged_meals_plurals">
+        <item quantity="one">%1$s · %2$d உணவு</item>
+        <item quantity="other">%1$s · %2$d உணவுகள்</item>
+    </plurals>
+    <string name="dialog_week_grocery_hint">பேன்ட்ரி மற்றும் பட்டியல் பொருத்தங்களைச் சரிபார்க்கவும். சேர்ப்பதற்கு முன் அளவை மாற்ற திருத்து என்பதைத் தட்டவும்.</string>
+    <plurals name="dialog_week_grocery_dedup_hint">
+        <item quantity="one">உணவுகளில் %1$d மீண்டும் வந்த பொருள் இணைக்கப்பட்டது. அளவை மாற்ற திருத்து என்பதைத் தட்டவும்.</item>
+        <item quantity="other">உணவுகளில் %1$d மீண்டும் வந்த பொருட்கள் இணைக்கப்பட்டன. அளவை மாற்ற திருத்து என்பதைத் தட்டவும்.</item>
+    </plurals>
+    <string name="dialog_edit_ingredient_title">பொருளைத் திருத்து</string>
+    <string name="hint_ingredient_quantity_name">பொருள் மற்றும் அளவு</string>
+    
+    
+    
     <string name="action_add_selected">தேர்ந்தவற்றைச் சேர்</string>
     <string name="label_ingredient_in_pantry_format">%1$s (பேன்ட்ரியில் உள்ளது)</string>
     <string name="label_ingredient_on_grocery_format">%1$s (பட்டியலில் உள்ளது)</string>

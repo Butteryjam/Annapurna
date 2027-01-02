@@ -371,6 +371,41 @@ public class RecipeScalerUtil {
         return false;
     }
 
+    /** Confidence level of matching a grocery candidate against a pantry item. */
+    public enum PantryMatchKind {
+        NONE,
+        EXACT,
+        UNCERTAIN
+    }
+
+    /**
+     * Classifies a grocery ingredient against a pantry item as an exact base-name
+     * match, an uncertain whole-word partial match (e.g. "olive oil" vs "oil"),
+     * or no match.
+     */
+    public static PantryMatchKind classifyPantryMatch(String groceryItemName, String pantryItemName) {
+        if (groceryItemName == null || pantryItemName == null) {
+            return PantryMatchKind.NONE;
+        }
+        String gTrimmed = groceryItemName.trim();
+        String pTrimmed = pantryItemName.trim();
+        if (gTrimmed.isEmpty() || pTrimmed.isEmpty()) {
+            return PantryMatchKind.NONE;
+        }
+        GroceryMergeAndAisleHelper.ParsedName parsedGrocery =
+                GroceryMergeAndAisleHelper.parseGroceryName(gTrimmed);
+        GroceryMergeAndAisleHelper.ParsedName parsedPantry =
+                GroceryMergeAndAisleHelper.parseGroceryName(pTrimmed);
+        if (!parsedGrocery.key.isEmpty() && parsedGrocery.key.equals(parsedPantry.key)) {
+            return PantryMatchKind.EXACT;
+        }
+        if (matchesPantryItem(gTrimmed, pTrimmed)
+                || (!parsedGrocery.base.isEmpty() && matchesPantryItem(pTrimmed, parsedGrocery.base))) {
+            return PantryMatchKind.UNCERTAIN;
+        }
+        return PantryMatchKind.NONE;
+    }
+
     /**
      * Formats unpurchased grocery item names into a clean shareable checklist.
      */

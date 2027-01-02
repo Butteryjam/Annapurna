@@ -4,7 +4,10 @@
 package com.example.annapurna;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -331,5 +334,155 @@ public final class GroceryGroupingHelper {
             }
         }
         return sb.toString().trim();
+    }
+
+    /** Classification of a deduplicated weekly meal-plan ingredient before insertion. */
+    public enum WeekCandidateStatus {
+        NEW,
+        UNCERTAIN_PANTRY,
+        IN_PANTRY,
+        ON_LIST
+    }
+
+    /** One deduplicated weekly meal-plan ingredient ready for preview/selection. */
+    public static final class WeekGroceryCandidate {
+        public final String name;
+        public final String source;
+        public final WeekCandidateStatus status;
+        public final String matchedDetail;
+        public final int mergedOccurrenceCount;
+        public final boolean defaultChecked;
+
+        public WeekGroceryCandidate(
+                String name,
+                String source,
+                WeekCandidateStatus status,
+                String matchedDetail,
+                int mergedOccurrenceCount,
+                boolean defaultChecked) {
+            this.name = name;
+            this.source = source;
+            this.status = status;
+            this.matchedDetail = matchedDetail;
+            this.mergedOccurrenceCount = mergedOccurrenceCount;
+            this.defaultChecked = defaultChecked;
+        }
+    }
+
+    /**
+     * Deduplicates and merges quantities across {@code rawWeekItems}, then
+     * classifies each candidate against {@code existingGroceryItems} and
+     * {@code availablePantryItems}. Ordered for review: missing items first,
+     * then uncertain pantry matches (both pre-checked), followed by exact pantry
+     * matches and items already on the grocery list (unchecked by default).
+     */
+    public static List<WeekGroceryCandidate> prepareWeekGroceryCandidates(
+            List<GroceryItemEntity> rawWeekItems,
+            List<GroceryItemEntity> existingGroceryItems,
+            List<PantryItemEntity> availablePantryItems) {
+        if (rawWeekItems == null || rawWeekItems.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        Map<String, Integer> occurrenceCounts = new HashMap<>();
+        for (GroceryItemEntity raw : rawWeekItems) {
+            if (raw == null || raw.getName() == null || raw.getName().trim().isEmpty()) {
+                continue;
+            }
+            String key = GroceryMergeAndAisleHelper.parseGroceryName(raw.getName()).key;
+            if (!key.isEmpty()) {
+                occurrenceCounts.put(key, occurrenceCounts.getOrDefault(key, 0) + 1);
+            }
+        }
+
+        GroceryMergeAndAisleHelper.MergePlan weekPlan =
+                GroceryMergeAndAisleHelper.planMerge(null, rawWeekItems);
+
+        List<WeekGroceryCandidate> newItems = new ArrayList<>();
+        List<WeekGroceryCandidate> uncertainPantryItems = new ArrayList<>();
+        List<WeekGroceryCandidate> inPantryItems = new ArrayList<>();
+        List<WeekGroceryCandidate> onListItems = new ArrayList<>();
+
+        for (GroceryItemEntity item : weekPlan.toInsert) {
+            if (item == null || item.getName() == null || item.getName().trim().isEmpty()) {
+                continue;
+            }
+            String name = item.getName().trim();
+            String key = GroceryMergeAndAisleHelper.parseGroceryName(name).key;
+            int occurrences = key.isEmpty() ? 1 : Math.max(1, occurrenceCounts.getOrDefault(key, 1));
+
+            GroceryMergeAndAisleHelper.MergePlan listPlan = GroceryMergeAndAisleHelper.planMerge(
+                    existingGroceryItems, Collections.singletonList(item));
+            if (listPlan.mergedCount > 0 && !listPlan.toUpdate.isEmpty()) {
+                onListItems.add(new WeekGroceryCandidate(
+                        name,
+                        item.getSource(),
+                        WeekCandidateStatus.ON_LIST,
+                        listPlan.toUpdate.get(0).getName(),
+                        occurrences,
+                        false));
+                continue;
+            }
+            if (listPlan.duplicateCount > 0) {
+                onListItems.add(new WeekGroceryCandidate(
+                        name,
+                        item.getSource(),
+                        WeekCandidateStatus.ON_LIST,
+                        null,
+                        occurrences,
+                        false));
+                continue;
+            }
+
+            String exactPantryMatch = null;
+            String uncertainPantryMatch = null;
+            if (availablePantryItems != null) {
+                for (PantryItemEntity pantry : availablePantryItems) {
+                    if (pantry == null || pantry.getName() == null) continue;
+                    RecipeScalerUtil.PantryMatchKind kind =
+                            RecipeScalerUtil.classifyPantryMatch(name, pantry.getName());
+                    if (kind == RecipeScalerUtil.PantryMatchKind.EXACT) {
+                        exactPantryMatch = pantry.getName().trim();
+                        break;
+                    } else if (kind == RecipeScalerUtil.PantryMatchKind.UNCERTAIN
+                            && uncertainPantryMatch == null) {
+                        uncertainPantryMatch = pantry.getName().trim();
+                    }
+                }
+            }
+
+            if (exactPantryMatch != null) {
+                inPantryItems.add(new WeekGroceryCandidate(
+                        name,
+                        item.getSource(),
+                        WeekCandidateStatus.IN_PANTRY,
+                        exactPantryMatch,
+                        occurrences,
+                        false));
+            } else if (uncertainPantryMatch != null) {
+                uncertainPantryItems.add(new WeekGroceryCandidate(
+                        name,
+                        item.getSource(),
+                        WeekCandidateStatus.UNCERTAIN_PANTRY,
+                        uncertainPantryMatch,
+                        occurrences,
+                        true));
+            } else {
+                newItems.add(new WeekGroceryCandidate(
+                        name,
+                        item.getSource(),
+                        WeekCandidateStatus.NEW,
+                        null,
+                        occurrences,
+                        true));
+            }
+        }
+
+        List<WeekGroceryCandidate> ordered = new ArrayList<>(weekPlan.toInsert.size());
+        ordered.addAll(newItems);
+        ordered.addAll(uncertainPantryItems);
+        ordered.addAll(inPantryItems);
+        ordered.addAll(onListItems);
+        return ordered;
     }
 }

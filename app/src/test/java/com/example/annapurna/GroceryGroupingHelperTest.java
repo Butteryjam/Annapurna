@@ -202,4 +202,73 @@ public class GroceryGroupingHelperTest {
             assertEquals("*Shopping List*\n\n[ ] Milk\n[ ] Eggs",
                             GroceryGroupingHelper.formatBatchGroceryShareText(items));
     }
+
+    @Test
+    public void classifyPantryMatch_distinguishesExactUncertainAndNone() {
+        assertEquals(RecipeScalerUtil.PantryMatchKind.EXACT,
+                RecipeScalerUtil.classifyPantryMatch("200g Paneer", "Paneer"));
+        assertEquals(RecipeScalerUtil.PantryMatchKind.EXACT,
+                RecipeScalerUtil.classifyPantryMatch("2 Onions", "Onion"));
+        assertEquals(RecipeScalerUtil.PantryMatchKind.UNCERTAIN,
+                RecipeScalerUtil.classifyPantryMatch("1 tsp garlic powder", "Garlic"));
+        assertEquals(RecipeScalerUtil.PantryMatchKind.UNCERTAIN,
+                RecipeScalerUtil.classifyPantryMatch("1 tbsp olive oil", "Oil"));
+        assertEquals(RecipeScalerUtil.PantryMatchKind.NONE,
+                RecipeScalerUtil.classifyPantryMatch("2 boiled eggs", "Oil"));
+    }
+
+    @Test
+    public void prepareWeekGroceryCandidates_mergesDuplicatesAndOrdersByStatus() {
+        List<GroceryItemEntity> rawWeek = Arrays.asList(
+                new GroceryItemEntity("200g Paneer", "Palak Paneer (Monday)"),
+                new GroceryItemEntity("1 tsp garlic powder", "Dal (Monday)"),
+                new GroceryItemEntity("2 Onions", "Dal (Monday)"),
+                new GroceryItemEntity("1 Onion", "Curry (Wednesday)"),
+                new GroceryItemEntity("Salt", "Dal (Monday)"),
+                new GroceryItemEntity("Salt", "Curry (Wednesday)"),
+                new GroceryItemEntity("500ml Milk", "Kheer (Friday)")
+        );
+        List<GroceryItemEntity> existingGrocery = Arrays.asList(
+                item(1, "1 Onion", false),
+                item(2, "200g Paneer", true) // purchased -> does not block
+        );
+        PantryItemEntity paneerPantry = new PantryItemEntity("Paneer", "250g");
+        PantryItemEntity garlicPantry = new PantryItemEntity("Garlic", "In Stock");
+        List<PantryItemEntity> pantry = Arrays.asList(paneerPantry, garlicPantry);
+
+        List<GroceryGroupingHelper.WeekGroceryCandidate> candidates =
+                GroceryGroupingHelper.prepareWeekGroceryCandidates(rawWeek, existingGrocery, pantry);
+
+        assertEquals(5, candidates.size());
+
+        // 1 & 2: NEW (Salt merged from 2 meals, 500ml Milk)
+        assertEquals(GroceryGroupingHelper.WeekCandidateStatus.NEW, candidates.get(0).status);
+        assertEquals("Salt", candidates.get(0).name);
+        assertEquals(2, candidates.get(0).mergedOccurrenceCount);
+        assertTrue(candidates.get(0).defaultChecked);
+
+        assertEquals(GroceryGroupingHelper.WeekCandidateStatus.NEW, candidates.get(1).status);
+        assertEquals("500ml Milk", candidates.get(1).name);
+        assertEquals(1, candidates.get(1).mergedOccurrenceCount);
+        assertTrue(candidates.get(1).defaultChecked);
+
+        // 3: UNCERTAIN_PANTRY (checked by default for easy review)
+        assertEquals(GroceryGroupingHelper.WeekCandidateStatus.UNCERTAIN_PANTRY, candidates.get(2).status);
+        assertEquals("1 tsp garlic powder", candidates.get(2).name);
+        assertEquals("Garlic", candidates.get(2).matchedDetail);
+        assertTrue(candidates.get(2).defaultChecked);
+
+        // 4: IN_PANTRY (unchecked by default)
+        assertEquals(GroceryGroupingHelper.WeekCandidateStatus.IN_PANTRY, candidates.get(3).status);
+        assertEquals("200g Paneer", candidates.get(3).name);
+        assertEquals("Paneer", candidates.get(3).matchedDetail);
+        assertFalse(candidates.get(3).defaultChecked);
+
+        // 5: ON_LIST (merged 2+1=3 Onions from week, plus 1 Onion on list -> 4 Onion preview)
+        assertEquals(GroceryGroupingHelper.WeekCandidateStatus.ON_LIST, candidates.get(4).status);
+        assertEquals("3 Onions", candidates.get(4).name);
+        assertEquals(2, candidates.get(4).mergedOccurrenceCount);
+        assertEquals("4 Onion", candidates.get(4).matchedDetail);
+        assertFalse(candidates.get(4).defaultChecked);
+    }
 }

@@ -514,7 +514,20 @@
     <string name="dialog_select_grocery_ingredients_title">जोड़ने के लिए सामग्री चुनें</string>
     <string name="action_add_selected">चयनित जोड़ें</string>
     <string name="label_ingredient_in_pantry_format">%1$s (पैंट्री में उपलब्ध)</string>
+    <string name="label_ingredient_maybe_in_pantry_format">%1$s (शायद पैंट्री में: %2$s)</string>
     <string name="label_ingredient_on_grocery_format">%1$s (सूची में पहले से)</string>
+    <string name="label_ingredient_on_grocery_merge_format">%1$s (सूची में → %2$s)</string>
+    <plurals name="label_ingredient_merged_meals_plurals">
+        <item quantity="one">%1$s · %2$d भोजन</item>
+        <item quantity="other">%1$s · %2$d भोजन</item>
+    </plurals>
+    <string name="dialog_week_grocery_hint">पैंट्री और सूची मिलान की समीक्षा करें। जोड़ने से पहले मात्रा बदलने के लिए संपादित करें पर टैप करें।</string>
+    <plurals name="dialog_week_grocery_dedup_hint">
+        <item quantity="one">भोजन में %1$d दोहराई गई सामग्री को मिलाया गया। मात्रा बदलने के लिए संपादित करें पर टैप करें।</item>
+        <item quantity="other">भोजन में %1$d दोहराई गई सामग्रियों को मिलाया गया। मात्रा बदलने के लिए संपादित करें पर टैप करें।</item>
+    </plurals>
+    <string name="dialog_edit_ingredient_title">सामग्री संपादित करें</string>
+    <string name="hint_ingredient_quantity_name">सामग्री और मात्रा</string>
     <string name="toast_no_ingredients_selected">कोई सामग्री नहीं चुनी गई।</string>
     <string name="action_copy_day">दिन कॉपी करें</string>
     <string name="dialog_copy_day_title">%1$s की योजना यहाँ कॉपी करें…</string>

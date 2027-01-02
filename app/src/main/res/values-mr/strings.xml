@@ -510,7 +510,20 @@
     <string name="dialog_select_grocery_ingredients_title">जोडण्यासाठी साहित्य निवडा</string>
     <string name="action_add_selected">निवडलेले जोडा</string>
     <string name="label_ingredient_in_pantry_format">%1$s (पँट्रीमध्ये उपलब्ध)</string>
+    <string name="label_ingredient_maybe_in_pantry_format">%1$s (कदाचित पँट्रीमध्ये: %2$s)</string>
     <string name="label_ingredient_on_grocery_format">%1$s (यादीत आधीच आहे)</string>
+    <string name="label_ingredient_on_grocery_merge_format">%1$s (यादीत → %2$s)</string>
+    <plurals name="label_ingredient_merged_meals_plurals">
+        <item quantity="one">%1$s · %2$d जेवण</item>
+        <item quantity="other">%1$s · %2$d जेवणे</item>
+    </plurals>
+    <string name="dialog_week_grocery_hint">पँट्री आणि यादीतील जुळण्या तपासा. जोडण्यापूर्वी प्रमाण बदलण्यासाठी संपादित करा वर टॅप करा.</string>
+    <plurals name="dialog_week_grocery_dedup_hint">
+        <item quantity="one">जेवणांमधील %1$d पुनरावृत्त साहित्य एकत्र केले. प्रमाण बदलण्यासाठी संपादित करा वर टॅप करा.</item>
+        <item quantity="other">जेवणांमधील %1$d पुनरावृत्त साहित्य एकत्र केले. प्रमाण बदलण्यासाठी संपादित करा वर टॅप करा.</item>
+    </plurals>
+    <string name="dialog_edit_ingredient_title">साहित्य संपादित करा</string>
+    <string name="hint_ingredient_quantity_name">साहित्य आणि प्रमाण</string>
     <string name="toast_no_ingredients_selected">कोणतेही साहित्य निवडले नाही.</string>
     <string name="action_copy_day">दिवस कॉपी करा</string>
     <string name="dialog_copy_day_title">%1$s चे वेळापत्रक येथे कॉपी करा…</string>

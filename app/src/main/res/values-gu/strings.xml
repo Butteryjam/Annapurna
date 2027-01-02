@@ -510,7 +510,20 @@
     <string name="dialog_select_grocery_ingredients_title">ઉમેરવા માટે સામગ્રી પસંદ કરો</string>
     <string name="action_add_selected">चयनित जोड़ें</string>
     <string name="label_ingredient_in_pantry_format">%1$s (पैंट्री में उपलब्ध)</string>
+    <string name="label_ingredient_maybe_in_pantry_format">%1$s (કદાચ પેન્ટ્રીમાં: %2$s)</string>
     <string name="label_ingredient_on_grocery_format">%1$s (सूची में पहले से)</string>
+    <string name="label_ingredient_on_grocery_merge_format">%1$s (યાદીમાં → %2$s)</string>
+    <plurals name="label_ingredient_merged_meals_plurals">
+        <item quantity="one">%1$s · %2$d ભોજન</item>
+        <item quantity="other">%1$s · %2$d ભોજન</item>
+    </plurals>
+    <string name="dialog_week_grocery_hint">પેન્ટ્રી અને યાદીના મેચ તપાસો. ઉમેરતા પહેલાં જથ્થો બદલવા માટે ફેરફાર કરો પર ટૅપ કરો.</string>
+    <plurals name="dialog_week_grocery_dedup_hint">
+        <item quantity="one">ભોજનમાં %1$d પુનરાવર્તિત સામગ્રી ભેગી કરી. જથ્થો બદલવા માટે ફેરફાર કરો પર ટૅપ કરો.</item>
+        <item quantity="other">ભોજનમાં %1$d પુનરાવર્તિત સામગ્રી ભેગી કરી. જથ્થો બદલવા માટે ફેરફાર કરો પર ટૅપ કરો.</item>
+    </plurals>
+    <string name="dialog_edit_ingredient_title">સામગ્રીમાં ફેરફાર કરો</string>
+    <string name="hint_ingredient_quantity_name">સામગ્રી અને જથ્થો</string>
     <string name="toast_no_ingredients_selected">कोई सामग्री नहीं चुनी गई।</string>
     <string name="action_copy_day">दिन कॉपी करें</string>
     <string name="dialog_copy_day_title">%1$s की योजना यहाँ कॉपी करें…</string>

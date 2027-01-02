@@ -10,9 +10,10 @@ import android.text.InputFilter;
 import android.text.TextWatcher;
 import android.text.InputType;
 import android.util.TypedValue;
-import android.view.View;
+import android.view.Gravity;import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ScrollView;
 import android.widget.LinearLayout;
@@ -1389,50 +1390,249 @@ public class MealPlannerActivity extends BaseActivity {
         if (!groceryGenerateInFlight.compareAndSet(false, true)) return;
         final String targetWeek = weekStartDate;
         diskExecutor.execute(() -> {
-          try {
-            List<MealPlanEntity> allPlans = db.mealPlanDao().getMealPlansForWeek(targetWeek);
-            if (allPlans.isEmpty()) {
-                runOnUiThread(() -> {
-                    if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(this, R.string.toast_no_meals_planned_week, Toast.LENGTH_SHORT).show();
-                    }
-                });
-                return;
-            }
+            try {
+                List<MealPlanEntity> allPlans = db.mealPlanDao().getMealPlansForWeek(targetWeek);
+                if (allPlans.isEmpty()) {
+                    groceryGenerateInFlight.set(false);
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed()) {
+                            Toast.makeText(this, R.string.toast_no_meals_planned_week, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    return;
+                }
 
-            List<GroceryItemEntity> itemsToAdd = new ArrayList<>();
-            for (MealPlanEntity plan : allPlans) {
-                RecipeEntity r = db.recipeDao().getRecipeByIdDirect(plan.getRecipeId());
-                if (r != null && r.getIngredients() != null && !r.getIngredients().trim().isEmpty()) {
-                    String[] lines = r.getIngredients().split("\n|,");
-                    for (String line : lines) {
-                        String clean = line.trim().replaceAll("^[\u2022\\-\\*]\\s*", "");
-                        if (!clean.isEmpty()) {
-                            itemsToAdd.add(new GroceryItemEntity(clean, plan.getRecipeName() + " (" + localizeDay(plan.getDayOfWeek()) + ")"));
+                List<GroceryItemEntity> rawItems = new ArrayList<>();
+                for (MealPlanEntity plan : allPlans) {
+                    RecipeEntity r = db.recipeDao().getRecipeByIdDirect(plan.getRecipeId());
+                    if (r != null && r.getIngredients() != null && !r.getIngredients().trim().isEmpty()) {
+                        String source = plan.getRecipeName() + " (" + localizeDay(plan.getDayOfWeek()) + ")";
+                        for (String clean : RecipeScalerUtil.parseIngredientLines(r.getIngredients())) {
+                            if (!clean.isEmpty()) {
+                                rawItems.add(new GroceryItemEntity(clean, source));
+                            }
                         }
                     }
                 }
+
+                if (rawItems.isEmpty()) {
+                    groceryGenerateInFlight.set(false);
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed()) {
+                            Toast.makeText(this, R.string.toast_no_ingredients_to_add, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    return;
+                }
+
+                List<GroceryItemEntity> existingGroceryItems = db.groceryDao().getAllGroceryItemsList();
+                List<PantryItemEntity> availablePantryItems = db.pantryDao().getAvailablePantryItemsList();
+                List<GroceryGroupingHelper.WeekGroceryCandidate> candidates =
+                        GroceryGroupingHelper.prepareWeekGroceryCandidates(
+                                rawItems, existingGroceryItems, availablePantryItems);
+
+                if (candidates.isEmpty()) {
+                    groceryGenerateInFlight.set(false);
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed()) {
+                            Toast.makeText(this, R.string.toast_no_ingredients_to_add, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    return;
+                }
+
+                final int combinedDuplicates = Math.max(0, rawItems.size() - candidates.size());
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        groceryGenerateInFlight.set(false);
+                        return;
+                    }
+                    showWeekGrocerySelectionDialog(candidates, combinedDuplicates);
+                });
+            } catch (RuntimeException e) {
+                groceryGenerateInFlight.set(false);
             }
+        });
+    }
 
-            GroceryRepository.AddResult addResult =
-                    new GroceryRepository(db).addOrMerge(itemsToAdd);
+    private void showWeekGrocerySelectionDialog(
+            List<GroceryGroupingHelper.WeekGroceryCandidate> candidates,
+            int combinedDuplicates) {
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (16 * density);
+        int smallPad = (int) (8 * density);
 
-            final int addedCount = addResult.changedCount();
-            runOnUiThread(() -> {
-                if (isFinishing() || isDestroyed()) return;
-                String message = getResources().getQuantityString(
-                        R.plurals.dialog_grocery_generated_plurals, addedCount, addedCount);
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.dialog_grocery_generated_title)
-                        .setMessage(message)
-                        .setPositiveButton(R.string.action_view_grocery_list, (dialog, which) ->
-                                startActivity(new Intent(this, GroceryListActivity.class)))
-                        .setNegativeButton(R.string.action_ok, null)
-                        .show();
-            });
-          } finally {
-            groceryGenerateInFlight.set(false);
-          }
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(pad, smallPad, pad, 0);
+
+        TextView hintView = new TextView(this);
+        hintView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        hintView.setPadding(0, 0, 0, smallPad);
+        if (combinedDuplicates > 0) {
+            hintView.setText(getResources().getQuantityString(
+                    R.plurals.dialog_week_grocery_dedup_hint, combinedDuplicates, combinedDuplicates));
+        } else {
+            hintView.setText(R.string.dialog_week_grocery_hint);
+        }
+        container.addView(hintView);
+
+        String[] editableNames = new String[candidates.size()];
+        boolean[] checked = new boolean[candidates.size()];
+
+        for (int i = 0; i < candidates.size(); i++) {
+            final int index = i;
+            GroceryGroupingHelper.WeekGroceryCandidate candidate = candidates.get(i);
+            editableNames[i] = candidate.name;
+            checked[i] = candidate.defaultChecked;
+
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+
+            CheckBox checkBox = new CheckBox(this);
+            checkBox.setChecked(checked[i]);
+            checkBox.setText(formatWeekCandidateLabel(candidate, editableNames[i]));
+            checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> checked[index] = isChecked);
+            LinearLayout.LayoutParams checkParams = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            row.addView(checkBox, checkParams);
+
+            MaterialButton editButton = new MaterialButton(
+                    this, null, androidx.appcompat.R.attr.borderlessButtonStyle);
+            editButton.setText(R.string.action_edit);
+            editButton.setOnClickListener(v -> showEditWeekIngredientDialog(
+                    editableNames[index],
+                    updated -> {
+                        editableNames[index] = updated;
+                        checked[index] = true;
+                        checkBox.setChecked(true);
+                        checkBox.setText(formatWeekCandidateLabel(candidate, updated));
+                    }));
+            row.addView(editButton);
+
+            container.addView(row);
+        }
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(container);
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_select_grocery_ingredients_title)
+                .setView(scroll)
+                .setPositiveButton(R.string.action_add_selected, (dialog, which) -> {
+                    List<GroceryItemEntity> selectedItems = new ArrayList<>();
+                    for (int i = 0; i < candidates.size(); i++) {
+                        if (checked[i]) {
+                            String name = editableNames[i] == null ? "" : editableNames[i].trim();
+                            if (!name.isEmpty()) {
+                                selectedItems.add(new GroceryItemEntity(name, candidates.get(i).source));
+                            }
+                        }
+                    }
+                    if (selectedItems.isEmpty()) {
+                        groceryGenerateInFlight.set(false);
+                        Toast.makeText(this, R.string.toast_no_ingredients_selected, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    insertWeekGrocerySelection(selectedItems);
+                })
+                .setNegativeButton(R.string.action_cancel,
+                        (dialog, which) -> groceryGenerateInFlight.set(false))
+                .setOnCancelListener(dialog -> groceryGenerateInFlight.set(false))
+                .show();
+    }
+
+    private String formatWeekCandidateLabel(
+            GroceryGroupingHelper.WeekGroceryCandidate candidate,
+            String displayName) {
+        String baseLabel = displayName;
+        if (candidate.mergedOccurrenceCount > 1) {
+            baseLabel = getResources().getQuantityString(
+                    R.plurals.label_ingredient_merged_meals_plurals,
+                    candidate.mergedOccurrenceCount,
+                    displayName,
+                    candidate.mergedOccurrenceCount);
+        }
+        switch (candidate.status) {
+            case ON_LIST:
+                if (candidate.matchedDetail != null && !candidate.matchedDetail.isEmpty()) {
+                    return getString(R.string.label_ingredient_on_grocery_merge_format,
+                            baseLabel, candidate.matchedDetail);
+                }
+                return getString(R.string.label_ingredient_on_grocery_format, baseLabel);
+            case IN_PANTRY:
+                return getString(R.string.label_ingredient_in_pantry_format, baseLabel);
+            case UNCERTAIN_PANTRY:
+                return getString(R.string.label_ingredient_maybe_in_pantry_format,
+                        baseLabel, candidate.matchedDetail != null ? candidate.matchedDetail : "");
+            case NEW:
+            default:
+                return baseLabel;
+        }
+    }
+
+    private interface OnIngredientEditedListener {
+        void onEdited(String updatedName);
+    }
+
+    private void showEditWeekIngredientDialog(
+            String currentName,
+            OnIngredientEditedListener listener) {
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (16 * density);
+
+        TextInputLayout inputLayout = new TextInputLayout(this);
+        inputLayout.setHint(getString(R.string.hint_ingredient_quantity_name));
+        TextInputEditText editText = new TextInputEditText(this);
+        editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        editText.setText(currentName);
+        if (currentName != null) {
+            editText.setSelection(currentName.length());
+        }
+        inputLayout.addView(editText);
+
+        LinearLayout wrapper = new LinearLayout(this);
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        wrapper.setPadding(pad, pad / 2, pad, 0);
+        wrapper.addView(inputLayout);
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_edit_ingredient_title)
+                .setView(wrapper)
+                .setPositiveButton(R.string.action_save, (d, w) -> {
+                    String updated = editText.getText() == null
+                            ? "" : editText.getText().toString().trim();
+                    if (!updated.isEmpty()) {
+                        listener.onEdited(updated);
+                    }
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void insertWeekGrocerySelection(List<GroceryItemEntity> selectedItems) {
+        diskExecutor.execute(() -> {
+            try {
+                GroceryRepository.AddResult addResult =
+                        new GroceryRepository(db).addOrMerge(selectedItems);
+
+                final int addedCount = addResult.changedCount();
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    String message = getResources().getQuantityString(
+                            R.plurals.dialog_grocery_generated_plurals, addedCount, addedCount);
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.dialog_grocery_generated_title)
+                            .setMessage(message)
+                            .setPositiveButton(R.string.action_view_grocery_list, (dialog, which) ->
+                                    startActivity(new Intent(this, GroceryListActivity.class)))
+                            .setNegativeButton(R.string.action_ok, null)
+                            .show();
+                });
+            } finally {
+                groceryGenerateInFlight.set(false);
+            }
         });
     }
 

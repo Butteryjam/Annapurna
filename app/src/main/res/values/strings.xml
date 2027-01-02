@@ -523,7 +523,20 @@
     <string name="dialog_select_grocery_ingredients_title">Select Ingredients to Add</string>
     <string name="action_add_selected">Add Selected</string>
     <string name="label_ingredient_in_pantry_format">%1$s (in pantry)</string>
+    <string name="label_ingredient_maybe_in_pantry_format">%1$s (maybe in pantry: %2$s)</string>
     <string name="label_ingredient_on_grocery_format">%1$s (on list)</string>
+    <string name="label_ingredient_on_grocery_merge_format">%1$s (on list → %2$s)</string>
+    <plurals name="label_ingredient_merged_meals_plurals">
+        <item quantity="one">%1$s · %2$d meal</item>
+        <item quantity="other">%1$s · %2$d meals</item>
+    </plurals>
+    <string name="dialog_week_grocery_hint">Review pantry and list matches. Tap Edit to adjust quantities before adding.</string>
+    <plurals name="dialog_week_grocery_dedup_hint">
+        <item quantity="one">Combined %1$d repeated ingredient across meals. Tap Edit to adjust quantities.</item>
+        <item quantity="other">Combined %1$d repeated ingredients across meals. Tap Edit to adjust quantities.</item>
+    </plurals>
+    <string name="dialog_edit_ingredient_title">Edit Ingredient</string>
+    <string name="hint_ingredient_quantity_name">Ingredient and quantity</string>
     <string name="toast_no_ingredients_selected">No ingredients selected.</string>
     <string name="action_copy_day">Copy Day</string>
     <string name="dialog_copy_day_title">Copy %1$s\'s Plan to…</string>
