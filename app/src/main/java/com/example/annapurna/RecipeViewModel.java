@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 import java.util.List;
+import java.util.Set;
 
 public class RecipeViewModel extends AndroidViewModel {
 
@@ -89,6 +90,11 @@ public class RecipeViewModel extends AndroidViewModel {
     public LiveData<List<RecipeLabelEntity>> getLabelsForRecipe(int recipeId) {
         return repository.getLabelsForRecipe(recipeId);
     }
+    public void addToCollection(Set<Integer> recipeIds, int labelId, String newName,
+                                RecipeRepository.CollectionCallback callback) {
+        repository.addToCollection(recipeIds, labelId, newName, callback);
+    }
+
     public void createLabel(String name) { repository.createLabel(name); }
     public void renameLabel(int labelId, String name) { repository.renameLabel(labelId, name); }
     public void addRecipesToLabel(int labelId, List<Integer> recipeIds) {repository.addRecipesToLabel(labelId, recipeIds);}

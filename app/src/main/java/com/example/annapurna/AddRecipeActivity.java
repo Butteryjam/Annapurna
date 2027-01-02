@@ -222,10 +222,18 @@ public class AddRecipeActivity extends BaseActivity {
         }
 
         if (recipeId != -1) {
+            binding.btnPasteRecipeText.setVisibility(View.GONE);
             binding.txtAddRecipeTitle.setText(R.string.title_edit_recipe);
             binding.btnSaveRecipe.setText(R.string.action_update_recipe);
             loadExistingRecipe(recipeId);
-        } else if (!restoredForm) {
+        } else {
+            binding.btnPasteRecipeText.setOnClickListener(v ->
+                    RecipeTextImportDialogHelper.showInputDialog(this, (title, ingredients, instructions) -> {
+                        binding.editRecipeName.setText(title);
+                        binding.editIngredients.setText(ingredients);
+                        binding.editInstructions.setText(instructions);
+                    }));
+        }  if (recipeId == -1 && !restoredForm) {
             binding.editServings.setText(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS));
             handleIncomingSharedText(getIntent());
             maybeOfferDraftRecovery(getIntent());
@@ -240,7 +248,7 @@ public class AddRecipeActivity extends BaseActivity {
         });
         binding.btnBack.setOnClickListener(v -> attemptExitWithUnsavedCheck());
         binding.btnSaveRecipe.setOnClickListener(v -> saveRecipe());
-        
+
         binding.btnReorderIngredients.setOnClickListener(v -> RecipeLineReorderDialog.show(
                 this, getString(R.string.recipe_reorder_ingredients), safeText(binding.editIngredients),
                 reordered -> binding.editIngredients.setText(reordered)));
@@ -1037,13 +1045,11 @@ public class AddRecipeActivity extends BaseActivity {
         if ("text/plain".equals(type) || "text/html".equals(type)) {
             String sharedText = ReliabilityAndStorageUtil.sanitizeIncomingShareText(rawShared);
             if (!sharedText.isEmpty()) {
-                if (LinkParserUtil.isUnsupportedSocialUrl(sharedText)) {
-                    binding.editVideoUrl.setText(LinkParserUtil.extractUrl(sharedText));
-                    return;
-                }
-                java.util.List<String> allUrls = LinkParserUtil.extractAllUrls(sharedText);
+                List<String> allUrls = LinkParserUtil.extractAllUrls(sharedText);
                 if (allUrls.size() >= 2) {
                     showMultiUrlPicker(allUrls, true);
+                } else if (LinkParserUtil.isUnsupportedSocialUrl(sharedText)) {
+                    binding.editVideoUrl.setText(LinkParserUtil.extractUrl(sharedText));
                 } else {
                     String extractedUrl = LinkParserUtil.normalizeWebUrl(sharedText);
                     if (extractedUrl.startsWith("https://") || extractedUrl.startsWith("http://")) {

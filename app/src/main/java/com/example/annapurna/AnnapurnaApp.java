@@ -20,6 +20,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AnnapurnaApp extends Application {
+    private static final String TAG = "AnnapurnaApp";
     public static final String CHANNEL_ID_TIMER = "annapurna_cooking_timer";
     public static final int CHANNEL_NAME_TIMER = R.string.notification_channel_timer_name;
 
@@ -61,7 +62,7 @@ public class AnnapurnaApp extends Application {
                 }
             });
         } catch (Exception e) {
-            AppLog.warn("AnnapurnaApp", "Network callback unavailable", e);
+            AppLog.warn(TAG, "Network callback unavailable", e);
         }
     }
 

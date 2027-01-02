@@ -11,6 +11,8 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.IdlingRegistry;
@@ -22,6 +24,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -38,6 +43,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 /**
@@ -84,6 +90,56 @@ public class CoreFlowsUiTest {
             onView(withId(R.id.chipFavorites)).check(matches(isChecked()));
             onView(withId(R.id.chipAll)).perform(click());
             onView(withId(R.id.chipAll)).check(matches(isChecked()));
+        }
+    }
+
+    @Test
+    public void marathiSelection_seedsLocalizedRecipesAndKeepsCanonicalCategoryFiltering()
+            throws Exception {
+        resetLanguage();
+        Set<Integer> recipeIdsBeforeTest = getRecipeIds();
+        Set<String> starterNames = new HashSet<>();
+        for (RecipeEntity recipe : SampleRecipeSeeder.createStarterRecipes(
+                LanguageHelper.LANGUAGE_MARATHI)) {
+            starterNames.add(recipe.getName());
+        }
+
+        try {
+            try (ActivityScenario<SettingsActivity> ignored =
+                         ActivityScenario.launch(SettingsActivity.class)) {
+                onView(withId(R.id.rbLanguageMarathi)).perform(click());
+                onView(withId(R.id.rbLanguageMarathi)).check(matches(isChecked()));
+                onView(withId(R.id.btnLoadSamples))
+                        .perform(scrollTo())
+                        .check(matches(withText("नमुना प्रारंभिक पाककृती जोडा")))
+                        .perform(click());
+                onView(withText("प्रारंभिक पाककृती जोडा")).check(matches(isDisplayed()));
+                onView(withText("पाककृती जोडा")).perform(click());
+                waitForRecipeInDatabase("आजीची डाळ तडका");
+            }
+
+            RecipeEntity localizedDal = getRecipeNamed("आजीची डाळ तडका");
+            assertNotNull("Marathi starter recipe should be inserted", localizedDal);
+            assertTrue("Starter ingredients should be inserted with the localized recipe",
+                    localizedDal.getIngredients().contains("Toor Dal"));
+
+            try (ActivityScenario<MainActivity> scenario =
+                         ActivityScenario.launch(MainActivity.class)) {
+                waitForViewText(scenario, "आजीची डाळ तडका");
+                onView(withId(R.id.chipAll))
+                        .check(matches(withText(containsString("सर्व"))));
+                onView(withId(R.id.chipBreakfast))
+                        .check(matches(withText(containsString("नाश्ता"))));
+
+                scenario.onActivity(activity ->
+                        activity.findViewById(R.id.chipBreakfast).performClick());
+                onView(withId(R.id.chipBreakfast)).check(matches(isChecked()));
+                onView(withText("आलू पराठा")).check(matches(isDisplayed()));
+                onView(withText("आजीची डाळ तडका")).check(matches(not(isDisplayed())));
+            }
+        } finally {
+            deleteNewStarterRecipes(recipeIdsBeforeTest, starterNames);
+            resetLanguage();
         }
     }
 
@@ -226,6 +282,100 @@ public class CoreFlowsUiTest {
 
     private AppDatabase database() {
         return AppDatabase.getInstance(ApplicationProvider.getApplicationContext());
+    }
+
+    private Set<Integer> getRecipeIds() throws InterruptedException {
+        Set<Integer> ids = Collections.synchronizedSet(new HashSet<>());
+        runOnBackgroundThread(() -> {
+            for (RecipeEntity recipe : database().recipeDao().getAllRecipesList()) {
+                ids.add(recipe.getId());
+            }
+        });
+        return ids;
+    }
+
+    private RecipeEntity getRecipeNamed(String name) throws InterruptedException {
+        AtomicReference<RecipeEntity> result = new AtomicReference<>();
+        runOnBackgroundThread(() -> {
+            for (RecipeEntity recipe : database().recipeDao().getAllRecipesList()) {
+                if (name.equals(recipe.getName())) {
+                    result.set(recipe);
+                    return;
+                }
+            }
+        });
+        return result.get();
+    }
+
+    private void deleteNewStarterRecipes(Set<Integer> existingIds, Set<String> starterNames)
+            throws InterruptedException {
+        runOnBackgroundThread(() -> {
+            java.util.List<Integer> insertedIds = new java.util.ArrayList<>();
+            for (RecipeEntity recipe : database().recipeDao().getAllRecipesList()) {
+                if (!existingIds.contains(recipe.getId())
+                        && starterNames.contains(recipe.getName())) {
+                    insertedIds.add(recipe.getId());
+                }
+            }
+            if (!insertedIds.isEmpty()) {
+                database().recipeDao().deleteRecipesByIds(insertedIds);
+            }
+        });
+    }
+
+    private void waitForRecipeInDatabase(String name) {
+        AtomicBoolean finished = new AtomicBoolean();
+        AtomicBoolean found = new AtomicBoolean();
+        AtomicReference<Throwable> failure = new AtomicReference<>();
+        Thread waiter = new Thread(() -> {
+            long deadline = System.currentTimeMillis() + 30_000;
+            try {
+                while (System.currentTimeMillis() < deadline) {
+                    for (RecipeEntity recipe : database().recipeDao().getAllRecipesList()) {
+                        if (name.equals(recipe.getName())) {
+                            found.set(true);
+                            return;
+                        }
+                    }
+                    Thread.sleep(100);
+                }
+                failure.set(new AssertionError("Timed out waiting for seeded recipe: " + name));
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                failure.set(exception);
+            } catch (RuntimeException exception) {
+                failure.set(exception);
+            } finally {
+                finished.set(true);
+            }
+        }, "wait-for-seeded-recipe");
+        waiter.setDaemon(true);
+        waiter.start();
+
+        IdlingResource resource = new ConditionIdlingResource(
+                "seeded recipe: " + name, finished::get);
+        IdlingRegistry.getInstance().register(resource);
+        try {
+            onView(withId(android.R.id.content)).check(matches(isDisplayed()));
+        } finally {
+            IdlingRegistry.getInstance().unregister(resource);
+        }
+        try {
+            waiter.join();
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            throw new AssertionError("Interrupted while waiting for recipe seeding", exception);
+        }
+        if (failure.get() != null) {
+            throw new AssertionError("Recipe seeding did not complete successfully", failure.get());
+        }
+        assertTrue("Seeded recipe should be present", found.get());
+    }
+
+    private void resetLanguage() {
+        Context context = ApplicationProvider.getApplicationContext();
+        LanguageHelper.saveAndApplyLanguage(context, LanguageHelper.LANGUAGE_SYSTEM);
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList());
     }
 
     /** Room forbids main-thread queries; run the work and wait for it to finish. */

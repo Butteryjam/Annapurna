@@ -28,7 +28,7 @@ public final class ReceiptPhotoOcrHelper {
         public final AtomicBoolean cancelled;
 
         public ScanOptions() {
-            this(0, ReceiptImageProcessorUtil.ContrastPreset.MEDIUM, false, null, null);
+            this(0, ReceiptImageProcessorUtil.ContrastPreset.MEDIUM, true, null, null);
         }
 
         public ScanOptions(

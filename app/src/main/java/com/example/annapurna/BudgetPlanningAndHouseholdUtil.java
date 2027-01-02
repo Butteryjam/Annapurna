@@ -23,6 +23,7 @@ import java.util.Map;
  */
 public final class BudgetPlanningAndHouseholdUtil {
 
+    private static final String TAG = "FridgeShelf";
     private static final String PREFS_FRIDGE = "leftover_fridge_shelf";
     private static final String KEY_LEFTOVERS = "items_v1";
 
@@ -181,7 +182,7 @@ public final class BudgetPlanningAndHouseholdUtil {
                 }
             }
         } catch (Exception e) {
-            AppLog.warn("FridgeShelf", "Corrupt leftovers JSON", e);
+            AppLog.warn(TAG, "Corrupt leftovers JSON", e);
         }
         return out;
     }
@@ -196,7 +197,7 @@ public final class BudgetPlanningAndHouseholdUtil {
                 o.put("days", e.bestWithinDays);
                 arr.put(o);
             } catch (Exception ex) {
-                AppLog.warn("FridgeShelf", "Failed saving leftover entry", ex);
+                AppLog.warn(TAG, "Failed saving leftover entry", ex);
             }
         }
         context.getSharedPreferences(PREFS_FRIDGE, Context.MODE_PRIVATE)

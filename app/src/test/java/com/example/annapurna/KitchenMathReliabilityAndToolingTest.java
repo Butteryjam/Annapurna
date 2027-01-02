@@ -75,7 +75,7 @@ public class KitchenMathReliabilityAndToolingTest {
                 context.getCacheDir(), 1024, 512, 512);
         assertTrue(ReliabilityAndStorageUtil.hasEnoughFreeSpace(context.getCacheDir(), 1024L));
         assertTrue(ReliabilityAndStorageUtil.computeStorageBreakdown(context)
-                .summaryText().contains("Total:"));
+                .summaryText(context).contains("Total:"));
 
         File goodZip = new File(context.getCacheDir(), "dry_run_ok.zip");
         try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(goodZip))) {

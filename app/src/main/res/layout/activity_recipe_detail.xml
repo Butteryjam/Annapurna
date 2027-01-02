@@ -724,6 +724,14 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Quick portion sizes; the chips are added in RecipeDetailActivity -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupPortions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:singleSelection="true" />
+
                 <!-- Ingredients Checklist -->
                 <TextView
                     android:id="@+id/lblIngredients"

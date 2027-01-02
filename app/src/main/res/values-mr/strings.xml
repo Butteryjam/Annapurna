@@ -51,7 +51,7 @@
     <string name="empty_recipes_subtitle">तुमचे पाककृती संग्रहालय रिकामे आहे. तुमची पहिली कौटुंबिक पाककृती जतन करण्यासाठी खाली टॅप करा!</string>
     <string name="empty_filtered_title">जुळणाऱ्या पाककृती नाहीत</string>
     <string name="empty_filtered_subtitle">कृपया तुमचा शोध किंवा श्रेणी फिल्टर साफ करून पहा.</string>
-    <string name="action_add_first_recipe">तुमची पहिली पाककृती जोडा</string> <string name="action_clear_filters">शोध आणि फिल्टर साफ करा</string>
+    <string name="action_add_first_recipe">तुमची पहिली पाककृती जोडा</string>
     <string name="label_by_chef">%1$s कडून</string>
     <string name="desc_sort_recipes">पाककृती क्रमवारी लावा</string>
     <string name="desc_surprise_me">यादृच्छिक पाककृती निवडा</string>
@@ -68,6 +68,8 @@
     <string name="theme_mode_light">लाइट मोड</string>
     <string name="theme_mode_dark">डार्क मोड</string>
     <string name="theme_mode_system">सिस्टम थीम</string>
+    <string name="toast_switched_theme">%1$s वर बदलले</string>
+    <string name="desc_toggle_theme">थीम बदला</string>
 
     <!-- New / Edit Recipe Screen -->
     <string name="title_new_recipe">नवीन पाककृती</string>
@@ -177,6 +179,11 @@
     <string name="action_pause">थांबवा</string>
     <string name="action_reset">रीसेट</string>
     <string name="label_serving_size">सर्व्हिंग प्रमाण:</string>
+    <string name="portion_multiplier_half">0.5x</string>
+    <string name="portion_multiplier_1x">1x</string>
+    <string name="portion_multiplier_2x">2x</string>
+    <string name="portion_multiplier_3x">3x</string>
+    <string name="desc_portion_multiplier">वाढपाचा आकार: %1$s</string>
     <string name="action_scale_by_available">उपलब्ध प्रमाणानुसार स्केल करा</string>
     <string name="dialog_scale_by_available_title">उपलब्ध घटकानुसार स्केल करा</string>
     <string name="dialog_scale_by_available_pick">तुमच्याकडे ठराविक प्रमाणात असलेला घटक निवडा.</string>
@@ -255,6 +262,7 @@
     <string name="toast_ingredients_copy_failed">साहित्य कॉपी करण्यात अयशस्वी</string>
     <string name="dialog_share_export_title">पाककृती शेअर किंवा निर्यात करा</string>
     <string name="option_share_plain_text">साधा मजकूर म्हणून शेअर करा</string>
+    <string name="option_share_image">प्रतिमा म्हणून शेअर करा</string>
     <string name="option_share_markdown">Markdown म्हणून शेअर करा</string>
     <string name="option_export_markdown">Markdown फाइल (.md) जतन करा</string>
     <string name="option_export_html">प्रिंट करण्यायोग्य HTML (.html) जतन करा</string>
@@ -282,6 +290,14 @@
     <string name="label_source_prefix">स्रोत: %1$s</string>
     <string name="toast_item_added">वस्तू जोडली</string>
     <string name="toast_cleared_purchased">खरेदी केलेल्या वस्तू काढल्या</string>
+    <string name="dialog_clear_purchased_message">या वस्तू पँट्रीमध्येही जोडायच्या आहेत का? आधीपासून असलेल्या वस्तू वगळल्या जातील.</string>
+    <string name="action_clear_and_add_to_pantry">काढा आणि पँट्रीमध्ये जोडा</string>
+    <string name="action_clear_only">फक्त काढा</string>
+    <string name="toast_cleared_purchased_already_in_pantry">खरेदी केलेल्या वस्तू काढल्या. सर्व आधीच पँट्रीमध्ये होत्या.</string>
+    <plurals name="toast_cleared_purchased_to_pantry_plurals">
+        <item quantity="one">खरेदी केलेल्या वस्तू काढल्या. पँट्रीमध्ये %1$d वस्तू जोडली.</item>
+        <item quantity="other">खरेदी केलेल्या वस्तू काढल्या. पँट्रीमध्ये %1$d वस्तू जोडल्या.</item>
+    </plurals>
     <string name="dialog_clear_grocery_title">खरेदी यादी साफ करा</string>
     <string name="dialog_clear_grocery_message">तुम्हाला खात्री आहे की तुम्ही किराणा यादीतील सर्व वस्तू हटवू इच्छिता?</string>
     <string name="toast_shopping_list_cleared">खरेदी यादी साफ झाली</string>
@@ -297,7 +313,6 @@
         <item quantity="other">पँट्रीमधून %1$d एक्सपायर झालेल्या वस्तू काढल्या</item>
     </plurals>
     <string name="dialog_manage_pantry_title">पँट्री साहित्य व्यवस्थापन</string>
-    <string name="action_import_from_bill">बिलातून आयात करा</string>
     <string name="action_what_can_i_cook">मी काय बनवू शकतो?</string>
     <string name="hint_pantry_item">पँट्री वस्तू (उदा. हळद, मीठ, तांदूळ)</string>
     <string name="pantry_dialog_hint">\'पँट्री तपासा\' वर टॅप केल्यावर पँट्रीतील वस्तू आपोआप खूण केल्या जातात.</string>
@@ -485,6 +500,8 @@
     <string name="action_duplicate">प्रत तयार करा</string>
     <string name="duplicate_recipe_name_format">%1$s (प्रत)</string>
     <string name="toast_recipe_duplicated">प्रत तयार केली: %1$s</string>
+    <string name="toast_recipe_duplicate_failed">या पाककृतीची प्रत तयार करता आली नाही. कृपया पुन्हा प्रयत्न करा.</string>
+    <string name="desc_recipe_options">%1$s पाककृतीसाठी पर्याय</string>
     <string name="notification_channel_timer_name">स्वयंपाक टाइमर</string>
     <string name="notification_channel_timer_desc">पाककृतीचा काउंटडाउन टाइमर पूर्ण झाल्यावर सूचना देते</string>
     <string name="timer_notification_title">टाइमर पूर्ण झाला!</string>
@@ -503,6 +520,30 @@
     <string name="dialog_copy_week_entry">%1$s, %2$s: %3$s</string>
     <string name="dialog_copy_week_conflict">%1$s, %2$s: %3$s ठेवा किंवा त्याऐवजी %4$s ठेवा</string>
     <string name="action_copy_week">आठवडा कॉपी करा</string>
+    <string name="action_weekly_templates">साप्ताहिक टेम्पलेट</string>
+    <string name="action_save_week_template">हा आठवडा जतन करा</string>
+    <string name="empty_weekly_templates">अजून कोणतेही टेम्पलेट जतन केलेले नाही. आठवड्याचे नियोजन करा आणि पुन्हा वापरण्यासाठी ते येथे जतन करा.</string>
+    <string name="hint_template_name">टेम्पलेटचे नाव</string>
+    <string name="error_template_name_required">टेम्पलेटचे नाव टाका</string>
+    <string name="action_replace_template">बदला</string>
+    <string name="dialog_replace_template_message">%1$s नावाचे टेम्पलेट आधीपासून आहे. ते बदलायचे का?</string>
+    <string name="dialog_delete_template_message">हे टेम्पलेट हटवायचे का? तुमची नियोजित जेवणे बदलणार नाहीत.</string>
+    <string name="toast_template_saved">टेम्पलेट %1$s जतन केले</string>
+    <string name="toast_template_deleted">टेम्पलेट %1$s हटवले</string>
+    <string name="toast_template_applied">टेम्पलेट %1$s लागू केले</string>
+    <string name="toast_template_recipes_deleted">या टेम्पलेटमधील सर्व पाककृती हटवल्या आहेत. तुमच्या आठवड्यात बदल केलेला नाही.</string>
+    <plurals name="weekly_template_meals">
+        <item quantity="one">%1$d जेवण</item>
+        <item quantity="other">%1$d जेवणे</item>
+    </plurals>
+    <plurals name="dialog_apply_template_conflict">
+        <item quantity="one">या आठवड्यात आधीच %1$d जेवण नियोजित आहे. हे टेम्पलेट लागू केल्यास ते बदलले जाईल.</item>
+        <item quantity="other">या आठवड्यात आधीच %1$d जेवणे नियोजित आहेत. हे टेम्पलेट लागू केल्यास ती बदलली जातील.</item>
+    </plurals>
+    <plurals name="toast_template_applied_skipped">
+        <item quantity="one">टेम्पलेट %2$s लागू केले. पाककृती हटवल्यामुळे %1$d जेवण वगळले.</item>
+        <item quantity="other">टेम्पलेट %2$s लागू केले. पाककृती हटवल्यामुळे %1$d जेवणे वगळली.</item>
+    </plurals>
     <string name="action_copy_to_empty_slots">रिकाम्या वेळांमध्ये कॉपी करा</string>
     <string name="action_overwrite_meals">यादीतील जेवणे बदला</string>
     <string name="toast_week_copy_complete">मागील आठवड्यातून %1$d जेवणे कॉपी केली.</string>
@@ -519,7 +560,17 @@
     <string name="detail_pane_placeholder">येथे पाहण्यासाठी पाककृती निवडा</string>
     <string name="action_open_full_recipe">संपूर्ण पाककृती उघडा</string>
     <string name="hint_recipe_labels">लेबल (स्वल्पविरामाने वेगळे, उदा. सण, मुलांचे आवडते)</string>
-    <string name="cat_all_labels">सर्व लेबल</string>
+    <string name="action_select_recipes">पाककृती निवडा</string>
+    <plurals name="recipes_selected_count">
+        <item quantity="one">%1$d निवडली</item>
+        <item quantity="other">%1$d निवडल्या</item>
+    </plurals>
+    <string name="action_add_to_collection">संग्रहात जोडा</string>
+    <string name="action_create_collection">नवीन संग्रह तयार करा</string>
+    <string name="hint_collection_name">संग्रहाचे नाव</string>
+    <string name="error_collection_name">स्वल्पविराम न वापरता नाव लिहा.</string>
+    <string name="collection_result">%1$d जोडल्या, %2$d वगळल्या</string>
+    <string name="collection_add_failed">पाककृती जोडता आल्या नाहीत. पुन्हा प्रयत्न करा.</string>
     <string name="action_manage_labels">लेबल व्यवस्थापित करा</string>
     <string name="action_add_label">लेबल जोडा</string>
     <string name="dialog_add_label_title">लेबल जोडा</string>
@@ -530,6 +581,7 @@
     <string name="dialog_delete_label_message">"%1$s" लेबल हटवायचे? या लेबलच्या रेसिपी तशाच राहतील.</string>
     <string name="toast_label_name_required">लेबलचे नाव टाका.</string>
     <!-- Accessibility: core flows -->
+    <string name="desc_theme_current">थीम: %1$s. थीम बदला</string>
     <string name="desc_sort_recipes_current">पाककृती क्रमवारी लावा. सध्याचे: %1$s</string>
     <string name="desc_sort_grocery_current">किराणा यादी क्रमवारी लावा. सध्याचे: %1$s</string>
     <string name="announce_sort_changed">%1$s नुसार क्रमवारी लावली</string>
@@ -608,9 +660,14 @@
     <string name="pantry_expiry_clear_date">एक्सपायरी तारीख काढा</string>
     <string name="pantry_expiry_date_format">%1$s रोजी एक्सपायर होईल</string>
     <string name="pantry_expiry_expired_format">%1$s रोजी एक्सपायर झाले</string>
+    <string name="pantry_expiry_line_format">%1$s — %2$s</string>
     <string name="desc_set_pantry_expiry">%1$s ची एक्सपायरी तारीख सेट करा किंवा बदला</string>
     <string name="desc_edit_pantry_stock">%1$s साठी साठा बदला</string>
     <string name="desc_clear_pantry_expiry">%1$s ची एक्सपायरी तारीख काढा</string>
+    <string name="pantry_expiry_preset_3_days">3 दिवस</string>
+    <string name="pantry_expiry_preset_1_week">1 आठवडा</string>
+    <string name="pantry_expiry_preset_1_month">1 महिना</string>
+    <string name="desc_pantry_expiry_preset">एक्सपायरी तारीख सेट करा: %1$s</string>
     <string name="settings_backup_reminder_label">बॅकअपची आठवण करून द्या</string>
     <string name="settings_backup_reminder_summary">तुम्ही निवडलेल्या कालावधीत बॅकअप निर्यात केला नसेल तर आठवण मिळवा.</string>
     <string name="settings_backup_last_never">शेवटचा बॅकअप: कधीही नाही</string>
@@ -627,6 +684,7 @@
     <string name="notification_channel_backup_desc">तुमच्या पाककृतींचा बॅकअप निर्यात करण्याची आठवण करून देते</string>
     <string name="backup_reminder_notification_title">तुमच्या पाककृतींचा बॅकअप घेण्याची वेळ</string>
     <string name="backup_reminder_notification_body">तुमच्या शेवटच्या बॅकअपला बराच वेळ झाला आहे. सेटिंग्जमधून बॅकअप निर्यात करण्यासाठी टॅप करा.</string>
+    <string name="action_backup_reminder_snooze">स्नूझ करा</string>
     <string name="settings_language_header">भाषा</string>
     <string name="language_system">सिस्टमची भाषा</string>
     <string name="language_english">English (इंग्रजी)</string>
@@ -971,12 +1029,12 @@
     <string name="add_recipe_draft_resume">पुढे चालू ठेवा</string>
     <string name="add_recipe_draft_discard">काढून टाका</string>
     <string name="settings_storage_breakdown_title">स्थानिक स्टोरेज तपशील</string>
+    <string name="settings_storage_breakdown_message">थंबनेल: %1$.2f MB\nव्हिडिओ: %2$.2f MB\nकॅशे: %3$.2f MB\nएकूण: %4$.2f MB</string>
     <string name="kitchen_tools_opt_math_guides">स्वयंपाक गणित आणि पेय प्रमाण</string>
     <string name="toast_translation_completed_truncated">भाषांतर पूर्ण झाले (बजेट मर्यादेमुळे संक्षिप्त केले).</string>
     <string name="toast_translation_updated">भाषांतर अद्ययावत केले.</string>
     <string name="home_active_filter_single">1 फिल्टर सक्रिय</string>
     <string name="home_active_filters_count">%d फिल्टर सक्रिय</string>
-    <string name="home_density_toggle_desc">संक्षिप्त यादी बदला</string>
     <string name="home_detail_pane_empty_title">रेसिपी निवडा</string>
     <string name="home_detail_pane_empty_subtitle">साहित्य पाहण्यासाठी आणि स्वयंपाक सुरू करण्यासाठी डावीकडील पदार्थ निवडा.</string>
     <string name="detail_ingredients_progress">%2$d पैकी %1$d तयार</string>
@@ -998,7 +1056,6 @@
     <string name="grocery_staple_coriander">कोथिंबीर</string>
     <string name="grocery_staple_curd">दही</string>
     <string name="grocery_staple_eggs">अंडी</string>
-    <string name="grocery_more_options">अधिक पर्याय</string>
     <string name="meal_plan_empty_prompt">जेवण ठरवण्यासाठी + टॅप करा</string>
     <string name="meal_plan_kcal_badge">%d kcal</string>
     <string name="settings_group_personalization">वैयक्तिकरण</string>
@@ -1165,8 +1222,6 @@
     <string name="receipt_pro_rotate_90">90° फिरवा</string>
     <string name="receipt_pro_crop">क्रॉप</string>
     <string name="receipt_pro_contrast_format">कॉन्ट्रास्ट: %1$s</string>
-    <string name="receipt_pro_shadow_lift">सावली काढा</string>
-    <string name="receipt_pro_strip_brands">ब्रँड नावे काढा</string>
     <string name="receipt_pro_add_item">+ वस्तू</string>
     <string name="receipt_pro_remove">काढा</string>
     <string name="receipt_pro_history">इतिहास</string>
@@ -1254,6 +1309,26 @@
     <string name="action_add_recipes">रेसिपी जोडा</string>
     <string name="empty_label_title">येथे अजून कोणतीही रेसिपी नाही</string>
     <string name="empty_label_subtitle">रेसिपी येथे पाहण्यासाठी त्या या लेबलमध्ये जोडा.</string>
+
+    <string name="action_paste_recipe_text">रेसिपीचा मजकूर पेस्ट करा</string>
+    <string name="paste_recipe_text_helper">संपूर्ण रेसिपीचा मजकूर पेस्ट करा. त्याचे ऑफलाइन विश्लेषण होईल.</string>
+    <string name="hint_paste_recipe_text">रेसिपीचा मजकूर पेस्ट करा</string>
+    <string name="dialog_paste_recipe_text_title">रेसिपीचा मजकूर</string>
+    <string name="action_parse_recipe_text">रेसिपी पार्स करा</string>
+    <string name="action_clear_pasted_recipe_text">मजकूर पुसा</string>
+    <string name="dialog_recipe_text_preview_title">रेसिपी पूर्वावलोकन</string>
+    <string name="paste_recipe_preview_helper">प्रत्येक भाग तपासा आणि संपादित करा. फॉर्ममध्ये सेव्ह करेपर्यंत काहीही सेव्ह होणार नाही.</string>
+    <string name="paste_recipe_title_field">रेसिपीचे नाव</string>
+    <string name="paste_recipe_ingredients_field">साहित्य</string>
+    <string name="paste_recipe_instructions_field">कृती</string>
+    <string name="paste_recipe_leftovers_field">ओळखता न आलेला मजकूर</string>
+    <string name="action_paste_move_to_ingredients">उरलेला मजकूर साहित्यात जोडा</string>
+    <string name="action_paste_move_to_instructions">उरलेला मजकूर सूचनांमध्ये जोडा</string>
+    <string name="action_paste_clear_leftovers">उरलेला मजकूर पुसा</string>
+    <string name="action_paste_use_in_form">रेसिपी फॉर्ममध्ये वापरा</string>
+    <string name="toast_paste_recipe_text_empty">आधी रेसिपीचा मजकूर पेस्ट करा किंवा लिहा.</string>
+    <string name="toast_paste_review_leftovers">पुढे जाण्यापूर्वी न ओळखलेला मजकूर हलवा, पुसा किंवा संपादित करा.</string>
+
     <!-- Grocery merge, aisle order, nutrition targets, batch receipt, first launch samples -->
     <string name="grocery_tools_opt_aisle_order">दुकानातील गल्लींचा क्रम बदला</string>
     <string name="grocery_aisle_order_title">दुकानातील गल्लींचा क्रम</string>
@@ -1270,10 +1345,10 @@
     <string name="planner_target_carbs_hint">कार्ब्स लक्ष्य (ग्रॅम)</string>
     <string name="planner_target_fats_hint">चरबी लक्ष्य (ग्रॅम)</string>
     <string name="planner_target_fiber_hint">फायबर लक्ष्य (ग्रॅम)</string>
-    <string name="planner_targets_progress_format" tools:ignore="PluralsCandidate">लक्ष्य: %1$d/%2$d kcal (%3$d%%) · प्रथिने %4$d/%5$dg (%6$d%%) · कार्ब्स %7$d/%8$dg (%9$d%%) · चरबी %10$d/%11$dg (%12$d%%) · फायबर %13$d/%14$dg (%15$d%%)</string>
+    <string name="planner_calories_format" tools:ignore="PluralsCandidate">कॅलरी: %1$d / %2$d kcal (%3$d%%)</string>
+    <string name="planner_macros_format" tools:ignore="PluralsCandidate">प्रथिने %1$d/%2$dg (%3$d%%)  •  कार्ब्स %4$d/%5$dg (%6$d%%)  •  चरबी %7$d/%8$dg (%9$d%%)  •  फायबर %10$d/%11$dg (%12$d%%)</string>
     <string name="planner_macro_adherence_format" tools:ignore="PluralsCandidate">कॅलरी: %1$d%% | प्रथिने: %2$d%% | कार्ब्स: %3$d%% | चरबी: %4$d%% | फायबर: %5$d%%</string>
     <string name="planner_macro_weekly_format" tools:ignore="PluralsCandidate">आठवड्याची एकूण: %1$.0f kcal | प्रथिने %2$.0fg | कार्ब्स %3$.0fg | चरबी %4$.0fg | फायबर %5$.0fg\n\nतुमच्या %6$d kcal लक्ष्याच्या तुलनेत दैनंदिन सरासरी:\n%7$s</string>
-    <string name="receipt_batch_pick_btn">अनेक फोटो निवडा</string>
     <string name="receipt_batch_diag_format" tools:ignore="PluralsCandidate">%2$d फोटोंमधून %1$d वस्तू मिळाल्या</string>
     <string name="receipt_batch_failed_format" tools:ignore="PluralsCandidate">%1$d फोटो वाचता आले नाहीत</string>
     <string name="dialog_first_launch_samples_title">स्टार्टर रेसिपींनी सुरुवात करायची?</string>

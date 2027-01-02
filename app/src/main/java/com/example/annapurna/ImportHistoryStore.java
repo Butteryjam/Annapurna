@@ -20,6 +20,7 @@ import java.util.List;
  */
 public final class ImportHistoryStore {
 
+    private static final String TAG = "ImportHistoryStore";
     static final String PREFS_NAME = "import_history";
     static final String KEY_ENTRIES = "entries";
     static final int MAX_ENTRIES = 50;
@@ -141,7 +142,7 @@ public final class ImportHistoryStore {
                         obj.optString("source", ""), obj.optLong("importedAtMillis", 0L)));
             }
         } catch (JSONException e) {
-            AppLog.warn("ImportHistoryStore", "Corrupt history JSON", e);
+            AppLog.warn(TAG, "Corrupt history JSON", e);
             return new ArrayList<>();
         }
         return entries;

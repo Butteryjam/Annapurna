@@ -2384,9 +2384,9 @@ public class WebRecipeParserUtil {
                 }
                 continue;
             }
-            String line = stripCaptionLineEdges(removeHashtagTokens(rawLine.trim()));
+            String line = stripCaptionLineEdges(removeMentionTokens(removeHashtagTokens(rawLine.trim())));
             if (line.isEmpty() || !containsLetterOrDigit(line)) {
-                // Hashtag blocks, dot separators, and emoji-only lines.
+                // Hashtag blocks, mention-only lines, dot separators, and emoji-only lines.
                 continue;
             }
             if (cleaned.length() > 0) {
@@ -2493,6 +2493,84 @@ public class WebRecipeParserUtil {
             i += Character.charCount(codePoint);
         }
         return normalizeCaptionWhitespace(out.toString());
+    }
+
+    /** Words that only point at a mention, as in "via @farm" or "Recipe by @chef". */
+    private static final Set<String> MENTION_LEAD_WORDS = new HashSet<>(Arrays.asList(
+            "via", "by", "from", "ft", "feat", "credit", "credits", "cc"));
+
+    /**
+     * Removes @mention tokens from one caption line, such as "1 cup oats @brand",
+     * together with a lead word like "via" or "by" right before the mention.
+     * An "@" inside a word (an email address), before a digit ("@180C"), or on its
+     * own ("bake @ 180C") is kept, so quantities and units stay unchanged.
+     */
+    private static String removeMentionTokens(String text) {
+        StringBuilder out = new StringBuilder(text.length());
+        int i = 0;
+        while (i < text.length()) {
+            int codePoint = text.codePointAt(i);
+            if (codePoint == '@' || codePoint == '＠') {
+                int mentionEnd = scanMentionEnd(text, i);
+                if (mentionEnd > i) {
+                    dropTrailingMentionLead(out);
+                    i = mentionEnd;
+                    continue;
+                }
+            }
+            out.appendCodePoint(codePoint);
+            i += Character.charCount(codePoint);
+        }
+        return normalizeCaptionWhitespace(out.toString());
+    }
+
+    /**
+     * Returns the index just past an Instagram-style mention starting at
+     * {@code atIndex}, or -1 when the "@" is not a mention. A trailing dot ends
+     * the sentence, not the username, so it is left in the text.
+     */
+    private static int scanMentionEnd(String text, int atIndex) {
+        if (atIndex > 0) {
+            int previous = text.codePointBefore(atIndex);
+            if (Character.isLetterOrDigit(previous) || previous == '_' || previous == '@'
+                    || previous == '/' || previous == '.') {
+                return -1;
+            }
+        }
+        int start = atIndex + Character.charCount(text.codePointAt(atIndex));
+        if (start >= text.length()) return -1;
+        char first = text.charAt(start);
+        if (!(first == '_' || (first < 128 && Character.isLetter(first)))) return -1;
+        int pos = start;
+        while (pos < text.length()) {
+            char c = text.charAt(pos);
+            if (c < 128 && (Character.isLetterOrDigit(c) || c == '_' || c == '.')) {
+                pos++;
+            } else {
+                break;
+            }
+        }
+        while (pos > start && text.charAt(pos - 1) == '.') {
+            pos--;
+        }
+        return pos;
+    }
+
+    /** Drops spaces, and a mention lead word such as "via" or "by:", from the end of {@code out}. */
+    private static void dropTrailingMentionLead(StringBuilder out) {
+        int end = out.length();
+        while (end > 0 && Character.isWhitespace(out.charAt(end - 1))) end--;
+        int wordEnd = end;
+        if (wordEnd > 0 && out.charAt(wordEnd - 1) == ':') wordEnd--;
+        int wordStart = wordEnd;
+        while (wordStart > 0 && Character.isLetter(out.charAt(wordStart - 1))) wordStart--;
+        boolean wordStartsToken = wordStart == 0 || Character.isWhitespace(out.charAt(wordStart - 1));
+        String word = out.substring(wordStart, wordEnd).toLowerCase(Locale.ROOT);
+        if (wordStart < wordEnd && wordStartsToken && MENTION_LEAD_WORDS.contains(word)) {
+            end = wordStart;
+            while (end > 0 && Character.isWhitespace(out.charAt(end - 1))) end--;
+        }
+        out.setLength(end);
     }
 
     private static String extractHashtagWords(String text) {
