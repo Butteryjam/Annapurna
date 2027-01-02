@@ -17,6 +17,24 @@ import static org.junit.Assert.assertTrue;
 
 public class RecipeDetailHelperTest {
 
+    @Test
+    public void bulkMarkdownKeepsOrderAndOmitsPrivateFields() {
+        RecipeEntity second = new RecipeEntity("भात", "", "", "/private/video");
+        second.setInstructions("Steam");
+        assertEquals("# Dal Tadka\n\n## सामग्री\n\n- 1 cup dal\n- 2 tomatoes\n\n"
+                        + "## Steps\n\nBoil.\n\nTemper.\n\n---\n\n# भात\n\n## Steps\n\nSteam\n",
+                RecipeDetailHelper.buildBulkMarkdown(Arrays.asList(fullRecipe(), second), "सामग्री", "Steps"));
+    }
+
+    @Test
+    public void bulkMarkdownHandlesEmptySelectionAndMissingSteps() {
+        assertEquals("", RecipeDetailHelper.buildBulkMarkdown(Collections.emptyList(), "Items", "Steps"));
+        RecipeEntity recipe = fullRecipe();
+        recipe.setInstructions(" ");
+        assertEquals("# Dal Tadka\n\n## Items\n\n- 1 cup dal\n- 2 tomatoes\n",
+                RecipeDetailHelper.buildBulkMarkdown(Collections.singletonList(recipe), "Items", "Steps"));
+    }
+
     private static RecipeEntity fullRecipe() {
         RecipeEntity recipe = new RecipeEntity("Dal Tadka", "Mom", "Main Course", "https://example.com/dal");
         recipe.setId(42);

@@ -1323,6 +1323,11 @@
     <string name="kitchen_tools_leftover_banana">பழுத்த வாழைப்பழம்</string>
     <string name="kitchen_tools_leftover_whey">புளித்த பால் / மோர்நீர்</string>
     <string name="kitchen_tools_leftover_sabzi">மீதக் கூட்டு</string>
+    <string name="action_export_recipes">சமையல் குறிப்புகளை Markdown ஆக ஏற்றுமதி செய்</string>
+    <string name="toast_recipes_exported">சமையல் குறிப்புகள் சேமிக்கப்பட்டன</string>
+    <string name="action_add_recipes">ரெசிபிகளைச் சேர்</string>
+    <string name="empty_label_title">இங்கே இன்னும் ரெசிபிகள் இல்லை</string>
+    <string name="empty_label_subtitle">ரெசிபிகளை இங்கே காண, அவற்றை இந்த லேபிளில் சேர்க்கவும்.</string>
     <string name="label_last_updated">கடைசியாகப் புதுப்பித்தது: %1$s</string>
 
     <string name="action_paste_recipe_text">செய்முறை உரையை ஒட்டவும்</string>

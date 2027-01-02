@@ -304,7 +304,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1.1">
 
-            <!-- Recipe List -->
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnExportRecipes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end" android:text="@string/action_export_recipes" android:visibility="visible" /><!-- Recipe List -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvRecipes"
                 android:layout_width="match_parent"

@@ -1319,6 +1319,11 @@
     <string name="kitchen_tools_leftover_whey">টক দুধ / ছানার জল</string>
 
     <string name="kitchen_tools_leftover_sabzi">বেঁচে যাওয়া সবজি</string>
+    <string name="action_export_recipes">রেসিপিগুলি Markdown হিসেবে রপ্তানি করুন</string>
+    <string name="toast_recipes_exported">রেসিপিগুলি সংরক্ষিত হয়েছে</string>
+    <string name="action_add_recipes">রেসিপি যোগ করুন</string>
+    <string name="empty_label_title">এখানে এখনও কোনো রেসিপি নেই</string>
+    <string name="empty_label_subtitle">রেসিপি এখানে দেখতে সেগুলো এই লেবেলে যোগ করুন।</string>
 
     <string name="action_paste_recipe_text">রেসিপির লেখা পেস্ট করুন</string>
     <string name="paste_recipe_text_helper">সম্পূর্ণ রেসিপির লেখা পেস্ট করুন। এটি অফলাইনে বিশ্লেষণ করা হবে।</string>
