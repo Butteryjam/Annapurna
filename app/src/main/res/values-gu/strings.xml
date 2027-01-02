@@ -500,6 +500,8 @@
     <string name="action_duplicate">प्रतिलिपि बनाएं</string>
     <string name="duplicate_recipe_name_format">%1$s (प्रतिलिपि)</string>
     <string name="toast_recipe_duplicated">प्रतिलिपि बनाई गई: %1$s</string>
+    <string name="toast_recipe_duplicate_failed">આ રેસીપીની નકલ બનાવી શકાઈ નથી. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="desc_recipe_options">%1$s માટેના વિકલ્પો</string>
     <string name="notification_channel_timer_name">कुकिंग टाइमर</string>
     <string name="notification_channel_timer_desc">जब किसी व्यंजन का काउंटडाउन टाइमर पूरा हो तब सूचना देता है</string>
     <string name="timer_notification_title">टाइमर पूरा हुआ!</string>
@@ -807,7 +809,6 @@
     <string name="import_tools_queue_copy_url">લિંક કોપી કરો</string>
     <string name="import_tools_queue_copied">લિંક કોપી થઈ.</string>
     <string name="import_tools_queue_remove">દૂર કરો</string>
-    <string name="import_tools_queue_item_meta">પ્રયાસ: %1$d | %2$s</string>
     <string name="import_tools_queue_status_failed">નિષ્ફળ (%1$d): %2$s</string>
     <string name="import_tools_history_search_title">આયાત ઇતિહાસ શોધો</string>
     <string name="import_tools_history_search_hint">નામ અથવા લિંકથી શોધો (વૈકલ્પિક)</string>
@@ -1302,6 +1303,7 @@
     <string name="kitchen_tools_leftover_banana">પાકા કેળા</string>
     <string name="kitchen_tools_leftover_whey">ખાટું દૂધ / પાણી</string>
     <string name="kitchen_tools_leftover_sabzi">બાકી શાક</string>
+    <string name="label_last_updated">છેલ્લે અપડેટ: %1$s</string>
 
     <string name="action_paste_recipe_text">રેસિપીનું લખાણ પેસ્ટ કરો</string>
     <string name="paste_recipe_text_helper">સંપૂર્ણ રેસિપીનું લખાણ પેસ્ટ કરો. તેનું ઑફલાઇન વિશ્લેષણ થશે.</string>
@@ -1723,4 +1725,7 @@
     <string name="smart_gen_375" tools:ignore="PluralsCandidate">"સોયા"</string>
     <string name="smart_gen_376" tools:ignore="PluralsCandidate">"ધીમી"</string>
     <string name="smart_gen_377" tools:ignore="PluralsCandidate">"બંધ"</string>
+    <string name="import_tools_queue_status_waiting">ઇમ્પોર્ટ થવાની રાહમાં</string>
+    <string name="import_tools_queue_status_retrying">ફરી પ્રયાસ થઈ રહ્યો છે…</string>
+    <string name="import_tools_queue_retry_busy">આ લિંક માટે ફરી પ્રયાસ પહેલેથી ચાલુ છે.</string>
 </resources>

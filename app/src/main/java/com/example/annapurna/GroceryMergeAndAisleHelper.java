@@ -7,6 +7,7 @@ import android.content.Context;
 
 import org.json.JSONArray;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -32,9 +33,10 @@ public final class GroceryMergeAndAisleHelper {
     private static final String TAG = "AisleOrder";
     private static final String PREFS = "grocery_aisle_order";
     private static final String KEY_ORDER = "aisle_order_v1";
-    private static final String AMOUNT = "(\\d+(?:\\s+\\d+/\\d+|/\\d+|\\.\\d+)?)";
+    private static final String AMOUNT = RecipeScalerUtil.QUANTITY_TOKEN;
     private static final String UNIT =
             "(kg|kgs|g|gm|gms|grams?|ml|l|ltr|litres?|liters?|cups?|tbsp|tablespoons?|tsp|teaspoons?|pcs?|pieces?|dozen|doz)";
+    private static final Pattern UNIT_PATTERN = Pattern.compile(UNIT, Pattern.CASE_INSENSITIVE);
     private static final Pattern QTY_UNIT_PATTERN = Pattern.compile(
             "^\\s*" + AMOUNT + "\\s*([A-Za-z]+)?\\s*$");
     private static final Pattern LEADING_QTY_PATTERN = Pattern.compile(
@@ -46,6 +48,11 @@ public final class GroceryMergeAndAisleHelper {
     private static final Pattern TRAILING_PAREN_QTY_PATTERN = Pattern.compile(
             "^(.+?)\\s*\\(\\s*" + AMOUNT + "\\s*" + UNIT + "?\\s*\\)\\s*$",
             Pattern.CASE_INSENSITIVE);
+
+    private static final double BASE_UNITS_PER_KILO_OR_LITER = 1000.0;
+    private static final double TEASPOONS_PER_CUP = 48.0;
+    private static final double TEASPOONS_PER_TABLESPOON = 3.0;
+    private static final double PIECES_PER_DOZEN = 12.0;
 
     /** Default store walk order, matching GroceryGroupingHelper categories. */
     public static final List<String> DEFAULT_AISLE_ORDER = Arrays.asList(
@@ -89,16 +96,34 @@ public final class GroceryMergeAndAisleHelper {
             this.family = family;
             this.displayUnit = displayUnit;
         }
+
+        double displayAmount() {
+            switch (displayUnit) {
+                case "kg":
+                case "l":
+                    return baseAmount / BASE_UNITS_PER_KILO_OR_LITER;
+                case "cup":
+                    return baseAmount / TEASPOONS_PER_CUP;
+                case "tbsp":
+                    return baseAmount / TEASPOONS_PER_TABLESPOON;
+                case "dozen":
+                    return baseAmount / PIECES_PER_DOZEN;
+                default:
+                    return baseAmount;
+            }
+        }
     }
 
     static Quantity parseQuantityLabel(String label) {
         if (label == null) return null;
         Matcher m = QTY_UNIT_PATTERN.matcher(label.trim());
         if (!m.matches()) return null;
-        return quantityOf(parseAmount(m.group(1)), m.group(2));
+        return quantityOf(m.group(1), m.group(2));
     }
 
-    private static Quantity quantityOf(double amount, String rawUnit) {
+    private static Quantity quantityOf(String rawAmount, String rawUnit) {
+        Double amount = RecipeScalerUtil.parseQuantity(rawAmount);
+        if (amount == null) return null;
         String unit = rawUnit == null ? "" : rawUnit.toLowerCase(Locale.ROOT);
         switch (unit) {
             case "":
@@ -109,7 +134,7 @@ public final class GroceryMergeAndAisleHelper {
                 return new Quantity(amount, "count", "");
             case "dozen":
             case "doz":
-                return new Quantity(amount * 12.0, "count", "dozen");
+                return new Quantity(amount * PIECES_PER_DOZEN, "count", "dozen");
             case "g":
             case "gm":
             case "gms":
@@ -118,7 +143,7 @@ public final class GroceryMergeAndAisleHelper {
                 return new Quantity(amount, "g", "g");
             case "kg":
             case "kgs":
-                return new Quantity(amount * 1000.0, "g", "kg");
+                return new Quantity(amount * BASE_UNITS_PER_KILO_OR_LITER, "g", "kg");
             case "ml":
                 return new Quantity(amount, "ml", "ml");
             case "l":
@@ -127,7 +152,7 @@ public final class GroceryMergeAndAisleHelper {
             case "litres":
             case "liter":
             case "liters":
-                return new Quantity(amount * 1000.0, "ml", "l");
+                return new Quantity(amount * BASE_UNITS_PER_KILO_OR_LITER, "ml", "l");
             case "tsp":
             case "teaspoon":
             case "teaspoons":
@@ -135,10 +160,10 @@ public final class GroceryMergeAndAisleHelper {
             case "tbsp":
             case "tablespoon":
             case "tablespoons":
-                return new Quantity(amount * 3.0, "tsp", "tbsp");
+                return new Quantity(amount * TEASPOONS_PER_TABLESPOON, "tsp", "tbsp");
             case "cup":
             case "cups":
-                return new Quantity(amount * 48.0, "tsp", "cup");
+                return new Quantity(amount * TEASPOONS_PER_CUP, "tsp", "cup");
             default:
                 // Unknown unit: only merges with the identical unit.
                 return new Quantity(amount, "unit:" + unit, unit);
@@ -147,30 +172,40 @@ public final class GroceryMergeAndAisleHelper {
 
     /** Merged label, or null when the two quantities cannot be combined. */
     static String mergeQuantities(Quantity a, Quantity b) {
+        Quantity merged = addQuantities(a, b);
+        if (merged == null) return null;
+        double amount = merged.displayAmount();
+        boolean kitchenFraction = "tsp".equals(merged.family) || "dozen".equals(merged.displayUnit);
+        String number = kitchenFraction && amount < Integer.MAX_VALUE - 1
+                ? KitchenFeatureHelpers.formatKitchenFraction(amount) : formatCleanNumber(amount);
+        if (merged.displayUnit.isEmpty()) return number;
+        String separator = "g".equals(merged.family) || "ml".equals(merged.family) ? "" : " ";
+        return number + separator + merged.displayUnit;
+    }
+
+    /** Adds compatible quantities before any display rounding takes place. */
+    static Quantity addQuantities(Quantity a, Quantity b) {
         if (a == null || b == null || !a.family.equals(b.family)) return null;
         double sum = a.baseAmount + b.baseAmount;
+        if (!Double.isFinite(sum)) return null;
+        String unit;
         switch (a.family) {
             case "g":
-                return sum >= 1000.0
-                        ? formatCleanNumber(sum / 1000.0) + "kg"
-                        : formatCleanNumber(sum) + "g";
+                unit = sum >= BASE_UNITS_PER_KILO_OR_LITER ? "kg" : "g";
+                break;
             case "ml":
-                return sum >= 1000.0
-                        ? formatCleanNumber(sum / 1000.0) + "l"
-                        : formatCleanNumber(sum) + "ml";
-            case "tsp": {
-                String unit = largerSpoonUnit(a.displayUnit, b.displayUnit);
-                double divisor = "cup".equals(unit) ? 48.0 : "tbsp".equals(unit) ? 3.0 : 1.0;
-                return KitchenFeatureHelpers.formatKitchenFraction(sum / divisor) + " " + unit;
-            }
+                unit = sum >= BASE_UNITS_PER_KILO_OR_LITER ? "l" : "ml";
+                break;
+            case "tsp":
+                unit = largerSpoonUnit(a.displayUnit, b.displayUnit);
+                break;
             case "count":
-                if ("dozen".equals(a.displayUnit) && "dozen".equals(b.displayUnit)) {
-                    return KitchenFeatureHelpers.formatKitchenFraction(sum / 12.0) + " dozen";
-                }
-                return formatCleanNumber(sum);
+                unit = a.displayUnit.equals(b.displayUnit) ? a.displayUnit : "";
+                break;
             default:
-                return formatCleanNumber(sum) + " " + a.displayUnit;
+                unit = a.displayUnit;
         }
+        return new Quantity(sum, a.family, unit);
     }
 
     private static String largerSpoonUnit(String a, String b) {
@@ -180,6 +215,7 @@ public final class GroceryMergeAndAisleHelper {
     }
 
     private static String formatCleanNumber(double value) {
+        if (value >= 1.0e15) return RecipeScalerUtil.formatQuantity(value);
         if (Math.abs(value - Math.rint(value)) < 0.001) {
             return String.valueOf(Math.round(value));
         }
@@ -215,26 +251,35 @@ public final class GroceryMergeAndAisleHelper {
         String trimmed = name == null ? "" : name.trim();
         Matcher multiplier = LEADING_MULTIPLIER_PATTERN.matcher(trimmed);
         if (multiplier.matches()) {
-            return new ParsedName(multiplier.group(2).trim(),
-                    quantityOf(parseAmount(multiplier.group(1)), ""));
+            return parsedQuantityName(trimmed, multiplier.group(2), multiplier.group(1), "");
         }
         Matcher leading = LEADING_QTY_PATTERN.matcher(trimmed);
         if (leading.matches() && hasLetter(leading.group(3))) {
-            return new ParsedName(leading.group(3).trim(),
-                    quantityOf(parseAmount(leading.group(1)), leading.group(2)));
+            if (RecipeScalerUtil.isQuantityRange(trimmed.substring(leading.end(1)))
+                    || leading.group(3).startsWith("/")
+                    || (leading.group(2) == null && UNIT_PATTERN.matcher(leading.group(3)).matches())) {
+                return new ParsedName(trimmed, null);
+            }
+            return parsedQuantityName(trimmed, leading.group(3), leading.group(1), leading.group(2));
         }
         Matcher paren = TRAILING_PAREN_QTY_PATTERN.matcher(trimmed);
         if (paren.matches() && hasLetter(paren.group(1))) {
-            return new ParsedName(paren.group(1).trim(),
-                    quantityOf(parseAmount(paren.group(2)), paren.group(3)));
+            return parsedQuantityName(trimmed, paren.group(1), paren.group(2), paren.group(3));
         }
         Matcher trailing = TRAILING_QTY_PATTERN.matcher(trimmed);
         if (trailing.matches() && hasLetter(trailing.group(1))
+                && !RecipeScalerUtil.endsWithQuantityRangeStart(trailing.group(1))
                 && (trailing.group(3) != null || isPlainCountBase(trailing.group(1)))) {
-            return new ParsedName(trailing.group(1).trim(),
-                    quantityOf(parseAmount(trailing.group(2)), trailing.group(3)));
+            return parsedQuantityName(trimmed, trailing.group(1), trailing.group(2), trailing.group(3));
         }
         return new ParsedName(trimmed, null);
+    }
+
+    private static ParsedName parsedQuantityName(String original, String base, String amount, String unit) {
+        Quantity quantity = quantityOf(amount, unit);
+        return quantity == null || !Double.isFinite(quantity.baseAmount)
+                ? new ParsedName(original, null)
+                : new ParsedName(base.trim(), quantity);
     }
 
     private static boolean hasLetter(String s) {
@@ -259,10 +304,10 @@ public final class GroceryMergeAndAisleHelper {
      */
     static String normalizeItemKey(String base) {
         if (base == null) return "";
-        String s = base.toLowerCase(Locale.ROOT);
+        String s = Normalizer.normalize(base.toLowerCase(Locale.ROOT), Normalizer.Form.NFC);
         int comma = s.indexOf(',');
         if (comma >= 0) s = s.substring(0, comma);
-        s = s.replaceAll("[^\\p{L}\\p{N} ]", " ").replaceAll("\\s+", " ").trim();
+        s = s.replaceAll("[^\\p{L}\\p{M}\\p{N}]+", " ").trim();
         if (s.isEmpty()) return s;
         String[] words = s.split(" ");
         StringBuilder sb = new StringBuilder();
@@ -533,27 +578,5 @@ public final class GroceryMergeAndAisleHelper {
             }
         }
         return sb.toString().trim();
-    }
-
-    private static double parseAmount(String raw) {
-        if (raw == null) return 0.0;
-        String s = raw.trim();
-        try {
-            if (s.contains(" ")) {
-                String[] parts = s.split("\\s+");
-                return Double.parseDouble(parts[0]) + parseFraction(parts[1]);
-            }
-            if (s.contains("/")) return parseFraction(s);
-            return Double.parseDouble(s);
-        } catch (Exception e) {
-            return 0.0;
-        }
-    }
-
-    private static double parseFraction(String f) {
-        String[] parts = f.split("/");
-        if (parts.length != 2) return 0.0;
-        double den = Double.parseDouble(parts[1]);
-        return den == 0.0 ? 0.0 : Double.parseDouble(parts[0]) / den;
     }
 }

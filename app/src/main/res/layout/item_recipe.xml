@@ -196,6 +196,16 @@
                 android:visibility="gone" />
 
             <ImageButton
+                android:id="@+id/btnItemMoreOptions"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_duplicate"
+                android:padding="12dp"
+                android:src="@drawable/ic_more_vert"
+                app:tint="?attr/kitchenTextMain" />
+
+            <ImageButton
                 android:id="@+id/btnItemFavorite"
                 android:layout_width="48dp"
                 android:layout_height="48dp"

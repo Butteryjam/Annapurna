@@ -15,7 +15,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 @Database(
         entities = {RecipeEntity.class, GroceryItemEntity.class, MealPlanEntity.class, PantryItemEntity.class,
                 RecipeLabelEntity.class, RecipeLabelCrossRef.class},
-        version = 16,
+        version = 17,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -128,7 +128,13 @@ public abstract class AppDatabase extends RoomDatabase {
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_pantry_items_expiryDateMillis` ON `pantry_items` (`expiryDateMillis`)");
         }
     };
-
+    /** Adds the last-updated time. Existing recipes get 0, so no date is shown for them. */
+    public static final Migration MIGRATION_16_17 = new Migration(16, 17) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE recipes ADD COLUMN updatedAtMillis INTEGER NOT NULL DEFAULT 0");
+        }
+    };
     /** Every migration the app registers, oldest first. The migration tests use this same list. */
     static final Migration[] ALL_MIGRATIONS = {
             MIGRATION_5_6,
@@ -141,7 +147,8 @@ public abstract class AppDatabase extends RoomDatabase {
             MIGRATION_12_13,
             MIGRATION_13_14,
             MIGRATION_14_15,
-            MIGRATION_15_16
+            MIGRATION_15_16,
+            MIGRATION_16_17
     };
 
     private static volatile AppDatabase INSTANCE;

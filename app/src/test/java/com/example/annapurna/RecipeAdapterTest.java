@@ -172,6 +172,19 @@ public class RecipeAdapterTest {
     }
 
     @Test
+    public void bind_showsAccessibleOverflowButtonForRecipeActions() {
+        RecipeAdapter.RecipeViewHolder holder = createHolder();
+        RecipeEntity recipe = new RecipeEntity("Chai", "Mom", "Beverages", "");
+
+        holder.bind(recipe, null);
+
+        View moreOptions = holder.itemView.findViewById(R.id.btnItemMoreOptions);
+        assertEquals(themedContext.getString(R.string.desc_recipe_options, "Chai"),
+                moreOptions.getContentDescription());
+        assertTrue(moreOptions.isClickable());
+    }
+
+    @Test
     public void bind_replacesOptionalDetailsAndFavoriteStateWhenReusingHolder() {
         RecipeAdapter.RecipeViewHolder holder = createHolder();
         View itemView = holder.itemView;

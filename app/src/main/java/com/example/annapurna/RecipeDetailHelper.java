@@ -228,6 +228,7 @@ public final class RecipeDetailHelper {
         copy.setVideoSource(source.getVideoSource());
         copy.setThumbnailUrl(source.getThumbnailUrl());
         copy.setVideoPlaybackPosition(0L);
+        copy.setUpdatedAtMillis(System.currentTimeMillis());
         return copy;
     }
 

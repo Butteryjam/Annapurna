@@ -9,7 +9,7 @@
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 [![Good First Issues](https://img.shields.io/github/issues/ShashankS1011/Annapurna/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v16), MVVM architecture with ViewModels, Material Components, and Jetpack Media3 ExoPlayer.
+**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v17), MVVM architecture with ViewModels, Material Components, and Jetpack Media3 ExoPlayer.
 
 ![Annapurna Showcase Banner](docs/annapurna-banner-2560x1280.png)
 
@@ -25,7 +25,7 @@
 
 ## Download & Install
 
-<a href="https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk"><img alt="Download Universal APK" width="23.8%" src="https://img.shields.io/badge/Download_APK-v3.1.1-2EA44F?style=for-the-badge&logo=android&logoColor=white"></a> <a href="obtainium://app?r=https://github.com/ShashankS1011/Annapurna"><img alt="Obtainium 1-Tap" width="22.5%" src="https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white"></a> <a href="https://gitlab.com/fdroid/rfp/-/work_items/5117"><img alt="F-Droid RFP" width="22%" src="https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white"></a> <a href="https://codeberg.org/IzzyOnDroid/repodata/issues/1306"><img alt="IzzyOnDroid" width="27.5%" src="https://img.shields.io/badge/IzzyOnDroid-Issue_%231306-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white"></a>
+<a href="https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk"><img alt="Download Universal APK" width="23.8%" src="https://img.shields.io/badge/Download_APK-v3.1.1-2EA44F?style=for-the-badge&logo=android&logoColor=white"></a> <a href="obtainium://app?r=https://github.com/ShashankS1011/Annapurna"><img alt="Obtainium 1-Tap" width="22.5%" src="https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white"></a> <a href="https://gitlab.com/fdroid/rfp/-/work_items/5117"><img alt="F-Droid RFP" width="22%" src="https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white"></a>
 
 ### How to Install on Android in 3 Easy Steps:
 1. **Tap Download**: Tap [Download Direct APK (v3.1.1)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) on your phone.
@@ -42,7 +42,7 @@
 <br />
 
 * **Direct Universal APK:** [Download Latest APK (v3.1.1)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna.apk) — this is the main build and includes every feature. | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
-* **Free and open source build:** [Annapurna-foss.apk](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-foss.apk) is for IzzyOnDroid and F-Droid users. It leaves out Google ML Kit, so imported recipe metadata translation and receipt photo text recognition are not available in that build. Plain text bill import, the Hindi interface, sample recipes and read aloud still work. Both builds use the same package name and signing key, so they cannot sit side by side on one phone. Installing one replaces the other.
+* **Free and open source build:** [Annapurna-foss.apk](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-foss.apk) is for F-Droid and other FOSS users. It leaves out Google ML Kit, so imported recipe metadata translation and receipt photo text recognition are not available in that build. Plain text bill import, the Hindi interface, sample recipes and read aloud still work. Both builds use the same package name and signing key, so they cannot sit side by side on one phone. Installing one replaces the other.
 * **1-Tap Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap [Add to Obtainium](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) on your phone or paste `https://github.com/ShashankS1011/Annapurna` to receive automatic release updates directly.
 
 ---
@@ -114,7 +114,7 @@ graph TD
     end
 
     subgraph Storage["Offline Storage & Platform"]
-        H[("Room SQLite Database v15")]
+        H[("Room SQLite Database v16")]
         I["Media3 ExoPlayer & Speech TTS Voice"]
         J["Spice Themes & 6 Languages"]
     end
@@ -124,6 +124,8 @@ graph TD
 ```
 
 ---
+
+**Database & API Reference:** See [docs/data_models.md](docs/data_models.md) for the Room database schema, entity relationships, DAO operations, and migration history.
 
 ## Key Features
 

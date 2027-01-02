@@ -510,6 +510,8 @@
     <string name="action_duplicate">Duplicate</string>
     <string name="duplicate_recipe_name_format">%1$s (Copy)</string>
     <string name="toast_recipe_duplicated">Created copy: %1$s</string>
+    <string name="toast_recipe_duplicate_failed">Could not duplicate this recipe. Please try again.</string>
+    <string name="desc_recipe_options">Options for %1$s</string>
     <string name="notification_channel_timer_name">Cooking Timers</string>
     <string name="notification_channel_timer_desc">Alerts when a recipe countdown timer finishes</string>
     <string name="timer_notification_title">Timer Done!</string>
@@ -813,7 +815,6 @@
     <string name="import_tools_queue_copy_url">Copy link</string>
     <string name="import_tools_queue_copied">Link copied.</string>
     <string name="import_tools_queue_remove">Remove</string>
-    <string name="import_tools_queue_item_meta">Retries: %1$d | %2$s</string>
     <string name="import_tools_queue_status_failed">Failed (%1$d): %2$s</string>
     <string name="import_tools_history_search_title">Search import history</string>
     <string name="import_tools_history_search_hint">Filter by title or link (optional)</string>
@@ -1306,6 +1307,8 @@
     <string name="kitchen_tools_leftover_banana">Ripe bananas</string>
     <string name="kitchen_tools_leftover_whey">Sour milk / whey</string>
     <string name="kitchen_tools_leftover_sabzi">Leftover sabzi</string>
+    
+    <string name="label_last_updated">Last updated: %1$s</string>
 
     <string name="action_paste_recipe_text">Paste Recipe Text</string>
     <string name="paste_recipe_text_helper">Paste the complete recipe text below. Parsing works offline.</string>
@@ -1729,4 +1732,7 @@
     <string name="smart_gen_375" tools:ignore="PluralsCandidate">"Soy"</string>
     <string name="smart_gen_376" tools:ignore="PluralsCandidate">"Low"</string>
     <string name="smart_gen_377" tools:ignore="PluralsCandidate">"Off"</string>
+    <string name="import_tools_queue_status_waiting">Waiting to import</string>
+    <string name="import_tools_queue_status_retrying">Retrying…</string>
+    <string name="import_tools_queue_retry_busy">This link is already being retried.</string>
 </resources>

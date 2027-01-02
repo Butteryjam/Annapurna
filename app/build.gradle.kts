@@ -208,7 +208,7 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
 
     // Optional on-device ML Kit translation and receipt OCR.
-    // Excluded automatically when building with -Pfoss=true for F-Droid and IzzyOnDroid.
+    // Excluded automatically when building with -Pfoss=true for F-Droid.
     if (!isFossBuild) {
         implementation(libs.mlkit.translate)
         implementation(libs.mlkit.language.id)
