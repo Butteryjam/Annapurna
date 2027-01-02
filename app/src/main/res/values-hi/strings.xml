@@ -210,8 +210,8 @@
     <string name="action_prev_step">पिछला</string>
     <string name="action_next_step">अगला</string>
     <string name="tts_step_indicator">कुल %2$d चरणों में से चरण %1$d</string>
-    <string name="tts_step_completed">कुल %2$d चरणों में से चरण %1$d पूरा हुआ।</string>
-    <string name="tts_all_steps_completed">सभी %1$d चरण पूरे हो गए। भोजन का आनंद लें!</string>
+    <string name="tts_step_completed" tools:ignore="PluralsCandidate">कुल %2$d चरणों में से चरण %1$d पूरा हुआ।</string>
+    <string name="tts_all_steps_completed" tools:ignore="PluralsCandidate">सभी %1$d चरण पूरे हो गए। भोजन का आनंद लें!</string>
     <string name="tts_timer_finished_prompt">कुकिंग टाइमर पूरा हो गया।</string>
     <string name="label_additional_notes">अतिरिक्त नोट्स</string>
     <string name="action_add_to_grocery_list">किराना सूची में जोड़ें</string>

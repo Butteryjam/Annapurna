@@ -1728,7 +1728,7 @@
     <string name="import_tools_queue_status_waiting">इम्पोर्टच्या प्रतीक्षेत</string>
     <string name="import_tools_queue_status_retrying">पुन्हा प्रयत्न सुरू आहे…</string>
     <string name="import_tools_queue_retry_busy">या लिंकसाठी आधीच पुन्हा प्रयत्न सुरू आहे.</string>
-    <string name="tts_step_completed">%2$d पैकी पायरी %1$d पूर्ण झाली.</string>
-    <string name="tts_all_steps_completed">सर्व %1$d पायऱ्या पूर्ण झाल्या. जेवणाचा आनंद घ्या!</string>
+    <string name="tts_step_completed" tools:ignore="PluralsCandidate">%2$d पैकी पायरी %1$d पूर्ण झाली.</string>
+    <string name="tts_all_steps_completed" tools:ignore="PluralsCandidate">सर्व %1$d पायऱ्या पूर्ण झाल्या. जेवणाचा आनंद घ्या!</string>
     <string name="tts_timer_finished_prompt">स्वयंपाक टायमर पूर्ण झाला.</string>
 </resources>

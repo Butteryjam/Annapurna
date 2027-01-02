@@ -1732,7 +1732,7 @@
     <string name="import_tools_queue_status_waiting">ইমপোর্টের অপেক্ষায়</string>
     <string name="import_tools_queue_status_retrying">আবার চেষ্টা করা হচ্ছে…</string>
     <string name="import_tools_queue_retry_busy">এই লিঙ্কের জন্য আগেই আবার চেষ্টা চলছে।</string>
-    <string name="tts_step_completed">%2$dটি ধাপের মধ্যে %1$d নম্বর ধাপ সম্পন্ন হয়েছে।</string>
-    <string name="tts_all_steps_completed">সব %1$dটি ধাপ সম্পন্ন হয়েছে। খাবার উপভোগ করুন!</string>
+    <string name="tts_step_completed" tools:ignore="PluralsCandidate">%2$dটি ধাপের মধ্যে %1$d নম্বর ধাপ সম্পন্ন হয়েছে।</string>
+    <string name="tts_all_steps_completed" tools:ignore="PluralsCandidate">সব %1$dটি ধাপ সম্পন্ন হয়েছে। খাবার উপভোগ করুন!</string>
     <string name="tts_timer_finished_prompt">রান্নার টাইমার শেষ হয়েছে।</string>
 </resources>
