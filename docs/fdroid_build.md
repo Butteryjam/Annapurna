@@ -1,4 +1,4 @@
-# Building Annapurna for F-Droid and IzzyOnDroid (Tracker Free FOSS Build)
+# Building Annapurna for F-Droid (Tracker Free FOSS Build)
 
 Annapurna supports a pure open source, zero tracker build that completely excludes all proprietary Google ML Kit dependencies (`com.google.mlkit:translate`, `com.google.mlkit:language-id`, and `com.google.mlkit:text-recognition`).
 
