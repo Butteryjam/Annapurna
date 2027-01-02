@@ -213,6 +213,10 @@ public class RecipeDetailActivity extends BaseActivity {
 
                     @Override
                     public void onCountdownCompletedInForeground(String recipeName) {
+                        if (textToSpeech != null && isTtsReady) {
+                            textToSpeech.speak(getString(R.string.tts_timer_finished_prompt),
+                                    TextToSpeech.QUEUE_ADD, null, "tts_timer_finished");
+                        }
                         if (!isFinishing() && !isDestroyed()) {
                             new MaterialAlertDialogBuilder(RecipeDetailActivity.this)
                                     .setTitle(R.string.timer_finished_title)
@@ -727,9 +731,19 @@ public class RecipeDetailActivity extends BaseActivity {
         binding.cookingMode.btnCookingNext.setOnClickListener(v -> {
             if (currentStepIndex + 1 < instructionSteps.size()) {
                 UiPolishHelper.performGentleHaptic(v);
+                int completedStep = currentStepIndex + 1;
                 currentStepIndex++;
                 updateStepIndicator();
                 renderCookingOverlayStep();
+                if (textToSpeech != null && isTtsReady) {
+                    String announcement = TtsLanguageHelper.formatStepCompletionAnnouncement(
+                            getString(R.string.tts_step_completed),
+                            completedStep, instructionSteps.size());
+                    if (!announcement.isEmpty()) {
+                        textToSpeech.speak(announcement, TextToSpeech.QUEUE_FLUSH,
+                                null, "tts_step_completed_" + completedStep);
+                    }
+                }
             }
         });
         binding.cookingMode.btnCookingSpeak.setOnClickListener(v -> {
@@ -1159,6 +1173,20 @@ public class RecipeDetailActivity extends BaseActivity {
                             if (isTtsPlayingAll && currentStepIndex + 1 < instructionSteps.size()) {
                                 speakStepAt(currentStepIndex + 1);
                             } else {
+                                if (isTtsPlayingAll && !instructionSteps.isEmpty()
+                                        && utteranceId != null
+                                        && utteranceId.startsWith(TTS_STEP_UTTERANCE_PREFIX)
+                                        && textToSpeech != null && isTtsReady) {
+                                    String announcement = TtsLanguageHelper
+                                            .formatAllStepsCompletedAnnouncement(
+                                                    getString(R.string.tts_all_steps_completed),
+                                                    instructionSteps.size());
+                                    if (!announcement.isEmpty()) {
+                                        textToSpeech.speak(announcement,
+                                                TextToSpeech.QUEUE_ADD, null,
+                                                "tts_all_steps_completed");
+                                    }
+                                }
                                 isTtsPlayingAll = false;
                                 binding.btnSpeakInstructions.setText(R.string.action_read_aloud);
                             }

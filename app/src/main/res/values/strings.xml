@@ -210,6 +210,9 @@
     <string name="action_prev_step">Prev</string>
     <string name="action_next_step">Next</string>
     <string name="tts_step_indicator">Step %1$d of %2$d</string>
+    <string name="tts_step_completed" tools:ignore="PluralsCandidate">Step %1$d of %2$d completed.</string>
+    <string name="tts_all_steps_completed" tools:ignore="PluralsCandidate">All %1$d steps completed. Enjoy your meal!</string>
+    <string name="tts_timer_finished_prompt">Cooking timer finished.</string>
     <string name="label_additional_notes">Additional Notes</string>
     <string name="action_add_to_grocery_list">Add to Grocery List</string>
     <string name="action_add_to_meal_plan">Add to Meal Plan</string>

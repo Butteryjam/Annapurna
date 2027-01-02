@@ -1728,4 +1728,7 @@
     <string name="import_tools_queue_status_waiting">ઇમ્પોર્ટ થવાની રાહમાં</string>
     <string name="import_tools_queue_status_retrying">ફરી પ્રયાસ થઈ રહ્યો છે…</string>
     <string name="import_tools_queue_retry_busy">આ લિંક માટે ફરી પ્રયાસ પહેલેથી ચાલુ છે.</string>
+    <string name="tts_step_completed" tools:ignore="PluralsCandidate">%2$d માંથી પગલું %1$d પૂર્ણ થયું.</string>
+    <string name="tts_all_steps_completed" tools:ignore="PluralsCandidate">બધા %1$d પગલાં પૂર્ણ થયા. ભોજનનો આનંદ લો!</string>
+    <string name="tts_timer_finished_prompt">રસોઈ ટાઈમર પૂર્ણ થયું.</string>
 </resources>
