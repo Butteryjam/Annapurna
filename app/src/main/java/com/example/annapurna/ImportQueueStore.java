@@ -11,7 +11,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * Persists pasted/shared recipe links queued for offline or retry import,
@@ -42,7 +45,39 @@ public final class ImportQueueStore {
         }
     }
 
+    public enum State { WAITING, RETRYING, FAILED }
+
+    // In memory only: a retry does not outlive the process that runs it.
+    private static final Set<String> RETRYING = new HashSet<>();
+
     private ImportQueueStore() {}
+
+    /** Claims a link for one import attempt; false when an attempt is already running. */
+    public static synchronized boolean beginRetry(String url) {
+        return url != null && RETRYING.add(retryKey(url));
+    }
+
+    /** Releases a link without changing its queue entry. */
+    public static synchronized void endRetry(String url) {
+        if (url != null) RETRYING.remove(retryKey(url));
+    }
+
+    /** Records why an attempt failed and releases the link. */
+    public static synchronized void failRetry(Context context, String url,
+                                              String reason, long retryAfterDelayMs) {
+        recordFailure(context, url, reason, retryAfterDelayMs);
+        endRetry(url);
+    }
+
+    public static synchronized State stateOf(QueuedItem item) {
+        if (RETRYING.contains(retryKey(item.url))) return State.RETRYING;
+        if (item.retryCount > 0 || !item.lastFailureReason.isEmpty()) return State.FAILED;
+        return State.WAITING;
+    }
+
+    private static String retryKey(String url) {
+        return canonicalizeForDedup(url).toLowerCase(Locale.ROOT);
+    }
 
     public static boolean isOnline(Context context) {
         if (context == null) return false;
@@ -100,6 +135,7 @@ public final class ImportQueueStore {
         List<QueuedItem> items = loadItems(context);
         items.removeIf(item -> canonicalizeForDedup(item.url).equalsIgnoreCase(target));
         saveItems(context, items);
+        endRetry(url);
     }
 
     public static synchronized void recordFailure(Context context, String url,
@@ -123,6 +159,7 @@ public final class ImportQueueStore {
     public static synchronized void clear(Context context) {
         if (context == null) return;
         prefs(context).edit().remove(KEY_ITEMS).remove(KEY_URLS).apply();
+        RETRYING.clear();
     }
 
     public static synchronized int size(Context context) {

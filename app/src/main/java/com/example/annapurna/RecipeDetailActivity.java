@@ -1564,6 +1564,16 @@ public class RecipeDetailActivity extends BaseActivity {
 
         binding.txtDetailMeta.setText(RecipeDetailHelper.joinMetaParts(metaParts));
         binding.txtDetailMeta.setVisibility(View.VISIBLE);
+        long updatedAt = recipe.getUpdatedAtMillis();
+        if (updatedAt > 0) {
+            String date = java.text.DateFormat
+                    .getDateInstance(java.text.DateFormat.MEDIUM, Locale.getDefault())
+                    .format(new java.util.Date(updatedAt));
+            binding.txtDetailUpdated.setText(getString(R.string.label_last_updated, date));
+            binding.txtDetailUpdated.setVisibility(View.VISIBLE);
+        } else {
+            binding.txtDetailUpdated.setVisibility(View.GONE);
+        }
         populateDietaryBadges(recipe);
 
         binding.btnDetailFavorite.setImageResource(
