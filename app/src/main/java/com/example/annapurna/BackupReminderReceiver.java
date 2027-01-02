@@ -30,8 +30,11 @@ public class BackupReminderReceiver extends BroadcastReceiver {
 
     public static final String CHANNEL_ID = "annapurna_backup_reminders";
 
+    static final String ACTION_SNOOZE = "com.example.annapurna.action.SNOOZE_BACKUP_REMINDER";
+
     private static final int NOTIFICATION_ID = 4003;
     private static final int ALARM_REQUEST_CODE = 4004;
+    private static final int SNOOZE_REQUEST_CODE = 4005;
 
     @Override
     public void onReceive(Context rawContext, Intent intent) {
@@ -39,7 +42,11 @@ public class BackupReminderReceiver extends BroadcastReceiver {
         Context context = LanguageHelper.localizedContext(rawContext);
         long now = System.currentTimeMillis();
         BackupReminderHelper.ensureBaseline(context, now);
-        if (BackupReminderHelper.shouldShowNow(context, now)) {
+        if (intent != null && ACTION_SNOOZE.equals(intent.getAction())) {
+            // Restart the snooze gap from the tap, not from when it was posted.
+            BackupReminderHelper.markShown(context, now);
+            cancelNotification(context);
+        } else if (BackupReminderHelper.shouldShowNow(context, now)) {
             boolean shown = showNotification(context);
             if (shown) {
                 BackupReminderHelper.markShown(context, now);
@@ -61,6 +68,13 @@ public class BackupReminderReceiver extends BroadcastReceiver {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
+        PendingIntent snoozeIntent = PendingIntent.getBroadcast(
+                context,
+                SNOOZE_REQUEST_CODE,
+                new Intent(context, BackupReminderReceiver.class).setAction(ACTION_SNOOZE),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_settings)
                 .setContentTitle(context.getString(R.string.backup_reminder_notification_title))
@@ -70,7 +84,8 @@ public class BackupReminderReceiver extends BroadcastReceiver {
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setAutoCancel(true)
-                .setContentIntent(contentIntent);
+                .setContentIntent(contentIntent)
+                .addAction(0, context.getString(R.string.action_backup_reminder_snooze), snoozeIntent);
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
                 || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)

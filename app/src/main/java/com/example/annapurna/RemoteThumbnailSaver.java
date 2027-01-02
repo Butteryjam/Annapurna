@@ -19,6 +19,7 @@ import java.util.UUID;
  */
 public final class RemoteThumbnailSaver {
 
+    private static final String TAG = "RemoteThumbnailSaver";
     static final long MAX_THUMBNAIL_BYTES = 5L * 1024L * 1024L;
 
     private RemoteThumbnailSaver() {
@@ -82,7 +83,7 @@ public final class RemoteThumbnailSaver {
             }
             return Uri.fromFile(destFile).toString();
         } catch (Exception e) {
-            AppLog.warn("RemoteThumbnailSaver", "Failed saving remote thumbnail", e);
+            AppLog.warn(TAG, "Failed saving remote thumbnail", e);
             if (destFile != null && destFile.exists()) {
                 //noinspection ResultOfMethodCallIgnored
                 destFile.delete();

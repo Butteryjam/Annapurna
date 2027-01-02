@@ -19,6 +19,7 @@ import java.io.InputStream;
  */
 public final class LocalMediaStorageHelper {
 
+    private static final String TAG = "LocalMediaStorage";
     public static final long MAX_LOCAL_VIDEO_COPY_BYTES = 250L * 1024L * 1024L;
     public static final long MAX_LOCAL_PHOTO_COPY_BYTES = 25L * 1024L * 1024L;
 
@@ -62,7 +63,7 @@ public final class LocalMediaStorageHelper {
                 return Uri.fromFile(destFile).toString();
             }
         } catch (Exception e) {
-            AppLog.warn("LocalMediaStorage", "Failed saving local media copy", e);
+            AppLog.warn(TAG, "Failed saving local media copy", e);
         }
         return null;
     }
@@ -79,7 +80,7 @@ public final class LocalMediaStorageHelper {
                 }
             }
         } catch (Exception e) {
-            AppLog.warn("LocalMediaStorage", "Failed querying openable media size", e);
+            AppLog.warn(TAG, "Failed querying openable media size", e);
         }
         return -1L;
     }

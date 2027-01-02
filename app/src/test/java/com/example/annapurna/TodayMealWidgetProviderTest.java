@@ -3,11 +3,13 @@
 
 package com.example.annapurna;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.appwidget.AppWidgetManager;
+import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
 
@@ -48,6 +50,34 @@ public class TodayMealWidgetProviderTest {
     @Test
     public void marathiUsesSharedExecutorAndLocalizedLabels() {
         checkWidget("mr", "आजचे जेवण", "दुपार");
+    }
+
+    @Test
+    public void refreshDoesNotBroadcastWhenNoWidgetsAreInstalled() {
+        WidgetApp app = (WidgetApp) RuntimeEnvironment.getApplication();
+        int before = shadowOf(app).getBroadcastIntents().size();
+        TodayMealWidgetProvider.sendRefreshBroadcast(app);
+        assertEquals(before, shadowOf(app).getBroadcastIntents().size());
+    }
+
+    @Test
+    public void refreshTargetsEveryInstalledWidget() {
+        WidgetApp app = (WidgetApp) RuntimeEnvironment.getApplication();
+        ShadowAppWidgetManager widgets = shadowOf(AppWidgetManager.getInstance(app));
+        int first = widgets.createWidget(TodayMealWidgetProvider.class, R.layout.widget_today_meals);
+        int second = widgets.createWidget(TodayMealWidgetProvider.class, R.layout.widget_today_meals);
+        app.disk.runAll();
+
+        TodayMealWidgetProvider.sendRefreshBroadcast(app);
+        java.util.List<Intent> broadcasts = shadowOf(app).getBroadcastIntents();
+        Intent update = broadcasts.get(broadcasts.size() - 1);
+        assertEquals(AppWidgetManager.ACTION_APPWIDGET_UPDATE, update.getAction());
+        assertEquals(TodayMealWidgetProvider.class.getName(), update.getComponent().getClassName());
+        int[] ids = update.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS);
+        java.util.Arrays.sort(ids);
+        int[] expected = {first, second};
+        java.util.Arrays.sort(expected);
+        assertArrayEquals(expected, ids);
     }
 
     private void checkWidget(String language, String title, String lunch) {

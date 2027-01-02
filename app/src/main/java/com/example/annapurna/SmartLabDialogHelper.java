@@ -179,9 +179,11 @@ public final class SmartLabDialogHelper {
 
     private static void showPreheatDialog(Activity activity) {
         final String[] pans = {"Cast Iron", "Stainless Steel", "Nonstick Pan", "Clay Handi"};
+        CharSequence[] panLabels = new CharSequence[pans.length];
+        for (int i = 0; i < pans.length; i++) panLabels[i] = SmartGeneratedTextLocalizer.localize(activity, pans[i]);
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.smart_lab_preheat_guide)
-                .setItems(pans, (d, idx) -> {
+                .setItems(panLabels, (d, idx) -> {
                     AdaptiveGuidanceAndCookingEngine.PreheatEstimate est =
                             AdaptiveGuidanceAndCookingEngine.estimateCookwarePreheat(pans[idx], "ghee");
                     String msg = est.cookware + ": " + est.secondsRange + "\n"
@@ -400,7 +402,7 @@ public final class SmartLabDialogHelper {
                                 + " | Wasted/Expired: " + r.wastedCount + "\n\n" + r.advice;
                         new MaterialAlertDialogBuilder(context)
                                 .setTitle(R.string.smart_lab_pantry_health)
-                                .setMessage(msg)
+                                .setMessage(SmartGeneratedTextLocalizer.localize(context, msg))
                                 .setPositiveButton(android.R.string.ok, null)
                                 .show();
                     } else if (which == 1) {
@@ -409,7 +411,7 @@ public final class SmartLabDialogHelper {
                                         "Paneer", 400, 200, 90, 1000, 380, 10);
                         new MaterialAlertDialogBuilder(context)
                                 .setTitle(R.string.smart_lab_pack_optimizer)
-                                .setMessage(rec.explanation)
+                                .setMessage(SmartGeneratedTextLocalizer.localize(context, rec.explanation))
                                 .setPositiveButton(android.R.string.ok, null)
                                 .show();
                     } else {
@@ -418,7 +420,7 @@ public final class SmartLabDialogHelper {
                                         context, "Milk", Calendar.SUNDAY, 0L, System.currentTimeMillis());
                         new MaterialAlertDialogBuilder(context)
                                 .setTitle(R.string.smart_lab_reorder_lead)
-                                .setMessage(ra.message)
+                                .setMessage(SmartGeneratedTextLocalizer.localize(context, ra.message))
                                 .setPositiveButton(android.R.string.ok, null)
                                 .show();
                     }
@@ -431,7 +433,7 @@ public final class SmartLabDialogHelper {
         SmartMealPlanningAndPantryEngine.FestivalMode[] modes =
                 SmartMealPlanningAndPantryEngine.FestivalMode.values();
         CharSequence[] labels = new CharSequence[modes.length];
-        for (int i = 0; i < modes.length; i++) labels[i] = modes[i].name().replace('_', ' ');
+        for (int i = 0; i < modes.length; i++) labels[i] = SmartGeneratedTextLocalizer.localize(activity, modes[i].name().replace('_', ' '));
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.smart_lab_festival_filter)
                 .setItems(labels, (d, idx) -> {
@@ -513,7 +515,7 @@ public final class SmartLabDialogHelper {
     private static void showInfo(Activity activity, int titleRes, String msg) {
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(titleRes)
-                .setMessage(msg)
+                .setMessage(SmartGeneratedTextLocalizer.localize(activity, msg))
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }

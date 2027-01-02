@@ -71,16 +71,6 @@
             app:tint="?attr/kitchenTextMain" />
 
         <ImageButton
-            android:id="@+id/btnGroceryOverflow"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/grocery_more_options"
-            android:padding="12dp"
-            android:src="@drawable/ic_grocery_overflow"
-            app:tint="?attr/kitchenTextMain" />
-
-        <ImageButton
             android:id="@+id/btnGroceryMore"
             android:layout_width="48dp"
             android:layout_height="48dp"
@@ -229,9 +219,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:clipToPadding="false"
-        android:fadingEdgeLength="20dp"
         android:paddingHorizontal="16dp"
-        android:requiresFadingEdge="horizontal"
         android:scrollbars="none">
 
         <com.google.android.material.chip.ChipGroup
@@ -361,9 +349,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:clipToPadding="false"
-        android:fadingEdgeLength="20dp"
         android:paddingHorizontal="16dp"
-        android:requiresFadingEdge="horizontal"
         android:scrollbars="none">
 
         <com.google.android.material.chip.ChipGroup

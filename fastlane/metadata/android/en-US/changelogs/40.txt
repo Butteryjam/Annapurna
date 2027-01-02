@@ -1,0 +1,1 @@
+v3.1.0 refreshes Settings with a clean, modern Jetpack Compose design matching About. Language, appearance, kitchen themes, cooking, import, sharing, pantry, backup, data, update, and accessibility behavior are preserved.

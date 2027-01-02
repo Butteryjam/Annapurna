@@ -25,6 +25,7 @@ import java.util.Map;
  */
 public final class WellnessNutritionAndGroceryUtil {
 
+    private static final String TAG = "PriceHistory";
     private static final String PREFS_WELLNESS = "wellness_grocery_ext";
     private static final String KEY_WATER_GLASSES = "water_glasses_count";
     private static final String PREFS_BARCODES = "offline_barcode_cache";
@@ -350,7 +351,7 @@ public final class WellnessNutritionAndGroceryUtil {
                 out.add(arr.optDouble(i, 0.0));
             }
         } catch (Exception e) {
-            AppLog.warn("PriceHistory", "Failed decoding staple price history", e);
+            AppLog.warn(TAG, "Failed decoding staple price history", e);
         }
         return out;
     }

@@ -29,23 +29,35 @@ public final class PantryExpiryUtil {
     private PantryExpiryUtil() {
     }
 
+    /**
+     * Expiry date for a quick preset, saved as local midnight like a date picked
+     * in the calendar. Days are added with {@link Calendar}, not as fixed 24-hour
+     * blocks, so a daylight saving change cannot move the date. Unknown presets
+     * use one week.
+     */
     public static long getPresetExpiryMillis(long nowMillis, String preset) {
-        if (preset == null) return nowMillis + 7 * DAY_MILLIS;
-        switch (preset.toLowerCase(java.util.Locale.US)) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(nowMillis);
+        switch (preset == null ? "" : preset.toLowerCase(java.util.Locale.US)) {
             case "3_days":
             case "3 days":
-                return nowMillis + 3 * DAY_MILLIS;
+                calendar.add(Calendar.DAY_OF_YEAR, 3);
+                break;
             case "2_weeks":
             case "2 weeks":
-                return nowMillis + 14 * DAY_MILLIS;
+                calendar.add(Calendar.DAY_OF_YEAR, 14);
+                break;
             case "1_month":
             case "1 month":
-                return nowMillis + 30 * DAY_MILLIS;
+                calendar.add(Calendar.MONTH, 1);
+                break;
             case "1_week":
             case "1 week":
             default:
-                return nowMillis + 7 * DAY_MILLIS;
+                calendar.add(Calendar.DAY_OF_YEAR, 7);
+                break;
         }
+        return startOfDayMillis(calendar.getTimeInMillis());
     }
 
     /** Latest expiry timestamp (inclusive) that a check at {@code nowMillis} reports. */

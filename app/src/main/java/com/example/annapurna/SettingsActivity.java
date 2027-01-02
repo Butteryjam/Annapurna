@@ -18,6 +18,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.compose.ui.platform.ComposeView;
 
 import com.example.annapurna.databinding.ActivitySettingsBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -41,6 +42,9 @@ public class SettingsActivity extends BaseActivity {
     private ExecutorService diskExecutor;
     private boolean pendingZipIncludeVideos = false;
     private ActivitySettingsBinding binding;
+    private ComposeView composeView;
+    private int composeScrollY;
+    private boolean composeReady;
 
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -77,13 +81,16 @@ public class SettingsActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivitySettingsBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
+        rgAppearance = binding.rgAppearance;
+        rgThemes = binding.rgThemes;
+        composeView = new ComposeView(this);
+        setContentView(composeView);
         restoreScrollPosition(savedInstanceState);
+        setupComposeSettings();
 
         diskExecutor = ((AnnapurnaApp) getApplication()).getDiskIOExecutor();
 
-        rgAppearance = binding.rgAppearance;
-        rgThemes = binding.rgThemes;
+
 
         binding.btnBack.setOnClickListener(v -> finish());
 
@@ -161,7 +168,7 @@ public class SettingsActivity extends BaseActivity {
                 if (!isFinishing() && !isDestroyed()) {
                     new MaterialAlertDialogBuilder(this)
                             .setTitle(R.string.settings_storage_breakdown_title)
-                            .setMessage(info.summaryText())
+                            .setMessage(info.summaryText(this))
                             .setPositiveButton(android.R.string.ok, null)
                             .show();
                 }
@@ -195,7 +202,7 @@ public class SettingsActivity extends BaseActivity {
                     if (hasUpdate) {
                         String msg = getString(R.string.update_available_format, latestVersion);
                         binding.txtUpdateStatus.setVisibility(android.view.View.VISIBLE);
-                        binding.txtUpdateStatus.setText(msg);
+                        binding.txtUpdateStatus.setText(msg); if (composeReady) refreshComposeSettings();
                         new MaterialAlertDialogBuilder(SettingsActivity.this)
                                 .setTitle(R.string.update_available_dialog_title)
                                 .setMessage(getString(R.string.update_available_dialog_msg, latestVersion))
@@ -218,45 +225,34 @@ public class SettingsActivity extends BaseActivity {
         });
     }
 
+    @Override public <T extends View> T findViewById(int id) { T view = super.findViewById(id); if (view == null && binding != null) view = binding.getRoot().findViewById(id); return view; }
+    private void setupComposeSettings() { composeReady = true; refreshComposeSettings(); }
+    private void refreshComposeSettings() {
+        if (composeView == null || binding == null) return;
+        CharSequence last = binding.txtLastBackup.getText();
+        CharSequence summary = binding.tvTranslateImportsSummary.getText();
+        CharSequence update = binding.txtUpdateStatus.getVisibility() == View.VISIBLE ? binding.txtUpdateStatus.getText() : "";
+        SettingsActivityHelper.setupComposeView(this, composeView, binding.rgLanguage.getCheckedRadioButtonId(), rgAppearance.getCheckedRadioButtonId(), rgThemes.getCheckedRadioButtonId(), binding.switchCookingMode.isChecked(), binding.switchTranslateImports.isChecked(), binding.switchTranslateImports.isEnabled(), summary == null ? "" : summary.toString(), binding.switchIncludeSourceLink.isChecked(), binding.switchPantryExpiryNotifications.isChecked(), binding.switchBackupReminder.isChecked(), binding.rgBackupReminderInterval.getCheckedRadioButtonId(), last == null ? "" : last.toString(), BuildConfig.VERSION_NAME, update == null ? "" : update.toString(), composeScrollY, () -> binding.btnBack.performClick(), id -> binding.rgLanguage.check(id), id -> rgAppearance.check(id), id -> rgThemes.check(id), v -> binding.switchCookingMode.setChecked(v), v -> binding.switchTranslateImports.setChecked(v), v -> binding.switchIncludeSourceLink.setChecked(v), v -> binding.switchPantryExpiryNotifications.setChecked(v), v -> binding.switchBackupReminder.setChecked(v), id -> binding.rgBackupReminderInterval.check(id), () -> binding.btnExportJson.performClick(), () -> binding.btnImportJson.performClick(), () -> binding.btnLoadSamples.performClick(), () -> binding.btnShareQr.performClick(), () -> binding.btnClearData.performClick(), () -> binding.btnAboutUs.performClick(), () -> binding.btnCheckUpdates.performClick(), () -> binding.txtAppVersion.performLongClick(), y -> composeScrollY = y);
+    }
     private void saveCurrentScrollPosition() {
         if (binding != null && binding.scrollViewSettings != null) {
-            int y = binding.scrollViewSettings.getScrollY();
+            int y = composeScrollY;
             ThemeHelper.getPrefs(this).edit().putInt(ThemeHelper.KEY_SETTINGS_SCROLL_Y, y).apply();
         }
     }
 
     private void restoreScrollPosition(Bundle savedInstanceState) {
-        int savedScrollY = 0;
-        if (savedInstanceState != null) {
-            savedScrollY = savedInstanceState.getInt(ThemeHelper.KEY_SETTINGS_SCROLL_Y, 0);
-        }
-        if (savedScrollY <= 0) {
-            savedScrollY = ThemeHelper.getPrefs(this).getInt(ThemeHelper.KEY_SETTINGS_SCROLL_Y, 0);
-        }
-        if (savedScrollY > 0) {
-            final int targetY = savedScrollY;
-            ThemeHelper.getPrefs(this).edit().remove(ThemeHelper.KEY_SETTINGS_SCROLL_Y).apply();
-            if (binding != null && binding.scrollViewSettings != null) {
-                binding.scrollViewSettings.getViewTreeObserver().addOnGlobalLayoutListener(
-                        new ViewTreeObserver.OnGlobalLayoutListener() {
-                            @Override
-                            public void onGlobalLayout() {
-                                if (binding != null && binding.scrollViewSettings != null) {
-                                    binding.scrollViewSettings.getViewTreeObserver()
-                                            .removeOnGlobalLayoutListener(this);
-                                    binding.scrollViewSettings.scrollTo(0, targetY);
-                                }
-                            }
-                        });
-            }
-        }
+        int savedScrollY = savedInstanceState == null ? 0 : savedInstanceState.getInt(ThemeHelper.KEY_SETTINGS_SCROLL_Y, 0);
+        if (savedScrollY <= 0) savedScrollY = ThemeHelper.getPrefs(this).getInt(ThemeHelper.KEY_SETTINGS_SCROLL_Y, 0);
+        if (savedScrollY > 0) ThemeHelper.getPrefs(this).edit().remove(ThemeHelper.KEY_SETTINGS_SCROLL_Y).apply();
+        composeScrollY = Math.max(0, savedScrollY);
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         if (binding != null && binding.scrollViewSettings != null) {
-            outState.putInt(ThemeHelper.KEY_SETTINGS_SCROLL_Y, binding.scrollViewSettings.getScrollY());
+            outState.putInt(ThemeHelper.KEY_SETTINGS_SCROLL_Y, composeScrollY);
         }
     }
 
@@ -528,9 +524,9 @@ public class SettingsActivity extends BaseActivity {
         long lastBackupAt = BackupReminderHelper.getLastBackupAtMs(this);
         if (lastBackupAt > 0L) {
             String date = DateFormat.getDateInstance(DateFormat.MEDIUM, LanguageHelper.effectiveLocale(this)).format(new Date(lastBackupAt));
-            binding.txtLastBackup.setText(getString(R.string.settings_backup_last_on, date));
+            binding.txtLastBackup.setText(getString(R.string.settings_backup_last_on, date)); if (composeReady) refreshComposeSettings();
         } else {
-            binding.txtLastBackup.setText(R.string.settings_backup_last_never);
+            binding.txtLastBackup.setText(R.string.settings_backup_last_never); if (composeReady) refreshComposeSettings();
         }
     }
 

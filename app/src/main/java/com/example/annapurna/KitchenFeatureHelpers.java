@@ -24,6 +24,7 @@ import java.util.regex.Pattern;
  */
 public final class KitchenFeatureHelpers {
 
+    private static final String TAG = "CheckedIngredients";
     private static final String PREFS_SERVINGS = "recipe_serving_memory";
     private static final String PREFS_CHECKS = "recipe_checked_ingredients";
     private static final Pattern STEP_DURATION_PATTERN = Pattern.compile(
@@ -145,7 +146,7 @@ public final class KitchenFeatureHelpers {
             }
             out.remove(-1);
         } catch (Exception e) {
-            AppLog.warn("CheckedIngredients", "Failed parsing saved check indices", e);
+            AppLog.warn(TAG, "Failed parsing saved check indices", e);
         }
         return out;
     }

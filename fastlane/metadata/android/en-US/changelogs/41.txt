@@ -1,0 +1,1 @@
+v3.1.1 fixes a crash when opening Settings after the Jetpack Compose refresh. Settings now opens reliably with language, appearance, kitchen theme, cooking, voice, backup, and storage controls.

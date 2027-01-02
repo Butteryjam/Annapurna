@@ -49,7 +49,7 @@ public class UpdateCheckerTest {
     }
 
     @Test
-    public void selectApkDownloadUrl_prefersUniversalOverSplitsAndNonApkAssets() throws Exception {
+    public void selectApkDownloadUrl_neverFallsBackToOtherOrUniversalApks() throws Exception {
         JSONArray assets = new JSONArray("["
                 + "{\"name\":\"SHA256SUMS.txt\",\"browser_download_url\":"
                 + "\"https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/SHA256SUMS.txt\"},"
@@ -60,12 +60,12 @@ public class UpdateCheckerTest {
                 + "]");
 
         assertEquals(
-                "https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/Annapurna-v2.12.2.apk",
-                UpdateChecker.selectApkDownloadUrl(assets));
+                null,
+                UpdateChecker.selectApkDownloadUrl(assets, false)); assertNull(UpdateChecker.selectApkDownloadUrl(assets, true));
     }
 
     @Test
-    public void selectApkDownloadUrl_fallsBackToFirstSplitAndRejectsForeignHosts() throws Exception {
+    public void selectApkDownloadUrl_rejectsSplitsAndForeignHosts() throws Exception {
         JSONArray splitsOnly = new JSONArray("["
                 + "{\"name\":\"Annapurna-v2.12.2-x86_64.apk\",\"browser_download_url\":"
                 + "\"https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/Annapurna-v2.12.2-x86_64.apk\"},"
@@ -73,8 +73,8 @@ public class UpdateCheckerTest {
                 + "\"https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/Annapurna-v2.12.2-arm64-v8a.apk\"}"
                 + "]");
         assertEquals(
-                "https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/Annapurna-v2.12.2-x86_64.apk",
-                UpdateChecker.selectApkDownloadUrl(splitsOnly));
+                null,
+                UpdateChecker.selectApkDownloadUrl(splitsOnly, false)); assertNull(UpdateChecker.selectApkDownloadUrl(splitsOnly, true));
 
         JSONArray foreignHost = new JSONArray("["
                 + "{\"name\":\"Annapurna-v2.12.2.apk\",\"browser_download_url\":"
@@ -82,6 +82,6 @@ public class UpdateCheckerTest {
                 + "]");
         assertNull(UpdateChecker.selectApkDownloadUrl(foreignHost));
         assertNull(UpdateChecker.selectApkDownloadUrl(null));
-        assertNull(UpdateChecker.selectApkDownloadUrl(new JSONArray()));
+        assertNull(UpdateChecker.selectApkDownloadUrl(new JSONArray())); } @Test public void selectApkDownloadUrl_mainGetsMainAndFossGetsFoss() throws Exception { JSONArray assets = assetsOf("Annapurna-foss.apk", "Annapurna.apk"); assertEquals("https://github.com/ShashankS1011/Annapurna/releases/download/v3.0.2/Annapurna.apk", UpdateChecker.selectApkDownloadUrl(assets, false)); assertEquals("https://github.com/ShashankS1011/Annapurna/releases/download/v3.0.2/Annapurna-foss.apk", UpdateChecker.selectApkDownloadUrl(assets, true)); JSONArray fossOnly = assetsOf("Annapurna-foss.apk"); assertNull(UpdateChecker.selectApkDownloadUrl(fossOnly, false)); JSONArray mainOnly = assetsOf("Annapurna.apk"); assertNull(UpdateChecker.selectApkDownloadUrl(mainOnly, true)); } private static JSONArray assetsOf(String... names) throws Exception { JSONArray a = new JSONArray(); for (String n : names) { a.put(new org.json.JSONObject().put("name", n).put("browser_download_url", "https://github.com/ShashankS1011/Annapurna/releases/download/v3.0.2/" + n)); } return a;
     }
 }

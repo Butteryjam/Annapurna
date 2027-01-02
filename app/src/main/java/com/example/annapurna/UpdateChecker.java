@@ -107,7 +107,7 @@ public final class UpdateChecker {
             if (cachedVersion != null && lastCheckMs > 0
                     && now - lastCheckMs < CHECK_INTERVAL_MS) {
                 String cachedUrl = prefs.getString(PREF_LAST_DOWNLOAD_URL, defaultUrl);
-                if (!isAllowedUrl(cachedUrl)) {
+                String otherFlavorApk = BuildConfig.IS_FOSS_BUILD ? "/Annapurna.apk" : "/Annapurna-foss.apk"; if (!isAllowedUrl(cachedUrl) || cachedUrl.endsWith(otherFlavorApk)) {
                     cachedUrl = defaultUrl;
                 }
                 deliver(callback, isNewerVersion(cachedVersion, BuildConfig.VERSION_NAME),
@@ -208,15 +208,15 @@ public final class UpdateChecker {
     }
 
     /**
-     * Picks the APK to offer from a release's assets: the universal APK
-     * (explicitly named "universal", or carrying no ABI suffix such as
-     * {@code Annapurna-v1.2.3.apk}) is preferred so it installs on any
-     * device; otherwise the first {@code .apk} asset wins. Assets whose
+     * Picks only this build flavor's APK from a release's assets:
+     * Annapurna.apk for the main build, Annapurna-foss.apk for the FOSS
+     * build. If that exact asset is absent, returns null rather than
+     * offering the other flavor's APK. Assets whose
      * download URL is not on an allowlisted GitHub host are ignored.
      *
      * @return the chosen download URL, or {@code null} if no usable APK asset
      */
-    static String selectApkDownloadUrl(JSONArray assets) {
+    static String selectApkDownloadUrl(JSONArray assets) { return selectApkDownloadUrl(assets, BuildConfig.IS_FOSS_BUILD); } static String selectApkDownloadUrl(JSONArray assets, boolean isFossBuild) {
         if (assets == null) {
             return null;
         }
@@ -231,12 +231,12 @@ public final class UpdateChecker {
             if (!name.toLowerCase(Locale.US).endsWith(".apk") || !isAllowedUrl(url)) {
                 continue;
             }
-            String preferredApkName = BuildConfig.IS_FOSS_BUILD ? "Annapurna-foss.apk" : "Annapurna.apk"; if (name.equalsIgnoreCase(preferredApkName)) { return url; } if (name.equalsIgnoreCase("Annapurna.apk") || name.equalsIgnoreCase("Annapurna-foss.apk")) { continue; } if (isUniversalApkName(name) && universalUrl == null) { universalUrl = url; }
+            String preferredApkName = isFossBuild ? "Annapurna-foss.apk" : "Annapurna.apk"; if (name.equalsIgnoreCase(preferredApkName)) { return url; } if (name.equalsIgnoreCase("Annapurna.apk") || name.equalsIgnoreCase("Annapurna-foss.apk")) { continue; } if (isUniversalApkName(name) && universalUrl == null) { universalUrl = url; }
             if (firstApkUrl == null) {
                 firstApkUrl = url;
             }
         }
-        return universalUrl != null ? universalUrl : firstApkUrl;
+        return null; // Exact flavor asset absent: never offer the other flavor.
     }
 
     static boolean isUniversalApkName(String name) {

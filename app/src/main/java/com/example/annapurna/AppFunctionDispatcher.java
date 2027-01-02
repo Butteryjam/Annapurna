@@ -9,6 +9,8 @@ import java.util.concurrent.RejectedExecutionException;
 /** Routes assistant actions while keeping database work off the main thread. */
 final class AppFunctionDispatcher {
 
+    private static final String TAG = "AppFunctionService";
+
     static final String FUNCTION_ADD_GROCERY_STAPLE = "addGroceryStaple";
     static final String FUNCTION_SEARCH_RECIPE_VAULT = "searchRecipeVault";
     static final int MAX_GROCERY_NAME_LENGTH = 120;
@@ -47,12 +49,12 @@ final class AppFunctionDispatcher {
                     try {
                         groceryWriter.insert(item);
                     } catch (RuntimeException e) {
-                        AppLog.warn("AppFunctionService", "Failed adding grocery staple", e);
+                        AppLog.warn(TAG, "Failed adding grocery staple", e);
                     }
                 });
                 return true;
             } catch (RejectedExecutionException e) {
-                AppLog.warn("AppFunctionService", "Grocery write executor rejected request", e);
+                AppLog.warn(TAG, "Grocery write executor rejected request", e);
                 return false;
             }
         }
@@ -63,7 +65,7 @@ final class AppFunctionDispatcher {
         }
 
         if (functionName != null) {
-            AppLog.warn("AppFunctionService", "Unknown function request: " + functionName);
+            AppLog.warn(TAG, "Unknown function request: " + functionName);
         }
         return false;
     }

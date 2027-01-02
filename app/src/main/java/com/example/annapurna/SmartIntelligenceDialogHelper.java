@@ -110,7 +110,7 @@ public final class SmartIntelligenceDialogHelper {
                 CharSequence[] labels = new CharSequence[picks.size()];
                 for (int i = 0; i < picks.size(); i++) {
                     SmartPlanningEngineUtil.DinnerPick p = picks.get(i);
-                    labels[i] = p.recipe.getName() + "\n" + p.reason;
+                    labels[i] = p.recipe.getName() + "\n" + SmartGeneratedTextLocalizer.localize(activity, p.reason);
                 }
                 new MaterialAlertDialogBuilder(activity)
                         .setTitle(R.string.smart_opt_cook_tonight)
@@ -176,7 +176,7 @@ public final class SmartIntelligenceDialogHelper {
         }
         new MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.smart_opt_speed_and_spice)
-                .setMessage(sb.toString().trim())
+                .setMessage(SmartGeneratedTextLocalizer.localize(context, sb.toString().trim()))
                 .setPositiveButton(R.string.smart_spice_milder, (d, w) -> {
                     AdaptiveCookingIntelligenceUtil.recordSpicePreference(context, 0.75);
                     Toast.makeText(context, R.string.smart_saved_toast, Toast.LENGTH_SHORT).show();
@@ -423,7 +423,7 @@ public final class SmartIntelligenceDialogHelper {
     private static void showTextDialog(Context context, int titleRes, String message) {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(titleRes)
-                .setMessage(message)
+                .setMessage(SmartGeneratedTextLocalizer.localize(context, message))
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }

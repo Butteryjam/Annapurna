@@ -24,6 +24,8 @@ import java.util.List;
  */
 public final class MealPlannerToolsDialogHelper {
 
+    private static final String TAG = "PlannerIcs";
+
     public interface ShiftWeekCallback {
         void onPlanShifted(List<MealPlanEntity> shiftedPlans);
     }
@@ -107,7 +109,7 @@ public final class MealPlannerToolsDialogHelper {
             activity.startActivity(Intent.createChooser(
                     send, activity.getString(R.string.planner_tools_opt_ics_share)));
         } catch (Exception e) {
-            AppLog.warn("PlannerIcs", "Failed exporting ICS calendar file", e);
+            AppLog.warn(TAG, "Failed exporting ICS calendar file", e);
             Toast.makeText(activity, R.string.planner_tools_ics_failed, Toast.LENGTH_SHORT).show();
         }
     }

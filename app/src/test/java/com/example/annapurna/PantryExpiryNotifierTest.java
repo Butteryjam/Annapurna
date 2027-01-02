@@ -5,6 +5,7 @@ package com.example.annapurna;
 
 import android.Manifest;
 import android.app.Application;
+import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.Context;
 
@@ -18,7 +19,9 @@ import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowNotificationManager;
 
+import java.text.DateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -102,6 +105,30 @@ public class PantryExpiryNotifierTest {
         // Daily checks must not spam the same items again.
         assertEquals(0, checkAndNotify());
         assertEquals(1, shadowNotifications().getAllNotifications().size());
+    }
+
+    @Test
+    public void summaryLinesAreLocalizedInEveryAppLanguage() throws Exception {
+        long expiry = startOfTodayPlusDays(1);
+        insert("Milk", expiry);
+
+        for (String language : new String[] {"en", "hi", "mr", "gu", "ta", "bn"}) {
+            ThemeHelper.getPrefs(context).edit()
+                    .putString("app_language", language)
+                    .remove(PantryExpiryNotifier.KEY_NOTIFIED_SIGNATURES)
+                    .commit();
+            Context localized = LanguageHelper.localizedContext(context);
+
+            assertEquals(1, checkAndNotify());
+
+            String date = DateFormat.getDateInstance(DateFormat.MEDIUM,
+                    LanguageHelper.effectiveLocale(context)).format(new Date(expiry));
+            String expected = "• Milk — "
+                    + localized.getString(R.string.pantry_expiry_date_format, date);
+            CharSequence bigText = shadowNotifications().getAllNotifications().get(0)
+                    .extras.getCharSequence(Notification.EXTRA_BIG_TEXT);
+            assertEquals(language, expected, String.valueOf(bigText));
+        }
     }
 
     @Test

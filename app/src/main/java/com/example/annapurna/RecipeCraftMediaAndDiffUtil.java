@@ -25,6 +25,8 @@ import java.util.Set;
  */
 public final class RecipeCraftMediaAndDiffUtil {
 
+    private static final String TAG_RESULT_PHOTOS = "ResultPhotos";
+    private static final String TAG_VOICE_MEMOS = "VoiceMemos";
     private static final String PREFS_RESULTS = "recipe_result_photos";
     private static final String PREFS_MEMOS = "recipe_voice_memos";
     private static final String PREFS_STEP_NOTES = "recipe_step_appliance_notes";
@@ -137,7 +139,7 @@ public final class RecipeCraftMediaAndDiffUtil {
                 o.put("cap", e.caption);
                 arr.put(o);
             } catch (Exception ex) {
-                AppLog.warn("ResultPhotos", "Failed encoding photo metadata", ex);
+                AppLog.warn(TAG_RESULT_PHOTOS, "Failed encoding photo metadata", ex);
             }
         }
         context.getSharedPreferences(PREFS_RESULTS, Context.MODE_PRIVATE)
@@ -160,7 +162,7 @@ public final class RecipeCraftMediaAndDiffUtil {
                 }
             }
         } catch (Exception ex) {
-            AppLog.warn("ResultPhotos", "Failed decoding photo metadata", ex);
+            AppLog.warn(TAG_RESULT_PHOTOS, "Failed decoding photo metadata", ex);
         }
         return out;
     }
@@ -179,7 +181,7 @@ public final class RecipeCraftMediaAndDiffUtil {
                 o.put("lbl", e.label);
                 arr.put(o);
             } catch (Exception ex) {
-                AppLog.warn("VoiceMemos", "Failed encoding voice memo metadata", ex);
+                AppLog.warn(TAG_VOICE_MEMOS, "Failed encoding voice memo metadata", ex);
             }
         }
         context.getSharedPreferences(PREFS_MEMOS, Context.MODE_PRIVATE)
@@ -203,7 +205,7 @@ public final class RecipeCraftMediaAndDiffUtil {
                 }
             }
         } catch (Exception ex) {
-            AppLog.warn("VoiceMemos", "Failed decoding voice memo metadata", ex);
+            AppLog.warn(TAG_VOICE_MEMOS, "Failed decoding voice memo metadata", ex);
         }
         return out;
     }
