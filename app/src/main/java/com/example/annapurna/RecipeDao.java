@@ -87,14 +87,4 @@ public interface RecipeDao {
 
     @Query("SELECT COUNT(*) FROM recipes WHERE isFavorite = 1")
     int getFavoriteRecipesCount();
-
-    /**
-     * Searches recipes by name or chef with optional category filtering.
-     * Uses 'name' to match the column in RecipeEntity.
-     */
-    @Query("SELECT * FROM recipes WHERE " +
-            "(:query = '' OR name LIKE '%' || :query || '%' OR chef LIKE '%' || :query || '%') " +
-            "AND (:category = 'All' OR category = :category) " +
-            "ORDER BY id DESC")
-    LiveData<List<RecipeEntity>> searchRecipes(String query, String category);
 }

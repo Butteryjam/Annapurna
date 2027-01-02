@@ -1316,6 +1316,11 @@
     <string name="kitchen_tools_leftover_banana">पिकलेली केळी</string>
     <string name="kitchen_tools_leftover_whey">आंबट दूध / पाणी</string>
     <string name="kitchen_tools_leftover_sabzi">उरलेली भाजी</string>
+    <string name="action_export_recipes">पाककृती Markdown मध्ये निर्यात करा</string>
+    <string name="toast_recipes_exported">पाककृती जतन केल्या</string>
+    <string name="action_add_recipes">रेसिपी जोडा</string>
+    <string name="empty_label_title">येथे अजून कोणतीही रेसिपी नाही</string>
+    <string name="empty_label_subtitle">रेसिपी येथे पाहण्यासाठी त्या या लेबलमध्ये जोडा.</string>
     <string name="label_last_updated">शेवटचे अपडेट: %1$s</string>
 
     <string name="action_paste_recipe_text">रेसिपीचा मजकूर पेस्ट करा</string>
