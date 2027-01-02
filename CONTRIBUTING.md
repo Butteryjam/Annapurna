@@ -28,12 +28,25 @@ cd Annapurna
 # Run local JVM unit tests
 ./gradlew testDebugUnitTest
 
+# Generate the Android coverage report and enforce the JaCoCo baseline
+./gradlew testDebugUnitTest testDebugUnitTestCoverage testDebugUnitTestCoverageVerification
+
 # Run Android Lint checks (must pass with 0 errors and 0 warnings)
 ./gradlew lintDebug
 
 # Build debug APK
 ./gradlew assembleDebug
 ```
+
+The coverage gate uses JaCoCo instruction coverage for the debug JVM test suite.
+The measured baseline at upstream commit `8d5bcc2` was 24.79% (570 passing
+tests); the minimum starts at 24% to leave a small margin and should be raised
+as coverage improves. The gate fails when execution data or compiled classes
+are missing as well as when coverage falls below the threshold. The matching
+HTML report is at
+`app/build/reports/coverage/debugUnitTest/gate/html/index.html` and XML at
+`app/build/reports/coverage/debugUnitTest/gate/jacoco.xml`. The CI workflow
+uploads the report for review.
 
 ---
 

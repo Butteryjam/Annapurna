@@ -9,9 +9,12 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 @Dao
 public interface RecipeLabelDao {
@@ -49,7 +52,39 @@ public interface RecipeLabelDao {
     List<RecipeLabelEntity> getLabelsForRecipeList(int recipeId);
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void insertCrossRefs(List<RecipeLabelCrossRef> crossRefs);
+    long[] insertCrossRefs(List<RecipeLabelCrossRef> crossRefs);
+
+    default int ensureLabelId(String name) {
+        RecipeLabelEntity existing = getLabelByName(name);
+        if (existing != null) return existing.getId();
+        long id = insertLabel(new RecipeLabelEntity(name));
+        if (id > 0) return (int) id;
+        RecipeLabelEntity raced = getLabelByName(name);
+        return raced != null ? raced.getId() : -1;
+    }
+
+    /** Resolve the collection and add only missing memberships in one transaction. */
+    @Transaction
+    default int addToCollection(Set<Integer> recipeIds, int labelId, String newName) {
+        if (recipeIds.isEmpty()) throw new IllegalArgumentException("No recipes selected");
+        if (labelId <= 0) {
+            String name = RecipeLabelUtil.normalizeName(newName);
+            if (name.isEmpty() || name.contains(",")) {
+                throw new IllegalArgumentException("Invalid collection name");
+            }
+            labelId = ensureLabelId(name);
+            if (labelId <= 0) throw new IllegalStateException("Missing collection");
+        }
+        List<RecipeLabelCrossRef> refs = new ArrayList<>(recipeIds.size());
+        for (int id : recipeIds) refs.add(new RecipeLabelCrossRef(id, labelId));
+
+        // Room returns -1 for each ignored (already present) membership.
+        int added = 0;
+        for (long rowId : insertCrossRefs(refs)) {
+            if (rowId != -1L) added++;
+        }
+        return added;
+    }
 
     @Query("SELECT * FROM recipe_label_cross_ref WHERE recipeId = :recipeId")
     List<RecipeLabelCrossRef> getCrossRefsForRecipe(int recipeId);

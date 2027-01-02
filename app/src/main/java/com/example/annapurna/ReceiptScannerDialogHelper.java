@@ -133,7 +133,7 @@ public final class ReceiptScannerDialogHelper {
             btnRotate.setOnClickListener(v -> {
                 extraRotation[0] = (extraRotation[0] + 90) % 360;
                 actions.onRescanWithOptions(new ReceiptPhotoOcrHelper.ScanOptions(
-                        extraRotation[0], contrastState[0], false, null, new AtomicBoolean(false)));
+                        extraRotation[0], contrastState[0], true, null, new AtomicBoolean(false)));
             });
             btnCrop.setOnClickListener(v ->
                     showCropDialog(activity, resolvedThumb, normRect ->
@@ -162,35 +162,14 @@ public final class ReceiptScannerDialogHelper {
         LinearLayout actionRow = new LinearLayout(activity);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
         actionRow.setGravity(Gravity.CENTER_VERTICAL);
+        actionRow.setPadding(0, (int) (4 * d), 0, (int) (8 * d));
         MaterialButton btnPick = makeOutlinedButton(activity, R.string.bill_import_scan_photo);
         MaterialButton btnCamera = makeOutlinedButton(activity, R.string.bill_import_take_photo);
         MaterialButton btnPdf = makeOutlinedButton(activity, R.string.receipt_pro_pick_pdf);
-        MaterialButton btnPaste = makeOutlinedButton(activity, R.string.receipt_scan_paste_btn);
         actionRow.addView(btnPick);
         actionRow.addView(btnCamera);
         actionRow.addView(btnPdf);
-        actionRow.addView(btnPaste);
         container.addView(actionRow);
-
-        LinearLayout utilRow = new LinearLayout(activity);
-        utilRow.setOrientation(LinearLayout.HORIZONTAL);
-        utilRow.setGravity(Gravity.CENTER_VERTICAL);
-        MaterialButton btnBatch = makeOutlinedButton(activity, R.string.receipt_batch_pick_btn);
-        MaterialButton btnHistory = makeOutlinedButton(activity, R.string.receipt_pro_history);
-        MaterialButton btnShelfLife = makeOutlinedButton(activity, R.string.receipt_pro_shelf_life);
-        CheckBox cbStripBrands = new CheckBox(activity);
-        cbStripBrands.setText(R.string.receipt_pro_strip_brands);
-        cbStripBrands.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        utilRow.addView(btnBatch);
-        utilRow.addView(btnHistory);
-        utilRow.addView(btnShelfLife);
-        container.addView(utilRow);
-        container.addView(cbStripBrands);
-
-        CheckBox cbLiftShadows = new CheckBox(activity);
-        cbLiftShadows.setText(R.string.receipt_pro_shadow_lift);
-        cbLiftShadows.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        container.addView(cbLiftShadows);
 
         TextView label = new TextView(activity);
         label.setText(R.string.receipt_scan_raw_text_label);
@@ -204,8 +183,16 @@ public final class ReceiptScannerDialogHelper {
         billInput.setMinLines(4);
         billInput.setMaxLines(9);
         billInput.setGravity(Gravity.TOP | Gravity.START);
-        if (prefillText != null) {
-            billInput.setText(prefillText);
+
+        String initialText = prefillText;
+        if (initialText == null || initialText.trim().isEmpty()) {
+            String clipText = readClipboardText(activity);
+            if (clipText != null && clipText.length() > 3) {
+                initialText = clipText;
+            }
+        }
+        if (initialText != null && !initialText.trim().isEmpty()) {
+            billInput.setText(initialText);
             billInput.setSelection(billInput.getText().length());
         }
         container.addView(billInput);
@@ -224,14 +211,14 @@ public final class ReceiptScannerDialogHelper {
                 .setPositiveButton(R.string.bill_import_parse_btn, (dlg, which) -> {
                     String raw = billInput.getText() != null ? billInput.getText().toString() : "";
                     handleRawInput(activity, raw, resolvedThumb, previewFilePath,
-                            diagnosticNote, cbStripBrands.isChecked(), db, diskExecutor, actions);
+                            diagnosticNote, true, db, diskExecutor, actions);
                 })
                 .setNegativeButton(R.string.action_cancel, null)
                 .create();
 
         btnPick.setOnClickListener(v -> {
             dialog.dismiss();
-            actions.onPickPhoto();
+            actions.onPickMultiplePhotos();
         });
         btnCamera.setOnClickListener(v -> {
             dialog.dismiss();
@@ -241,21 +228,6 @@ public final class ReceiptScannerDialogHelper {
             dialog.dismiss();
             actions.onPickPdf();
         });
-        btnPaste.setOnClickListener(v -> {
-            String clip = readClipboardText(activity);
-            if (clip.isEmpty()) {
-                Toast.makeText(activity, R.string.receipt_scan_clipboard_empty, Toast.LENGTH_SHORT).show();
-            } else {
-                billInput.setText(clip);
-                billInput.setSelection(clip.length());
-            }
-        });
-        btnBatch.setOnClickListener(v -> {
-            dialog.dismiss();
-            actions.onPickMultiplePhotos();
-        });
-        btnHistory.setOnClickListener(v -> showHistoryDialog(activity));
-        btnShelfLife.setOnClickListener(v -> showCategoryShelfLifeDialog(activity));
         dialog.show();
     }
 
@@ -1093,15 +1065,19 @@ public final class ReceiptScannerDialogHelper {
     private static MaterialButton makeOutlinedButton(Context context, int textRes) {
         float d = context.getResources().getDisplayMetrics().density;
         MaterialButton btn = new MaterialButton(
-                context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+                context, null, com.google.android.material.R.attr.materialButtonTonalStyle);
         btn.setText(textRes);
         btn.setMinWidth(0);
         btn.setMinimumWidth(0);
-        btn.setMinHeight((int) (48 * d));
+        btn.setMinHeight((int) (44 * d));
+        btn.setCornerRadius((int) (12 * d));
+        btn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                ThemeHelper.resolveColorAttr(context, R.attr.kitchenPrimaryContainer)));
+        btn.setTextColor(ThemeHelper.resolveColorAttr(context, R.attr.kitchenOnPrimaryContainer));
         btn.setPadding((int) (6 * d), (int) (4 * d), (int) (6 * d), (int) (4 * d));
-        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         lp.setMarginEnd((int) (4 * d));
         btn.setLayoutParams(lp);
         return btn;
@@ -1110,13 +1086,17 @@ public final class ReceiptScannerDialogHelper {
     private static MaterialButton makeCompactButton(Context context, int textRes) {
         float d = context.getResources().getDisplayMetrics().density;
         MaterialButton btn = new MaterialButton(
-                context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+                context, null, com.google.android.material.R.attr.materialButtonTonalStyle);
         btn.setText(textRes);
         btn.setMinWidth(0);
         btn.setMinimumWidth(0);
         btn.setMinHeight((int) (40 * d));
+        btn.setCornerRadius((int) (10 * d));
+        btn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                ThemeHelper.resolveColorAttr(context, R.attr.kitchenPrimaryContainer)));
+        btn.setTextColor(ThemeHelper.resolveColorAttr(context, R.attr.kitchenOnPrimaryContainer));
         btn.setPadding((int) (8 * d), 0, (int) (8 * d), 0);
-        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.setMarginStart((int) (3 * d));

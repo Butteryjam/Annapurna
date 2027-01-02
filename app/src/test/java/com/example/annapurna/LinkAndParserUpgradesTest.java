@@ -48,6 +48,28 @@ public class LinkAndParserUpgradesTest {
     }
 
     @Test
+    public void sharedTextWithoutLinksHasNoChoices() {
+        assertEquals(List.of(), LinkParserUtil.extractAllUrls("Try this recipe tonight"));
+    }
+
+    @Test
+    public void oneSharedSocialLinkIsReturnedOnlyOnce() {
+        String recipe = "https://youtu.be/dQw4w9WgXcQ";
+        assertEquals(List.of(recipe), LinkParserUtil.extractAllUrls("Recipe: " + recipe));
+    }
+
+    @Test
+    public void mixedSharedLinksAreKeptInTextOrder() {
+        String profile = "https://example.com/profile";
+        String recipe = "https://youtu.be/dQw4w9WgXcQ";
+        String bareRecipe = "youtu.be/dQw4w9WgXcQ";
+        assertEquals(List.of(profile, recipe),
+                LinkParserUtil.extractAllUrls("Profile " + profile + " Recipe (" + bareRecipe + ")."));
+        assertEquals(List.of(recipe, profile),
+                LinkParserUtil.extractAllUrls("Recipe " + bareRecipe, "Profile " + profile, recipe));
+    }
+
+    @Test
     public void videoDescriptionKeepsCaloriesAndJsonLdExtractsMicronutrients() {
         WebRecipeParserUtil.ParsedWebRecipe video = new WebRecipeParserUtil.ParsedWebRecipe();
         WebRecipeParserUtil.extractRecipeFromVideoDescription(

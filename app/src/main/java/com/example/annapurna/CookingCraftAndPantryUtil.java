@@ -24,6 +24,7 @@ import java.util.regex.Pattern;
  */
 public final class CookingCraftAndPantryUtil {
 
+    private static final String TAG = "CraftStash";
     private static final String PREFS_CRAFT = "cooking_craft_pantry_ext";
     private static final String KEY_SPEND_PREFIX = "spend_";
     private static final String KEY_FREEZER = "freezer_stash_v1";
@@ -250,7 +251,7 @@ public final class CookingCraftAndPantryUtil {
                 o.put("days", e.bestWithinDays);
                 arr.put(o);
             } catch (Exception ex) {
-                AppLog.warn("CraftStash", "Failed encoding stash entry", ex);
+                AppLog.warn(TAG, "Failed encoding stash entry", ex);
             }
         }
         context.getSharedPreferences(PREFS_CRAFT, Context.MODE_PRIVATE)
@@ -273,7 +274,7 @@ public final class CookingCraftAndPantryUtil {
                 }
             }
         } catch (Exception ex) {
-            AppLog.warn("CraftStash", "Failed decoding stash list", ex);
+            AppLog.warn(TAG, "Failed decoding stash list", ex);
         }
         return out;
     }

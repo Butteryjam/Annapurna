@@ -20,6 +20,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AnnapurnaApp extends Application {
+    private static final String TAG = "AnnapurnaApp";
     public static final String CHANNEL_ID_TIMER = "annapurna_cooking_timer";
     public static final int CHANNEL_NAME_TIMER = R.string.notification_channel_timer_name;
 
@@ -61,7 +62,7 @@ public class AnnapurnaApp extends Application {
                 }
             });
         } catch (Exception e) {
-            AppLog.warn("AnnapurnaApp", "Network callback unavailable", e);
+            AppLog.warn(TAG, "Network callback unavailable", e);
         }
     }
 
@@ -104,6 +105,8 @@ public class AnnapurnaApp extends Application {
                     ImportQueueStore.remove(this, item.url);
                     continue;
                 }
+                // A retry started from the screen owns this link until it is saved or fails.
+                if (!ImportQueueStore.beginRetry(item.url)) continue;
                 try {
                     String source = LinkParserUtil.detectSource(cleanUrl);
                     WebRecipeParserUtil.ParsedWebRecipe parsed =
@@ -162,6 +165,7 @@ public class AnnapurnaApp extends Application {
                         entity.setIntroSkipSeconds(parsed.introSkipSeconds);
                         entity.setVideoSource(LinkParserUtil.detectSource(parsed.sourceUrl));
                         entity.setThumbnailUrl(thumbUrl);
+                        entity.setUpdatedAtMillis(System.currentTimeMillis());
                         long newId = db.recipeDao().insertRecipe(entity);
                         if (newId > 0) {
                             ImportHistoryStore.record(this, new ImportHistoryStore.Entry(
@@ -178,6 +182,8 @@ public class AnnapurnaApp extends Application {
                 } catch (Exception e) {
                     ImportQueueStore.recordFailure(this, item.url, "network_error", 0L);
                     failed++;
+                } finally {
+                    ImportQueueStore.endRetry(item.url);
                 }
             }
         } finally {

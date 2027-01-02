@@ -15,6 +15,7 @@ import java.util.UUID;
 
 /** One active overlay. All reads and mutations run on the main thread, including receivers. */
 final class CookingSessionStore {
+    private static final String TAG = "CookingSession";
     static final String PREFS = "active_cooking_session";
     private static final int VERSION = 1;
 
@@ -141,7 +142,7 @@ final class CookingSessionStore {
             return new Session(prefs, now);
         } catch (ClassCastException | IllegalArgumentException | ArithmeticException e) {
             prefs.edit().clear().apply();
-            AppLog.warn("CookingSession", "Discarding invalid cooking session", e);
+            AppLog.warn(TAG, "Discarding invalid cooking session", e);
             return null;
         }
     }

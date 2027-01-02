@@ -89,4 +89,18 @@ public class RecipeDeletionSnapshotTest {
         assertEquals(kept, refs.get(0).getLabelId());
         assertTrue(db.mealPlanDao().getMealPlansByRecipeId(id).isEmpty());
     }
+
+    @Test
+    public void undoAfterTwoDeletionsRestoresOnlyTheMatchingRecipe() {
+        RecipeEntity second = new RecipeEntity("Rice", "Chef", "Lunch", "");
+        second.setId((int) db.recipeDao().insertRecipe(second));
+
+        RecipeDeletionSnapshot.captureAndDelete(db, recipe);
+        RecipeDeletionSnapshot latest = RecipeDeletionSnapshot.captureAndDelete(db, second);
+        latest.restore(db);
+
+        List<RecipeEntity> recipes = db.recipeDao().getAllRecipesList();
+        assertEquals(1, recipes.size());
+        assertEquals(second.getId(), recipes.get(0).getId());
+    }
 }

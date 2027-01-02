@@ -6,6 +6,7 @@ package com.example.annapurna;
 import android.Manifest;
 import android.app.AlarmManager;
 import android.app.Application;
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Intent;
@@ -19,6 +20,7 @@ import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlarmManager;
 import org.robolectric.shadows.ShadowNotificationManager;
+import org.robolectric.shadows.ShadowPendingIntent;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -68,6 +70,15 @@ public class BackupReminderReceiverTest {
     }
 
     @Test
+    public void setEnabled_whenTurnedOff_cancelsArmedAlarm() {
+        BackupReminderHelper.setEnabled(app, true);
+        assertNotNull(shadowAlarmManager.peekNextScheduledAlarm());
+
+        BackupReminderHelper.setEnabled(app, false);
+        assertNull(shadowAlarmManager.peekNextScheduledAlarm());
+    }
+
+    @Test
     public void showNotification_postsReminderTargetingSettings() {
         BackupReminderReceiver.showNotification(app);
         assertEquals(1, shadowNm.getAllNotifications().size());
@@ -77,9 +88,89 @@ public class BackupReminderReceiverTest {
     }
 
     @Test
+    public void showNotification_offersSnoozeThatBroadcastsToReceiver() {
+        BackupReminderReceiver.showNotification(app);
+
+        Notification.Action[] actions = shadowNm.getAllNotifications().get(0).actions;
+        assertEquals(1, actions.length);
+        assertEquals(app.getString(R.string.action_backup_reminder_snooze),
+                actions[0].title.toString());
+        ShadowPendingIntent pending = Shadows.shadowOf(actions[0].actionIntent);
+        assertTrue(pending.isBroadcastIntent());
+        assertEquals(BackupReminderReceiver.ACTION_SNOOZE, pending.getSavedIntent().getAction());
+        assertEquals(BackupReminderReceiver.class.getName(),
+                pending.getSavedIntent().getComponent().getClassName());
+    }
+
+    @Test
+    public void onReceive_snooze_dismissesMarksShownAndRearmsWithoutOpeningApp() {
+        makeReminderDue();
+        BackupReminderReceiver.showNotification(app);
+        long before = System.currentTimeMillis();
+
+        new BackupReminderReceiver().onReceive(app, new Intent(app, BackupReminderReceiver.class)
+                .setAction(BackupReminderReceiver.ACTION_SNOOZE));
+
+        assertTrue(shadowNm.getAllNotifications().isEmpty());
+        long shownAt = BackupReminderHelper.getLastShownAtMs(app);
+        assertTrue(shownAt >= before);
+        ShadowAlarmManager.ScheduledAlarm next = shadowAlarmManager.peekNextScheduledAlarm();
+        assertNotNull(next);
+        assertEquals(shownAt + BackupReminderHelper.SNOOZE_MS, next.getTriggerAtMs());
+        assertNull(Shadows.shadowOf(app).getNextStartedActivity());
+    }
+
+    @Test
     public void onReceive_whenNotDue_doesNotPostNotification() {
         BackupReminderHelper.setEnabled(app, true);
         new BackupReminderReceiver().onReceive(app, new Intent(app, BackupReminderReceiver.class));
         assertTrue(shadowNm.getAllNotifications().isEmpty());
+    }
+
+    @Test
+    public void onReceive_whenNotDue_armsNextAlarm() {
+        BackupReminderHelper.setEnabled(app, true);
+        // Take out the alarm that setEnabled armed, as if it had just fired.
+        assertNotNull(shadowAlarmManager.getNextScheduledAlarm());
+        assertNull(shadowAlarmManager.peekNextScheduledAlarm());
+
+        new BackupReminderReceiver().onReceive(app, new Intent(app, BackupReminderReceiver.class));
+
+        assertNotNull(shadowAlarmManager.peekNextScheduledAlarm());
+    }
+
+    @Test
+    public void onReceive_whenDue_postsReminderMarksShownAndRearms() {
+        makeReminderDue();
+
+        new BackupReminderReceiver().onReceive(app, new Intent(app, BackupReminderReceiver.class));
+
+        assertEquals(1, shadowNm.getAllNotifications().size());
+        long shownAt = BackupReminderHelper.getLastShownAtMs(app);
+        assertTrue(shownAt > 0L);
+        ShadowAlarmManager.ScheduledAlarm next = shadowAlarmManager.peekNextScheduledAlarm();
+        assertNotNull(next);
+        assertEquals(shownAt + BackupReminderHelper.SNOOZE_MS, next.getTriggerAtMs());
+    }
+
+    @Test
+    public void onReceive_whenDueWithoutPermission_doesNotPostOrMarkShown() {
+        Shadows.shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS);
+        makeReminderDue();
+
+        new BackupReminderReceiver().onReceive(app, new Intent(app, BackupReminderReceiver.class));
+
+        assertTrue(shadowNm.getAllNotifications().isEmpty());
+        assertEquals(0L, BackupReminderHelper.getLastShownAtMs(app));
+    }
+
+    /** Turns reminders on with a last backup one day older than the default interval. */
+    private void makeReminderDue() {
+        long daysAgo = BackupReminderHelper.DEFAULT_INTERVAL_DAYS + 1L;
+        ThemeHelper.getPrefs(app).edit()
+                .putLong(BackupReminderHelper.KEY_LAST_BACKUP_AT_MS,
+                        System.currentTimeMillis() - daysAgo * BackupReminderHelper.DAY_MS)
+                .commit();
+        BackupReminderHelper.setEnabled(app, true);
     }
 }

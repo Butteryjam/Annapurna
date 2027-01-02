@@ -10,10 +10,14 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
+import android.text.TextUtils;
 
 import androidx.core.app.TaskStackBuilder;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -43,31 +47,13 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
             try {
                 Date now = new Date();
                 String queryDay = new SimpleDateFormat("EEEE", Locale.US).format(now);
-                String displayDay = new SimpleDateFormat("EEEE", LanguageHelper.effectiveLocale(appContext)).format(now);;
+                String displayDay = new SimpleDateFormat("EEEE", LanguageHelper.effectiveLocale(appContext)).format(now);
 
                 AppDatabase db = AppDatabase.getInstance(rawAppContext);
                 List<MealPlanEntity> plans = db.mealPlanDao().getMealPlansForDay(
                         MealPlanWeekUtil.getCurrentWeekStartDate(), queryDay);
 
-                String noneLabel = appContext.getString(R.string.widget_none);
-                String breakfast = noneLabel, lunch = noneLabel, snacks = noneLabel, dinner = noneLabel;
-                int breakfastId = -1, lunchId = -1, snacksId = -1, dinnerId = -1;
-
-                for (MealPlanEntity p : plans) {
-                    if ("Breakfast".equalsIgnoreCase(p.getMealType())) {
-                        breakfast = p.getRecipeName();
-                        breakfastId = p.getRecipeId();
-                    } else if ("Lunch".equalsIgnoreCase(p.getMealType())) {
-                        lunch = p.getRecipeName();
-                        lunchId = p.getRecipeId();
-                    } else if ("Snacks".equalsIgnoreCase(p.getMealType())) {
-                        snacks = p.getRecipeName();
-                        snacksId = p.getRecipeId();
-                    } else if ("Dinner".equalsIgnoreCase(p.getMealType())) {
-                        dinner = p.getRecipeName();
-                        dinnerId = p.getRecipeId();
-                    }
-                }
+                List<List<MealPlanEntity>> slots = groupMeals(plans);
 
                 Intent plannerIntent = new Intent(appContext, MealPlannerActivity.class);
                 PendingIntent plannerPendingIntent = TaskStackBuilder.create(appContext)
@@ -87,19 +73,17 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
                     views.setTextViewText(R.id.tvWidgetTitle, appContext.getString(R.string.widget_title_format, displayDay));
                     views.setOnClickPendingIntent(R.id.widgetContainer, plannerPendingIntent);
 
-                    views.setTextViewText(R.id.tvWidgetBreakfast, appContext.getString(R.string.widget_breakfast_format, breakfast));
-                    views.setTextViewText(R.id.tvWidgetLunch, appContext.getString(R.string.widget_lunch_format, lunch));
-                    views.setTextViewText(R.id.tvWidgetSnacks, appContext.getString(R.string.widget_snacks_format, snacks));
-                    views.setTextViewText(R.id.tvWidgetDinner, appContext.getString(R.string.widget_dinner_format, dinner));
-
-                    views.setOnClickPendingIntent(R.id.tvWidgetBreakfast,
-                            createSlotPendingIntent(appContext, appWidgetId, 1, breakfastId, plannerPendingIntent));
-                    views.setOnClickPendingIntent(R.id.tvWidgetLunch,
-                            createSlotPendingIntent(appContext, appWidgetId, 2, lunchId, plannerPendingIntent));
-                    views.setOnClickPendingIntent(R.id.tvWidgetSnacks,
-                            createSlotPendingIntent(appContext, appWidgetId, 3, snacksId, plannerPendingIntent));
-                    views.setOnClickPendingIntent(R.id.tvWidgetDinner,
-                            createSlotPendingIntent(appContext, appWidgetId, 4, dinnerId, plannerPendingIntent));
+                    int[] rowIds = {R.id.tvWidgetBreakfast, R.id.tvWidgetLunch,
+                            R.id.tvWidgetSnacks, R.id.tvWidgetDinner};
+                    int[] formats = {R.string.widget_breakfast_format, R.string.widget_lunch_format,
+                            R.string.widget_snacks_format, R.string.widget_dinner_format};
+                    for (int i = 0; i < slots.size(); i++) {
+                        List<MealPlanEntity> meals = slots.get(i);
+                        views.setTextViewText(rowIds[i], appContext.getString(formats[i],
+                                mealNames(appContext, meals)));
+                        views.setOnClickPendingIntent(rowIds[i], createSlotPendingIntent(
+                                appContext, appWidgetId, i + 1, meals, plannerPendingIntent));
+                    }
 
                     appWidgetManager.updateAppWidget(appWidgetId, views);
                 }
@@ -115,21 +99,61 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    private PendingIntent createSlotPendingIntent(
+    // Use the persisted row IDs for deterministic ordering within each slot.
+    // Do not change the DAO ordering for the planner and sharing flows.
+    static List<List<MealPlanEntity>> groupMeals(List<MealPlanEntity> plans) {
+        List<List<MealPlanEntity>> slots = Arrays.asList(
+                new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        String[] mealTypes = {"Breakfast", "Lunch", "Snacks", "Dinner"};
+        for (MealPlanEntity plan : plans) {
+            for (int i = 0; i < mealTypes.length; i++) {
+                if (mealTypes[i].equalsIgnoreCase(plan.getMealType())) {
+                    slots.get(i).add(plan);
+                    break;
+                }
+            }
+        }
+        for (List<MealPlanEntity> slot : slots) {
+            slot.sort(Comparator.comparingInt(MealPlanEntity::getId));
+        }
+        return slots;
+    }
+
+    static String mealNames(Context context, List<MealPlanEntity> meals) {
+        List<String> names = new ArrayList<>();
+        for (MealPlanEntity meal : meals) {
+            if (!TextUtils.isEmpty(meal.getRecipeName())) {
+                names.add(meal.getRecipeName());
+            }
+        }
+        return names.isEmpty() ? context.getString(R.string.widget_none) : TextUtils.join(", ", names);
+    }
+
+    static PendingIntent createSlotPendingIntent(
             Context context,
             int appWidgetId,
             int slotIndex,
-            int recipeId,
+            List<MealPlanEntity> meals,
             PendingIntent fallbackPlannerIntent
     ) {
-        if (recipeId <= 0) {
+        if (meals.isEmpty()) {
             return fallbackPlannerIntent;
         }
-        Intent detailIntent = new Intent(context, RecipeDetailActivity.class);
-        detailIntent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipeId);
+        Intent target;
+        if (meals.size() > 1) {
+            // Open a chooser for this slot instead of a planner card that only
+            // supports one canonical meal-type key.
+            target = new Intent(context, MealPlannerActivity.class);
+            target.putExtra(MealPlannerActivity.EXTRA_WIDGET_SLOT, slotIndex);
+        } else {
+            int recipeId = meals.get(0).getRecipeId();
+            if (recipeId <= 0) return fallbackPlannerIntent;
+            target = new Intent(context, RecipeDetailActivity.class);
+            target.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipeId);
+        }
         int requestCode = (appWidgetId * 10) + slotIndex;
         PendingIntent detailPendingIntent = TaskStackBuilder.create(context)
-                .addNextIntentWithParentStack(detailIntent)
+                .addNextIntentWithParentStack(target)
                 .getPendingIntent(requestCode, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         return detailPendingIntent != null ? detailPendingIntent : fallbackPlannerIntent;
     }

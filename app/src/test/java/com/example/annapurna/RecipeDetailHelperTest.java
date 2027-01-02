@@ -90,6 +90,37 @@ public class RecipeDetailHelperTest {
     }
 
     @Test
+    public void servingsForMultiplier_scalesRoundsUpAndStopsAtLimits() {
+        assertEquals(2, RecipeDetailHelper.servingsForMultiplier(4, 0.5));
+        assertEquals(4, RecipeDetailHelper.servingsForMultiplier(4, 1));
+        assertEquals(8, RecipeDetailHelper.servingsForMultiplier(4, 2));
+        assertEquals(12, RecipeDetailHelper.servingsForMultiplier(4, 3));
+        // Half of 3 is 1.5, which rounds up; half of 1 stays at 1.
+        assertEquals(2, RecipeDetailHelper.servingsForMultiplier(3, 0.5));
+        assertEquals(1, RecipeDetailHelper.servingsForMultiplier(1, 0.5));
+        assertEquals(50, RecipeDetailHelper.servingsForMultiplier(20, 3));
+        // A recipe that already serves more than the limit keeps its own size.
+        assertEquals(60, RecipeDetailHelper.servingsForMultiplier(60, 1));
+        assertEquals(60, RecipeDetailHelper.servingsForMultiplier(60, 2));
+        assertEquals(30, RecipeDetailHelper.servingsForMultiplier(60, 0.5));
+    }
+
+    @Test
+    public void selectedPortionIndex_followsTheServingsShown() {
+        assertEquals(0, RecipeDetailHelper.selectedPortionIndex(4, 2));
+        assertEquals(1, RecipeDetailHelper.selectedPortionIndex(4, 4));
+        assertEquals(2, RecipeDetailHelper.selectedPortionIndex(4, 8));
+        assertEquals(3, RecipeDetailHelper.selectedPortionIndex(4, 12));
+        assertEquals(-1, RecipeDetailHelper.selectedPortionIndex(4, 5));
+        assertEquals(0, RecipeDetailHelper.selectedPortionIndex(3, 2));
+        assertEquals(3, RecipeDetailHelper.selectedPortionIndex(20, 50));
+        // Several chips give the same servings here: the original size, or the smaller chip, is shown.
+        assertEquals(1, RecipeDetailHelper.selectedPortionIndex(1, 1));
+        assertEquals(1, RecipeDetailHelper.selectedPortionIndex(50, 50));
+        assertEquals(2, RecipeDetailHelper.selectedPortionIndex(25, 50));
+    }
+
+    @Test
     public void displayValues_fallBackWhenUnset() {
         RecipeEntity recipe = new RecipeEntity("Poha", "Mom", "Breakfast", "");
         assertEquals(RecipeDetailHelper.FALLBACK_TOTAL_MINUTES,

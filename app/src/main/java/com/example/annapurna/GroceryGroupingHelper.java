@@ -198,6 +198,25 @@ public final class GroceryGroupingHelper {
     }
 
     /**
+     * New pantry rows for the purchased items, in list order. Blank names and
+     * names the pantry already has are skipped, as are repeats in the list.
+     */
+    public static List<PantryItemEntity> newPantryItemsFor(
+            List<GroceryItemEntity> purchasedItems, List<PantryItemEntity> pantryItems) {
+        List<PantryItemEntity> added = new ArrayList<>();
+        if (purchasedItems != null) {
+            for (GroceryItemEntity item : purchasedItems) {
+                String name = item != null && item.getName() != null ? item.getName().trim() : "";
+                if (!name.isEmpty() && !hasPantryDuplicate(pantryItems, name)
+                        && !hasPantryDuplicate(added, name)) {
+                    added.add(new PantryItemEntity(name, PANTRY_IN_STOCK));
+                }
+            }
+        }
+        return added;
+    }
+
+    /**
      * Ids of unpurchased grocery items found in the pantry, in list order,
      * for the caller to mark purchased.
      */

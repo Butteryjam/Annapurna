@@ -3,6 +3,7 @@ package com.example.annapurna;
 
 import android.content.Context;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -33,6 +34,48 @@ public class ImportQueueStoreTest {
         assertEquals("https://youtu.be/a", ImportQueueStore.poll(context));
         assertEquals("https://youtu.be/b", ImportQueueStore.poll(context));
         assertEquals("", ImportQueueStore.poll(context));
+    }
+
+    @After
+    public void tearDown() {
+        ImportQueueStore.clear(context);
+    }
+
+    private ImportQueueStore.QueuedItem only() {
+        assertEquals(1, ImportQueueStore.size(context));
+        return ImportQueueStore.queuedItems(context).get(0);
+    }
+
+    @Test
+    public void failedRetryKeepsTheLink() {
+        ImportQueueStore.enqueue(context, "https://youtu.be/a");
+        assertEquals(ImportQueueStore.State.WAITING, ImportQueueStore.stateOf(only()));
+
+        assertTrue(ImportQueueStore.beginRetry("https://youtu.be/a"));
+        assertEquals(ImportQueueStore.State.RETRYING, ImportQueueStore.stateOf(only()));
+        ImportQueueStore.failRetry(context, "https://youtu.be/a", "network_error", 0L);
+
+        assertEquals(ImportQueueStore.State.FAILED, ImportQueueStore.stateOf(only()));
+        assertEquals("network_error", only().lastFailureReason);
+        assertTrue(ImportQueueStore.beginRetry("https://youtu.be/a"));
+    }
+
+    @Test
+    public void onlyOneAttemptRunsPerLink() {
+        assertTrue(ImportQueueStore.beginRetry("https://youtu.be/a"));
+        assertFalse(ImportQueueStore.beginRetry("https://youtu.be/a"));
+        ImportQueueStore.endRetry("https://youtu.be/a");
+        assertTrue(ImportQueueStore.beginRetry("https://youtu.be/a"));
+    }
+
+    @Test
+    public void removingAfterSuccessReleasesTheLink() {
+        ImportQueueStore.enqueue(context, "https://youtu.be/a");
+        ImportQueueStore.beginRetry("https://youtu.be/a");
+        ImportQueueStore.remove(context, "https://youtu.be/a");
+
+        assertEquals(0, ImportQueueStore.size(context));
+        assertTrue(ImportQueueStore.beginRetry("https://youtu.be/a"));
     }
 
     @Test

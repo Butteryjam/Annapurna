@@ -43,6 +43,11 @@ public class LinkParserUtil {
                     + "(?![A-Za-z0-9-]|\\.[A-Za-z0-9])(?:/\\S*)?)",
             Pattern.CASE_INSENSITIVE
     );
+    // Match full URLs first so a supported domain inside one is not counted twice.
+    private static final Pattern SHARED_URL_PATTERN = Pattern.compile(
+            URL_PATTERN.pattern() + "|" + BARE_SOCIAL_URL_PATTERN.pattern(),
+            Pattern.CASE_INSENSITIVE
+    );
     // Real YouTube video IDs are exactly 11 characters.
     private static final Pattern SAFE_YOUTUBE_ID = Pattern.compile("^[A-Za-z0-9_-]{11}$");
     private static final Pattern INSTAGRAM_CODE = Pattern.compile("^[A-Za-z0-9_-]{5,64}$");
@@ -153,17 +158,11 @@ public class LinkParserUtil {
         if (candidates == null) return new ArrayList<>();
         for (String candidate : candidates) {
             if (candidate == null || candidate.trim().isEmpty()) continue;
-            Matcher matcher = URL_PATTERN.matcher(candidate);
+            Matcher matcher = SHARED_URL_PATTERN.matcher(candidate);
             while (matcher.find()) {
-                String clean = trimTrailingPunctuation(matcher.group(1));
-                if (!clean.isEmpty()) found.add(clean);
-            }
-            if (found.isEmpty()) {
-                Matcher bareMatcher = BARE_SOCIAL_URL_PATTERN.matcher(candidate);
-                while (bareMatcher.find()) {
-                    String clean = trimTrailingPunctuation(bareMatcher.group(1));
-                    if (!clean.isEmpty()) found.add("https://" + clean);
-                }
+                boolean bare = matcher.group(1) == null;
+                String clean = trimTrailingPunctuation(matcher.group(bare ? 2 : 1));
+                if (!clean.isEmpty()) found.add(bare ? "https://" + clean : clean);
             }
         }
         return new ArrayList<>(found);

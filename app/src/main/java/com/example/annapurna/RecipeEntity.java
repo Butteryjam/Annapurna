@@ -301,6 +301,14 @@ public class RecipeEntity {
         this.lastCookedAtMillis = Math.max(0L, lastCookedAtMillis);
     }
 
+    // LAST UPDATED (Schema v17). 0 means unknown, so the date is hidden.
+    private long updatedAtMillis;
+
+    public long getUpdatedAtMillis() { return Math.max(0L, updatedAtMillis); }
+    public void setUpdatedAtMillis(long updatedAtMillis) {
+        this.updatedAtMillis = Math.max(0L, updatedAtMillis);
+    } 
+
     public List<String> getLabelNames() { return new ArrayList<>(labelNames); }
     public void setLabelNames(List<String> names) {
         this.labelNames = names != null ? new ArrayList<>(names) : new ArrayList<>();

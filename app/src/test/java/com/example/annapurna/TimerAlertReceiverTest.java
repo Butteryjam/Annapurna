@@ -96,6 +96,20 @@ public class TimerAlertReceiverTest {
     }
 
     @Test
+    public void onReceive_withMissingName_fallsBackToAppName() {
+        Intent intent = new Intent(app, TimerAlertReceiver.class);
+        intent.putExtra(TimerAlertReceiver.EXTRA_RECIPE_ID, 42);
+
+        new TimerAlertReceiver().onReceive(app, intent);
+
+        assertEquals(1, shadowNm.getAllNotifications().size());
+        Notification n = shadowNm.getAllNotifications().get(0);
+        assertEquals(
+                app.getString(R.string.timer_notification_body, app.getString(R.string.app_name)),
+                n.extras.getString(Notification.EXTRA_TEXT, ""));
+    }
+
+    @Test
     public void onReceive_withoutPermission_skipsPostingNotification() {
         Shadows.shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS);
         new TimerAlertReceiver().onReceive(app, new Intent(app, TimerAlertReceiver.class));
